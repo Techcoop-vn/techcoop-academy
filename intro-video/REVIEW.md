@@ -1,0 +1,29 @@
+# REVIEW: TechCoop Academy intro (storyline A)
+
+- Length 64.2 s, 1920x1080, 30 fps, with music and sound effects; mix at -16.1 LUFS integrated, peaks under -1.5 dBFS.
+- `check`: ok, 0 errors.
+- Kept warnings, by choice:
+  - Small text inside the real system map and house diagrams. These are the product's real diagrams, and the beat carries its reading in the large type and the farmgate panel.
+  - Six edge labels at AA 2.6–4.3:1. These are the app's own integration colours and stay as they are.
+  - Role card descriptions are on screen for 1.3–1.6 s. The viewer reads the titles and the picked card; the other cards dim.
+- Fixed after the first snapshot:
+  - Arrowheads floated before their edges finished drawing.
+  - The "partner, order risk" and "đọc DB salefarmgate" labels overlapped.
+  - The claim line broke as "được" on its own line.
+  - Role titles wrapped onto two lines.
+  - Map text behind the teal world counted as overlap.
+- Checked frames: 0.5, 2.8, 5, 6, 6.6, 9.5, 11.5, 13.6, 14.5, 20.5, 21, 22.5, 25.5, 27.5, 31.5, 33.5, 37.5, 39.2, 40.6, 41, 45.5, 46.05.
+- Numbers on screen come from the 03/12 build:
+  - 138 lessons, 225 terms, 589 questions, 344 lab steps, 16 systems, 217 lines in system-map.md.
+  - Backend track: 99 lessons, about 24 h 38 min.
+  - The progress bars filling in the house are illustrative.
+- Isometric stage (S5, S5b), added after feedback that it was missing:
+  - Geometry, label text, actor state and metrics per step come from the running app (`scripts/capture-iso.mjs` -> `assets/ui/iso.json`); `scripts/iso.py` rebuilds the stage as static SVG.
+  - The app moves packets with SMIL and dashes with CSS; in the video both are driven by the GSAP timeline, so every frame seeks.
+  - Names are drawn 1.2-1.25x and flow labels 1.25-1.3x larger than in the app; labels are re-placed with the app's own placement rule at that size so they clear slabs and names.
+  - The calendar and price-tile beat was cut to make room.
+- Kept warnings for the stage: `connector_detached` (flows end at the slab edge by design, coordinates are SVG user space), AA contrast of the app's goods colour on label text.
+- Checked frames for the stage: 24.5, 24.55, 25.8, 27.15, 27.5, 29.5, 29.6, 31.5, 32.2, 34.5, 34.8, 36.5, 37.5, 39.2, 40.6, 42.5, 43.5, 43.6, 44.9, 46.0.
+- Sound:
+  - Music: HeyGen catalog track (light plucks and pads, 110 bpm, source `.media/audio/bgm/bgm_002.wav`). Its quiet opening covers the text wall, and the full band enters at 8 s, with the teal brand reveal. To reach 64.2 s it is spliced on the bar from 34.4 s back to 8.2 s with a 0.35 s crossfade, so its natural ending falls on the end card. File: `assets/bgm/intro-bed.mp3`.
+  - Effects: Pixabay sounds bundled with HyperFrames (`assets/sfx/CREDITS.md`). Soft clicks on the three cursor clicks, quiet pops when slabs appear, pings when metrics change, a chime on the right answer, whooshes on the map and teal transitions, a bass hit on the logo.

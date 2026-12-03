@@ -1,0 +1,282 @@
+{
+  "id": "qc-trace-system",
+  "title": "QC tại vườn sầu riêng và một đường link truy xuất",
+  "subtitle": "Lô 36 tấn sầu riêng Krông Pắc của bài Luật người mua, giờ đi qua Cerify: QC ghi ở vườn khi sóng chập chờn, người mua xem nguồn gốc qua một link mà không thấy dữ liệu của khách khác. Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "astate", "label": "Assignment (status)", "unit": "" },
+    { "id": "entries", "label": "Step entry server đã ghi", "unit": "" },
+    { "id": "lots", "label": "Lô trong đồ thị", "unit": "" },
+    { "id": "link", "label": "Link công khai", "unit": "" }
+  ],
+  "actors": [
+    { "id": "mgr", "label": "QC manager", "sub": "Cerify web", "icon": "laptop", "x": 0, "y": 0 },
+    { "id": "qcapp", "label": "qc-app", "sub": "Flutter, nhân viên QC", "icon": "phone", "x": 0, "y": 3 },
+    { "id": "cerify", "label": "Cerify", "sub": "GraphQL, theo workspace", "icon": "server", "x": 3, "y": 2 },
+    { "id": "tcs", "label": "tc-services", "sub": "FieldReadingService", "icon": "database", "x": 5, "y": 0 },
+    { "id": "lot", "label": "Đồ thị lô", "sub": "lô và cạnh cha con", "icon": "qr", "x": 5, "y": 4 },
+    { "id": "buyer", "label": "Người mua", "sub": "mở link công khai", "icon": "globe", "x": 6, "y": 2 }
+  ],
+  "learn": [
+    "Template quy trình có phiên bản, assignment đóng băng phiên bản đó",
+    "Ghi ở hiện trường có chống phát lại bằng clientMutationId",
+    "Đọc số từ ảnh đi qua tc-services, người QC xác nhận",
+    "Lô có mã bất biến và đồ thị cha con để lần ngược",
+    "Link công khai lưu token băm, có hạn, chỉ thấy dữ liệu của một workspace"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Mất sóng",
+      "title": "QC ở vườn, sóng chập chờn, người mua đòi xem nguồn gốc",
+      "body": "36 tấn sầu riêng Ri6 ở Krông Pắc sẽ vào 2 container, như bài Luật người mua. Trái về nơi đóng gói theo 6 xe, mỗi xe 6 tấn. Nhân viên QC phải ghi cho từng xe: ảnh, số cân, mã vườn. Sóng điện thoại ở vườn lúc có lúc mất.\n\nNgười mua muốn mở một đường link để xem lô này từ vườn nào ra. Cerify phục vụ nhiều khách hàng, mỗi khách một **workspace** (không gian dữ liệu riêng): link của khách này không được lộ dữ liệu của khách khác. Số liệu là ví dụ minh hoạ.",
+      "key": "Hai yêu cầu kéo ngược nhau: ghi được khi không có mạng, và chia sẻ ra ngoài mà không lộ gì thừa.",
+      "user_sees": "QC cầm điện thoại có qc-app ở nơi đóng gói; người mua chưa có gì để mở.",
+      "code": "Cerify là nền tảng nhiều tenant; mọi đọc, ghi, truy cập file đều giới hạn theo workspace (nguyên tắc 23 trong principles.md).",
+      "changes": ["QC với qc-app", "Người mua ở ngoài"],
+      "show": ["qcapp", "buyer"],
+      "metrics": { "astate": "—", "entries": "0", "lots": "0", "link": "—" },
+      "cite": ["arch:services/cerify.md:1-7", "arch:principles.md:78-79"]
+    },
+    {
+      "tag": "how",
+      "short": "Template",
+      "title": "QC manager soạn quy trình và phát hành một phiên bản",
+      "body": "Trên Cerify web, QC manager soạn **template quy trình QC**: các bước (cân xe trái về, kiểm độ chín, đóng thùng) và các trường của từng bước. Khi xong, manager phát hành một phiên bản. Phiên bản đã phát hành thì không sửa nữa; muốn đổi thì tạo phiên bản mới.",
+      "key": "Phiên bản đã phát hành là bất biến, nên một việc QC đang chạy không bị đổi luật giữa chừng.",
+      "user_sees": "Màn hình QC portal, nút phát hành phiên bản.",
+      "code": "Model `QCWorkflowTemplateVersion` có `Version` và `PublishedAt`; `IsPublished()` là `PublishedAt != nil`, không có cột status. Mutation `publishQcWorkflowTemplateVersion(versionId)`.",
+      "changes": ["QC manager và Cerify lên sân khấu", "Một phiên bản template đã phát hành"],
+      "show": ["mgr", "cerify"],
+      "flows": [{ "from": "mgr", "to": "cerify", "kind": "request", "label": "phát hành template" }],
+      "cite": ["services/cerify/internal/core/qc_portal_template_models.go:63-85", "services/cerify/graph/schema.graphqls:7057"]
+    },
+    {
+      "tag": "how",
+      "short": "Giao việc",
+      "title": "Manager tạo assignment cho lô rồi kích hoạt",
+      "body": "Manager chọn các dòng đơn mua của lô 36 tấn, chọn người QC, địa điểm, mục đích và phiên bản template, rồi tạo một **assignment** (một việc QC). Assignment mới ở nháp. Khi kích hoạt, Cerify đóng băng bản chụp quy trình vào assignment và chuyển sang `ASSIGNED (Đã giao)`.",
+      "key": "Kích hoạt là lúc quy trình được chụp lại; sửa template sau đó không chạm assignment đang chạy.",
+      "user_sees": "Assignment chuyển từ Nháp sang Đã giao; QC thấy việc mới trên qc-app.",
+      "code": "`createQcAssignment` gắn `@requireAction(entity: \"qc_portal\", path: \"sections.qcOrders.components.assignments.permissions.create\")`. `CreateAssignment` đặt `DRAFT`, rồi trong một transaction khoá SO trước PO, kiểm dòng chưa thuộc assignment khác, mới insert. `ActivateAssignment` kiểm chuyển `DRAFT → ASSIGNED` hợp lệ, gọi `freezeSnapshot`, rồi `ActivateIfDraft` (lạc quan: có người đổi trước thì báo retry).",
+      "changes": ["Assignment ở ASSIGNED"],
+      "flows": [{ "from": "mgr", "to": "cerify", "kind": "request", "label": "tạo, kích hoạt" }],
+      "metrics": { "astate": "ASSIGNED" },
+      "learned": [0],
+      "cite": [
+        "services/cerify/graph/schema.graphqls:10306-10319",
+        "services/cerify/internal/modules/qcportal/assignment/qc_portal_assignment_service.go:2069-2140",
+        "services/cerify/internal/modules/qcportal/assignment/qc_portal_assignment_service.go:2860-2960",
+        "services/cerify/internal/core/qc_portal_assignment_schema.go:12-19"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Check-in",
+      "title": "QC đăng nhập qc-app và check-in tại nơi đóng gói",
+      "body": "QC đăng nhập qc-app bằng OTP qua số điện thoại, hoặc bằng mã QR do manager cấp. Phiên này chỉ được gọi một danh sách nhỏ thao tác QC, không phải cả API của Cerify. QC check-in: lần check-in đầu tiên trên một assignment đã giao chuyển nó sang `IN_PROGRESS (Đang làm)`.",
+      "key": "Phiên QC trên điện thoại là một loại token riêng, hẹp hơn phiên web của manager.",
+      "user_sees": "Nút Check-in trên qc-app; assignment hiện Đang làm.",
+      "code": "QC bearer chỉ chạy được các field trong `QCOperationAllowed` (`qcAssignments`, `qcCheckIn`, `createQcStepEntry`, `mergeQcLots`, `readQcFieldsFromPhotos`...). Ảnh check-in, nếu có, tải trước qua `POST /api/uploads/qc` cùng một `flowToken`. Trong `qcCheckIn`, `if locked.Status == ASSIGNED { locked.Status = IN_PROGRESS }`.",
+      "changes": ["qc-app gọi Cerify", "Assignment ở IN_PROGRESS"],
+      "flows": [{ "from": "qcapp", "to": "cerify", "kind": "data", "label": "check-in" }],
+      "metrics": { "astate": "IN_PROGRESS" },
+      "cite": [
+        "services/cerify/graph/directives/qc_operations.go:5-23",
+        "services/cerify/internal/infrastructure/server/upload_routes.go:147-150",
+        "services/cerify/internal/modules/qcportal/assignment/qc_portal_assignment_service_runtime.go:562-566"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Ghi bước",
+      "title": "Sáu xe trái về, sáu step entry kèm ảnh",
+      "body": "Mỗi xe trái về, QC chụp ảnh cân và ghi mã vườn vào bước \"Cân xe trái về\". Ảnh được tải lên trước; server tự xác định loại file, chỉ nhận JPEG, PNG, WebP, từ chối ảnh quá lớn. Sau đó app gửi một **step entry** (một bản ghi quan sát của một bước) gắn các ảnh đó. Sáu xe, sáu entry.\n\nEntry là bất biến: sửa sai thì tạo một bản ghi đính chính, không ghi đè.",
+      "key": "Ảnh và entry là bằng chứng; server kiểm từng ảnh trước khi nhận.",
+      "user_sees": "Form nhập của bước, nút chụp ảnh; danh sách 6 bản ghi.",
+      "code": "`POST /api/uploads/qc` với `assignmentStepId`: `isSupportedImageContentType` chỉ nhận `image/jpeg`, `image/png`, `image/webp`; quá `UPLOAD_MAX_SIZE_MB` hoặc quá nhiều điểm ảnh trả 413. `createQcStepEntry` gắn `@requireAction(... \"execution.permissions.recordEntry\")`; sửa sai đi qua `createQcStepEntryCorrection`.",
+      "changes": ["Server đã ghi 6 entry"],
+      "flows": [{ "from": "qcapp", "to": "cerify", "kind": "data", "label": "6 entry kèm ảnh" }],
+      "metrics": { "entries": "6" },
+      "cite": [
+        "services/cerify/internal/infrastructure/server/upload_routes.go:820-856",
+        "services/cerify/internal/infrastructure/server/upload_routes.go:1028-1037",
+        "services/cerify/graph/schema.graphqls:10368-10396"
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "Gửi lại",
+      "title": "Mất sóng giữa chừng, app gửi lại 3 entry",
+      "body": "Server đã ghi entry của xe 4, 5, 6, nhưng sóng mất trước khi phản hồi về tới máy. App coi ba entry đó là chưa gửi xong, giữ trong hàng đợi trên máy và gửi lại khi có mạng.\n\nMỗi thao tác trong hàng đợi mang một khoá do app sinh, giữ nguyên qua mọi lần gửi lại. Server tra khoá này **trước** mọi luật khác: khoá đã có thì trả lại đúng entry đã ghi, không tạo entry mới.",
+      "key": "Chống ghi trùng nằm ở server, theo khoá của từng thao tác; app chỉ cần giữ khoá không đổi.",
+      "user_sees": "Biểu tượng đang chờ đồng bộ trên ba bản ghi, rồi tắt khi có mạng; danh sách vẫn 6 bản ghi.",
+      "code": "`CreateStepEntry` gọi `ReplayStepEntry` đầu tiên (comment: \"Replay first\"). `ReplayStepEntry` chỉ chạy với phiên QC và `clientMutationId` khác rỗng, dò khoá kèm hash của request; cùng khoá khác request thì `CLIENT_MUTATION_CONFLICT`. Phía app, hàng đợi trên máy có 6 loại thao tác (checkIn, checkOut, entry, issue, merge, split), `id` của thao tác chính là `clientMutationId` (repo qc-app, `lib/features/work/offline/outbox.dart`).",
+      "changes": ["qc-app đang giữ 3 thao tác chờ gửi", "Server trả lại 3 entry cũ"],
+      "alert": ["qcapp"],
+      "flows": [{ "from": "qcapp", "to": "cerify", "kind": "risk", "label": "gửi lại 3 entry" }],
+      "metrics": { "entries": "6 (không thành 9)" },
+      "learned": [1],
+      "predict": {
+        "question": "Server đã ghi 6 entry. App mất phản hồi của xe 4, 5, 6 và gửi lại cả ba với cùng khoá. Server có bao nhiêu entry?",
+        "options": ["6", "9", "3"],
+        "answer": 0,
+        "explain": "Server tra clientMutationId trước mọi luật khác; khoá đã ghi thì trả lại entry cũ. Vẫn 6."
+      },
+      "cite": [
+        "services/cerify/internal/modules/qcportal/assignment/qc_portal_assignment_service_runtime.go:855-873",
+        "services/cerify/internal/modules/qcportal/assignment/qc_step_entry_client_sync.go:75-92"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Đọc ảnh",
+      "title": "AI đọc số trên ảnh cân, QC xác nhận",
+      "body": "Gõ số cân trên điện thoại ở vườn dễ sai. QC bấm đọc từ ảnh: Cerify nhờ tc-services đọc số trên màn hình cân, tc-services chuyển tiếp tới ai-service. Kết quả chỉ điền sẵn vào form; QC nhìn lại và xác nhận. Lần đọc không lưu gì.\n\nCerify không gọi thẳng ai-service hay nhà cung cấp model. Với mỗi ảnh, nó ký một URL chỉ đọc, hạn ngắn, để bên đọc tải ảnh.",
+      "key": "AI gợi ý, người ký tên: số vào entry là số QC đã xác nhận.",
+      "user_sees": "Nút đọc từ ảnh trên form; ô số cân được điền sẵn, QC sửa hoặc giữ rồi lưu.",
+      "code": "`readQcFieldsFromPhotos` (read-only) gọi `Client.ReadFields` → `aigateway.v1.FieldReadingService.ReadFields` qua gRPC mTLS; ảnh đi dưới dạng SAS chỉ đọc từ `Storage.GenerateDownload`. Lỗi trả `AI_READ_UNAVAILABLE`, hoặc `AI_READ_NEEDS_AZURE_BLOB` khi driver lưu file không phải azblob.",
+      "changes": ["tc-services lên sân khấu", "Ô số cân điền sẵn"],
+      "show": ["tcs"],
+      "flows": [{ "from": "cerify", "to": "tcs", "kind": "request", "label": "ReadFields" }],
+      "learned": [2],
+      "cite": [
+        "services/cerify/graph/schema.graphqls:10383-10392",
+        "services/cerify/internal/infrastructure/tcservices/field_reader.go:13-44",
+        "services/cerify/internal/infrastructure/qcportal/field_reading.go:83",
+        "services/tc-services/proto/aigateway/v1/field_reading.proto:9-17",
+        "arch:system-map.md:152-160"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Tạo lô",
+      "title": "Bước cân khai báo tạo lô: sáu xe thành sáu lô",
+      "body": "Trong template, bước \"Cân xe trái về\" được khai báo là bước tạo lô, kèm mẫu đặt mã. Mỗi entry ghi ở bước này sinh một **lô** (một mẻ hàng có mã riêng). Mã lô cố định từ lúc sinh ra. Sáu xe, sáu lô, mỗi lô 6 tấn.",
+      "key": "Lô là đơn vị để lần ngược; mã của nó không bao giờ đổi.",
+      "user_sees": "Mỗi bản ghi cân có một mã lô; danh sách lô của assignment có 6 dòng.",
+      "code": "Khai báo lô trên Work Step: `MintsLot` + `LotCodePattern` (`QCWorkflowStep.LotDeclaration()`). `QCLot` chỉ có hai status lưu: `ACTIVE`, `VOID`; MERGED, SPLIT, CONSUMED, PACKED là trạng thái suy ra khi đọc.",
+      "changes": ["Đồ thị lô lên sân khấu", "6 lô"],
+      "show": ["lot"],
+      "flows": [{ "from": "cerify", "to": "lot", "kind": "data", "label": "tạo 6 lô" }],
+      "metrics": { "lots": "6" },
+      "cite": [
+        "services/cerify/internal/core/qc_lot_declaration.go:21-36",
+        "services/cerify/internal/core/qc_lot_models.go:20-36"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Gộp lô",
+      "title": "Ba xe vào một container: gộp lô, sinh cạnh cha con",
+      "body": "Khi đóng container, QC gộp 3 lô xe thành 1 lô container, hai lần. Mỗi lần gộp sinh một lô mới và ba cạnh nối từ lô cha (xe) tới lô con (container). Đồ thị giờ có 8 lô: 6 lô xe đã bị lấy hết, 2 lô container đang dùng.\n\nTừ một lô container, Cerify lần được ngược về 3 xe và 3 mã vườn: tổ tiên, chính nó, hậu duệ, và các lô anh em cùng cha.",
+      "key": "Cạnh chỉ ghi ai sinh ra ai; mọi thứ khác (đã dùng hết chưa, gộp hay tách) suy ra từ tập cạnh.",
+      "user_sees": "Nút gộp lô trên qc-app; trang truy xuất một lô hiện bảng tổ tiên và hậu duệ.",
+      "code": "`mergeQcLots(parentLotIds, assignmentStepId, clientMutationId...)` cũng có khoá phát lại. Cạnh `QCLotRelationship` (bảng `lot_relationship`) chỉ có `ParentLotID`, `ChildLotID`; cạnh sống khi lô con không VOID. `qcLotTrace` trả Trace Closure gắn nhãn `ANCESTOR`, `SELF`, `DESCENDANT`, `SIBLING`, đi lặp với trần `QCLotTraceDepthCap = 12`.",
+      "changes": ["2 lô container", "6 cạnh cha con"],
+      "flows": [{ "from": "qcapp", "to": "cerify", "kind": "data", "label": "gộp 3 lô thành 1" }],
+      "metrics": { "lots": "8 (2 đang dùng)" },
+      "learned": [3],
+      "cite": [
+        "services/cerify/graph/schema.graphqls:6801-6815",
+        "services/cerify/internal/core/qc_lot_models.go:102-123",
+        "services/cerify/internal/core/qc_lot_graph.go:1-30",
+        "services/cerify/internal/core/qc_lot_trace.go:8-45"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Báo cáo",
+      "title": "Manager xuất báo cáo PDF và hoàn tất assignment",
+      "body": "Manager tạo bản nháp báo cáo QC từ các entry, chỉnh nếu cần, rồi xuất một bản PDF. Mỗi lần xuất là một phiên bản mới, không sửa được. Sau đó manager bấm hoàn tất: assignment sang `COMPLETED (Hoàn tất)`. Còn vấn đề (issue) đang mở thì phải ghi lý do mới hoàn tất được.",
+      "key": "Báo cáo đã xuất là bằng chứng bất biến; hoàn tất có thể mở lại, nhưng PDF cũ vẫn còn.",
+      "user_sees": "Nút tạo báo cáo, xuất PDF, Hoàn tất; assignment hiện Hoàn tất.",
+      "code": "`generateQcReportDraft`, `exportQcReport` (\"new immutable export version (PDF FileAsset)\"), `completeQcAssignment(id, overrideReason)`. `CompleteAssignment` từ chối khi còn issue mở mà không có lý do. Bảng chuyển trạng thái có `REVIEW` và `reopenQcAssignment` đưa `COMPLETED → IN_PROGRESS`; trong snapshot đang đọc, không có code ngoài test nào đặt assignment sang `REVIEW`.",
+      "changes": ["Một PDF báo cáo", "Assignment ở COMPLETED"],
+      "flows": [{ "from": "mgr", "to": "cerify", "kind": "request", "label": "xuất PDF, hoàn tất" }],
+      "metrics": { "astate": "COMPLETED" },
+      "cite": [
+        "services/cerify/graph/schema.graphqls:10994-11014",
+        "services/cerify/graph/schema.graphqls:10324-10328",
+        "services/cerify/internal/modules/qcportal/assignment/qc_portal_assignment_service.go:3389-3450",
+        "services/cerify/internal/core/qc_portal_assignment_schema.go:77-90"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Link",
+      "title": "Tạo link truy xuất cho lần giao hàng và gửi người mua",
+      "body": "Một thành viên workspace tạo link truy xuất công khai cho lần giao hàng (sales delivery) chứa 2 container. Cerify chỉ lưu bản băm của token, kèm hạn dùng. Người mua mở link không cần đăng nhập.\n\nKhi trang mở, Cerify kiểm token: hết hạn trả 410, sai trả 401. Dữ liệu được tải dưới ngữ cảnh gắn với workspace của link, rồi bị cắt bớt chỉ còn những trường mà trang được thiết kế để hiện. Ảnh trên trang chỉ tải được nếu file thuộc đúng workspace đó.",
+      "key": "Link mang quyền của đúng một workspace và đúng một bản ghi; không có gì khác đi theo.",
+      "user_sees": "Nút tạo link trên lần giao hàng; người mua thấy trang truy xuất với lô, vườn, ảnh.",
+      "code": "`createPublicLink(pageKey, resourceType, resourceId, regenerate)`: link `public_traceability` phải trỏ `sales_delivery`. Token lưu `TokenHash` (sha256), hạn kẹp trong [1 giờ, `MaxLinkTTL`]. Trang công khai: `StatusGone` + `EXPIRED`, `StatusUnauthorized` + `INVALID`; page view phải có `pv.WorkspaceID == link.WorkspaceID`; `minimizePublicPayload` cắt dữ liệu; `serveWorkspaceUpload` trả 403 nếu file không thuộc `link.WorkspaceID`.",
+      "changes": ["Người mua nhận link", "Link còn hạn"],
+      "flows": [{ "from": "cerify", "to": "buyer", "kind": "data", "label": "link truy xuất" }],
+      "metrics": { "link": "còn hạn" },
+      "learned": [4],
+      "cite": [
+        "services/cerify/graph/publicpage/resolvers.go:67-137",
+        "services/cerify/internal/modules/publicpage/application/service.go:120-180",
+        "services/cerify/internal/infrastructure/publicpage/page_designer_public.go:715-745",
+        "services/cerify/internal/infrastructure/publicpage/page_designer_public.go:1257-1270"
+      ]
+    },
+    {
+      "tag": "risk",
+      "short": "Link sống lâu",
+      "title": "Link bị chuyển tiếp cho người ngoài",
+      "body": "Người mua chuyển link vào một nhóm chat đông người. Ai có link đều xem được trang cho tới khi link hết hạn, vì link không gắn với người mở.\n\nHạn link lấy từ chính sách của hệ thống và có thể dài tới 100 năm. Bất kỳ thành viên đang hoạt động nào của workspace cũng tạo được link, không cần quyền riêng. Cách cắt một link đã lộ: tạo lại link cho cùng bản ghi, link cũ hết hạn ngay.",
+      "key": "Giới hạn workspace bảo vệ dữ liệu khách khác; nó không giới hạn ai cầm link của chính khách này.",
+      "user_sees": "Trang truy xuất mở được trên bất kỳ máy nào có link.",
+      "code": "`MaxLinkTTL = 100 * 365 * 24 * time.Hour`. `createPublicLink` không có `@requireAction`: resolver chỉ chặn role CUSTOMER và người không thuộc workspace. `regenerate=true` cho hết hạn các link cùng bộ (pageKey, resourceType, resourceId) rồi tạo link mới.",
+      "changes": ["Link đã ra khỏi tay người mua"],
+      "alert": ["buyer"],
+      "cite": [
+        "services/cerify/internal/modules/publicpage/application/service.go:120-121",
+        "services/cerify/graph/publicpage/resolvers.go:112-120",
+        "services/cerify/graph/schema.graphqls:3885-3897"
+      ]
+    },
+    {
+      "tag": "concept",
+      "short": "EU cũng vậy",
+      "title": "Thị trường EU đòi truy xuất tới vườn và lô đất",
+      "body": "Lô sầu riêng này đi Trung Quốc, nơi cửa khẩu đòi mã vùng trồng và mã nơi đóng gói. EU đòi theo cách khác. EU đang kiểm tra tăng cường một tỷ lệ lô sầu riêng và thanh long của Việt Nam; mỗi lô phải kèm kết quả phân tích **dư lượng** thuốc bảo vệ thực vật so với ngưỡng tối đa (MRL).\n\nVới cà phê, quy định chống phá rừng của EU (EUDR) áp dụng từ 30/12/2026 cho doanh nghiệp lớn và vừa: phải có toạ độ của từng lô đất trồng, lô trên 4 ha cần đường ranh giới. Sầu riêng không nằm trong danh sách hàng của EUDR.",
+      "key": "Dữ liệu phải sinh ra ở vườn; Cerify giữ được chuỗi từ vườn tới container thì bán được cho người mua khó tính.",
+      "user_sees": "Trang truy xuất là thứ người mua hoặc cơ quan kiểm tra yêu cầu xem.",
+      "code": "Mô tả của `qcLotTrace` trong schema: Trace Closure là thứ cán bộ tuân thủ mở khi hỏi một lô đã đóng gói đến từ đâu, và là nguồn của bảng tính mà cơ quan quản lý có thể đòi trong 24 giờ.",
+      "changes": ["Thẻ yêu cầu của EU"],
+      "card": {
+        "title": "Người mua đòi gì, Cerify giữ gì",
+        "rows": [
+          ["Trung Quốc, sầu riêng", "mã vùng trồng, mã nơi đóng gói"],
+          ["EU, sầu riêng, thanh long", "kiểm tăng cường, kết quả dư lượng mỗi lô"],
+          ["EU, cà phê (EUDR)", "toạ độ từng lô đất, từ 30/12/2026"],
+          ["Cerify giữ", "entry có ảnh, mã vườn, lô và cạnh cha con"]
+        ],
+        "foot": "Nguồn ở mục Đọc thêm của bài."
+      },
+      "cite": ["services/cerify/graph/schema.graphqls:6985-6995"]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Từ template tới link, mọi bước giới hạn theo workspace",
+      "body": "Template có phiên bản → assignment đóng băng phiên bản lúc kích hoạt → check-in → entry có ảnh, chống ghi trùng bằng khoá của app → AI đọc số, người xác nhận → lô và cạnh cha con → PDF bất biến → link công khai có hạn, dữ liệu cắt gọn theo một workspace.",
+      "key": "Hai bảo đảm cần giữ khi sửa Cerify: gửi lại không bao giờ ghi trùng, và không đường nào ra ngoài mang dữ liệu của workspace khác.",
+      "user_sees": "Thẻ dưới đây là bản tóm tắt cho Product.",
+      "code": "Xem lại các citation ở từng bước.",
+      "changes": ["Toàn bộ chuỗi trên sân khấu"],
+      "card": {
+        "title": "Thẻ Product: một lô qua Cerify",
+        "rows": [
+          ["Assignment", "DRAFT → ASSIGNED → IN_PROGRESS → COMPLETED"],
+          ["Step entry", "6 xe, 6 entry; gửi lại vẫn 6"],
+          ["Lô", "6 lô xe gộp thành 2 lô container, 8 lô"],
+          ["Link", "token băm, có hạn, một workspace"],
+          ["Lỗi người dùng gặp", "đồng bộ treo khi mất sóng; link hết hạn trả 410"]
+        ],
+        "foot": "Lô 36 tấn, 2 container, cùng lô của bài Luật người mua."
+      }
+    }
+  ]
+}

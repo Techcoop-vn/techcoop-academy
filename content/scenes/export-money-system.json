@@ -1,0 +1,605 @@
+{
+  "id": "export-money-system",
+  "title": "Tiền xuất khẩu trên FarmGate",
+  "subtitle": "Lô tiêu cần trả nốt 1.050 cho nhà cung cấp, đưa hàng đi, thu tiền, đóng lô, chia lợi nhuận. Ở phần Business ta nói không ai một mình đi hết chuỗi chi tiền; code giữ luật đó tới đâu? Số liệu minh hoạ, cùng số với bài Business.",
+  "metrics": [
+    {
+      "id": "pstate",
+      "label": "Phiếu chi 1.050",
+      "unit": ""
+    },
+    {
+      "id": "sod",
+      "label": "Cờ tách quyền",
+      "unit": ""
+    },
+    {
+      "id": "gdstate",
+      "label": "GD",
+      "unit": ""
+    },
+    {
+      "id": "invstate",
+      "label": "Hoá đơn bán",
+      "unit": ""
+    },
+    {
+      "id": "pool",
+      "label": "Pool commission",
+      "unit": "triệu VND"
+    }
+  ],
+  "actors": [
+    {
+      "id": "bo",
+      "label": "BO",
+      "sub": "đề nghị chi",
+      "icon": "person",
+      "x": 0,
+      "y": 6
+    },
+    {
+      "id": "finops",
+      "label": "FinOps",
+      "sub": "kiểm, gửi duyệt",
+      "icon": "team",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "id": "approver",
+      "label": "Người duyệt",
+      "sub": "duyệt phiếu",
+      "icon": "person",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "bod",
+      "label": "BOD",
+      "sub": "khi vượt hạn mức",
+      "icon": "company",
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "pay",
+      "label": "Phiếu chi",
+      "sub": "farmdigital_buy.payment",
+      "icon": "contract",
+      "x": 5,
+      "y": 5
+    },
+    {
+      "id": "gd",
+      "label": "GD",
+      "sub": "phiếu xuất hàng",
+      "icon": "truck",
+      "x": 9,
+      "y": 1
+    },
+    {
+      "id": "treas",
+      "label": "Treasury",
+      "sub": "chi tiền, nhập giấy báo",
+      "icon": "money",
+      "x": 4,
+      "y": 10
+    },
+    {
+      "id": "bt",
+      "label": "Giấy báo",
+      "sub": "bank_transaction",
+      "icon": "bank",
+      "x": 6,
+      "y": 8
+    },
+    {
+      "id": "inv",
+      "label": "Hoá đơn, phiếu thu",
+      "sub": "người mua",
+      "icon": "buyer",
+      "x": 10,
+      "y": 4
+    },
+    {
+      "id": "comm",
+      "label": "Commission",
+      "sub": "phần chia sau đóng lô",
+      "icon": "chart",
+      "x": 12,
+      "y": 2
+    }
+  ],
+  "learn": [
+    "Cổng `_guard_transition`: quyền và trạng thái nguồn luôn được kiểm; tách quyền chỉ chạy khi bật cờ",
+    "BOD approving và Paid do hệ thống đặt; giấy báo là bản ghi do người nhập",
+    "GD cần giấy tờ gì để sang In transit, và tiền vào đóng hoá đơn thế nào",
+    "Đóng lô đóng băng lợi nhuận; commission trả hay thu theo dấu của pool"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Phiếu 1.050",
+      "title": "Lô tiêu cần trả nốt 1.050 cho nhà cung cấp",
+      "body": "Lô tiêu Gia Lai ở bài [Một thương vụ xuất khẩu](#l-export-deal-story): cọc 450 đã chi, nhà cung cấp (NCC) đã giao hàng, giờ TechCoop phải trả nốt **1.050**. Hạn mức của bên bảo lãnh chỉ còn 750. Số liệu minh hoạ, cùng số với bài Business.\n\nBO tạo phiếu chi trên FarmGate. Phiếu nằm ở `draft (Draft)`. Từ đây ta đi theo phiếu này qua năm người, rồi theo lô hàng tới lúc chia lợi nhuận.",
+      "key": "Câu hỏi của scene: luật \"không ai một mình đi hết chuỗi chi tiền\" ở phần Business được code giữ tới đâu?",
+      "user_sees": "Form phiếu chi loại Vendor Payment, nhãn trạng thái Draft.",
+      "code": "Model `farmdigital_buy.payment`, field `status` (Selection, key khác nhãn: `toconfirm` là \"To approve\", `done` là \"Approved\", `reject` là \"Revise\"). Phiếu trả NCC có `payment_type = phieuchimuahang`.",
+      "changes": [
+        "BO và phiếu chi xuất hiện",
+        "Phiếu ở draft"
+      ],
+      "show": [
+        "bo",
+        "pay"
+      ],
+      "focus": [
+        "pay"
+      ],
+      "metrics": {
+        "pstate": "draft",
+        "sod": "tắt (mặc định)",
+        "gdstate": "draft",
+        "invstate": "chưa có",
+        "pool": "0"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:261-278"
+      ],
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "BO submit",
+      "title": "BO gửi phiếu sang bước kiểm",
+      "body": "BO bấm Submit. Phiếu trả NCC chỉ gửi được khi đã gắn hoá đơn mua (bill) **đã xác nhận**, đủ các ô bắt buộc và có tài khoản ngân hàng của NCC. Phiếu sang `tocheck (To check)`, và hệ thống ghi lại ai đã submit, lúc nào.",
+      "key": "Người đề nghị để lại dấu vết ngay từ bước đầu; dấu vết đó là thứ luật tách quyền dùng về sau.",
+      "user_sees": "Nút Submit; lỗi \"A vendor payment can only be created for a confirmed bill\" nếu bill chưa xác nhận.",
+      "code": "`action_to_check` cần capability `payment.submit`; kiểm `bill_id.status == \"done\"` với `phieuchimuahang`, field bắt buộc theo loại phiếu, `bank`. `_submission_stamp` ghi `create_payment` và `create_payment_by`.",
+      "changes": [
+        "Phiếu sang tocheck"
+      ],
+      "flows": [
+        {
+          "from": "bo",
+          "to": "pay",
+          "kind": "request",
+          "label": "submit"
+        }
+      ],
+      "metrics": {
+        "pstate": "tocheck"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:2456-2465",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:2512-2543"
+      ],
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "FinOps kiểm",
+      "title": "FinOps kiểm rồi gửi duyệt, qua một cổng kiểm ở server",
+      "body": "FinOps kiểm hoá đơn, số tiền, tài khoản nhận, rồi gửi duyệt: phiếu qua bước To review và tới `toconfirm (To approve)`.\n\nMỗi nút chuyển trạng thái đều đi qua cùng một cổng ở server. Cổng hỏi hai câu luôn luôn: người bấm có quyền cho bước này không, và phiếu có đang đứng ở đúng trạng thái nguồn không. Ẩn nút trên giao diện là chưa đủ, vì ai đăng nhập cũng gọi được method qua RPC.",
+      "key": "Quyền và trạng thái nguồn được kiểm ở server cho mọi chuyển trạng thái; giao diện chỉ ẩn nút.",
+      "user_sees": "Nút To Review, rồi To Approve; tab cũ bấm lại thì báo \"This action is no longer available\".",
+      "code": "`action_to_review` (`payment.check`), `action_to_confirm` (`payment.send_approval`). Cả hai gọi `_guard_transition` = `_check_transition_allowed` + `_check_separation_of_duties` + `_check_transition_source_state`. `write()` từ chối ghi `status` ngoài sudo, nên trạng thái chỉ đổi qua `_write_status` sau khi cổng đã kiểm.",
+      "changes": [
+        "FinOps xuất hiện",
+        "Phiếu sang toconfirm"
+      ],
+      "show": [
+        "finops"
+      ],
+      "flows": [
+        {
+          "from": "finops",
+          "to": "pay",
+          "kind": "request",
+          "label": "kiểm, gửi duyệt"
+        }
+      ],
+      "metrics": {
+        "pstate": "toconfirm"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:24-31",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:71-80",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:2327-2361",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:2426-2438",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:2545-2557"
+      ],
+      "learned": [
+        0
+      ]
+    },
+    {
+      "tag": "risk",
+      "short": "Tách quyền: cờ",
+      "title": "Rủi ro: luật tách quyền chỉ chạy khi bật một cờ",
+      "predict": {
+        "question": "Trên một máy local mới dựng, người vừa gửi duyệt phiếu cũng giữ quyền duyệt và bấm Duyệt. Server có chặn không?",
+        "options": [
+          "Có, luật một người không đội hai mũ luôn bật",
+          "Không, tách quyền chỉ chạy khi bật cờ",
+          "Chỉ chặn khi phiếu vượt hạn mức bảo lãnh"
+        ],
+        "answer": 1,
+        "explain": "Cổng luôn kiểm quyền và trạng thái nguồn. Luật tách quyền là phần thứ ba của cổng và chỉ chạy khi cờ farmdigital_buy.enforce_payment_sod được bật."
+      },
+      "body": "Luật \"người đã làm một bước trước không làm bước sau\" có trong code, nhưng chỉ chạy khi tham số hệ thống `farmdigital_buy.enforce_payment_sod` là 1, true, yes hoặc on. Mặc định nó tắt: theo ghi chú trong code, hiện có bốn người giữ cả chuỗi quyền, bật lên khi chưa tách quyền cho họ thì việc hằng ngày bị chặn. Không file dữ liệu nào trong repo bật cờ này. Admin hệ thống và các đường chạy sudo luôn bỏ qua luật.\n\nVới QA: thấy một người tự duyệt được trên máy local là đúng với cờ tắt, không phải lỗi. Ghi giá trị cờ vào mọi kịch bản kiểm thử.",
+      "key": "Tách quyền ở FarmGate là chính sách cộng một cờ cấu hình, không phải bất biến của code.",
+      "user_sees": "Không có gì khác trên màn hình: cờ nằm trong System Parameters của Odoo.",
+      "code": "`_check_separation_of_duties` so người dùng hiện tại với các dấu vết `create_payment_by`, `to_review_by`, `to_approve_by`, `confirm_by`, `to_bod_approve_by` (`PAYMENT_STAGE_ACTOR_FIELDS`). Return sớm khi `env.su`, khi cờ không thuộc (1, true, yes, on), và khi user có `base.group_system`. Test `test_sod_disabled_by_default` khoá mặc định tắt.",
+      "changes": [
+        "Cổng có ba lớp, lớp thứ ba mặc định tắt"
+      ],
+      "focus": [
+        "pay"
+      ],
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:93-99",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:2363-2394",
+        "services/farmgate/salefarmgate/farmdigital_buy/tests/test_payment_transition_guards.py:270-274"
+      ],
+      "learned": [
+        0
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "BO tự kiểm",
+      "title": "Tình huống: bật cờ, BO tự kiểm phiếu mình vừa gửi",
+      "body": "Trên máy thử, đặt cờ = '1'. Một BO giữ cả quyền submit lẫn quyền kiểm (như bốn người ở bước trước) gửi một phiếu khác rồi tự bấm To Review. Server từ chối: \"Separation of duties: you already submitted payment ...\". Với cờ tắt, cùng thao tác đó đi qua.\n\nĐặt cờ = '0' thì luật vẫn tắt. Trong Python chuỗi '0' là truthy, nên code so sánh tường minh với danh sách giá trị bật để tránh bẫy này, và có test khoá đúng điều đó.",
+      "key": "Muốn kiểm luật tách quyền, phải bật cờ trước; kết quả của cùng một thao tác đổi theo giá trị cờ.",
+      "user_sees": "Thông báo lỗi Separation of duties khi bấm To Review.",
+      "code": "Test `test_sod_refuses_submitter_approving_own_payment`, `test_sod_stays_off_when_flag_is_zero`, `test_sod_bypassed_for_sudo`. Nút \"Revise (Admin)\" gọi `action_reject` từ mọi trạng thái tiến: admin bỏ qua `_check_transition_source_state`.",
+      "changes": [
+        "BO bị chặn khi cờ bật"
+      ],
+      "alert": [
+        "bo"
+      ],
+      "flows": [
+        {
+          "from": "bo",
+          "to": "pay",
+          "kind": "risk",
+          "label": "tự kiểm: bị chặn"
+        }
+      ],
+      "metrics": {
+        "sod": "bật '1' (máy thử)"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_buy/tests/test_payment_transition_guards.py:283-288",
+        "services/farmgate/salefarmgate/farmdigital_buy/tests/test_payment_transition_guards.py:302-307",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:2396-2424"
+      ],
+      "learned": [
+        0
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Vượt hạn mức",
+      "title": "Vượt hạn mức bên bảo lãnh: hệ thống đẩy phiếu sang BOD",
+      "body": "Quay lại phiếu 1.050, cờ vẫn tắt như mặc định. Người duyệt bấm Duyệt. Phiếu gắn với đơn bán của lô, và 1.050 lớn hơn 750 còn lại trong hạn mức bên bảo lãnh. Người duyệt không chọn được hướng đi: hệ thống tự đặt phiếu sang `bod_approve (BOD approving)`.\n\nỞ trạng thái này chỉ người giữ quyền duyệt của BOD bấm tiếp được. BOD duyệt, phiếu thành Approved.",
+      "key": "Bậc BOD do hệ thống quyết theo con số, không do người duyệt chọn.",
+      "user_sees": "Nhãn BOD approving; người duyệt thường không còn thấy nút Approve.",
+      "code": "`action_confirm`: cộng `payment_for_so_ids.amount` theo `partner_credit`, so với `available`; vượt thì ghi `status = bod_approve`, `exceed_available = True`, `to_bod_approve_by`. Ở `bod_approve` capability là `payment.approve_bod` (`PAYMENT_TRANSITION_STATE_CAPABILITIES`); BOD giữ `payment.approve_bod`, không giữ `payment.approve`.",
+      "changes": [
+        "Người duyệt và BOD xuất hiện",
+        "Phiếu qua bod_approve rồi done"
+      ],
+      "show": [
+        "approver",
+        "bod"
+      ],
+      "flows": [
+        {
+          "from": "approver",
+          "to": "pay",
+          "kind": "request",
+          "label": "duyệt"
+        },
+        {
+          "from": "bod",
+          "to": "pay",
+          "kind": "request",
+          "label": "BOD duyệt"
+        }
+      ],
+      "metrics": {
+        "pstate": "done (qua bod_approve)",
+        "sod": "tắt (mặc định)"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:20-23",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:42-49",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:3589-3684"
+      ],
+      "learned": [
+        1
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Treasury chi",
+      "title": "Treasury chi tiền: phiếu thành Disbursed",
+      "body": "Treasury chuyển 1.050 trên ngân hàng điện tử. FarmGate không tự chuyển tiền; nó chỉ ghi lại. Treasury mở wizard cập nhật giao dịch trên phiếu và xác nhận, phiếu sang `disbursed (Disbursed)`.\n\nDisbursed nghĩa là TechCoop đã ra lệnh chi. Chưa phải bằng chứng tiền đã tới NCC.",
+      "key": "Disbursed là lời khai của Treasury; bằng chứng đến ở bước sau.",
+      "user_sees": "Wizard \"Update transaction detail\" trên phiếu đã Approved.",
+      "code": "`farmdigital_buy.payment_update_wizard.action_confirm_update` ghi `status = disbursed`; quyền `payment.disburse` kiểm trong `_check_treasury_disbursement_allowed`. FarmGate chưa đi qua FarmLink để chi (known deviation trong system map).",
+      "changes": [
+        "Treasury xuất hiện",
+        "Phiếu sang disbursed"
+      ],
+      "show": [
+        "treas"
+      ],
+      "flows": [
+        {
+          "from": "treas",
+          "to": "pay",
+          "kind": "money",
+          "label": "đã chi 1.050"
+        }
+      ],
+      "metrics": {
+        "pstate": "disbursed"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_buy/models/wizard_cancel.py:300-382",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:1983-2001",
+        "arch:system-map.md:67"
+      ],
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "Khớp giấy báo",
+      "title": "Giấy báo nợ được post: hệ thống chuyển phiếu sang Paid",
+      "body": "Treasury tạo một **giấy báo nợ** (thông báo tài khoản bị trừ tiền) trên FarmGate: gõ tay, hoặc tải file PDF giấy báo của ngân hàng để hệ thống đọc ra các ô. Treasury gắn phiếu 1.050 vào giấy báo rồi chốt hai bước: Settle, rồi Post.\n\nKhi giấy báo đã post phủ đủ số tiền của phiếu, chính hệ thống chuyển phiếu sang `paid (Paid)`. Không người dùng nào bấm Paid được.",
+      "key": "Paid chỉ do hệ thống đặt, khi giấy báo đã post phủ đủ phiếu.",
+      "user_sees": "Form Bank Transaction loại Debit Advice, nút Settle rồi Post; phiếu chi tự đổi nhãn sang Paid.",
+      "code": "`farmdigital_sales.bank_transaction`: `make_settle` → `_settle` (`draft` → `settle`); `make_confirm` → `_post` → `status = done` (nhãn Posted), rồi `_settle_linked_payments` → `_auto_settle` → `sudo().action_paid()`. `action_paid` ném `AccessError` nếu không chạy sudo. PDF MB Bank đọc bằng `_parse_mbbank_attachment`.",
+      "changes": [
+        "Giấy báo xuất hiện",
+        "Phiếu sang paid"
+      ],
+      "show": [
+        "bt"
+      ],
+      "flows": [
+        {
+          "from": "treas",
+          "to": "bt",
+          "kind": "doc",
+          "label": "giấy báo nợ 1.050"
+        },
+        {
+          "from": "bt",
+          "to": "pay",
+          "kind": "event",
+          "label": "post: phiếu paid"
+        }
+      ],
+      "metrics": {
+        "pstate": "paid"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/bank_transaction/status_workflow.py:171-177",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/bank_transaction/crud_hooks.py:690-712",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/payment/bank_transaction_capacity_fx.py:333-358",
+        "services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:3305-3315",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/bank_transaction/statement_import.py:33-41"
+      ],
+      "learned": [
+        1
+      ]
+    },
+    {
+      "tag": "risk",
+      "short": "Giấy báo tay",
+      "title": "Rủi ro: bằng chứng \"đã trả\" là bản ghi do người nhập",
+      "body": "Ở bài [Ổ khoá tiền](#l-money-controls-story) ta thấy hai nguồn bằng chứng. Ở FarmGate, thứ làm phiếu thành Paid là giấy báo do người gõ hoặc tải lên, và người giữ quyền tạo, sửa giấy báo sửa được các ô của nó. Quyền tạo và sửa, quyền Settle và Post là hai quyền tách riêng; trong code giấy báo không có luật bắt người tạo khác người settle.\n\nCâu hỏi kiểm thử: ai tạo, ai sửa, ai settle? Giấy báo trùng số tham chiếu trên cùng tài khoản có bị chặn không? Có: mỗi tài khoản chỉ có một giấy báo chưa huỷ cho mỗi số tham chiếu. Bằng chứng gốc là file giấy báo cùng lịch sử sửa, không phải dòng trong bảng.",
+      "key": "Hỏi mọi trạng thái Paid: bằng chứng do ai nhập, ai sửa được, ai chốt?",
+      "user_sees": "Lịch sử sửa (chatter) trên giấy báo, file đính kèm.",
+      "code": "Hai nhóm `farmdigital_access.group_bank_transaction_edit` (\"Create and edit bank transactions\") và `group_bank_transaction_settle` (\"Settle and post\"). Index duy nhất từng phần trên `(name, own_bank_id)` cho dòng `status` khác `cancel`.",
+      "changes": [
+        "Giấy báo bị đánh dấu: bằng chứng do người nhập"
+      ],
+      "alert": [
+        "bt"
+      ],
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_base/models/utils.py:439-441",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/bank_transaction/crud_hooks.py:282-299",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/bank_transaction/fields_core.py:25-46"
+      ],
+      "learned": [
+        1
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Lên tàu",
+      "title": "GD đi qua Booking, Stuffing, rồi In transit",
+      "body": "Song song với tiền, lô hàng đi trên **GD** (Goods Delivery, phiếu xuất hàng). Mỗi bước đòi giấy tờ: Booking cần ngày đóng hàng và người phụ trách logistics; Stuffing cần forwarder, số booking, tàu, ETD, ETA, cảng; sang In transit cần vận đơn (B/L) và file của nó, packing list, hoá đơn thương mại, tờ khai hải quan. Lô bán qua công ty FarmGate Singapore được bỏ qua bước kiểm tờ khai.\n\nKhi GD sang `handover (In transit)`, hệ thống tự tạo hoá đơn bán cho người mua ở trạng thái nháp.",
+      "key": "Mỗi trạng thái GD là một cửa giấy tờ; qua cửa In transit thì hoá đơn bán ra đời.",
+      "user_sees": "Nút Booking, Stuffing, In transit trên GD; lỗi kiểu \"You need to upload the bill of lading before in transit\".",
+      "code": "GD là `farmdigital_stock.move` với `move_type = xuat`, model riêng của FarmGate, không phải `stock.move` chuẩn của Odoo. `action_booking`, `action_stuffing`, `action_handover`; `_check_customs_documents_before_in_transit` return sớm khi `company_export == \"farmgatesg\"`. Hoá đơn `farmdigital_sales.invoice` tạo với `status: draft`, `delivery_id` là GD; hoá đơn đã `done` thì không bị đụng.",
+      "changes": [
+        "GD và hoá đơn bán xuất hiện",
+        "Hoá đơn nháp được tạo"
+      ],
+      "show": [
+        "gd",
+        "inv"
+      ],
+      "flows": [
+        {
+          "from": "gd",
+          "to": "inv",
+          "kind": "data",
+          "label": "tạo hoá đơn nháp"
+        }
+      ],
+      "metrics": {
+        "gdstate": "handover",
+        "invstate": "draft"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_stock/models/move.py:987-1009",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/stock_move/status_workflow.py:15-63",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/stock_move/status_workflow.py:64-75",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/stock_move/status_workflow.py:77-191"
+      ],
+      "learned": [
+        2
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Tiền vào",
+      "title": "Người mua trả: hoá đơn thành Paid",
+      "body": "Hoá đơn bán được xác nhận (Confirm). Người mua chuyển tiền; Treasury nhập **giấy báo có** (thông báo tài khoản nhận tiền) và gắn một phiếu thu (receipt) cho hoá đơn. Phiếu thu chỉ chốt được khi hoá đơn đã xác nhận. Giấy báo có được post thì phiếu thu được chốt, và hoá đơn hết nợ có trạng thái thanh toán `dathanhtoan (Paid)`.",
+      "key": "Tiền vào đi đúng đường giấy báo như tiền ra, theo chiều ngược lại.",
+      "user_sees": "Cột Payment Status trên hoá đơn đổi từ Not yet Paid sang Paid.",
+      "code": "Giấy báo `advice_type = credit` → `_settle_linked_receipts` (từ chối post khi receipt loại `receipt` có hoá đơn chưa `done`). `receipt.make_settle` (`draft` → `pending`), rồi `make_confirm` (`pending` → `done`). Hoá đơn: `_compute_status_receipt` cho `dathanhtoan` khi `debt_amount == 0` và `status == done`.",
+      "changes": [
+        "Hoá đơn Paid"
+      ],
+      "flows": [
+        {
+          "from": "bt",
+          "to": "inv",
+          "kind": "money",
+          "label": "giấy báo có"
+        }
+      ],
+      "metrics": {
+        "invstate": "dathanhtoan"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/bank_transaction/status_workflow.py:206-230",
+        "services/farmgate/salefarmgate/farmdigital_sales/models/receipt.py:1496-1506",
+        "services/farmgate/salefarmgate/farmdigital_sales/models/receipt.py:1759-1805",
+        "services/farmgate/salefarmgate/farmdigital_sales/models/invoice.py:1231-1240"
+      ],
+      "learned": [
+        2
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Đóng lô",
+      "title": "Đóng lô khoá lợi nhuận; commission chi phần chia",
+      "body": "Hàng tới nơi, GD thành Delivered. FinOps điền đủ thông số quyết toán (thuế VAT, kỳ và tỷ lệ chia lợi nhuận, phí môi giới, hoa hồng, ít nhất một file phí) rồi đóng lô: GD sang `closed (Closed)` và con số quyết toán bị đóng băng. Phần chia của lô tiêu là **19,875**, như ở phần Business.\n\nMột **Commission** gom các GD đã đóng theo người thụ hưởng và công ty; ở lô này người thụ hưởng là bên bảo lãnh. Pool dương thì chi ra bằng một phiếu chi, và phiếu đó đi lại đúng chuỗi từ bước 2.",
+      "key": "Sau khi đóng lô, lợi nhuận không còn tự tính lại; commission chỉ chia con số đã đóng băng.",
+      "user_sees": "Wizard Close Settlement; màn Commission với Pool và nút tạo Payment.",
+      "code": "`close_settlement_wizard.action_confirm` gọi `action_closed`: cần nhóm `delivery.close`, rồi `_check_config_complete_for_close`; vào `closed` thì `_freeze_settlement`. Commission line chỉ nhận GD `xuat` đã `closed`, `amount` là Total Shared Profit lúc thêm; `pool_amount` là tổng các line. Pool > 0 trả bằng payment loại `post_settlement_commission`.",
+      "changes": [
+        "Commission xuất hiện",
+        "GD closed",
+        "Phiếu chi phần chia 19,875"
+      ],
+      "show": [
+        "comm"
+      ],
+      "flows": [
+        {
+          "from": "comm",
+          "to": "pay",
+          "kind": "money",
+          "label": "phiếu chi 19,875"
+        }
+      ],
+      "metrics": {
+        "gdstate": "closed",
+        "pool": "19,875"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/wizard_close_settlement.py:217-260",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/stock_move/status_workflow.py:282-339",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/stock_move/settlement_freeze.py:172-178",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/commission/core.py:14-20",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/commission/line.py:107-113",
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/commission/payout.py:130-139"
+      ],
+      "learned": [
+        3
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "Pool âm",
+      "title": "Tình huống: lô sầu riêng hỏng, pool âm −1.140",
+      "body": "Lô sầu riêng ở bài [Khi thương vụ xuất khẩu hỏng](#l-deal-goes-wrong-story) đóng với phần chia **−1.140**. Commission của nó có pool âm: không có gì để chi, ngược lại bên bảo lãnh phải trả TechCoop.\n\nHệ thống không cho tạo phiếu chi từ pool âm. Tiền được thu bằng một phiếu thu cùng loại, người trả chọn tay trên phiếu thu; hoặc cấn vào hoá đơn, bill còn mở. Phí 168 của TechCoop không bị giảm vì lô lỗ.",
+      "key": "Dấu của pool quyết định chiều tiền: dương thì chi, âm thì thu.",
+      "user_sees": "Lỗi \"... has a pool below 0: the partner owes it, so it is collected with Receipts\" khi tạo Payment.",
+      "code": "`payout.py`: Payment phục vụ pool khi `pool_amount > 0`, Receipt khi `< 0`, cùng `payment_type = post_settlement_commission`. Receipt hoa hồng bắt chọn khách tay; offset hoá đơn và bill cũng tiêu pool.",
+      "changes": [
+        "Pool −1.140",
+        "Phiếu thu từ bên bảo lãnh"
+      ],
+      "alert": [
+        "comm"
+      ],
+      "flows": [
+        {
+          "from": "comm",
+          "to": "inv",
+          "kind": "risk",
+          "label": "thu 1.140 từ bảo lãnh"
+        }
+      ],
+      "metrics": {
+        "pool": "−1.140"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/commission/payout.py:198-222",
+        "services/farmgate/PRODUCT.md:46-78",
+        "services/farmgate/README.md:2355-2358"
+      ],
+      "learned": [
+        3
+      ]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Code giữ chuỗi tới đâu",
+      "body": "- Mọi chuyển trạng thái phiếu chi kiểm quyền và trạng thái nguồn ở server. Tách quyền giữa các bước chỉ chạy khi bật cờ, và mặc định cờ tắt.\n- BOD approving và Paid do hệ thống đặt: một theo hạn mức bảo lãnh, một theo giấy báo đã post.\n- Giấy báo là bản ghi do người nhập; bằng chứng gốc là file và lịch sử sửa.\n- GD đi Draft → Booking → Stuffing → In transit → Delivered → Closed; In transit tạo hoá đơn bán.\n- Đóng lô đóng băng lợi nhuận; commission chi khi pool dương, thu khi pool âm.",
+      "key": "Phiếu chi: draft → tocheck → review → toconfirm → [bod_approve] → done → disbursed → paid.",
+      "changes": [
+        "Thẻ Product"
+      ],
+      "card": {
+        "title": "Thẻ Product",
+        "rows": [
+          [
+            "Hệ thống sở hữu",
+            "FarmGate: phiếu chi, giấy báo, GD, hoá đơn, commission"
+          ],
+          [
+            "Người tham gia",
+            "BO, FinOps, người duyệt, BOD, Treasury"
+          ],
+          [
+            "Lỗi người dùng thấy",
+            "một người đi hết chuỗi khi cờ tắt; phiếu kẹt ở BOD approving; giấy báo nhập sai làm phiếu Paid sai"
+          ],
+          [
+            "Chỉ số bị ảnh hưởng",
+            "tiền đang nằm ngoài, lợi nhuận chia"
+          ]
+        ],
+        "foot": "Hỏi trước mọi kịch bản: cờ tách quyền đang bật hay tắt?"
+      },
+      "learned": []
+    }
+  ]
+}

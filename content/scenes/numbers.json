@@ -1,0 +1,158 @@
+{
+  "id": "numbers",
+  "title": "Một con số, năm nghĩa",
+  "subtitle": "CEO hỏi \"dư nợ hôm nay bao nhiêu?\" và nhận ba câu trả lời: 1.100, 700 và 500 triệu. Cả ba đều đúng theo định nghĩa của người trả lời. Số liệu minh hoạ, đơn vị triệu VND.",
+  "metrics": [
+    { "id": "said", "label": "Con số đang nói", "unit": "triệu VND" },
+    { "id": "def", "label": "Định nghĩa", "unit": "" },
+    { "id": "pct", "label": "Tỷ lệ quá hạn: bất kỳ / PAR30 / PAR90", "unit": "" }
+  ],
+  "actors": [
+    { "id": "ceo", "label": "CEO", "sub": "người hỏi", "icon": "person", "x": 3, "y": 0 },
+    { "id": "fh", "label": "FarmHub", "sub": "màn thu nợ của AM", "icon": "laptop", "x": 0, "y": 2 },
+    { "id": "fn", "label": "Sổ cho vay", "sub": "FarmNet, FarmLink", "icon": "server", "x": 2, "y": 5 },
+    { "id": "fg", "label": "FarmGate", "sub": "xuất khẩu", "icon": "globe", "x": 6, "y": 6 },
+    { "id": "dw", "label": "Dashboard", "sub": "kho dữ liệu", "icon": "chart", "x": 7, "y": 2 },
+    { "id": "investor", "label": "Bên cho vay", "sub": "nhà đầu tư cho TechCoop vay", "icon": "bank", "x": 6, "y": 0 }
+  ],
+  "learn": [
+    "Dư nợ có nhiều nghĩa, tuỳ gồm những khoản nào và tính theo ai",
+    "Nhóm số ngày quá hạn (bucket) và ngưỡng khác nhau theo người đọc",
+    "Doanh thu nào, đồng tiền nào",
+    "Lệch số do định nghĩa là lỗi, không phải hai đáp án đúng",
+    "Năm câu hỏi trước khi dùng một con số"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Ba câu trả lời",
+      "title": "CEO hỏi một câu, nhận ba con số",
+      "body": "8 giờ sáng ngày 30/06, CEO hỏi trong nhóm chat: \"Dư nợ của khách này hôm nay bao nhiêu?\". Kế toán, đọc sổ cho vay, nói **1.100**. AM, nhìn màn thu nợ trên FarmHub, nói **700**. Người làm báo cáo, mở dashboard quá hạn, nói **500**.\n\nKhách có năm khoản giải ngân A, B, C, D, E. Ai đúng? Số liệu minh hoạ.",
+      "key": "Ba người không ai tính sai; họ đang trả lời ba câu hỏi khác nhau mang cùng một chữ \"dư nợ\".",
+      "changes": ["CEO, FarmHub và dashboard xuất hiện", "Ba con số khác nhau"],
+      "show": ["ceo", "fh", "dw"],
+      "alert": ["ceo"],
+      "flows": [{ "from": "ceo", "to": "fh", "kind": "request", "label": "dư nợ hôm nay?" }],
+      "metrics": { "said": "1.100 / 700 / 500", "def": "?", "pct": "?" }
+    },
+    {
+      "tag": "concept",
+      "short": "Sổ cho vay",
+      "title": "Sổ cho vay cộng mọi khoản đang mang nợ: 1.100",
+      "body": "Danh mục của khách ngày 30/06: **A** 200 chưa đến hạn · **B** 300 quá hạn 10 ngày · **C** 150 quá hạn 51 ngày · **D** 50 quá hạn 121 ngày · **E** 400 thuộc loại factoring.\n\nSổ cho vay cộng tất cả: 200 + 300 + 150 + 50 + 400 = **1.100**. Factoring ở đây chỉ cần hiểu là một loại khoản được theo dõi riêng, không tính vào quá hạn chuẩn.\n\nĐoán trước khi bấm Tiếp: bỏ loại theo dõi riêng ra thì còn bao nhiêu?",
+      "key": "1.100 là toàn bộ sổ, kể cả loại khoản không nằm trong theo dõi quá hạn chuẩn.",
+      "changes": ["Sổ cho vay xuất hiện", "Năm khoản A đến E"],
+      "show": ["fn"],
+      "focus": ["fn"],
+      "metrics": { "said": "1.100", "def": "Mọi khoản, gồm E" }
+    },
+    {
+      "tag": "concept",
+      "short": "Bỏ khoản E",
+      "title": "Màn thu nợ bỏ loại factoring: 700",
+      "body": "Theo dõi quá hạn chuẩn bỏ loại factoring ra: 1.100 − 400 = **700**. Đây là con số AM thấy trên màn thu nợ, vì nó là phần công nợ AM phải theo để thu.",
+      "key": "700 = sổ cho vay trừ loại theo dõi riêng; đó là dư nợ chuẩn AM phải thu.",
+      "changes": ["Khoản E rời khỏi phép cộng"],
+      "focus": ["fh"],
+      "metrics": { "said": "700", "def": "Bỏ loại factoring" }
+    },
+    {
+      "tag": "concept",
+      "short": "Chỉ quá hạn",
+      "title": "Báo cáo quá hạn chỉ cộng các khoản đã trễ: 500",
+      "body": "**Số ngày quá hạn** (DPD, days past due) của một khoản là hôm nay trừ ngày đến hạn: B 10, C 51, D 121; A chưa đến hạn. Báo cáo quá hạn cộng B + C + D = **500**.\n\nTừ cùng danh mục 700 có ba tỷ lệ, tuỳ ngưỡng:\n- Bất kỳ quá hạn (B + C + D): 500 / 700 ≈ **71%**\n- **PAR30**, các khoản quá hạn trên 30 ngày (C + D): 200 / 700 ≈ **29%**\n- **PAR90** (chỉ D): 50 / 700 ≈ **7%**\n\nPAR tính cả số dư của khoản đã vượt ngưỡng, không chỉ phần tiền trễ. Bên cho vay của TechCoop hay đọc PAR30.",
+      "key": "\"Tỷ lệ quá hạn\" mà không nói ngưỡng thì chưa phải một con số: 71%, 29% và 7% cùng đúng.",
+      "changes": ["Ba tỷ lệ quá hạn xuất hiện"],
+      "focus": ["dw"],
+      "metrics": { "said": "500", "def": "Chỉ phần quá hạn", "pct": "71% / 29% / 7%" },
+      "learned": [0]
+    },
+    {
+      "tag": "concept",
+      "short": "Bên bảo lãnh",
+      "title": "Ở xuất khẩu, dư nợ đo theo bên bảo lãnh: 5.300",
+      "body": "Quay lại lô tiêu ở bài thương vụ xuất khẩu. Ngày 15 của lô tiêu, bên bảo lãnh có dư nợ **5.300**: 3.800 của ba thương vụ cũ cộng 1.500 TechCoop đã chi cho lô tiêu.\n\nĐây là khái niệm khác hẳn: dư nợ gắn với bên bảo lãnh, không với khách mua hàng, và đo ở một thời điểm khác. Không cộng 5.300 với 1.100 của khách nội địa.",
+      "key": "Cùng chữ dư nợ, nhưng đổi \"của ai\" là đổi hẳn con số.",
+      "changes": ["FarmGate xuất hiện", "Con số thứ tư: theo bên bảo lãnh"],
+      "show": ["fg"],
+      "focus": ["fg"],
+      "metrics": { "said": "5.300 (ngày 15 lô tiêu)", "def": "Theo bên bảo lãnh" }
+    },
+    {
+      "tag": "how",
+      "short": "Bucket",
+      "title": "Mỗi người đọc chia số ngày quá hạn thành nhóm theo cách riêng",
+      "body": "Chia các khoản quá hạn thành nhóm theo số ngày gọi là **bucket**. Nội bộ TechCoop dùng 1–10, 11–30, 31–60, 61–90, >90: B ở 1–10, C ở 31–60, D ở >90.\n\nPhải thu xuất khẩu dùng bộ khác: **0–10, 11–59, 60–89, 90+**. Nhóm 0–10 gồm cả khoản chưa đến hạn và khoản thiếu ngày đến hạn, nên **không phải nhóm quá hạn**; đọc nó cùng với độ tin cậy của ngày đến hạn. Báo cáo cho nhà đầu tư dùng bộ thứ ba (tới 61–90); ngân hàng dùng nhóm nợ 1 đến 5.\n\nKhông chuyển số của bộ này sang bộ kia, không cộng hai bộ với nhau.",
+      "key": "Hỏi \"bộ bucket nào\" trước khi đọc một bảng quá hạn; các bộ chỉ chung mốc 90 ngày.",
+      "changes": ["Bên cho vay xuất hiện", "Báo cáo theo bucket gửi đi"],
+      "show": ["investor"],
+      "focus": ["investor"],
+      "flows": [{ "from": "fn", "to": "investor", "kind": "data", "label": "báo cáo theo bucket" }],
+      "metrics": { "said": "500", "def": "Theo bucket" },
+      "learned": [1]
+    },
+    {
+      "tag": "concept",
+      "short": "Doanh thu nào",
+      "title": "Doanh thu cũng có nhiều nghĩa",
+      "body": "Câu \"doanh thu tháng này\" cần ba lời đáp trước khi có số:\n- **Giá trị hàng hay margin?** Bán 1.550 triệu tiền hàng khác lãi 38 triệu.\n- **Đồng tiền nào?** Pháp nhân Việt Nam ghi sổ bằng VND, pháp nhân Singapore bằng USD. Không cộng khi chưa quy đổi.\n- **Theo cơ sở nào?** Kho dữ liệu tách ba cơ sở: **vận hành** (số trong phần mềm mua bán), **hoá đơn điện tử** (số đã báo cơ quan thuế), **sổ sách** (sổ kế toán, con số CFO báo cáo). Nhãn thứ tư, **đối soát**, dành cho báo cáo so các cơ sở với nhau. Kế hoạch so thực tế lấy hoá đơn điện tử làm thực tế và đối chiếu với doanh thu sổ sách.",
+      "key": "Một con số doanh thu phải nói rõ: hàng hay margin, VND hay USD, cơ sở nào.",
+      "changes": ["Thêm câu hỏi về doanh thu"],
+      "focus": ["dw"],
+      "learned": [2]
+    },
+    {
+      "tag": "case",
+      "short": "Lệch",
+      "title": "9:10 khách trả 100, hai màn hình nói hai tỷ lệ",
+      "body": "9:10 khách trả 100 vào khoản B. Sổ cho vay giảm B còn 200; FarmHub tính lại ngay: tổng 600, bất kỳ quá hạn 400 / 600 ≈ **67%**, PAR30 vẫn là C + D = 200, nhưng 200 / 600 ≈ **33%**. Trả một phần ở khoản mới quá hạn không làm PAR30 giảm; tỷ lệ còn tăng vì mẫu số nhỏ lại.\n\nDashboard vẫn báo 71% vì kho dữ liệu cập nhật khoảng 30 phút một lần.\n\nLệch do độ trễ thì giải thích được và tự hết. Lệch do hai bên dùng hai định nghĩa (một bên có E, một bên không) là lỗi phải sửa.",
+      "key": "Trước khi tin một con số lệch, hỏi: lệch vì chưa cập nhật, hay vì định nghĩa khác?",
+      "changes": ["Khách trả 100 vào B", "Dashboard báo đỏ vì chưa tới chu kỳ"],
+      "alert": ["dw"],
+      "flows": [
+        { "from": "fn", "to": "fh", "kind": "data", "label": "đã trả 100" },
+        { "from": "fn", "to": "dw", "kind": "data", "label": "chưa tới chu kỳ" }
+      ],
+      "metrics": { "said": "400", "def": "Chỉ phần quá hạn, sau khi trả", "pct": "FarmHub 67% / 33% / 8%; dashboard 71%" },
+      "learned": [3]
+    },
+    {
+      "tag": "how",
+      "short": "Hỏi lại",
+      "title": "Năm câu hỏi trước khi dùng một con số",
+      "body": "Khi ai đó đưa một con số, hỏi lại năm câu. Trả lời được cả năm thì mới so được hai con số với nhau.",
+      "key": "Của ai, gồm loại nào, tính tới lúc nào, ngưỡng bao nhiêu ngày, đơn vị gì.",
+      "changes": ["Thẻ năm câu hỏi"],
+      "card": {
+        "title": "Hỏi lại trước khi dùng",
+        "rows": [
+          ["Của ai?", "khách hay bên bảo lãnh"],
+          ["Gồm loại nào?", "có factoring hay không"],
+          ["Tính tới lúc nào?", "số ngày quá hạn đổi lúc nửa đêm giờ Việt Nam"],
+          ["Ngưỡng bao nhiêu ngày?", "bất kỳ, PAR30 hay PAR90"],
+          ["Đơn vị gì?", "FarmHub hiển thị triệu VND"]
+        ],
+        "foot": "Thêm với doanh thu: hàng hay margin, VND hay USD, cơ sở nào."
+      },
+      "learned": [4]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Bốn con số dư nợ, mỗi con số một định nghĩa",
+      "body": "Cả bốn con số đều đúng; cái sai là đặt chúng cạnh nhau mà không nói định nghĩa. Trước khi trả lời một con số, đọc định nghĩa và ngưỡng của nó. Bảng định nghĩa đầy đủ ở bài từ điển chỉ số.",
+      "key": "Một con số chỉ có nghĩa khi đi kèm định nghĩa, thời điểm, ngưỡng và đơn vị.",
+      "changes": ["Thẻ tổng kết bốn con số"],
+      "card": {
+        "title": "Một chữ dư nợ, bốn con số",
+        "rows": [
+          ["1.100", "sổ cho vay, mọi khoản gồm factoring"],
+          ["700", "dư nợ chuẩn, bỏ factoring"],
+          ["500", "chỉ phần quá hạn (71%; PAR30 29%; PAR90 7%)"],
+          ["5.300", "theo bên bảo lãnh, ngày 15 lô tiêu"]
+        ],
+        "foot": "Đơn vị triệu VND, ngày 30/06 trước khi khách trả 100. Không cộng các dòng với nhau."
+      }
+    }
+  ]
+}

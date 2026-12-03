@@ -1,0 +1,202 @@
+{
+  "id": "number-system",
+  "title": "Một con số đi từ FarmNet lên dashboard",
+  "subtitle": "AM vừa xác nhận một đơn trên FarmNet, nhưng dashboard vẫn báo số cũ. Con số đi qua những lớp nào, trễ ở đâu, và khi nào lệch là lỗi? Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "count", "label": "Số đơn: FarmNet / dashboard", "unit": "đơn" },
+    { "id": "layer", "label": "Đơn mới đang ở lớp", "unit": "" },
+    { "id": "delay", "label": "Dashboard trễ so với FarmNet", "unit": "" },
+    { "id": "rows", "label": "Phiên bản của đơn trong warehouse", "unit": "" }
+  ],
+  "actors": [
+    { "id": "am", "label": "AM", "sub": "xác nhận đơn trên FarmNet", "icon": "person", "x": 0, "y": 5 },
+    { "id": "odoo", "label": "FarmNet DB", "sub": "bảng đơn bán, hệ thống sở hữu", "icon": "database", "x": 0, "y": 2 },
+    { "id": "dagster", "label": "Dagster", "sub": "lịch chạy 30 phút một lần", "icon": "server", "x": 2, "y": 0 },
+    { "id": "landing", "label": "Landing", "sub": "dlt chép dòng đã đổi", "icon": "cloud", "x": 3, "y": 2 },
+    { "id": "stg", "label": "Stage", "sub": "tách JSON thành cột", "icon": "database", "x": 3, "y": 5 },
+    { "id": "vault", "label": "Data Vault", "sub": "hub và satellite", "icon": "database", "x": 6, "y": 5 },
+    { "id": "mart", "label": "Mart", "sub": "bảng fact cho báo cáo", "icon": "chart", "x": 6, "y": 2 },
+    { "id": "superset", "label": "Superset", "sub": "dashboard ở report.techcoop.vn", "icon": "laptop", "x": 6, "y": 0 }
+  ],
+  "learn": [
+    "Lịch 30 phút và cửa sổ backup ban đêm",
+    "Mỗi lần sửa một dòng thành một phiên bản trong warehouse",
+    "Các lớp landing, stage, vault, mart, dashboard",
+    "Lệch do trễ hay lệch do định nghĩa, và khi nào là lỗi"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "43 hay 42",
+      "title": "FarmNet báo 43 đơn, dashboard vẫn báo 42",
+      "body": "8:40 sáng, AM tạo báo giá cho đơn cà phê ở bài đơn nội địa (TechCoop mua 1.000, bán 1.025 triệu). 9:10, khách đồng ý và AM bấm xác nhận: báo giá thành đơn bán. Màn FarmNet đếm ngay **43 đơn đã xác nhận** trong tháng.\n\nCùng lúc, quản lý mở dashboard vận hành FarmNet trên Superset: ô \"# SALE ORDERS\" vẫn là **42**. Số liệu là ví dụ minh hoạ, giờ là giờ Việt Nam.",
+      "key": "FarmNet là hệ thống sở hữu đơn. Dashboard không đọc FarmNet lúc bạn mở nó; nó đọc một bản chép được làm theo lịch.",
+      "changes": ["AM, FarmNet DB và Superset xuất hiện", "AM xác nhận đơn lúc 9:10"],
+      "show": ["am", "odoo", "superset"],
+      "focus": ["odoo"],
+      "alert": ["superset"],
+      "flows": [{ "from": "am", "to": "odoo", "kind": "request", "label": "xác nhận đơn 9:10" }],
+      "metrics": { "count": "43 / 42", "layer": "FarmNet", "delay": "chưa biết", "rows": "1 (báo giá, chép lúc 9:00)" },
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "Lịch",
+      "title": "Dagster chạy một chu kỳ mỗi 30 phút, trừ cửa sổ backup",
+      "body": "Warehouse không nghe sự kiện từ FarmNet. Một bộ lập lịch tên Dagster chạy cả chu kỳ warehouse vào phút 0 và 30 mỗi giờ. Chu kỳ 9:00 đã chạy trước khi AM bấm; chu kỳ kế tiếp là 9:30.\n\nTừ 01:00 tới 06:00 giờ Việt Nam không có chu kỳ nào, để nhường chỗ cho backup Postgres lúc 02:00. Chu kỳ đầu tiên sau đó là 06:00. Lịch viết theo giờ UTC (Việt Nam là UTC+7).",
+      "key": "Trễ tối đa khoảng một chu kỳ cộng thời gian chạy; ban đêm thì tới 06:00 sáng hôm sau.",
+      "changes": ["Dagster xuất hiện", "Chu kỳ kế tiếp: 9:30"],
+      "show": ["dagster"],
+      "focus": ["dagster"],
+      "flows": [{ "from": "dagster", "to": "odoo", "kind": "request", "label": "9:30: đọc dòng đã đổi" }],
+      "metrics": { "delay": "tới chu kỳ 9:30" },
+      "learned": [0],
+      "cite": [
+        "dwh:warehouse-v2/dagster_wh/definitions.py:2373-2383",
+        "dwh:warehouse-v2/dagster_wh/backup_window.py:14-15"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Landing",
+      "title": "Landing chép dòng đã đổi, mỗi lần sửa thành một phiên bản",
+      "body": "Ở chu kỳ 9:30, bước landing (thư viện dlt) đọc bảng đơn bán của FarmNet bằng một tài khoản **chỉ đọc**, chỉ những cột tài khoản đó được phép đọc. Nó lấy các dòng có `write_date (Lần sửa cuối)` từ mốc lần trước lùi lại 6 giờ, để không sót dòng commit muộn.\n\nDòng được ghi theo cặp mã đơn và lần sửa cuối. Báo giá lúc 8:40 đã vào từ chu kỳ 9:00; bản đã xác nhận lúc 9:10 vào bây giờ thành phiên bản thứ hai. Đọc lại một dòng đã có không tạo bản trùng.\n\nĐây là kiểu tích hợp \"đọc database chéo\": chỉ tc-services và warehouse được làm, và warehouse chỉ đọc, chỉ để báo cáo.",
+      "key": "Warehouse giữ lịch sử theo phiên bản: mỗi lần sửa mà chu kỳ nhìn thấy là một dòng mới, không ghi đè.",
+      "changes": ["Landing xuất hiện", "Đơn có 2 phiên bản: báo giá và đơn bán"],
+      "show": ["landing"],
+      "focus": ["landing"],
+      "flows": [{ "from": "odoo", "to": "landing", "kind": "data", "label": "dòng đã đổi (chỉ đọc)" }],
+      "metrics": { "layer": "landing", "rows": "2" },
+      "learned": [1],
+      "cite": [
+        "dwh:warehouse-v2/dlt_odoo/sources.py:20-22",
+        "dwh:warehouse-v2/dlt_odoo/sources.py:180-190",
+        "dwh:warehouse-v2/dlt_odoo/pipeline.py:101-108",
+        "dwh:warehouse-v2/dlt_odoo/pipeline.py:250-266",
+        "arch:system-map.md:122-124"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Stage",
+      "title": "Stage tách bản chép JSON thành cột",
+      "body": "Landing giữ cả dòng FarmNet dưới dạng một chuỗi JSON. Lớp stage (dbt) lấy các phiên bản mới, giữ đúng một dòng cho mỗi cặp mã đơn và lần sửa cuối, rồi tách hơn một trăm trường thành cột: trạng thái, tổng tiền, khách, AM phụ trách.",
+      "key": "Từ đây trở đi, mỗi lớp là một model dbt đọc lớp trước, chạy lần lượt trong cùng chu kỳ.",
+      "changes": ["Stage xuất hiện", "Hai phiên bản giờ có cột trạng thái riêng"],
+      "show": ["stg"],
+      "focus": ["stg"],
+      "flows": [{ "from": "landing", "to": "stg", "kind": "data", "label": "tách thành cột" }],
+      "metrics": { "layer": "stage" },
+      "learned": [2],
+      "cite": ["dwh:models/l1_raw_stage/farmnet/stg_farmnet_sale_order.sql:1-36"]
+    },
+    {
+      "tag": "how",
+      "short": "Vault",
+      "title": "Data Vault tách cái không đổi khỏi cái thay đổi",
+      "body": "Lớp vault cất đơn thành hai bảng. **Hub** có đúng một dòng cho mỗi đơn, khoá là mã băm của mã đơn. **Satellite** có một dòng cho mỗi phiên bản: trạng thái, số tiền, ngày, AM.\n\nĐơn cà phê giờ có một dòng hub và hai dòng satellite.",
+      "key": "Hub trả lời \"đơn này có tồn tại không\", satellite trả lời \"đơn này trông thế nào ở từng lúc\".",
+      "changes": ["Data Vault xuất hiện", "1 dòng hub, 2 dòng satellite"],
+      "show": ["vault"],
+      "focus": ["vault"],
+      "flows": [{ "from": "stg", "to": "vault", "kind": "data", "label": "hub và satellite" }],
+      "metrics": { "layer": "vault" },
+      "learned": [2],
+      "cite": [
+        "dwh:models/l2_raw_vault/hub/farmnet/hub_farmnet_sale_order.sql:11-28",
+        "dwh:models/l2_raw_vault/sat/farmnet/sat_farmnet_sale_order.sql:1-12"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Mart",
+      "title": "Mart lấy phiên bản mới nhất và chỉ giữ đơn đã xác nhận",
+      "body": "Lớp mart dựng bảng fact cho báo cáo: với mỗi đơn, lấy phiên bản satellite mới nhất, nối thêm hợp đồng khung và khách. Bảng fact đơn bán chỉ giữ đơn có trạng thái `sale (Đơn bán)`; báo giá bị loại ở đây.\n\nĐơn cà phê bây giờ là phiên bản 9:10, trạng thái đơn bán, nên được giữ.",
+      "key": "Định nghĩa của con số nằm ở lớp mart: \"đơn\" trên dashboard nghĩa là đơn đã xác nhận, không gồm báo giá.",
+      "changes": ["Mart xuất hiện", "Đơn cà phê vào bảng fact"],
+      "show": ["mart"],
+      "focus": ["mart"],
+      "flows": [{ "from": "vault", "to": "mart", "kind": "data", "label": "phiên bản mới nhất" }],
+      "metrics": { "layer": "mart" },
+      "learned": [2],
+      "cite": [
+        "dwh:models/l3_data_mart/fact_table/fact_farmnet_sale_order_1.sql:15-19",
+        "dwh:models/l3_data_mart/fact_table/fact_farmnet_sale_order.sql:89-90"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Dashboard",
+      "title": "Superset đọc bảng báo cáo: 9:39 dashboard báo 43",
+      "body": "Lớp báo cáo đếm số đơn khác nhau trong bảng fact; ô \"# SALE ORDERS\" của Superset đọc con số đó bằng một tài khoản chỉ đọc. Một chu kỳ đầy đủ đo được gần 9 phút, nên khoảng 9:39 dashboard báo **43**: trễ 29 phút so với lúc AM bấm.\n\nSuperset còn giữ kết quả trong cache tới 30 phút. Nếu ô đã được mở và cache chưa được làm mới sau chu kỳ, người xem có thể thấy số cũ lâu hơn.\n\nĐoán trước khi bấm Tiếp: 10:00, quản lý so tiếp với màn danh sách đơn của FarmNet, thấy **45 / 43**. Đã qua hai chu kỳ. Chờ thêm, hay đi tìm nguyên nhân khác?",
+      "key": "Một chu kỳ là đủ để loại trễ. Lệch còn sau một chu kỳ thì không còn là chuyện chờ.",
+      "changes": ["Mũi tên mart tới Superset", "Dashboard báo 43 lúc 9:39"],
+      "focus": ["superset"],
+      "flows": [{ "from": "mart", "to": "superset", "kind": "data", "label": "đếm số đơn" }],
+      "metrics": { "count": "43 / 43", "layer": "dashboard", "delay": "29 phút (9:10 tới 9:39)" },
+      "learned": [2],
+      "cite": [
+        "dwh:models/l4_data_report/8_farmnet_operation/v_farmnet_operation_summary.sql:29-30",
+        "dwh:superset-assets/datasets/DB/2025_DBT_FARMNET_OPERATION_DASHBOARD_SUMMARY_183.yaml:8-9",
+        "dwh:superset-assets/databases/DB.yaml:3"
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "Lệch",
+      "title": "45 trên FarmNet, 43 trên dashboard: lệch do định nghĩa",
+      "body": "Lệch đã qua hai chu kỳ nên không phải do trễ. So định nghĩa: màn danh sách đơn của FarmNet đang hiện cả **2 báo giá** chưa xác nhận; bảng fact chỉ đếm đơn bán. 43 đơn bán + 2 báo giá = 45.\n\nHai câu hỏi theo thứ tự khi hai màn hình lệch:\n1. Đã qua một chu kỳ chưa? Chưa thì chờ.\n2. Rồi mà vẫn lệch: so định nghĩa (trạng thái nào được đếm, đếm theo ngày nào, múi giờ nào, loại nào bị loại). Hai nơi cùng gọi là \"số đơn\" mà đếm khác nhau là lỗi phải sửa, ở định nghĩa hoặc ở nhãn.",
+      "key": "Lệch do trễ tự hết. Lệch do định nghĩa không tự hết; nó là một bug cần người quyết định nghĩa nào đúng.",
+      "changes": ["Màn FarmNet hiện 45 vì gồm báo giá", "Dashboard bị đánh dấu lệch"],
+      "focus": ["mart"],
+      "alert": ["superset"],
+      "flows": [{ "from": "odoo", "to": "am", "kind": "data", "label": "danh sách: 45 dòng" }],
+      "metrics": { "count": "45 / 43", "delay": "đã qua 2 chu kỳ" },
+      "learned": [3],
+      "cite": [
+        "dwh:models/l3_data_mart/fact_table/fact_farmnet_sale_order.sql:89-90",
+        "arch:system-map.md:72"
+      ]
+    },
+    {
+      "tag": "concept",
+      "short": "Hai luật",
+      "title": "Hai luật giữ warehouse đúng chỗ",
+      "body": "Luật thứ nhất: không việc vận hành nào được dựa vào warehouse. FarmHub, FarmNet, FarmLink lấy dữ liệu từ hệ thống sở hữu qua contract, không đọc bảng báo cáo, vì bảng báo cáo có thể trễ một chu kỳ và có định nghĩa riêng.\n\nLuật thứ hai: doanh thu, phải thu, quá hạn không có một chủ duy nhất, nên số warehouse và số ứng dụng phải khớp. Lệch là lỗi cần sửa, không phải hai đáp án đều đúng.",
+      "key": "Warehouse để đọc và báo cáo. Nó không phải nguồn sự thật cho một quyết định vận hành.",
+      "changes": ["Thẻ hai luật"],
+      "focus": ["dagster"],
+      "card": {
+        "title": "Hai luật của warehouse",
+        "rows": [
+          ["Chỉ đọc, chỉ báo cáo", "không vận hành nào dựa vào nó"],
+          ["Số phải khớp ứng dụng", "lệch là bug, không phải hai đáp án"]
+        ],
+        "foot": "Nguyên tắc 11 và bảng chủ dữ liệu trong bản đồ hệ thống."
+      },
+      "learned": [3],
+      "cite": ["arch:principles.md:38-40", "arch:system-map.md:72"]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Đường đi của một con số, và điều Product cần nhớ",
+      "body": "Đơn đi từ FarmNet qua landing, stage, vault, mart tới Superset trong một chu kỳ Dagster. Dashboard trễ tối đa khoảng một chu kỳ cộng thời gian chạy, và đứng yên từ 01:00 tới 06:00.",
+      "key": "Hệ thống sở hữu con số là ứng dụng nguồn. Warehouse chép theo lịch, có định nghĩa riêng ở lớp mart, và phải khớp ứng dụng.",
+      "changes": ["Toàn bộ đường đi trên sân khấu"],
+      "card": {
+        "title": "Thẻ Product: số đơn trên dashboard",
+        "rows": [
+          ["Hệ thống sở hữu", "FarmNet (đơn nội địa)"],
+          ["Warehouse", "chỉ đọc, chép mỗi 30 phút"],
+          ["Trễ ban ngày", "khoảng một chu kỳ, ví dụ 29 phút"],
+          ["Ban đêm", "không cập nhật 01:00 tới 06:00"],
+          ["Người dùng nhận ra", "dashboard lệch màn ứng dụng"],
+          ["Lệch sau một chu kỳ", "so định nghĩa, ghi bug"]
+        ],
+        "foot": "Định nghĩa từng chỉ số ở bài từ điển chỉ số; SQL từng lớp ở bài flow-reporting."
+      },
+      "learned": [0, 1, 2, 3]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<template>
+  <style>
+    {{BASE}}
+    #s7-head { position: absolute; left: 110px; top: 80px; }
+    #s7-head h2 { margin: 10px 0 0; font-size: 64px; }
+    #s7-wrap { position: absolute; left: 90px; top: 250px; width: 1250px; }
+    #s7-house { width: 1250px; height: auto; display: block; }
+    #s7-house .hl { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; fill: var(--muted); font-family: "InterV"; }
+    #s7-house .hk { fill: none; stroke: var(--rule-strong); stroke-width: 1.5; }
+    #s7-house .hk.off { stroke-dasharray: 3 4; opacity: .5; }
+    #s7-house .hb rect:first-child { fill: var(--surface); stroke: var(--rule-strong); stroke-width: 1.2; }
+    #s7-house .hb.home rect:first-child { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 2; }
+    #s7-house .hb.off { opacity: .38; }
+    #s7-house .hc { font-family: "JBM"; font-size: 10.5px; fill: var(--muted); }
+    #s7-house .ht { font-family: "InterV"; font-size: 13px; font-weight: 600; fill: var(--fg); }
+    #s7-house .hm { fill: var(--sunk); }
+    #s7-house .hv { fill: var(--brand); }
+    #s7-num { position: absolute; left: 1420px; top: 300px; width: 440px; }
+    #s7-n { font-family: "BVP"; font-weight: 800; font-size: 220px; line-height: 1; letter-spacing: -0.04em; color: #008282; }
+    #s7-nl { font-size: 44px; font-weight: 600; margin-top: 6px; }
+    #s7-more { margin-top: 44px; font-size: 32px; line-height: 1.6; color: #3d3935; }
+    #s7-more b { color: #1c1917; }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+    <div id="s7-head"><div class="eyebrow">Lộ trình · Backend Engineer (Go)</div><h2 class="disp">Đi từ trên xuống, rẽ vào track của bạn</h2></div>
+    <div id="s7-wrap">{{HOUSE}}</div>
+    <div id="s7-num">
+      <div id="s7-n">0</div>
+      <div id="s7-nl">bài học trong khoá</div>
+      <div id="s7-more"><div><b>225</b> thuật ngữ</div><div><b>589</b> câu hỏi</div><div><b>344</b> bước lab</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("s7-house");
+      tl.fromTo("#s7-head", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.out" }, 0.05);
+      const rows = {};
+      svg.querySelectorAll(".hb").forEach(function (g) { const y = g.querySelector("rect").getAttribute("y"); (rows[y] = rows[y] || []).push(g); });
+      Object.keys(rows).sort(function (a, b) { return a - b; }).forEach(function (y, i) {
+        tl.fromTo(rows[y], { opacity: 0, y: -14 }, { opacity: function (k, el) { return /\boff\b/.test(el.getAttribute("class")) ? 0.38 : 1; }, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.04 }, 0.3 + i * 0.22);
+      });
+      svg.querySelectorAll(".hk").forEach(function (p, i) {
+        const len = Math.max(1, p.getTotalLength());
+        tl.fromTo(p, { strokeDasharray: len + " " + len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.3, ease: "power1.out" }, 0.45 + i * 0.02);
+      });
+      ["p0", "m1", "m2", "m3", "m4", "k1", "k2"].forEach(function (id, i) {
+        const g = svg.querySelector('.hb[data-part="' + id + '"]'); if (!g) return;
+        const hm = g.querySelector(".hm"), hv = g.querySelector(".hv");
+        tl.fromTo(hv, { attr: { width: 0 } }, { attr: { width: +hm.getAttribute("width") }, duration: 0.45, ease: "power2.out" }, 2.0 + i * 0.16);
+      });
+      const n = document.getElementById("s7-n"), o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: 138, duration: 1.3, ease: "power2.out", onUpdate: function () { n.textContent = Math.round(o.v); } }, 1.9);
+      tl.fromTo("#s7-nl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.0);
+      tl.fromTo("#s7-more div", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out", stagger: 0.18 }, 3.2);
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>

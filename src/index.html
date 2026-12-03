@@ -1,0 +1,46 @@
+<meta charset="utf-8">
+<title>TechCoop Academy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+{{STYLE}}
+<div class="shell" id="shell">
+  <header class="topbar">
+    <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+    <a class="brand" href="#home" aria-label="TechCoop Academy, trang chủ">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" /><path d="M9 21.5c3.2-1 5.4-3.6 6.6-8.5M16 21.5c0-3.8 1.6-6.9 5-8.5M12.5 12.5l3.2 1 1-3.3" /></svg>
+      <span class="brand-name">TechCoop <b>Academy</b></span>
+    </a>
+    <form class="search" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+      <input id="searchInput" type="search" placeholder="Tìm bài, thuật ngữ, service…" aria-label="Tìm kiếm" autocomplete="off">
+    </form>
+    <button class="role-btn" id="roleBtn" type="button" aria-haspopup="dialog"><span class="role-dot"></span><span id="roleLabel">Chọn vai trò</span></button>
+  </header>
+  <nav class="side" id="side" aria-label="Điều hướng chính">
+    <div class="side-inner">
+      <a class="nav-link" href="#home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" /></svg>Tổng quan</a>
+      <a class="nav-link" href="#path" data-nav="path"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5" /></svg>Lộ trình của bạn</a>
+      <a class="nav-link" href="#map" data-nav="map"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1" /><rect x="15" y="4" width="6" height="5" rx="1" /><rect x="9" y="15" width="6" height="5" rx="1" /><path d="M6 9v3h12V9M12 12v3" /></svg>Bản đồ hệ thống</a>
+      <a class="nav-link" href="#flows" data-nav="flows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7" /><path d="m12 3 3 3-3 3M17 9l3 3-3 3" /></svg>Luồng nghiệp vụ</a>
+      <a class="nav-link" href="#services" data-nav="services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5" /><rect x="4" y="14" width="16" height="6" rx="1.5" /><path d="M8 7h.01M8 17h.01" /></svg>Danh mục service</a>
+      <a class="nav-link" href="#glossary" data-nav="glossary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /><path d="M5 17a3 3 0 0 1 3-3h11" /></svg>Thuật ngữ</a>
+      <a class="nav-link" href="#review" data-nav="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" /></svg>Ôn tập <span class="nav-count" id="reviewCount" hidden></span></a>
+      <a class="nav-link" href="#mentor" data-nav="mentor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a2.5 2.5 0 1 1 0 5M17.5 14.5a4.5 4.5 0 0 1 3 4.5" /></svg>Tiến độ nhóm</a>
+      <div class="side-progress" id="sideProgress"></div>
+      <a class="nav-link nav-sub" href="#guide" data-nav="guide">Cách học và cách đóng góp</a>
+      <p class="side-meta">{{STATS}}<br>Cập nhật {{BUILT}}</p>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+    <div class="boot">Đang tải học viện…</div>
+  </main>
+</div>
+<div class="dialog-backdrop" id="dialog" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+{{DATA}}
+{{SCRIPTS}}

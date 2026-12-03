@@ -1,0 +1,287 @@
+{
+  "id": "domestic-order-system",
+  "title": "Đơn nội địa đi qua FarmNet",
+  "subtitle": "Đơn cà phê ở bài Business, giờ là bản ghi: đơn bán, đơn mua, hợp đồng khung và từng lượt duyệt. Mỗi bước có lớp nghiệp vụ và lớp code. Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "stage", "label": "Hợp đồng khung (stage)", "unit": "" },
+    { "id": "so", "label": "Đơn bán (SO state)", "unit": "" },
+    { "id": "ev", "label": "Sự kiện vừa phát", "unit": "" },
+    { "id": "wait", "label": "Người duyệt đang chờ", "unit": "" }
+  ],
+  "actors": [
+    { "id": "fhweb", "label": "FarmHub web", "sub": "AM duyệt ở đây", "icon": "laptop", "x": 0, "y": 0 },
+    { "id": "fh", "label": "farmhub", "sub": "BFF viết bằng Go", "icon": "server", "x": 1, "y": 2 },
+    { "id": "fn", "label": "FarmNet", "sub": "Odoo 16, đơn nội địa", "icon": "server", "x": 3, "y": 2 },
+    { "id": "bus", "label": "Service Bus", "sub": "topic order-events", "icon": "queue", "x": 3, "y": 0 },
+    { "id": "tcs", "label": "tc-services", "sub": "lõi dữ liệu dùng chung", "icon": "database", "x": 5, "y": 0 },
+    { "id": "ns", "label": "NetSuite", "sub": "sổ kế toán chính thức", "icon": "cloud", "x": 6, "y": 2 },
+    { "id": "slack", "label": "Slack", "sub": "tin nhắn cho người duyệt", "icon": "phone", "x": 0, "y": 4 },
+    { "id": "bo", "label": "BO, CO, OM", "sub": "người dùng Odoo", "icon": "person", "x": 5, "y": 4 }
+  ],
+  "learn": [
+    "Hợp đồng khung, đơn bán và đơn mua là ba bản ghi khác nhau",
+    "Vòng đời stage của hợp đồng khung và ai đẩy từng bước",
+    "Duyệt trên FarmHub là một lời gọi REST vào FarmNet",
+    "Sự kiện nào FarmNet phát ra và ai nghe"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Đơn mới",
+      "title": "BO nhận đơn cà phê, FarmNet chưa có gì",
+      "body": "Đơn ở bài Business: TechCoop mua 10 tấn cà phê của HTX giá 1.000 triệu, bán cho nhà rang Biên Hoà giá 1.025 triệu, khách trả sau 30 ngày. Số liệu minh hoạ.\n\nBO (Biz Ops) phải đưa đơn này vào FarmNet sao cho đủ người kiểm và duyệt trước khi tiền đi. Mọi bàn tay ở bài Ai là ai quanh một đơn giờ thành một trạng thái, một nút bấm hoặc một sự kiện.",
+      "key": "Một đơn nội địa trên FarmNet là ba bản ghi đi cùng nhau, và mỗi lượt duyệt là một lần đổi trạng thái có dấu vết.",
+      "user_sees": "BO mở FarmNet (giao diện Odoo) để tạo đơn.",
+      "code": "FarmNet là Odoo 16, chạy trong `services/farmnet/`. Chưa có bản ghi nào.",
+      "changes": ["BO và FarmNet xuất hiện"],
+      "show": ["bo", "fn"],
+      "flows": [{ "from": "bo", "to": "fn", "kind": "request", "label": "tạo đơn 10 tấn" }],
+      "metrics": { "stage": "—", "so": "—", "ev": "—", "wait": "—" }
+    },
+    {
+      "tag": "how",
+      "short": "SO và PO",
+      "title": "BO tạo đơn bán, đơn mua và hợp đồng khung",
+      "body": "BO tạo **đơn bán** (SO, sale order) 1.025 cho nhà rang, **đơn mua** (PO, purchase order) 1.000 với HTX, và một **hợp đồng khung** (agreement) nối hai đơn. Mọi lượt kiểm và duyệt về sau diễn ra trên hợp đồng khung, không trên SO.\n\nHợp đồng khung bắt đầu ở `new (New)`.",
+      "key": "SO và PO ghi mua bán; agreement ghi ai đã đồng ý. Duyệt là việc của agreement.",
+      "user_sees": "Hợp đồng khung hiện nhãn New; SO còn là báo giá.",
+      "code": "Tạo SO phát `order.created`; tạo agreement phát `order.agreement.created`. Bẫy: agreement có hai field giống nhau: `stage` (Selection, nhãn \"Status\") và `stage_id` (Many2one tới `agreement.stage`, nhãn \"Stage\"). Bài này nói `stage`.",
+      "changes": ["Ba bản ghi: SO, PO, agreement", "Service Bus xuất hiện"],
+      "show": ["bus"],
+      "flows": [{ "from": "fn", "to": "bus", "kind": "event", "label": "order.created" }],
+      "metrics": { "stage": "new (New)", "so": "draft", "ev": "order.created" },
+      "learned": [0],
+      "cite": [
+        "services/farmnet/src/farmnet_event_bus/models/sale_order.py:33-37",
+        "services/farmnet/src/farmnet_event_bus/models/agreement.py:111-115",
+        "services/farmnet/src/agreement/models/agreement.py:525-532",
+        "services/farmnet/src/agreement/models/agreement.py:737-756"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Điều kiện",
+      "title": "Chỉ đưa sang To Check khi SO và PO đã xác nhận",
+      "body": "BO xác nhận SO và PO, rồi bấm đưa hợp đồng khung sang `draft (To Check)`. Nếu SO chưa ở trạng thái đã xác nhận hoặc PO chưa ở trạng thái đã đặt mua, FarmNet từ chối và báo đơn nào chưa xác nhận.",
+      "key": "To Check có cổng: không có đơn mua bán đã xác nhận thì không có gì để kiểm.",
+      "user_sees": "Hợp đồng khung hiện To Check; nếu thiếu thì BO thấy lỗi \"Đơn đặt hàng ... chưa xác nhận.\"",
+      "code": "`action_to_check()` kiểm SO đầu tiên ở `sale` và PO đầu tiên ở `purchase`, rồi ghi `stage = \"draft\"` cho agreement và các agreement mua đi kèm. Mỗi lần ghi `state` của SO phát `order.changed`.",
+      "changes": ["SO sang sale", "Agreement sang To Check"],
+      "flows": [{ "from": "fn", "to": "bus", "kind": "event", "label": "order.changed" }],
+      "metrics": { "stage": "draft (To Check)", "so": "sale", "ev": "order.changed" },
+      "cite": [
+        "services/farmnet/src/agreement/models/agreement.py:883-916",
+        "services/farmnet/src/farmnet_event_bus/models/sale_order.py:39-43"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Giao duyệt",
+      "title": "Cùng lúc, FarmNet dựng danh sách người duyệt và giao việc kiểm",
+      "body": "Ngay trong lần bấm To Check, FarmNet dựng lại danh sách người duyệt từ hồ sơ khách: OM (Operations Manager) duyệt vòng đầu, AM (Account Manager) duyệt vòng sau. Không có người duyệt nào thì không cho đi tiếp.\n\nViệc kiểm được giao cho CO (Credit Ops) phụ trách khách đó.",
+      "key": "Ai duyệt không do BO chọn tay: nó lấy từ hồ sơ khách tại lúc bấm To Check.",
+      "user_sees": "CO thấy một việc mới \"There is an agreement waiting to be checked\" trong Activities.",
+      "code": "`_partner_approver_commands()` xoá danh sách cũ, thêm người ở `partner_id.fin_ops` với `approval_stage = \"to_review\"` và người ở `partner_id.account_manager` với `approval_stage = \"to_approval\"`. `_get_to_check_user()` chọn `partner_id.biz_ops_2` (với nợ chuyển nhượng hoặc bao thanh toán thì là AM của chủ nợ) và `activity_schedule` tạo việc.",
+      "changes": ["Hai người duyệt được gắn vào agreement", "CO nhận việc kiểm"],
+      "focus": ["bo"],
+      "cite": [
+        "services/farmnet/src/agreement/models/agreement.py:222-232",
+        "services/farmnet/src/agreement/models/agreement.py:911-933"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "To Review",
+      "title": "CO kiểm xong, OM tới lượt duyệt",
+      "body": "CO kiểm hạn mức và tín dụng của khách, rồi đưa hợp đồng khung sang `to_review (To Review)`. Người duyệt của vòng này (OM) chuyển sang **đang chờ**; người của vòng sau (AM) giữ ở hàng đợi. Tài khoản ngân hàng của khách trên hợp đồng cũng được duyệt.\n\nVào To Review, FarmNet phát một sự kiện báo hợp đồng khung đã đổi.",
+      "key": "Mỗi vòng duyệt mở đúng người của vòng đó; người vòng sau chưa thấy việc.",
+      "user_sees": "Hợp đồng khung hiện To Review; OM thấy việc duyệt của mình.",
+      "code": "CO bấm qua `action_authorize_to_review()`, hàm này yêu cầu user được hành động thay `partner_id.biz_ops_2`, rồi gọi `action_to_review()`. `_activate_stage_approvers()` đặt người vòng hiện tại `waiting`, người vòng sau `pending`. Ghi `stage = \"to_review\"` phát `order.agreement.updated`.",
+      "changes": ["Agreement sang To Review", "OM đang chờ"],
+      "flows": [{ "from": "fn", "to": "bus", "kind": "event", "label": "agreement.updated" }],
+      "metrics": { "stage": "to_review", "ev": "agreement.updated", "wait": "OM" },
+      "learned": [1],
+      "cite": [
+        "services/farmnet/src/agreement/models/agreement.py:935-957",
+        "services/farmnet/src/agreement/models/agreement.py:1026-1036",
+        "services/farmnet/src/farmnet_event_bus/models/agreement.py:117-127"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Khoá màu",
+      "title": "Màu rủi ro của đơn được khoá khi vào vòng duyệt",
+      "body": "Mỗi đơn bán có hai màu rủi ro, một cho phía AM, một cho phía OM: xanh, vàng, cam, đỏ. FarmNet tự tính màu và chụp lại khi hợp đồng khung vào vòng duyệt, để màu không đổi giữa chừng.\n\nVới đơn bán có màu, người duyệt mở theo từng bậc màu, xanh trước, đỏ sau, thay vì cùng lúc. Bản chụp màu được báo sang tc-services.",
+      "key": "Màu quyết định ai phải duyệt và theo thứ tự nào; nó được khoá để hai người duyệt cùng nhìn một bức tranh.",
+      "user_sees": "Hợp đồng khung có phần tóm tắt rủi ro và màu AM, OM.",
+      "code": "`farmnet_planning`: `_compute_approval_flow()` tính `risk_am_color` và `risk_om_color`; `_lock_approval_flow_for_review()` chụp màu rồi đẩy sang tc-services qua `OrderRiskAdapter` (gRPC, dạy kỹ ở bài về một buổi sáng của AM). `_uses_sequential_approval()` bật duyệt tuần tự cho agreement `sale` có màu; `_stage_waiting_approvers()` mở bậc màu thấp nhất còn lại.",
+      "changes": ["tc-services xuất hiện", "Màu AM, OM được khoá"],
+      "show": ["tcs"],
+      "flows": [{ "from": "fn", "to": "tcs", "kind": "data", "label": "báo màu đã khoá" }],
+      "cite": [
+        "services/farmnet/src/farmnet_planning/models/sale_order.py:715-739",
+        "services/farmnet/src/farmnet_planning/models/sale_order.py:767-776",
+        "services/farmnet/src/farmnet_planning/models/agreement.py:635-650"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Tới lượt AM",
+      "title": "OM duyệt, hợp đồng khung sang To Approval, FarmHub được báo",
+      "body": "OM duyệt trong FarmNet. Vòng đầu không còn ai chờ, nên hợp đồng khung sang `to_approval (To Approval)` và AM chuyển sang đang chờ.\n\nMỗi lần trạng thái một người duyệt đổi, FarmNet phát sự kiện. farmhub nghe sự kiện này trên topic đơn hàng.",
+      "key": "FarmNet không gọi FarmHub; nó phát sự kiện và ai cần thì nghe.",
+      "user_sees": "Hợp đồng khung hiện To Approval.",
+      "code": "`_check_to_reviewed()` thấy vòng `to_review` đã đủ, ghi `to_approval` và mở người duyệt vòng mới. `agreement.approver.write()` gom một `order.agreement.updated` cho mỗi agreement ở precommit. farmhub đăng ký `order.agreement.updated` trên subscription orders của farmhub (`ASB_ORDERS_SUBSCRIPTION`).",
+      "changes": ["farmhub xuất hiện", "Agreement sang To Approval, AM đang chờ"],
+      "show": ["fh"],
+      "flows": [{ "from": "bus", "to": "fh", "kind": "event", "label": "agreement.updated" }],
+      "metrics": { "stage": "to_approval", "ev": "agreement.updated", "wait": "AM" },
+      "cite": [
+        "services/farmnet/src/agreement/models/agreement.py:1531-1562",
+        "services/farmnet/src/farmnet_event_bus/models/agreement_approver.py:8-19",
+        "services/farmhub/internal/api/routes.go:456-458"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Báo Slack",
+      "title": "farmhub nhắn Slack cho AM: tới lượt anh duyệt",
+      "body": "Nhận sự kiện, farmhub gửi tin nhắn Slack riêng cho người duyệt kế tiếp, ở đây là AM. AM không phải mở FarmNet để biết mình có việc.\n\nTin nhắn chỉ gửi khi môi trường bật cờ thông báo; tắt cờ thì farmhub không đăng ký nghe sự kiện này.",
+      "key": "Cùng một code, môi trường tắt cờ thì không có tin nhắn: kiểm cờ trước khi báo lỗi.",
+      "user_sees": "AM nhận tin nhắn Slack về hợp đồng khung đang chờ mình duyệt.",
+      "code": "`OrderSubscriber.HandleAgreementChanged` gọi `NotifyAgreementReview`. Handler chỉ được đăng ký khi `FEATURE_AGREEMENT_SLACK_NOTIFICATION` bật.",
+      "changes": ["Slack xuất hiện", "AM được nhắn"],
+      "show": ["slack"],
+      "flows": [{ "from": "fh", "to": "slack", "kind": "data", "label": "DM người duyệt" }],
+      "learned": [3],
+      "cite": ["services/farmhub/internal/api/routes.go:456-458"]
+    },
+    {
+      "tag": "how",
+      "short": "AM duyệt",
+      "title": "AM bấm duyệt trên FarmHub, farmhub gọi REST vào FarmNet",
+      "body": "AM duyệt trên màn hình FarmHub. farmhub gửi một yêu cầu HTTP tới API REST của FarmNet, kèm email của AM. **REST** ở đây nghĩa là: một địa chỉ URL cho mỗi việc, gọi bằng HTTP POST, thân yêu cầu là JSON, trả về mã HTTP và JSON.\n\nFarmNet tìm user theo email, tìm SO, rồi duyệt **hợp đồng khung** của SO đó. Trạng thái SO không đổi. SO không có hợp đồng khung thì trả 404; không có quyền thì 403; sai nghiệp vụ thì 400.",
+      "key": "Đường duyệt từ FarmHub là gọi đồng bộ: AM biết ngay thành công hay lỗi, khác với sự kiện ở bước trước.",
+      "user_sees": "AM thấy duyệt thành công, hoặc thông báo lỗi khi chưa tới lượt hay không có quyền.",
+      "code": "farmhub `ApproveOrder` gọi `POST /api/v1/sale_orders/{id}/approve` với header `Authorization: Bearer`. Controller: `_parse_action_request()` kiểm token, đọc `approver_email` (hoặc `email`), tìm `res.users`; `_process_sale_order_action()` tìm SO theo id, tên hoặc uuid rồi gọi `sale_order.with_user(user).sudo().agreement_id.action_approve()`. `AccessError`/`AccessDenied` thành 403, `UserError`/`ValidationError` thành 400.",
+      "changes": ["FarmHub web xuất hiện", "Lời gọi REST từ farmhub vào FarmNet"],
+      "show": ["fhweb"],
+      "focus": ["fn"],
+      "flows": [
+        { "from": "fhweb", "to": "fh", "kind": "request", "label": "Approve" },
+        { "from": "fh", "to": "fn", "kind": "request", "label": "REST approve" }
+      ],
+      "learned": [2],
+      "cite": [
+        "services/farmhub/internal/modules/farmnet/client.go:38-60",
+        "services/farmnet/src/techcoop_auth_oauth/controllers/base.py:111-160",
+        "services/farmnet/src/agreement/controllers/sale_order.py:34-57",
+        "services/farmnet/src/agreement/controllers/sale_order.py:136-241"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Đủ duyệt",
+      "title": "Đủ người duyệt, hợp đồng khung sang Approved",
+      "body": "FarmNet chỉ nhận lượt duyệt của người đang chờ. Vòng AM xong, FarmNet xem màu đã khoá: màu AM xanh và màu OM chưa đỏ thì hợp đồng sang thẳng `reviewed (Approved)`. Ngược lại hợp đồng vào vòng duyệt ngoại lệ, nơi các AM cấp cao hơn và có khi cả CEO phải duyệt thêm.\n\nĐơn ví dụ có hai màu xanh, nên đi thẳng.",
+      "key": "Vòng ngoại lệ không phải bước thêm cho mọi đơn: chỉ đơn có màu xấu mới phải qua.",
+      "user_sees": "Hợp đồng khung hiện Approved; AM không còn việc chờ.",
+      "code": "`action_approve()` chỉ chạy khi `user_status == \"waiting\"`, ngược lại raise `AccessDenied`. `_check_to_reviewed()`: `to_approval` gọi `action_to_exception()`, ghi `exception` nếu `_needs_exception_approval()` (ma trận AM/OM trong `farmnet_planning`) hoặc `reviewed`.",
+      "changes": ["Agreement sang Approved", "Không còn ai chờ"],
+      "focus": ["fn"],
+      "metrics": { "stage": "reviewed (Approved)", "wait": "—" },
+      "cite": [
+        "services/farmnet/src/agreement/models/agreement.py:1477-1517",
+        "services/farmnet/src/agreement/models/agreement.py:1038-1044",
+        "services/farmnet/src/farmnet_planning/models/agreement.py:1229-1250"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Active",
+      "title": "BO đính hợp đồng đã ký, hợp đồng khung có hiệu lực",
+      "body": "Duyệt xong mới tới ký. BO đính bản hợp đồng có chữ ký; khi bản ký được duyệt, BO đưa hợp đồng khung sang `active (Active)`. Thiếu bản ký, hoặc bản ký chưa duyệt, FarmNet từ chối.",
+      "key": "Approved là đồng ý trong nhà; Active là đã có chữ ký của hai bên.",
+      "user_sees": "Thông báo \"Please attach the signed contract before continuing\" nếu thiếu bản ký.",
+      "code": "`action_to_active()` kiểm `signed_attachment_ids` và `signed_attachment_state == \"completed\"` trên agreement và mọi agreement mua đi kèm, rồi ghi `stage = \"active\"`.",
+      "changes": ["Agreement sang Active"],
+      "focus": ["bo"],
+      "metrics": { "stage": "active (Active)" },
+      "cite": ["services/farmnet/src/agreement/models/agreement.py:1051-1067"]
+    },
+    {
+      "tag": "how",
+      "short": "Giao thẳng",
+      "title": "Hàng đi thẳng, FarmNet ghép hoá đơn mua với hoá đơn bán",
+      "body": "Hàng đi thẳng từ HTX tới khách. Với mỗi lần giao, FarmNet giữ một **cặp chứng từ**: hoá đơn của HTX (bill) và hoá đơn TechCoop xuất cho khách (invoice). Cặp này đi qua chờ giao, chờ hoá đơn, xử lý hoá đơn, rồi ghi sổ; có nhánh điều chỉnh và ngoại lệ.\n\nKhi cặp ở `invoice_process (Invoice Process)`, đơn sẵn sàng sang sổ kế toán.",
+      "key": "Bằng chứng giao hàng và hai hoá đơn đi thành cặp, nên lệch số giữa mua và bán lộ ra ngay ở một bản ghi.",
+      "user_sees": "Danh sách cặp chứng từ với nhãn Waiting Dropship, Waiting Invoice, Invoice Process, Posted.",
+      "code": "Model `account.move.pair`, `state`: `draft`, `rework`, `dropship`, `invoice`, `invoice_process`, `posted`, `exception`. Thứ tự chuyển giữa các action chưa được trace từng dòng.",
+      "changes": ["Cặp bill và invoice cho lần giao"],
+      "focus": ["fn"],
+      "cite": ["services/farmnet/src/farmnet_fulfillment/models/account_move_pair.py:187-199"]
+    },
+    {
+      "tag": "how",
+      "short": "NetSuite",
+      "title": "Từ Invoice Process, đẩy đơn sang NetSuite",
+      "body": "NetSuite là sổ kế toán chính thức của TechCoop. Trên cặp chứng từ ở Invoice Process, người dùng bấm \"Create SO in Netsuite\": FarmNet gửi đơn bán sang API REST của NetSuite, rồi cập nhật đơn mua tương ứng.\n\nĐây là REST lần thứ hai trong bài, lần này FarmNet là bên gọi.",
+      "key": "FarmNet ghi nghiệp vụ; NetSuite giữ sổ. Đơn chưa đẩy thì chưa có trong sổ kế toán.",
+      "user_sees": "Nút \"Create SO in Netsuite\" chỉ hiện ở Invoice Process và khi đơn chưa có mã NetSuite.",
+      "code": "Nút gọi `push_sale_order_to_netsuite()`, POST `record/v1/salesorder`, rồi `update_purchase_order_netsuite()`. Có checkpoint chống đẩy hai lần.",
+      "changes": ["NetSuite xuất hiện", "SO được đẩy sang sổ kế toán"],
+      "show": ["ns"],
+      "flows": [{ "from": "fn", "to": "ns", "kind": "data", "label": "record/v1/salesorder" }],
+      "cite": [
+        "services/farmnet/src/farmnet_fulfillment/views/account_move_pair.xml:40",
+        "services/farmnet/src/farmnet_netsuite_integration/models/sale_order.py:345-370"
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "Từ chối",
+      "title": "Tình huống: AM từ chối thay vì duyệt",
+      "body": "Quay lại lúc AM đang chờ. AM thấy khách vừa trễ một khoản khác và bấm từ chối. Từ chối bắt buộc ghi lý do; thiếu lý do, API trả 400.\n\nHợp đồng khung bị huỷ. Vì nó đã qua To Review, SO và PO bị **huỷ hẳn**. Nếu từ chối sớm hơn, ở To Check hoặc To Review, SO và PO chỉ chuyển sang Refused và còn đưa về nháp được.",
+      "key": "Từ chối không phải một trạng thái \"chờ sửa\": nó huỷ hợp đồng khung, và mức huỷ của SO/PO tuỳ đã đi tới đâu.",
+      "user_sees": "Lý do từ chối hiện trong lịch sử (chatter) của hợp đồng khung, SO và PO.",
+      "code": "REST `POST /api/v1/sale_orders/{id}/refuse` đi qua `_handle_refuse()`, dựng `agreement.feedback.wizard` ở chế độ refuse. `action_apply()` gọi `_action_refuse()` rồi `action_to_cancel(before_state=...)`: trước đó là `draft`/`to_review` thì `so.action_refused()` (state `refused`); là `to_approval`/`exception`/`reviewed`/`active` thì `action_cancel()` (state `cancel`). Agreement ghi `stage = \"cancelled\"`.",
+      "changes": ["Agreement bị huỷ", "SO và PO bị huỷ"],
+      "alert": ["fn"],
+      "flows": [{ "from": "fh", "to": "fn", "kind": "risk", "label": "REST refuse + lý do" }],
+      "metrics": { "stage": "cancelled", "so": "cancel", "ev": "agreement.updated", "wait": "—" },
+      "predict": {
+        "question": "AM từ chối khi hợp đồng khung đang ở To Approval. SO chuyển sang trạng thái nào?",
+        "options": ["refused, đưa về nháp được", "cancel, huỷ hẳn", "vẫn sale, chỉ hợp đồng bị huỷ"],
+        "answer": 1,
+        "explain": "Hợp đồng đã qua To Review nên action_to_cancel huỷ hẳn SO và PO (cancel). Chỉ khi rời To Check hoặc To Review thì SO/PO mới là refused."
+      },
+      "cite": [
+        "services/farmnet/src/agreement/wizard/agreement_feedback_wizard.py:41-58",
+        "services/farmnet/src/agreement/models/agreement.py:1084-1115",
+        "services/farmnet/src/agreement/models/sale_order.py:201-205"
+      ]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Một đơn nội địa trong FarmNet",
+      "body": "Vòng đời hợp đồng khung: new (New) → draft (To Check) → to_review → to_approval → [exception] → reviewed (Approved) → active. Duyệt từ FarmHub là REST vào FarmNet và duyệt hợp đồng khung, không đổi SO. FarmNet báo thay đổi bằng sự kiện trên Service Bus; farmhub nghe để nhắn Slack. NetSuite nhận đơn khi cặp chứng từ tới Invoice Process.",
+      "key": "Bản ghi duyệt là agreement; đồng bộ để báo tin là sự kiện; hành động của người dùng từ hệ thống khác là REST.",
+      "user_sees": "Thẻ dưới đây là bản tóm tắt cho Product.",
+      "code": "Xem lại các citation ở từng bước.",
+      "changes": ["Toàn bộ chuỗi trên sân khấu"],
+      "card": {
+        "title": "Thẻ Product: đơn nội địa",
+        "rows": [
+          ["Hệ thống sở hữu", "FarmNet (agreement, SO, PO)"],
+          ["Người tham gia", "BO, CO, OM trên FarmNet; AM trên FarmHub"],
+          ["Lỗi người dùng gặp", "kẹt ở To Check vì SO/PO chưa xác nhận"],
+          ["Lỗi người dùng gặp", "AM không duyệt được vì chưa tới lượt"],
+          ["Lỗi người dùng gặp", "không có Slack vì cờ tắt"],
+          ["Chỉ số bị ảnh hưởng", "thời gian từ tạo đơn tới Approved"]
+        ],
+        "foot": "Từ chối huỷ hợp đồng khung; sau To Review thì SO/PO bị huỷ hẳn."
+      }
+    }
+  ]
+}

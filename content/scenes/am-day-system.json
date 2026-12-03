@@ -1,0 +1,272 @@
+{
+  "id": "am-day-system",
+  "title": "Một buổi sáng của AM trên FarmHub",
+  "subtitle": "8 giờ sáng, AM mở FarmHub để biết hôm nay gọi khách nào và xem hồ sơ một khách mới. Mỗi cú bấm đi qua trình duyệt, máy chủ web, BFF và tc-services. Ai quyết AM được xem gì?",
+  "metrics": [
+    { "id": "data", "label": "Dữ liệu trên màn hình", "unit": "" },
+    { "id": "who", "label": "Ai quyết quyền", "unit": "" },
+    { "id": "id", "label": "Danh tính đi kèm", "unit": "" }
+  ],
+  "actors": [
+    { "id": "am", "label": "AM", "sub": "trình duyệt", "icon": "person", "x": 0, "y": 2 },
+    { "id": "firebase", "label": "Firebase", "sub": "đăng nhập Google", "icon": "cloud", "x": 0, "y": 0 },
+    { "id": "remix", "label": "farmhub-remix", "sub": "web, loader SSR", "icon": "laptop", "x": 2, "y": 2 },
+    { "id": "bff", "label": "farmhub BFF", "sub": "Go, OpenAPI", "icon": "server", "x": 4, "y": 2 },
+    { "id": "tcs", "label": "tc-services", "sub": "gRPC, giữ hồ sơ khách", "icon": "database", "x": 6, "y": 2 },
+    { "id": "bus", "label": "Service Bus", "sub": "document-events", "icon": "queue", "x": 4, "y": 0 },
+    { "id": "pg", "label": "Postgres", "sub": "pg_notify", "icon": "database", "x": 4, "y": 4 }
+  ],
+  "learn": [
+    "Đăng nhập, loader SSR và api client gắn danh tính vào mỗi request",
+    "BFF kiểm người dùng và quyền theo AM; tc-services chỉ biết service nào gọi nó",
+    "Kết quả chạy nền về tới màn hình qua sự kiện",
+    "\"Xem như\", \"đăng nhập như\" và dấu vết để lại"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "8 giờ",
+      "title": "AM cần biết hôm nay gọi ai",
+      "body": "8 giờ sáng. Một AM mở FarmHub để lấy danh sách khoản sắp đến hạn và quá hạn cần gọi hôm nay, rồi xem hồ sơ một khách mới vừa tải ảnh CCCD lên hôm qua.\n\nVới AM đó là vài cú bấm. Phía sau, mỗi cú bấm đi qua bốn lớp, và ở mỗi lớp có một câu hỏi: người này là ai, được xem gì?",
+      "key": "Scene này trả lời: ai quyết định AM được thấy khách nào, và quyết ở lớp nào.",
+      "user_sees": "Màn đăng nhập FarmHub.",
+      "code": "Web app ở `services/bizapp_next/apps/farmhub-remix`, backend ở `services/farmhub`.",
+      "changes": ["AM xuất hiện"],
+      "show": ["am"],
+      "focus": ["am"],
+      "metrics": { "data": "chưa có", "who": "chưa ai", "id": "chưa đăng nhập" },
+      "cite": ["arch:system-map.md:15"],
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "Đăng nhập",
+      "title": "Đăng nhập bằng Google qua Firebase",
+      "body": "AM bấm nút Google. Google trả về một chứng nhận, trình duyệt đổi nó lấy **ID token** của Firebase (dịch vụ đăng nhập của Google), rồi gửi token lên FarmHub. FarmHub xác minh token, tra người dùng theo email và trả về danh sách trang AM được mở.\n\nTrình duyệt lưu token vào cookie `firebase_token`, hạn 7 ngày. Firebase tự làm mới token khoảng mỗi giờ và cookie được ghi lại.",
+      "key": "Danh tính của AM từ đây là một token trong cookie, gửi kèm mọi request.",
+      "user_sees": "Nút \"Sign in with Google\", rồi trang đầu tiên AM được phép mở.",
+      "code": "`login-page.tsx` dựng nút Google Identity Services với `hd: \"techcoop.vn\"` (chỉ là gợi ý ở trình duyệt). `signInWithGoogleCredential` → `signInWithCredential`; `loginWithBackend` gọi `authApi.loginByToken` rồi `setAuthCookies` (`firebase_token`, `user_id`, `expires: 7`). Backend: `LoginByToken` → Firebase Admin `VerifyIDToken` → `UserService/GetUserByEmail`.",
+      "changes": ["Firebase xuất hiện", "Có token trong cookie"],
+      "show": ["firebase"],
+      "flows": [{ "from": "am", "to": "firebase", "kind": "request", "label": "đăng nhập Google" }],
+      "metrics": { "id": "user (token)" },
+      "cite": [
+        "services/bizapp_next/apps/farmhub-remix/app/features/login/components/login-page.tsx:29-40",
+        "services/bizapp_next/apps/farmhub-remix/app/farmhub-core/auth-context.tsx:55-58",
+        "services/bizapp_next/apps/farmhub-remix/app/farmhub-core/auth-context.tsx:83-101",
+        "services/bizapp_next/apps/farmhub-remix/app/farmhub-core/auth-context.tsx:238-243"
+      ],
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Loader",
+      "title": "Mở trang khách: loader chạy trên máy chủ web",
+      "body": "AM bấm vào một khách. Trang chi tiết khách có một **loader**: hàm chạy trên máy chủ web trước khi trang được dựng (SSR, server-side rendering). Thiếu cookie thì loader đẩy AM về trang đăng nhập.\n\nLoader tạo một api client đọc cookie và gắn vào mỗi request: token, một trong hai header \"đăng nhập như\" hoặc \"xem như\" nếu có (không bao giờ cả hai), và một mã correlation để lần vết request qua các service.",
+      "key": "Máy chủ web không tự quyết quyền; nó chỉ mang danh tính của AM đi tiếp.",
+      "user_sees": "URL dạng /customers/<uuid>.",
+      "code": "Route `customer-details.tsx`: `export const loader = withApiClient(...)`. `withApiClient` redirect về `/login` khi không có `firebase_token=`. `createServerApiClient` gắn `Authorization: Bearer`, `X-Login-As-Email` hoặc `X-View-As-Email` (login-as thắng), và `X-Correlation-ID`.",
+      "changes": ["farmhub-remix xuất hiện"],
+      "show": ["remix"],
+      "flows": [{ "from": "am", "to": "remix", "kind": "request", "label": "mở trang khách" }],
+      "cite": [
+        "services/bizapp_next/apps/farmhub-remix/app/routes/customer-details.tsx:127-128",
+        "services/bizapp_next/apps/farmhub-remix/app/utils/with-api-client.ts:23-46",
+        "services/bizapp_next/apps/farmhub-remix/app/farmhub-core/api-client-factory.ts:213-285"
+      ],
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "BFF",
+      "title": "BFF nhận request và kiểm người dùng",
+      "body": "Loader gọi **BFF** (backend for frontend): một backend viết riêng cho một giao diện, gom dữ liệu từ nhiều service thành đúng hình màn hình cần. Hợp đồng giữa web và BFF là một file OpenAPI; client của web được sinh từ file đó.\n\nMọi đường dẫn `/api/v2/` đi qua một middleware: xác minh token với Firebase, tra người dùng theo email ở tc-services, từ chối nếu tài khoản không còn hoạt động, rồi nạp vai trò của người đó.",
+      "key": "Lớp đầu tiên quyết quyền là BFF: không token hợp lệ, không tài khoản đang hoạt động thì dừng ở đây.",
+      "user_sees": "Không thấy gì nếu ổn; token hết hạn thì trình duyệt tự làm mới và thử lại một lần.",
+      "code": "Spec `GET /customers/{id}/detail`, `operationId: getCustomerDetailByUUID`. `routes.go` gắn `authMW` cho `/api/v2/`. Middleware: `ExtractTokenFromHeader`, `VerifyIDToken`, `GetUserByEmail`, rồi RBAC từ bảng `farmhub.user_role_assignments`. Lỗi xác thực → 401, tài khoản không hoạt động → 403.",
+      "changes": ["farmhub BFF xuất hiện"],
+      "show": ["bff"],
+      "flows": [{ "from": "remix", "to": "bff", "kind": "request", "label": "GET chi tiết khách" }],
+      "metrics": { "who": "BFF: token, tài khoản" },
+      "cite": [
+        "services/farmhub/api-specs/api-gateway.v2.yaml:2584-2588",
+        "services/farmhub/internal/api/routes.go:301-306",
+        "services/farmhub/internal/modules/auth/middleware.go:303-325",
+        "services/farmhub/internal/modules/auth/middleware.go:257-272"
+      ],
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "tc-services",
+      "title": "BFF hỏi tc-services qua gRPC có mTLS",
+      "body": "Hồ sơ khách gốc nằm ở tc-services. BFF gọi nó bằng **gRPC**: lời gọi hàm từ xa có kiểu, hai bên dùng chung một file proto mô tả hàm và dữ liệu. Kênh gọi dùng **mTLS**: cả hai bên trình chứng chỉ, và tc-services lấy danh tính bên gọi từ tên trong chứng chỉ.\n\nVì vậy tc-services biết **service nào** gọi nó (FarmHub), nhưng không biết AM nào đang ngồi sau màn hình. Nó trả về hồ sơ khách kèm AM phụ trách.",
+      "key": "tc-services xác thực service gọi nó, không xác thực người dùng; không có đăng nhập người dùng ở tc-services.",
+      "user_sees": "Không thấy gì.",
+      "code": "`fetchCustomerByID` gọi `customer.v1.CustomerService/GetCustomer`; handler ở tc-services không lọc theo người gọi. Phía FarmHub, `tcgrpc` nạp `client.crt`, `client.key`, `ca.crt` khi `GRPC_CERT_DIR` có giá trị (local để trống là kết nối không mã hoá). Phía tc-services, `tls.RequireAndVerifyClientCert` khi `GRPC_MTLS_ENABLED=true`; `ClientCN` đọc Common Name.",
+      "changes": ["tc-services xuất hiện"],
+      "show": ["tcs"],
+      "flows": [{ "from": "bff", "to": "tcs", "kind": "request", "label": "GetCustomer (gRPC)" }],
+      "metrics": { "who": "tc-services: service gọi" },
+      "cite": [
+        "services/farmhub/internal/modules/customer/service_impl.go:701-718",
+        "services/tc-services/internal/customer/ports/grpc/handler.go:72-88",
+        "services/farmhub/internal/shared/tcgrpc/connection.go:83-94",
+        "services/tc-services/cmd/server/main.go:823-848",
+        "services/tc-services/internal/shared/interceptor/critical_error.go:92-110"
+      ],
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Kiểm AM",
+      "title": "BFF so AM phụ trách với người đang đăng nhập",
+      "body": "BFF so AM phụ trách trong hồ sơ với người đang đăng nhập. Khớp thì cho xem. Admin xem mọi khách; BO xem khách mình phụ trách vận hành; quản lý xem được khách của AM trong phạm vi mình.\n\nQua được cửa này, loader gọi song song tài liệu, F-KYC, báo cáo tài chính, tổng quan khách; vài phần nặng như lịch sử được stream về sau, trang hiện trước.",
+      "key": "Quyền xem khách theo AM được quyết ở BFF, bằng dữ liệu AM phụ trách do tc-services giữ.",
+      "user_sees": "Trang chi tiết khách hiện thông tin chính, các khối lịch sử tải sau.",
+      "code": "`GetCustomerByID` → `canReadCustomer` = `customerAccessibleToUser` (so `account_manager_id` hoặc `biz_ops_id` với UUID người gọi) hoặc `callerCanSwitchToCustomerAM` hoặc người tham gia yêu cầu đổi AM đang chờ. Loader: `getCustomerDetailByUUID` rồi `Promise` song song cho `getCustomerDocuments`, `getCustomerFKYC`, `getCustomerFinancialStatements`, `getCustomerOverview`.",
+      "changes": ["Hồ sơ khách về tới màn hình"],
+      "flows": [{ "from": "tcs", "to": "bff", "kind": "data", "label": "hồ sơ + AM phụ trách" }],
+      "metrics": { "data": "khách, tài liệu", "who": "BFF: khách của AM này" },
+      "cite": [
+        "services/farmhub/internal/modules/customer/service_impl.go:720-736",
+        "services/farmhub/internal/modules/customer/customer_auth.go:50-79",
+        "services/bizapp_next/apps/farmhub-remix/app/routes/customer-details.tsx:127-276"
+      ],
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "KYC xong",
+      "title": "Ảnh CCCD đọc xong: một sự kiện báo về",
+      "body": "AM mở hồ sơ khách mới. Ảnh CCCD tải lên hôm qua đang được đọc tự động. Việc đọc chạy nền ở tc-services; xong thì tc-services phát một **sự kiện** lên Service Bus: một tin nhắn \"việc này đã xong\" gửi vào hàng đợi, ai đăng ký thì nhận, người gửi không chờ.\n\nFarmHub có một subscriber nghe chủ đề document-events. Nó nhận `document.extraction.succeeded (đọc xong)` và chuyển tin tiếp.",
+      "key": "Việc chạy nền báo kết quả bằng sự kiện, không bằng việc màn hình hỏi đi hỏi lại.",
+      "user_sees": "Thẻ tài liệu đang hiện \"đang xử lý\".",
+      "code": "tc-services ghi sự kiện vào outbox (`extraction_job_repository.go`), outbox route `document.extraction.succeeded` sang publisher của topic `document-events`. FarmHub đăng ký `HandleExtractionFinished` cho cả succeeded và failed; subscriber dùng `processed_events` để không xử lý lặp.",
+      "changes": ["Service Bus xuất hiện", "Sự kiện đọc xong tới FarmHub"],
+      "show": ["bus"],
+      "flows": [
+        { "from": "tcs", "to": "bus", "kind": "event", "label": "extraction.succeeded" },
+        { "from": "bus", "to": "bff", "kind": "event", "label": "tới farmhub-sub" }
+      ],
+      "cite": [
+        "services/tc-services/internal/document/repository/extraction_job_repository.go:401",
+        "services/tc-services/internal/outbox/routing.go:39",
+        "services/farmhub/internal/api/routes.go:508-524",
+        "services/farmhub/internal/modules/customer/document_status_subscriber.go:43-80"
+      ],
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "Màn hình đổi",
+      "title": "Từ sự kiện tới màn hình: Postgres rồi SSE",
+      "body": "BFF có thể chạy nhiều bản cùng lúc, và bản nhận sự kiện chưa chắc là bản đang giữ kết nối với trình duyệt của AM. Nên subscriber chỉ gửi một tín hiệu ngắn qua Postgres; mọi bản BFF đang nghe đều nhận.\n\nTrang hồ sơ giữ một kết nối **SSE** (server-sent events: máy chủ đẩy tin xuống trình duyệt trên một kết nối mở sẵn). Nhận tin \"changed\", trang tải lại danh sách tài liệu và hiện kết quả đọc.",
+      "key": "Sự kiện đi hết đường về màn hình mà không trang nào phải hỏi lại liên tục.",
+      "user_sees": "Thẻ tài liệu tự đổi sang \"đã đọc\" mà không cần tải lại trang.",
+      "code": "`pgnotify.Publisher.NotifyExtractionJobChanged` chạy `SELECT pg_notify('farmhub_extraction_job_changed', ...)`; `Listener` chạy `LISTEN`. Route SSE `GET /api/v2/customers/{id}/documents/extraction-jobs/events` (sau `authMW`); web proxy qua `lead-document-events.ts`; `lead-documents.tsx` mở `EventSource`, nghe `ready` và `changed`.",
+      "changes": ["Postgres xuất hiện", "Màn hình cập nhật tài liệu"],
+      "show": ["pg"],
+      "flows": [
+        { "from": "bff", "to": "pg", "kind": "data", "label": "pg_notify" },
+        { "from": "bff", "to": "remix", "kind": "event", "label": "SSE: changed" }
+      ],
+      "metrics": { "data": "khách, tài liệu đã đọc" },
+      "cite": [
+        "services/farmhub/internal/shared/infra/pgnotify/pgnotify.go:16-32",
+        "services/farmhub/internal/api/routes.go:308-309",
+        "services/bizapp_next/apps/farmhub-remix/app/routes/lead-document-events.ts:7-35",
+        "services/bizapp_next/apps/farmhub-remix/app/features/lead-details/components/lead-documents.tsx:300-310"
+      ],
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "Cần thu",
+      "title": "Danh sách cần gọi đã có từ 7 giờ",
+      "body": "Danh sách khoản cần thu AM thấy không được tính lúc AM mở trang. Một job định kỳ của FarmHub chạy mỗi ngày (lịch ghi 0 giờ UTC, tức 7 giờ sáng giờ Việt Nam): lấy khoản sắp đến hạn trong 10 ngày và khoản quá hạn, gắn chúng vào **hồ sơ thu nợ** (collection case) của từng khách, giao cho AM phụ trách. Hồ sơ thu nợ lưu ở tc-services.\n\nLúc 8 giờ, trang chỉ việc đọc kết quả đó.",
+      "key": "Dữ liệu \"cần làm hôm nay\" do job chạy trước; job lỗi là danh sách cũ, không phải trang lỗi.",
+      "user_sees": "Màn Collections với các khoản near due và overdue.",
+      "code": "`cmd/scheduler/main.go` đăng ký \"Daily Collection Process\" (`0 0 * * *`) gọi `Collection.LinkDueDisbursements`; lỗi chỉ được log, không retry. Ghi qua `CollectionCaseService` của tc-services.",
+      "changes": ["Hồ sơ cần thu về màn hình"],
+      "flows": [{ "from": "tcs", "to": "bff", "kind": "data", "label": "hồ sơ cần thu" }],
+      "metrics": { "data": "khách, tài liệu, cần thu" },
+      "cite": ["services/farmhub/cmd/scheduler/main.go:66-80"],
+      "learned": []
+    },
+    {
+      "tag": "case",
+      "short": "Khách người khác",
+      "title": "Tình huống: AM mở link khách của một AM khác",
+      "predict": {
+        "question": "AM nhận được link hồ sơ một khách do AM khác phụ trách và mở nó. Lớp nào chặn?",
+        "options": ["Giao diện ẩn khách đó khỏi danh sách", "tc-services từ chối vì khách không thuộc AM", "BFF từ chối sau khi đọc AM phụ trách"],
+        "answer": 2,
+        "explain": "tc-services trả hồ sơ cho service FarmHub; BFF so AM phụ trách với người đăng nhập và trả 403."
+      },
+      "body": "Một đồng nghiệp gửi link hồ sơ khách của họ. AM mở link. Giao diện không chặn được: link đi thẳng vào loader. tc-services vẫn trả hồ sơ cho FarmHub, vì nó chỉ biết FarmHub đang gọi. BFF so AM phụ trách với người đăng nhập, không khớp, trả **403 Forbidden**.\n\nLoader bắt riêng lỗi 403 và trả về dữ liệu rỗng có cờ forbidden thay vì ném lỗi; trang hiện \"không có quyền\" và vẫn đứng. Danh sách trang được mở trên giao diện chỉ để điều hướng, không phải ranh giới bảo mật.",
+      "key": "Quyền phải kiểm ở backend; ở FarmHub việc kiểm quyền xem khách nằm ở BFF, giao diện chỉ hiển thị kết quả.",
+      "user_sees": "Trang \"không có quyền\" thay cho hồ sơ khách.",
+      "code": "`canReadCustomer` false → `domain.ErrUserIsNotAuthorized`; `customerAccessTranslator` map sang 403 `ErrUserIsNotAuthorized`. Loader: `error.response.status === 403` → `forbidden: true`. Test e2e \"non-owning AM cannot read customer returns 403\" trên endpoint overview.",
+      "changes": ["Request bị từ chối ở BFF", "Trang hiện không có quyền"],
+      "alert": ["bff"],
+      "flows": [{ "from": "bff", "to": "remix", "kind": "risk", "label": "403 forbidden" }],
+      "metrics": { "data": "không có (forbidden)", "who": "BFF từ chối" },
+      "cite": [
+        "services/farmhub/internal/modules/customer/handlers/handler.go:53-71",
+        "services/farmhub/internal/modules/customer/handlers/handler.go:947-973",
+        "services/bizapp_next/apps/farmhub-remix/app/routes/customer-details.tsx:254-274",
+        "integration/customer_overview_test.go:233-239"
+      ],
+      "learned": [1]
+    },
+    {
+      "tag": "concept",
+      "short": "Xem như",
+      "title": "Quản lý \"xem như\" một AM để hỗ trợ",
+      "body": "Quản lý vùng muốn thấy đúng màn hình của một AM trong vùng mình. Người có quyền chuyển người dùng bật **xem như**: cookie xem như được đặt, và api client gắn header xem như vào mỗi request. BFF kiểm người được xem có nằm trong phạm vi quản lý không, rồi chạy request như AM đó nhưng vẫn giữ quyền gốc của quản lý. Khi đang xem như, mọi thao tác ghi lên khách bị từ chối.\n\n\"Đăng nhập như\" mạnh hơn: nhận hẳn danh tính người kia, nên cần thêm quyền đăng nhập như ở phạm vi toàn công ty. Hai header không bao giờ đi cùng nhau.",
+      "key": "Hành động thay người khác phải để lại: ai, làm gì, khi nào, thay ai.",
+      "user_sees": "Menu tài khoản → View as, hoặc Ctrl/Cmd+Shift+S.",
+      "code": "`applyIdentityOverride`: `X-Login-As-Email` cần `users:switch_user` và `users:login_as` GLOBAL; `X-View-As-Email` cần `users:switch_user` và `CanSwitchToUser`. `swapIdentity` giữ `OriginalCallerSAC` khi xem như. `canWriteCustomer` từ chối khi `IsViewingAs`. Dấu vết hiện có là dòng log `rbac VIEW_AS` / `rbac LOGIN_AS` kèm email gốc và email đích.",
+      "changes": ["Thẻ audit: xem như"],
+      "focus": ["bff"],
+      "metrics": { "id": "xem như AM trong vùng" },
+      "card": {
+        "title": "Xem như và dấu vết",
+        "rows": [
+          ["Xem như", "cần quyền chuyển người dùng; người được xem phải trong phạm vi; không ghi được"],
+          ["Đăng nhập như", "cần thêm quyền toàn công ty; nhận hẳn danh tính"],
+          ["Dấu vết trong code", "một dòng log: email gốc, email được xem"],
+          ["Nguyên tắc 27", "ai, làm gì, khi nào, thay ai"]
+        ],
+        "foot": "Câu hỏi khi review: hành động này có để lại đủ bốn ý của nguyên tắc 27 không?"
+      },
+      "cite": [
+        "services/farmhub/internal/modules/auth/middleware.go:146-179",
+        "services/farmhub/internal/modules/auth/middleware.go:184-222",
+        "services/farmhub/internal/modules/customer/customer_auth.go:92-100",
+        "arch:principles.md:88-90"
+      ],
+      "learned": [3]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Bốn lớp, ba câu hỏi về danh tính",
+      "body": "- Trình duyệt giữ token trong cookie; loader SSR mang token và header xem như đi tiếp, không tự quyết quyền.\n- BFF là backend riêng cho giao diện FarmHub: kiểm token, tài khoản, vai trò, và quyết AM được xem khách nào.\n- tc-services giữ hồ sơ khách và biết service nào gọi nó qua mTLS; nó không biết người dùng.\n- Kết quả chạy nền về màn hình qua sự kiện, Postgres và SSE; danh sách cần thu có sẵn từ job sáng.\n- Xem như chỉ đọc; đăng nhập như cần quyền toàn công ty; cả hai phải để lại dấu vết.",
+      "key": "Trình duyệt → farmhub-remix (SSR) → BFF (OpenAPI) → tc-services (gRPC + mTLS).",
+      "changes": ["Thẻ Product"],
+      "card": {
+        "title": "Thẻ Product",
+        "rows": [
+          ["Hệ thống sở hữu", "tc-services: hồ sơ khách, AM phụ trách, hồ sơ thu nợ; FarmHub: màn hình, quyền theo AM, job thu nợ"],
+          ["Người tham gia", "AM, BO, quản lý vùng"],
+          ["Lỗi người dùng thấy", "\"không có quyền\" khi mở khách của người khác; tài liệu KYC hiện trễ; danh sách cần thu cũ khi job lỗi"],
+          ["Chỉ số bị ảnh hưởng", "số khách cần gọi, tỷ lệ thu"]
+        ],
+        "foot": "Giao diện ẩn nút không phải là phân quyền."
+      },
+      "learned": []
+    }
+  ]
+}

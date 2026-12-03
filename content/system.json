@@ -1,0 +1,992 @@
+{
+  "width": 1400,
+  "height": 662,
+  "nodeW": 124,
+  "nodeH": 46,
+  "groups": [
+    {
+      "label": "Người dùng",
+      "y": 18,
+      "h": 88
+    },
+    {
+      "label": "Giao diện",
+      "y": 120,
+      "h": 98
+    },
+    {
+      "label": "Backend theo sản phẩm",
+      "y": 252,
+      "h": 98
+    },
+    {
+      "label": "Lõi dùng chung",
+      "y": 392,
+      "h": 98
+    },
+    {
+      "label": "Dữ liệu và hệ thống ngoài",
+      "y": 540,
+      "h": 104
+    }
+  ],
+  "rules": [
+    {
+      "k": "Logic ở cùng dữ liệu",
+      "v": "Luật nghiệp vụ nằm trong hệ thống sở hữu dữ liệu mà luật đó thay đổi. Hệ thống khác gọi chủ sở hữu, không viết lại luật (principle 5)."
+    },
+    {
+      "k": "Đọc database chéo",
+      "v": "Chỉ tc-services được đọc database của hệ thống khác (nó đọc FarmGate). Data warehouse đọc chỉ để báo cáo. Mọi bên khác đi qua contract (principle 11)."
+    },
+    {
+      "k": "Không fallback",
+      "v": "Khi chủ sở hữu dữ liệu không trả lời, báo lỗi rõ ràng; không tự tính một đáp án khác ở chỗ khác (principle 8)."
+    },
+    {
+      "k": "File không đi qua API",
+      "v": "Client tải file thẳng lên hoặc xuống object storage bằng SAS URL ngắn hạn; service kiểm tra file sau khi tải lên (principle 14, 15)."
+    },
+    {
+      "k": "Danh tính mỗi lời gọi",
+      "v": "Mọi lời gọi nội bộ mang danh tính của bên gọi (mTLS hoặc token ngắn hạn); không thêm static API key mới (principle 20)."
+    },
+    {
+      "k": "AI đi qua ai-service",
+      "v": "Mọi lời gọi tới nhà cung cấp model đi qua ai-service; sản phẩm xin một năng lực, không giữ key của provider (principle 28)."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "am",
+      "label": "Account Manager",
+      "sub": "sales nội địa và xuất khẩu",
+      "x": 150,
+      "y": 62,
+      "w": 150,
+      "tier": "user",
+      "tierLabel": "Người dùng",
+      "purpose": "Người bán hàng sở hữu khách hàng và đơn: lead, đơn, công nợ, kế hoạch doanh thu."
+    },
+    {
+      "id": "ops",
+      "label": "BO · FinOps · Kế toán",
+      "sub": "vận hành và tài chính",
+      "x": 430,
+      "y": 62,
+      "w": 160,
+      "tier": "user",
+      "tierLabel": "Người dùng",
+      "purpose": "Back office, kiểm soát, tài chính, ngân quỹ: tạo và duyệt đơn, chứng từ, thanh toán, đối soát ngân hàng."
+    },
+    {
+      "id": "customer",
+      "label": "Khách hàng",
+      "sub": "nông hộ, doanh nghiệp nông sản",
+      "x": 700,
+      "y": 62,
+      "w": 170,
+      "tier": "user",
+      "tierLabel": "Người dùng ngoài TechCoop",
+      "purpose": "Khách hàng bên ngoài xem hợp đồng, đơn, giải ngân và lịch thanh toán của mình trên điện thoại."
+    },
+    {
+      "id": "cerify-user",
+      "label": "Khách Cerify · QC",
+      "sub": "doanh nghiệp, nhân viên QC",
+      "x": 990,
+      "y": 62,
+      "w": 160,
+      "tier": "user",
+      "tierLabel": "Người dùng ngoài TechCoop",
+      "purpose": "Doanh nghiệp khách hàng làm việc trong workspace riêng của họ; nhân viên QC làm việc tại hiện trường."
+    },
+    {
+      "id": "employee",
+      "label": "Nhân viên TechCoop",
+      "sub": "Slack, HR portal",
+      "x": 1250,
+      "y": 62,
+      "w": 150,
+      "tier": "user",
+      "tierLabel": "Người dùng nội bộ",
+      "purpose": "Mọi nhân viên: hỏi Groot trên Slack, dùng HR portal cho nghỉ phép, KPI, chi phí."
+    },
+    {
+      "id": "farmhub-web",
+      "label": "FarmHub web",
+      "sub": "farmhub-remix",
+      "x": 80,
+      "y": 168,
+      "tier": "ui",
+      "tierLabel": "Giao diện",
+      "purpose": "Ứng dụng web của Account Manager, xây trên các package dùng chung của bizapp_next."
+    },
+    {
+      "id": "farmgate-web",
+      "label": "FarmGate web",
+      "sub": "farmgate/frontend",
+      "x": 215,
+      "y": 168,
+      "tier": "ui",
+      "tierLabel": "Giao diện",
+      "purpose": "Web app React Router của FarmGate cho AM, vận hành và data steward; gọi HTTP API của Odoo qua client sinh từ OpenAPI."
+    },
+    {
+      "id": "odoo-ui",
+      "label": "Odoo UI",
+      "sub": "FarmNet · FarmLink",
+      "x": 415,
+      "y": 168,
+      "tier": "ui",
+      "tierLabel": "Giao diện",
+      "purpose": "Giao diện Odoo chuẩn của FarmNet và FarmLink cho vận hành, kế toán, ngân quỹ."
+    },
+    {
+      "id": "bank-dashboard",
+      "label": "bank-dashboard",
+      "sub": "bizapp_next",
+      "x": 560,
+      "y": 168,
+      "tier": "ui",
+      "tierLabel": "Giao diện",
+      "purpose": "Giao diện quản trị của bank-service: số dư, giao dịch, người dùng."
+    },
+    {
+      "id": "connect-app",
+      "label": "TechCoop Connect",
+      "sub": "app iOS · Android",
+      "x": 700,
+      "y": 168,
+      "tier": "ui",
+      "tierLabel": "Giao diện",
+      "service": true,
+      "group": "Khách hàng và kênh",
+      "purpose": "App di động React Native/Expo cho khách hàng bên ngoài xem hợp đồng, đơn, giải ngân và lịch thanh toán.",
+      "users": "Khách hàng nông nghiệp (nông hộ, doanh nghiệp) trên điện thoại.",
+      "stack": "React Native, Expo, PostHog, Firebase Crashlytics",
+      "owns": "Không có dữ liệu phía server.",
+      "consumes": "Public API của anchor-server (`EXPO_PUBLIC_API_URL`), một endpoint tc-api (`EXPO_PUBLIC_TCAPI_URL`).",
+      "mustNot": "Phá API mà bản app cũ đang dùng: bản đã phát hành vẫn nằm trên máy khách hàng sau khi có bản mới.",
+      "code": [
+        "connect-app:anchor-mobile/",
+        "connect-app:webhook-proxy/"
+      ]
+    },
+    {
+      "id": "zalo-admin",
+      "label": "zalo-admin",
+      "sub": "bizapp_next",
+      "x": 835,
+      "y": 168,
+      "tier": "ui",
+      "tierLabel": "Giao diện",
+      "service": true,
+      "group": "Khách hàng và kênh",
+      "purpose": "Console cho nhân viên quản lý TechCoop Connect: nhóm Zalo, thông báo, người dùng Connect, dashboard hoạt động khách hàng.",
+      "users": "Nhân viên TechCoop, đăng nhập bằng Google.",
+      "stack": "React (bizapp_next), client sinh `@bizapp/anchor-client`",
+      "owns": "Không có dữ liệu. Mọi thao tác đi qua admin API của anchor-server.",
+      "consumes": "Admin API của anchor-server (`ANCHOR_SERVER_URL`).",
+      "mustNot": "Luật nghiệp vụ: chúng ở anchor-server.",
+      "code": [
+        "services/bizapp_next/apps/zalo-admin/app/routes"
+      ],
+      "w": 110
+    },
+    {
+      "id": "cerify-web",
+      "label": "Cerify web",
+      "sub": "subdomain theo workspace",
+      "x": 980,
+      "y": 168,
+      "tier": "ui",
+      "tierLabel": "Giao diện",
+      "purpose": "Web app Cerify, mỗi workspace một subdomain hoặc slug, cộng trang truy xuất nguồn gốc công khai.",
+      "w": 142
+    },
+    {
+      "id": "qc-app",
+      "label": "qc-app",
+      "sub": "Flutter",
+      "x": 1120,
+      "y": 168,
+      "tier": "ui",
+      "tierLabel": "Giao diện",
+      "purpose": "App di động Flutter cho nhân viên QC làm việc tại hiện trường: ca, nhiệm vụ, bước kiểm tra, ảnh có dấu thời gian, quét QR.",
+      "w": 100
+    },
+    {
+      "id": "hr-portal",
+      "label": "HR portal",
+      "sub": "people.techcoop.vn/portal",
+      "x": 1265,
+      "y": 168,
+      "tier": "ui",
+      "tierLabel": "Giao diện",
+      "purpose": "Cổng HR cho nhân viên: nghỉ phép, KPI, chi phí; chạy trên Frappe.",
+      "w": 152
+    },
+    {
+      "id": "farmhub",
+      "label": "farmhub",
+      "sub": "Go BFF",
+      "x": 80,
+      "y": 300,
+      "tier": "svc",
+      "tierLabel": "Backend",
+      "service": true,
+      "group": "Thương mại nội địa",
+      "purpose": "Backend-for-frontend bằng Go cho sản phẩm FarmHub: điều phối tc-services cho account manager, thu hồi nợ, đơn hàng và kế hoạch.",
+      "users": "Account Manager, trưởng vùng, người duyệt đơn; CEO đặt mục tiêu.",
+      "stack": "Go, OpenAPI, Firebase Auth, process scheduler riêng cho cron",
+      "owns": "Schema `farmhub`: chat, meetings, roles và permissions, report channels, processed events.",
+      "exposes": "OpenAPI `services/farmhub/api-specs/api-gateway.v2.yaml` (`/api/v2`, Firebase auth); Slack webhooks; endpoint cho Groot với JWT ngắn hạn.",
+      "consumes": "tc-services (gRPC), anchor-server (HTTP nội bộ), HTTP API của FarmNet, Service Bus `order-events` và `customer-events`, Firebase, Slack, Gemini.",
+      "mustNot": "Luật nghiệp vụ và lưu trữ mà tc-services sở hữu. FarmHub tự giữ login và RBAC; dữ liệu tổ chức và nhân viên lấy từ tc-services.",
+      "deviations": "Gọi anchor-server bằng static key `X-Internal-API-Key` (deviation 6); agent chat gọi model trực tiếp (deviation 7).",
+      "code": [
+        "services/farmhub/",
+        "services/farmhub/docs/ARCHITECTURE.md",
+        "services/bizapp_next/apps/farmhub-remix/"
+      ]
+    },
+    {
+      "id": "farmgate",
+      "label": "farmgate",
+      "sub": "Odoo 16",
+      "x": 215,
+      "y": 300,
+      "tier": "svc",
+      "tierLabel": "Backend",
+      "service": true,
+      "group": "Thương mại xuyên biên giới",
+      "purpose": "ERP cho thương mại xuyên biên giới: bán, mua, kho, CRM, duyệt thanh toán. Sở hữu đơn hàng xuất khẩu.",
+      "users": "AM xuất khẩu, BO, FinOps, Kế toán, Ngân quỹ, người duyệt (Head of Exim, CCO, CEO).",
+      "stack": "Odoo 16, Python 3.10, PostgreSQL 17; web app React Router trong `frontend/`",
+      "owns": "Database Odoo `salefarmgate` (tc-services và warehouse đọc).",
+      "exposes": "HTTP API `frontend/openapi/farmgate-v1.yaml` (addon `farmdigital_farmgate_api`), MCP endpoint (`farmdigital_mcp`); kế hoạch: sự kiện chỉ chứa id cho đồng bộ sang Cerify.",
+      "consumes": "tc-services (gRPC: đọc partner, order risk và scoring), Slack, Gemini.",
+      "mustNot": "Tự tính điểm rủi ro khi tc-services không trả lời; tự chuyển tiền thay FarmLink về lâu dài.",
+      "deviations": "Fallback chấm điểm cục bộ (deviation 1); tự xử lý thanh toán và giải ngân không qua FarmLink (deviation 2); file đi qua server Odoo (deviation 3).",
+      "code": [
+        "services/farmgate/",
+        "services/farmgate/salefarmgate/",
+        "services/farmgate/frontend/"
+      ]
+    },
+    {
+      "id": "farmnet",
+      "label": "farmnet",
+      "sub": "Odoo 16",
+      "x": 345,
+      "y": 300,
+      "tier": "svc",
+      "tierLabel": "Backend",
+      "service": true,
+      "group": "Thương mại nội địa",
+      "purpose": "ERP cho thương mại nông sản nội địa Việt Nam: bán, mua, kế toán, ngân quỹ, công nợ, giao hàng, đề nghị thanh toán. Sở hữu đơn hàng nội địa.",
+      "users": "BO, CO, AM, Operation Manager, Kế toán và Ngân quỹ.",
+      "stack": "Odoo 16, Python 3.10, OWL, PostgreSQL 17, Gotenberg in DOCX",
+      "owns": "Database Odoo `farmnet_service`.",
+      "exposes": "REST `/api/v1` cho hợp đồng khung, duyệt sale order, giải ngân, tệp đính kèm (`docs/openapi.yaml`); phát `order.created` và `order.changed` lên Service Bus.",
+      "consumes": "tc-services (gRPC: customer, order, disbursement, document, fkyc, scoring, collectioncase), FarmLink (Odoo RPC), NetSuite, Service Bus, object storage.",
+      "mustNot": "Thực thi chuyển tiền: đó là việc của FarmLink.",
+      "deviations": "Tệp đính kèm lưu ở VNG vStorage thay vì Azure Blob (deviation 4); gọi model trực tiếp trong `farmnet_ai` (deviation 7).",
+      "code": [
+        "services/farmnet/",
+        "services/farmnet/docs/openapi.yaml"
+      ],
+      "w": 110
+    },
+    {
+      "id": "farmlink",
+      "label": "farmlink",
+      "sub": "Odoo 16 · core banking",
+      "x": 478,
+      "y": 300,
+      "tier": "svc",
+      "tierLabel": "Backend",
+      "service": true,
+      "group": "Thương mại nội địa",
+      "purpose": "Core banking của TechCoop: tín dụng và cho vay (hồ sơ, hạn mức, danh mục, thu hồi), tài khoản và tài khoản ảo, thực thi giải ngân và thu nợ.",
+      "users": "Đội tín dụng, ngân quỹ, kế toán.",
+      "stack": "Odoo 16, Python; v2 web app và `farmlink_v2_api` đang xây",
+      "owns": "Database Odoo riêng.",
+      "exposes": "Odoo RPC cho FarmNet.",
+      "consumes": "tc-services (gRPC: customer, order, disbursement), FarmNet (Odoo RPC), Service Bus (customer, credit, payment request, user events), bank-service.",
+      "mustNot": "Hệ thống khác tự xây giải ngân, thu nợ hay tích hợp ngân hàng: mọi việc chuyển tiền đi qua FarmLink (principle 12).",
+      "code": [
+        "services/farmlink/",
+        "services/farmlink/docs/"
+      ],
+      "w": 132
+    },
+    {
+      "id": "bank-service",
+      "label": "bank-service",
+      "sub": "tích hợp ngân hàng",
+      "x": 614,
+      "y": 300,
+      "tier": "svc",
+      "tierLabel": "Backend",
+      "service": true,
+      "group": "Thương mại nội địa",
+      "purpose": "Tích hợp ngân hàng (VPBank API và webhook, VietinBank SFTP, các ngân hàng khác), tài khoản ảo và đối soát; tầng phía ngân hàng bên dưới FarmLink.",
+      "users": "FarmLink (bên gọi duy nhất), đội ngân quỹ qua bank-dashboard.",
+      "stack": "Go",
+      "owns": "Database `bank_service`; secret ngân hàng trong Key Vault.",
+      "exposes": "API cho FarmLink (khoá theo hệ thống nguồn), gateway cho bank-dashboard.",
+      "consumes": "Các ngân hàng; phát sự kiện lên Service Bus.",
+      "mustNot": "Có bên gọi khác ngoài FarmLink; hệ thống khác cần dữ liệu ngân hàng thì đi qua FarmLink.",
+      "code": [
+        "services/bank-service/",
+        "services/bank-service/docs/"
+      ],
+      "w": 120
+    },
+    {
+      "id": "anchor-server",
+      "label": "anchor-server",
+      "sub": "Go · Connect backend",
+      "x": 770,
+      "y": 300,
+      "w": 136,
+      "tier": "svc",
+      "tierLabel": "Backend",
+      "service": true,
+      "group": "Khách hàng và kênh",
+      "purpose": "Backend Go cho app TechCoop Connect: đăng nhập OTP và Google, tài liệu khách hàng, đơn, giải ngân, thanh toán, thông báo, kênh Zalo.",
+      "users": "App TechCoop Connect, zalo-admin, FarmHub (endpoint `/internal`).",
+      "stack": "Go, PostgreSQL, Redis",
+      "owns": "Postgres riêng (`anchor_users`, kênh liên lạc, tài liệu chính sách, audit), Redis.",
+      "exposes": "OpenAPI `services/anchor-server/api-specs/anchor-server.yaml`: public app API, admin API, `/internal` cho FarmHub. Phát Service Bus cho users, customers, disbursements, documents.",
+      "consumes": "tc-services (gRPC), vng-proxy (gọi Zalo từ IP Việt Nam), Firebase FCM, SMS, Service Bus, AWS SQS.",
+      "mustNot": "Bản sao riêng của danh sách khách hàng gốc (tc-services sở hữu).",
+      "deviations": "Gọi vng-proxy bằng static key `X-Proxy-Api-Key` (deviation 6).",
+      "code": [
+        "services/anchor-server/",
+        "services/anchor-server/docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "cerify",
+      "label": "cerify",
+      "sub": "Go · GraphQL · multi-tenant",
+      "x": 1000,
+      "y": 300,
+      "w": 162,
+      "tier": "svc",
+      "tierLabel": "Backend",
+      "service": true,
+      "group": "Chuỗi cung ứng và QC",
+      "purpose": "Nền tảng chuỗi cung ứng, QC và truy xuất nguồn gốc nhiều tenant; khách hàng bên ngoài dùng như một sản phẩm.",
+      "users": "Doanh nghiệp khách hàng (mỗi bên một workspace), người mua được mời, đội QC, đội TechCoop.",
+      "stack": "Go, GraphQL, GORM, Atlas migrations, Redis; web trong bizapp_next; qc-app Flutter",
+      "owns": "Postgres và Redis riêng; người dùng, workspace và auth riêng. Dữ liệu workspace thuộc về khách hàng đó.",
+      "exposes": "GraphQL `services/cerify/graph/schema.graphqls`, REST upload và trang công khai, webhook Telegram.",
+      "consumes": "tc-services qua gRPC mTLS (mỗi môi trường gọi đúng môi trường của nó, chỉ một danh sách RPC hẹp), Azure Blob, SMS, SMTP, Telegram, geocoding.",
+      "mustNot": "Dữ liệu của workspace này lọt sang workspace khác; gọi ai-service hay model trực tiếp (đi qua tc-services).",
+      "code": [
+        "services/cerify/",
+        "services/cerify/docs/ARCHITECTURE.md",
+        "qc-app:lib/"
+      ]
+    },
+    {
+      "id": "groot",
+      "label": "groot",
+      "sub": "trợ lý Slack · AWS",
+      "x": 1150,
+      "y": 300,
+      "tier": "svc",
+      "tierLabel": "Backend",
+      "service": true,
+      "group": "Nội bộ",
+      "purpose": "Trợ lý công ty trên Slack: định tuyến câu hỏi tới agent của đúng miền dữ liệu (HR ở Frappe, FarmHub ở FarmHub), giữ lịch sử hội thoại.",
+      "users": "Nhân viên TechCoop trên Slack; Groot Reviewer để xem lại.",
+      "stack": "Python, LangGraph; AWS Lambda, SQS, Bedrock AgentCore, DynamoDB",
+      "owns": "Định tuyến, lịch sử hội thoại, bản ghi thực thi; không có dữ liệu nghiệp vụ.",
+      "consumes": "Slack, HR agent của Frappe, endpoint dành cho Groot của FarmHub (JWT ngắn hạn, audience `farmhub`, issuer `groot`).",
+      "mustNot": "Suy luận nghiệp vụ hay phân quyền của một miền: miền mới được thêm thành agent trong hệ thống sở hữu dữ liệu đó.",
+      "code": [
+        "services/groot/"
+      ],
+      "w": 112
+    },
+    {
+      "id": "frappe",
+      "label": "frappe",
+      "sub": "People · Frappe Cloud",
+      "x": 1280,
+      "y": 300,
+      "tier": "svc",
+      "tierLabel": "Backend",
+      "service": true,
+      "group": "Nội bộ",
+      "purpose": "Nền tảng People và vận hành nội bộ trên Frappe Cloud: HR, chi phí công ty, CDO, đối tác bán hàng, CRM3S, LMS, Wiki.",
+      "users": "Mọi nhân viên (HR portal, CRM3S), đội HR và vận hành (Frappe Desk).",
+      "stack": "Frappe v16, ERPNext, HRMS, app `techcoop_frappe`",
+      "owns": "Dữ liệu HR của nhân viên (nghỉ phép, KPI, thử việc, chấm công), chi phí công ty, service engagement, đối tác bán hàng, nội dung học và wiki.",
+      "exposes": "API Frappe whitelisted, OpenAPI cho ATS và CRM3S; HR agent cho Groot.",
+      "consumes": "tc-services qua gRPC: kéo khách hàng và địa chỉ, đẩy nhân viên.",
+      "mustNot": "Danh sách khách hàng hay sản phẩm gốc; đơn thương mại hay thanh toán thương mại.",
+      "code": [
+        "frappe:techcoop_frappe/",
+        "frappe:hr_portal/"
+      ]
+    },
+    {
+      "id": "service-bus",
+      "label": "Azure Service Bus",
+      "sub": "topic sự kiện",
+      "x": 230,
+      "y": 440,
+      "w": 150,
+      "tier": "core",
+      "tierLabel": "Hạ tầng dùng chung",
+      "purpose": "Kênh sự kiện bất đồng bộ: topic `customer-events`, `user-events`, `order-events`, `document-events`, hàng đợi webhook của anchor. Dùng để báo một việc đã xảy ra cho các bên quan tâm."
+    },
+    {
+      "id": "tc-services",
+      "label": "tc-services",
+      "sub": "gRPC data service · hub của mọi sản phẩm",
+      "x": 560,
+      "y": 440,
+      "w": 260,
+      "tier": "core",
+      "tierLabel": "Lõi",
+      "service": true,
+      "group": "Lõi dùng chung",
+      "purpose": "Service dữ liệu lõi bằng Go gRPC: truy cập kho và luật đơn miền cho khách hàng, đơn hàng, kế hoạch, thu hồi nợ, tài liệu, chấm điểm, tổ chức và người dùng, sản phẩm, ngân hàng.",
+      "users": "farmhub, anchor-server, farmnet, farmlink, farmgate, frappe, cerify (đều qua gRPC mTLS).",
+      "stack": "Go, gRPC, protobuf, PostgreSQL",
+      "owns": "Schema Postgres `dataservice`. Đọc database Odoo của FarmGate (chỉ đọc) làm nguồn đơn hàng.",
+      "exposes": "gRPC, contract trong `services/tc-services/proto/<domain>/v1` (Customer, Order, Disbursement, Document, FKYC, Scoring, OrderRisk, User, Org, Planning, CollectionCase, Bank, Product…). Phát `customer-events`, `user-events`, `document-events`.",
+      "consumes": "Azure Blob, Gemini và ai-service (trích xuất tài liệu), Frappe (service engagement, mặc định tắt).",
+      "mustNot": "Điều phối xuyên nhiều miền: việc đó thuộc về bên gọi.",
+      "deviations": "Caller không có trong `CALLER_RPC_ALLOWLIST_JSON` thì không bị giới hạn RPC (deviation 8); gọi ai-service bằng gRPC plaintext trong mạng riêng của stack (deviation 9).",
+      "code": [
+        "services/tc-services/",
+        "services/tc-services/proto/",
+        "services/tc-services/docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "ai-service",
+      "label": "ai-service",
+      "sub": "năng lực AI, stateless",
+      "x": 800,
+      "y": 440,
+      "tier": "core",
+      "tierLabel": "Lõi",
+      "service": true,
+      "group": "Lõi dùng chung",
+      "purpose": "Năng lực AI không trạng thái sau gRPC: trích xuất tài liệu (đăng ký kinh doanh, CCCD, đơn thành viên, báo cáo tài chính) có kiểm schema, và kiểm tra chất lượng ảnh.",
+      "users": "Chỉ tc-services.",
+      "stack": "Python, gRPC, pydantic-ai; model Gemini",
+      "owns": "Không lưu gì: không storage, không phân quyền, không quyết định nghiệp vụ.",
+      "exposes": "gRPC `services/tc-services/proto/ai/v1/extraction.proto`; JSON schema trong `services/ai-service/schemas`.",
+      "consumes": "Nhà cung cấp model.",
+      "mustNot": "Quyết định nghiệp vụ hay lưu trữ: tc-services giữ việc đó.",
+      "code": [
+        "services/ai-service/"
+      ],
+      "w": 134
+    },
+    {
+      "id": "vng-proxy",
+      "label": "vng-proxy",
+      "sub": "proxy Zalo IP VN",
+      "x": 940,
+      "y": 440,
+      "tier": "core",
+      "tierLabel": "Hạ tầng dùng chung",
+      "service": true,
+      "group": "Khách hàng và kênh",
+      "purpose": "Chuyển tiếp lời gọi tới API Zalo vốn đòi IP Việt Nam. Không có logic.",
+      "users": "anchor-server.",
+      "stack": "Go",
+      "owns": "Không có.",
+      "mustNot": "Logic nghiệp vụ.",
+      "deviations": "Nhận static key `X-Proxy-Api-Key` (deviation 6).",
+      "code": [
+        "services/vng-proxy/"
+      ]
+    },
+    {
+      "id": "blob",
+      "label": "Azure Blob",
+      "sub": "object storage",
+      "x": 1080,
+      "y": 440,
+      "tier": "core",
+      "tierLabel": "Hạ tầng dùng chung",
+      "purpose": "Lưu file. Mỗi service một container riêng tư khai báo trong Terraform; client tải trực tiếp bằng SAS URL ngắn hạn."
+    },
+    {
+      "id": "invoice-service",
+      "label": "invoice-service",
+      "sub": "hoá đơn đầu vào",
+      "x": 1250,
+      "y": 440,
+      "w": 140,
+      "tier": "svc",
+      "tierLabel": "Backend",
+      "service": true,
+      "group": "Nội bộ",
+      "purpose": "Thu thập hoá đơn điện tử Việt Nam xuất cho các công ty TechCoop (hoá đơn đầu vào), kiểm chữ ký XML-DSig và lưu lại.",
+      "users": "Đội kế toán qua dashboard đăng nhập Google.",
+      "stack": "Go, Gin, chạy theo cron; repo riêng `invoice-service`",
+      "owns": "Database `invoice_service`.",
+      "exposes": "Dashboard nhỏ và JSON API đọc hoá đơn đã lưu.",
+      "consumes": "VNPT, Viettel, MISA, EasyInvoice; hộp thư IMAP.",
+      "code": [
+        "invoice:internal/"
+      ]
+    },
+    {
+      "id": "firebase",
+      "label": "Firebase",
+      "sub": "đăng nhập, FCM",
+      "x": 85,
+      "y": 592,
+      "tier": "ext",
+      "tierLabel": "Bên ngoài",
+      "purpose": "Xác thực người dùng FarmHub (Firebase Auth) và đẩy thông báo cho app Connect (FCM)."
+    },
+    {
+      "id": "db",
+      "label": "techcoop-db1",
+      "sub": "Postgres có quản lý",
+      "x": 330,
+      "y": 592,
+      "w": 140,
+      "tier": "ext",
+      "tierLabel": "Dữ liệu",
+      "purpose": "Azure Postgres Flexible Server chứa phần lớn database sản phẩm. Chỉ cho phép một danh sách extension; CI dùng Postgres superuser nên CI xanh không chứng minh extension có trên prod."
+    },
+    {
+      "id": "dwh",
+      "label": "Data warehouse",
+      "sub": "dbt · Superset · Databricks",
+      "x": 560,
+      "y": 592,
+      "w": 170,
+      "tier": "svc",
+      "tierLabel": "Dữ liệu",
+      "service": true,
+      "group": "Dữ liệu",
+      "purpose": "Báo cáo toàn công ty: mô hình hoá dữ liệu của mọi sản phẩm thành định nghĩa chung.",
+      "users": "Lãnh đạo, phân tích, mọi team đọc báo cáo trên Superset (report.techcoop.vn) và Databricks Genie.",
+      "stack": "Postgres 17, dlt, dbt, Dagster (30 phút một lần), Superset, Databricks",
+      "owns": "Kho báo cáo; không phải nguồn sự thật cho vận hành.",
+      "consumes": "Database Odoo FarmNet và FarmGate qua `postgres_fdw`; FarmHub, FarmLink và Odoo khác qua dlt; NetSuite; Viettel S-Invoice; HRMS; Google Sheets.",
+      "mustNot": "Là phụ thuộc của bất kỳ luồng vận hành nào. Số của warehouse và của ứng dụng phải khớp; lệch là lỗi cần sửa.",
+      "code": [
+        "dwh:models/",
+        "dwh:docs/metrics.md",
+        "dwh:warehouse-v2/"
+      ]
+    },
+    {
+      "id": "netsuite",
+      "label": "NetSuite",
+      "sub": "kế toán",
+      "x": 760,
+      "y": 592,
+      "tier": "ext",
+      "tierLabel": "Bên ngoài",
+      "purpose": "Hệ thống kế toán; FarmNet đẩy sale order và purchase order sang, warehouse đọc qua RESTlet và SuiteQL."
+    },
+    {
+      "id": "banks",
+      "label": "Ngân hàng",
+      "sub": "VPBank, VietinBank…",
+      "x": 900,
+      "y": 592,
+      "tier": "ext",
+      "tierLabel": "Bên ngoài",
+      "purpose": "API, webhook và SFTP sao kê của các ngân hàng."
+    },
+    {
+      "id": "zalo",
+      "label": "Zalo",
+      "sub": "OA, nhóm, ZNS",
+      "x": 1035,
+      "y": 592,
+      "tier": "ext",
+      "tierLabel": "Bên ngoài",
+      "purpose": "Kênh liên lạc với khách hàng của TechCoop Connect.",
+      "w": 110
+    },
+    {
+      "id": "model",
+      "label": "Gemini",
+      "sub": "nhà cung cấp model",
+      "x": 1160,
+      "y": 592,
+      "tier": "ext",
+      "tierLabel": "Bên ngoài",
+      "purpose": "Model dùng cho trích xuất tài liệu và các tính năng AI.",
+      "w": 116
+    },
+    {
+      "id": "einvoice",
+      "label": "Nhà cung cấp HĐĐT",
+      "sub": "VNPT, Viettel, MISA…",
+      "x": 1300,
+      "y": 592,
+      "w": 140,
+      "tier": "ext",
+      "tierLabel": "Bên ngoài",
+      "purpose": "Nơi invoice-service tải hoá đơn điện tử về."
+    }
+  ],
+  "edges": [
+    {
+      "from": "am",
+      "to": "farmhub-web",
+      "kind": "use",
+      "label": "web"
+    },
+    {
+      "from": "am",
+      "to": "farmgate-web",
+      "kind": "use",
+      "label": "web"
+    },
+    {
+      "from": "ops",
+      "to": "farmgate-web",
+      "kind": "use",
+      "label": "web"
+    },
+    {
+      "from": "ops",
+      "to": "odoo-ui",
+      "kind": "use",
+      "label": "Odoo"
+    },
+    {
+      "from": "ops",
+      "to": "bank-dashboard",
+      "kind": "use",
+      "label": "web"
+    },
+    {
+      "from": "ops",
+      "to": "zalo-admin",
+      "kind": "use",
+      "label": "web"
+    },
+    {
+      "from": "customer",
+      "to": "connect-app",
+      "kind": "use",
+      "label": "app"
+    },
+    {
+      "from": "cerify-user",
+      "to": "cerify-web",
+      "kind": "use",
+      "label": "web"
+    },
+    {
+      "from": "cerify-user",
+      "to": "qc-app",
+      "kind": "use",
+      "label": "app"
+    },
+    {
+      "from": "employee",
+      "to": "hr-portal",
+      "kind": "use",
+      "label": "web"
+    },
+    {
+      "from": "employee",
+      "to": "groot",
+      "kind": "use",
+      "label": "Slack",
+      "bend": -30
+    },
+    {
+      "from": "farmhub-web",
+      "to": "farmhub",
+      "kind": "http",
+      "label": "OpenAPI /api/v2"
+    },
+    {
+      "from": "farmgate-web",
+      "to": "farmgate",
+      "kind": "http",
+      "label": "OpenAPI farmgate-v1"
+    },
+    {
+      "from": "odoo-ui",
+      "to": "farmnet",
+      "kind": "http",
+      "label": "Odoo web"
+    },
+    {
+      "from": "odoo-ui",
+      "to": "farmlink",
+      "kind": "http",
+      "label": "Odoo web"
+    },
+    {
+      "from": "bank-dashboard",
+      "to": "bank-service",
+      "kind": "http",
+      "label": "gateway, khoá ký"
+    },
+    {
+      "from": "connect-app",
+      "to": "anchor-server",
+      "kind": "http",
+      "label": "public API"
+    },
+    {
+      "from": "zalo-admin",
+      "to": "anchor-server",
+      "kind": "http",
+      "label": "admin API"
+    },
+    {
+      "from": "cerify-web",
+      "to": "cerify",
+      "kind": "http",
+      "label": "GraphQL"
+    },
+    {
+      "from": "qc-app",
+      "to": "cerify",
+      "kind": "http",
+      "label": "GraphQL"
+    },
+    {
+      "from": "hr-portal",
+      "to": "frappe",
+      "kind": "http",
+      "label": "API whitelisted"
+    },
+    {
+      "from": "farmhub",
+      "to": "tc-services",
+      "kind": "grpc",
+      "label": "gRPC mTLS"
+    },
+    {
+      "from": "farmhub",
+      "to": "anchor-server",
+      "kind": "http",
+      "label": "/internal",
+      "bend": 40
+    },
+    {
+      "from": "farmhub",
+      "to": "farmnet",
+      "kind": "http",
+      "label": "REST /api/v1",
+      "bend": -20
+    },
+    {
+      "from": "farmgate",
+      "to": "tc-services",
+      "kind": "grpc",
+      "label": "partner, order risk"
+    },
+    {
+      "from": "tc-services",
+      "to": "farmgate",
+      "kind": "db",
+      "label": "đọc DB salefarmgate",
+      "bend": -70
+    },
+    {
+      "from": "farmnet",
+      "to": "tc-services",
+      "kind": "grpc",
+      "label": "customer, order, DR"
+    },
+    {
+      "from": "farmnet",
+      "to": "farmlink",
+      "kind": "rpc",
+      "label": "Odoo RPC"
+    },
+    {
+      "from": "farmlink",
+      "to": "tc-services",
+      "kind": "grpc",
+      "label": "customer, order, DR"
+    },
+    {
+      "from": "farmlink",
+      "to": "bank-service",
+      "kind": "http",
+      "label": "HTTP API"
+    },
+    {
+      "from": "bank-service",
+      "to": "banks",
+      "kind": "ext",
+      "label": "API, webhook, SFTP",
+      "bend": 60
+    },
+    {
+      "from": "anchor-server",
+      "to": "tc-services",
+      "kind": "grpc",
+      "label": "gRPC mTLS"
+    },
+    {
+      "from": "anchor-server",
+      "to": "vng-proxy",
+      "kind": "http",
+      "label": "X-Proxy-Api-Key"
+    },
+    {
+      "from": "vng-proxy",
+      "to": "zalo",
+      "kind": "ext",
+      "label": "Zalo API (IP VN)"
+    },
+    {
+      "from": "cerify",
+      "to": "tc-services",
+      "kind": "grpc",
+      "label": "RPC hẹp, mTLS",
+      "bend": -40
+    },
+    {
+      "from": "frappe",
+      "to": "tc-services",
+      "kind": "grpc",
+      "label": "đẩy nhân viên, kéo khách",
+      "bend": -90
+    },
+    {
+      "from": "groot",
+      "to": "frappe",
+      "kind": "http",
+      "label": "HR agent"
+    },
+    {
+      "from": "groot",
+      "to": "farmhub",
+      "kind": "http",
+      "label": "JWT ngắn hạn",
+      "bend": -120
+    },
+    {
+      "from": "tc-services",
+      "to": "ai-service",
+      "kind": "grpc",
+      "label": "trích xuất tài liệu"
+    },
+    {
+      "from": "ai-service",
+      "to": "model",
+      "kind": "ext",
+      "label": "model"
+    },
+    {
+      "from": "tc-services",
+      "to": "blob",
+      "kind": "ext",
+      "label": "SAS URL, kiểm file",
+      "bend": 50
+    },
+    {
+      "from": "tc-services",
+      "to": "service-bus",
+      "kind": "event",
+      "label": "customer, user, document"
+    },
+    {
+      "from": "farmnet",
+      "to": "service-bus",
+      "kind": "event",
+      "label": "order.created/changed"
+    },
+    {
+      "from": "farmlink",
+      "to": "service-bus",
+      "kind": "event",
+      "label": "sự kiện DR"
+    },
+    {
+      "from": "anchor-server",
+      "to": "service-bus",
+      "kind": "event",
+      "label": "users, customers, DR",
+      "bend": 60
+    },
+    {
+      "from": "service-bus",
+      "to": "farmhub",
+      "kind": "event",
+      "label": "order, customer events"
+    },
+    {
+      "from": "farmnet",
+      "to": "netsuite",
+      "kind": "ext",
+      "label": "SO, PO",
+      "bend": 40
+    },
+    {
+      "from": "farmhub",
+      "to": "firebase",
+      "kind": "ext",
+      "label": "Firebase Auth"
+    },
+    {
+      "from": "anchor-server",
+      "to": "firebase",
+      "kind": "ext",
+      "label": "FCM",
+      "bend": 80
+    },
+    {
+      "from": "tc-services",
+      "to": "db",
+      "kind": "db",
+      "label": "schema dataservice"
+    },
+    {
+      "from": "dwh",
+      "to": "farmnet",
+      "kind": "db",
+      "label": "postgres_fdw",
+      "bend": -30
+    },
+    {
+      "from": "dwh",
+      "to": "farmgate",
+      "kind": "db",
+      "label": "postgres_fdw",
+      "bend": -60
+    },
+    {
+      "from": "dwh",
+      "to": "db",
+      "kind": "db",
+      "label": "dlt"
+    },
+    {
+      "from": "dwh",
+      "to": "netsuite",
+      "kind": "ext",
+      "label": "RESTlet, SuiteQL"
+    },
+    {
+      "from": "invoice-service",
+      "to": "einvoice",
+      "kind": "ext",
+      "label": "tải hoá đơn"
+    }
+  ]
+}

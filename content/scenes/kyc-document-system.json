@@ -1,0 +1,200 @@
+{
+  "id": "kyc-document-system",
+  "title": "Tải và đọc giấy tờ khách hàng bằng AI",
+  "subtitle": "AM chụp căn cước và giấy đăng ký kinh doanh của cơ sở sấy sắn để thẩm định giấy tờ (E-KYC). File không được đi qua API, và số căn cước không được rơi vào log. Giấy tờ đi đường nào?",
+  "metrics": [
+    { "id": "dstate", "label": "Tài liệu / job trích xuất", "unit": "" },
+    { "id": "bytes", "label": "Byte file trong request của app", "unit": "" },
+    { "id": "ttl", "label": "Hạn link tải lên", "unit": "" }
+  ],
+  "actors": [
+    { "id": "app", "label": "FarmHub / Connect", "sub": "app và backend của nó", "icon": "phone", "x": 0, "y": 2 },
+    { "id": "tcs", "label": "tc-services", "sub": "Document service", "icon": "database", "x": 2, "y": 2 },
+    { "id": "blob", "label": "Azure Blob", "sub": "kho file", "icon": "cloud", "x": 4, "y": 0 },
+    { "id": "ai", "label": "ai-service", "sub": "đọc giấy tờ", "icon": "server", "x": 4, "y": 4 },
+    { "id": "bus", "label": "Service Bus", "sub": "document-events", "icon": "queue", "x": 6, "y": 2 }
+  ],
+  "learn": [
+    "Xin chỗ tải lên trước, rồi tải file thẳng lên Blob",
+    "Luật về loại giấy, định dạng, kích thước và tên file trong kho",
+    "Trích xuất chạy nền và báo kết quả bằng sự kiện",
+    "Dữ liệu cá nhân không vào log, trace hay thông báo lỗi"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Hai giấy",
+      "title": "AM cần đưa hai giấy tờ của khách mới vào hệ thống",
+      "body": "Cơ sở sấy sắn ở bài [Bốn lớp kiểm tra khách](#l-credit-layers-story) đang ở bước thẩm định giấy tờ. AM chụp căn cước (CCCD) của người đại diện và giấy đăng ký kinh doanh (ĐKKD), mỗi ảnh vài MB.\n\nHai luật đặt ra trước: file không đi qua API của các service Go, và nội dung giấy tờ (số căn cước, tên, địa chỉ) không bao giờ xuất hiện trong log.",
+      "key": "Scene này trả lời: file đi đường nào, ai đọc nó, và kết quả về lại thế nào.",
+      "user_sees": "Nút tải giấy tờ trong hồ sơ khách (FarmHub) hoặc trong app Connect.",
+      "code": "Giấy tờ khách thuộc Document service của tc-services; FarmHub, anchor-server, FarmLink, FarmNet đều đi qua hợp đồng gRPC `DocumentService`.",
+      "changes": ["AM và app xuất hiện"],
+      "show": ["app"],
+      "focus": ["app"],
+      "metrics": { "dstate": "chưa có", "bytes": "0", "ttl": "—" },
+      "cite": ["arch:system-map.md:90-100"],
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "Xin upload",
+      "title": "Backend của app xin tc-services một chỗ để tải lên",
+      "body": "App không gửi file. Backend của nó (BFF của FarmHub, hoặc anchor-server của Connect) gọi tc-services: \"khách này, loại giấy này, định dạng này, nặng chừng này, tên file này\". Thiếu loại giấy hoặc định dạng, hoặc không rõ app nào gọi, tc-services trả lỗi ngay.",
+      "key": "Bước đầu chỉ gửi thông tin về file, không gửi file.",
+      "user_sees": "Thanh tiến trình bắt đầu chạy.",
+      "code": "RPC `RequestUploadCustomerDocument`: handler bắt `type` và `file_format` khác `UNSPECIFIED`, `source_app` hợp lệ, rồi gọi `DocumentService.RequestUpload`.",
+      "changes": ["tc-services xuất hiện", "Mũi tên xin chỗ tải lên"],
+      "show": ["tcs"],
+      "flows": [{ "from": "app", "to": "tcs", "kind": "request", "label": "xin chỗ tải lên" }],
+      "cite": [
+        "services/tc-services/internal/document/ports/grpc/handler.go:40-76",
+        "services/tc-services/proto/document/v1/document.proto:528-530"
+      ],
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Kiểm luật",
+      "title": "tc-services kiểm luật trước khi cấp chỗ",
+      "body": "Bốn luật: mã khách phải là UUID; định dạng chỉ pdf, jpg, png, xlsx, docx; kích thước lớn hơn 0 và không quá 50 MiB; loại giấy nằm trong danh sách đã biết (ĐKKD, CCCD, báo cáo tài chính, sao kê ngân hàng, mã vùng trồng, VietGAP, GlobalGAP và vài loại khác, cuối cùng là \"khác\").\n\nẢnh CCCD 3 MB định dạng jpg qua cả bốn luật.",
+      "key": "Sai một luật thì không có bản ghi nào được tạo.",
+      "user_sees": "Thông báo lỗi nếu chọn file .heic hay file quá lớn.",
+      "code": "`RequestUpload` kiểm `uuid.Parse(customerID)`, `AllowedFileFormats`, `0 < fileSize <= maxFileSize`, `ValidDocumentTypes`. Giới hạn đọc từ `DOCUMENT_MAX_FILE_SIZE_BYTES`, mặc định 52428800.",
+      "changes": ["Bốn luật được kiểm"],
+      "focus": ["tcs"],
+      "cite": [
+        "services/tc-services/internal/document/application/service.go:146-176",
+        "services/tc-services/internal/document/domain/models.go:62-103",
+        "services/tc-services/internal/shared/config/config.go:238-240"
+      ],
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Link SAS",
+      "title": "tc-services đặt tên file trong kho và ký một link tải lên",
+      "body": "Tên file trong kho có dạng `customers/<mã khách>/<loại giấy>/<uuid>_<tên file>`; tên file bị bỏ dấu tiếng Việt, viết thường, ký tự lạ thành gạch dưới. Tên này cũng là mã tài liệu.\n\n**SAS** (shared access signature) là một link Azure ký sẵn, cho phép đúng một việc trên đúng một file trong một thời gian ngắn, không cần mật khẩu. Link ở đây chỉ cho **tạo** file, không cho ghi đè, và hết hạn sau 900 giây. tc-services ký link trước, rồi mới ghi bản ghi tài liệu ở trạng thái `new`; ký hỏng thì không để lại bản ghi mồ côi.",
+      "key": "Link SAS chỉ tạo, hạn 15 phút: ai nhặt được link cũng không ghi đè được file đã có.",
+      "user_sees": "Không thấy gì; app nhận link trong vài trăm mili giây.",
+      "code": "`buildObjectKey` + `sanitizeFilename`; `GenerateUploadURL` ký `sas.BlobPermissions{Create: true}` với TTL `DOCUMENT_UPLOAD_URL_TTL_SECONDS` (900); rồi `custDocRepo.CreatePair` ghi `documents` và `customer_documents` trạng thái `new`, cùng hai dòng audit. Response: `document_id` (= object key), `signed_url`, `expires_at`.",
+      "changes": ["Link SAS trả về app", "Bản ghi tài liệu trạng thái new"],
+      "flows": [{ "from": "tcs", "to": "app", "kind": "data", "label": "link SAS 900 giây" }],
+      "metrics": { "dstate": "new / —", "ttl": "900 giây" },
+      "cite": [
+        "services/tc-services/internal/document/application/service.go:178-215",
+        "services/tc-services/internal/document/application/service.go:802-827",
+        "services/tc-services/internal/document/infrastructure/storage/azure_blob.go:87-98"
+      ],
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Tải thẳng",
+      "title": "App tải file thẳng lên Blob",
+      "body": "App dùng link SAS để đẩy ảnh CCCD thẳng vào Azure Blob. 3 MB đi từ điện thoại hay trình duyệt tới kho file, không đi qua tc-services, không đi qua backend.\n\nNhờ vậy service Go không phải giữ file lớn trong bộ nhớ, và tc-services không bị nghẽn khi nhiều AM tải cùng lúc.",
+      "key": "Không byte nào của file nằm trong request gRPC từ app.",
+      "user_sees": "Thanh tiến trình chạy tới 100%.",
+      "code": "Client `PUT` lên `signed_url` (Connect gửi kèm `x-ms-blob-type: BlockBlob`). Container lấy từ `DOCUMENT_BUCKET_NAME`.",
+      "changes": ["Azure Blob xuất hiện", "File nằm trong kho"],
+      "show": ["blob"],
+      "flows": [{ "from": "app", "to": "blob", "kind": "data", "label": "PUT file" }],
+      "metrics": { "bytes": "0" },
+      "cite": ["arch:system-map.md:90-94"],
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Xác nhận",
+      "title": "App báo tải xong; tc-services kiểm cái vừa tới",
+      "body": "Tải xong, backend gọi xác nhận và xin trích xuất luôn. tc-services không tin lời khai: nó đọc kích thước thật của file trong kho, rồi đọc 512 byte đầu để xem file có đúng là jpg, png hay pdf như đã khai không. File rỗng, quá lớn hoặc khai sai thì bị xoá khỏi kho và bản ghi chuyển `deleted`.\n\nQua kiểm tra, tài liệu chuyển `uploaded` và một **job trích xuất** được tạo ở trạng thái `pending`, trong cùng một bước.",
+      "key": "Kiểm cái đã tới, không kiểm cái được khai.",
+      "user_sees": "Giấy tờ hiện trong danh sách với nhãn đang xử lý.",
+      "code": "`ConfirmUploadCustomerDocument(document_id, updated_by, request_extraction=true)` → `ConfirmUpload` → `verifyUploadedBlob` (`GetBlobSize`, `rejectMismatchedContent`) → `MarkUploadedAwaitingExtraction`: `documents.status` `new` → `uploaded`, chèn `customer_document_extraction_job`. `request_extraction` và `extraction` gửi kèm không được đi cùng nhau.",
+      "changes": ["Mũi tên xác nhận", "Job trích xuất pending"],
+      "flows": [{ "from": "app", "to": "tcs", "kind": "request", "label": "xác nhận đã tải" }],
+      "metrics": { "dstate": "uploaded / pending" },
+      "cite": [
+        "services/tc-services/internal/document/application/service.go:243-305",
+        "services/tc-services/internal/document/application/service.go:336-354",
+        "services/tc-services/internal/document/repository/customer_document_repository.go:304-350"
+      ],
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Trích xuất",
+      "title": "Một worker chạy nền gửi file cho ai-service đọc",
+      "body": "Trong tc-services có một worker cứ 2 giây nhận tối đa 2 job mỗi nguồn (FarmHub, Connect). Với mỗi job, worker đọc file từ Blob rồi gửi **nội dung file** sang ai-service, kèm loại giấy. ai-service gọi mô hình, kiểm kết quả theo schema và trả về các trường: tên, số giấy, người đại diện.\n\nChỉ bốn loại được đọc tự động: ĐKKD, CCCD, đơn thành viên, báo cáo tài chính; chỉ pdf, jpg, png; file trên 20 MiB bị từ chối. CCCD có 40 giây, báo cáo tài chính 190 giây.\n\nAI chạy nền nên AM không phải chờ: màn hình trả về ngay ở bước trước.",
+      "key": "Trích xuất là việc chạy nền theo job, không nằm trong request của AM.",
+      "user_sees": "Nhãn đang xử lý vẫn còn; AM làm việc khác.",
+      "code": "`AIExtractionWorker.Tick` mỗi 2 giây, `Claim(sourceApp, 2, 5*time.Minute)` cho `farmhub` và `anchor`. `process` đọc cả blob (`ReadHead(size)`), gọi `ai.v1.DocumentAIService/ExtractDocument` với `content` là byte của file. Kênh tới ai-service là gRPC không mã hoá, không danh tính người gọi: ngoại lệ được ghi nhận, vì hai container chỉ chung một mạng riêng của stack.",
+      "changes": ["ai-service xuất hiện", "Job running"],
+      "show": ["ai"],
+      "flows": [{ "from": "tcs", "to": "ai", "kind": "request", "label": "đọc giấy tờ" }],
+      "metrics": { "dstate": "uploaded / running" },
+      "cite": [
+        "services/tc-services/internal/document/application/ai_extraction_worker.go:33-60",
+        "services/tc-services/internal/document/application/ai_extraction_worker.go:62-125",
+        "services/tc-services/proto/ai/v1/extraction.proto:16-20",
+        "arch:system-map.md:198-205"
+      ],
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "Sự kiện",
+      "title": "Kết quả được lưu, rồi một sự kiện báo cho ai cần biết",
+      "body": "Khi ai-service trả kết quả, tc-services lưu các trường đọc được và, trong cùng một transaction, ghi một dòng **outbox**: sự kiện chờ gửi. Một relay đọc outbox và phát `document.extraction.succeeded` (hoặc `failed`) lên topic `document-events`.\n\nSự kiện chỉ mang mã tài liệu, mã khách, app nguồn và người tải; không mang số căn cước hay tên. FarmHub nhận sự kiện và làm mới màn hình hồ sơ khách; anchor-server nhận để gửi thông báo cho người dùng app.",
+      "key": "Sự kiện nói \"đã xong\", không chở dữ liệu cá nhân; ai cần nội dung thì hỏi Document service.",
+      "user_sees": "Nhãn đang xử lý đổi thành đã đọc; các trường hiện ra để AM soát.",
+      "code": "`jobs.Complete` → `insertDocumentStatusEvent` ghi outbox trong `tx`. `DocumentStatusPayload{document_id, customer_id, source_app, created_by, error_code, occurred_at}`. Topic `ASB_DOCUMENTS_TOPIC`, mặc định `document-events`. FarmHub đăng ký `HandleExtractionFinished` cho succeeded và failed.",
+      "changes": ["Service Bus xuất hiện", "Job succeeded"],
+      "show": ["bus"],
+      "flows": [{ "from": "tcs", "to": "bus", "kind": "event", "label": "extraction.succeeded" }],
+      "metrics": { "dstate": "uploaded / succeeded" },
+      "cite": [
+        "services/tc-services/internal/document/repository/document_status_event.go:15-41",
+        "services/tc-services/internal/document/events/document_status.go:9-22",
+        "services/tc-services/internal/shared/config/config.go:233",
+        "services/farmhub/internal/api/routes.go:515-523"
+      ],
+      "learned": [2]
+    },
+    {
+      "tag": "case",
+      "short": "Log",
+      "title": "Một dòng log để debug làm lộ số căn cước",
+      "body": "Trích xuất CCCD thỉnh thoảng sai tên. Để tìm lỗi, một dev thêm một dòng log in toàn bộ kết quả ai-service trả về. Log chuyển lên SigNoz, nơi nhiều người trong công ty đọc được. Từ hôm đó, số căn cước, họ tên, ngày sinh của mọi khách tải giấy tờ nằm trong log, giữ theo thời hạn lưu log, ngoài mọi kiểm soát quyền của Document service.\n\nLuật: dữ liệu cá nhân và tài chính (giấy tờ tuỳ thân, KYC, báo cáo tài chính, dữ liệu ngân hàng) chỉ được đọc qua service sở hữu nó, và không bao giờ xuất hiện trong log, trace hay thông báo lỗi. Worker hiện tại chỉ log mã job, mã lỗi, loại giấy, định dạng và thời gian chạy.",
+      "key": "Debug bằng mã job và mã lỗi; muốn xem nội dung thì đọc qua Document service, có quyền.",
+      "user_sees": "Không ai thấy gì, cho tới khi có người tìm trong log.",
+      "code": "`AIExtractionWorker.fail` log `job_id`, `ai_error_code`, `document_type`, `file_format`, `duration_ms`. Khi review, tìm `zap.Any(`, `zap.Reflect(` hay `%+v` áp lên response trích xuất, request có file hoặc link SAS.",
+      "changes": ["Cảnh báo ở tc-services"],
+      "alert": ["tcs"],
+      "cite": [
+        "arch:principles.md:82-84",
+        "services/tc-services/internal/document/application/ai_extraction_worker.go:199-230"
+      ],
+      "learned": [3]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Xin, tải thẳng, xác nhận, trích xuất, báo",
+      "body": "- Backend xin chỗ tải lên; tc-services kiểm luật, đặt tên file trong kho và ký link SAS chỉ tạo, hạn 900 giây.\n- App tải file thẳng lên Blob; request của app không chở byte nào của file.\n- Xác nhận làm tc-services kiểm kích thước và byte đầu của file thật, rồi tạo job trích xuất.\n- Worker chạy nền gửi file cho ai-service; kết quả lưu cùng một dòng outbox, sự kiện chỉ mang mã.\n- Nội dung giấy tờ không vào log, trace, thông báo lỗi.",
+      "key": "Giấy tờ khách thuộc Document service của tc-services; mọi app khác đi qua hợp đồng của nó.",
+      "changes": ["Thẻ Product"],
+      "card": {
+        "title": "Thẻ Product",
+        "rows": [
+          ["Hệ thống sở hữu", "tc-services (Document service): giấy tờ khách, kết quả trích xuất; ai-service chỉ đọc, không lưu"],
+          ["Người tham gia", "AM, khách hàng tự tải qua Connect, người soát kết quả trích xuất"],
+          ["Lỗi người dùng thấy", "file bị từ chối vì sai định dạng hoặc quá lớn; giấy tờ đứng mãi ở đang xử lý; trường đọc sai cần sửa tay"],
+          ["Chỉ số bị ảnh hưởng", "thời gian từ lúc thu giấy tới lúc hồ sơ E-KYC đủ; tỷ lệ trích xuất phải sửa tay"]
+        ],
+        "foot": "Giấy tờ tuỳ thân là dữ liệu cá nhân: không vào log, không vào sự kiện."
+      },
+      "learned": []
+    }
+  ]
+}

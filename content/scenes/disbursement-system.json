@@ -1,0 +1,287 @@
+{
+  "id": "disbursement-system",
+  "title": "Một khoản giải ngân qua FarmNet và FarmLink",
+  "subtitle": "Nhà cung cấp cần 1.000 triệu hôm nay. FarmNet ghi đề nghị, FarmLink chi và giữ dư nợ, ngân hàng chứng minh tiền đã đi; hai hệ thống phải đồng ý về trạng thái. Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "fnstate", "label": "FarmNet DR (state)", "unit": "" },
+    { "id": "flstatus", "label": "FarmLink (status)", "unit": "" },
+    { "id": "os", "label": "Dư nợ FarmNet ghi", "unit": "triệu VND" },
+    { "id": "disb", "label": "FarmLink đã chi", "unit": "triệu VND" },
+    { "id": "ev", "label": "Sự kiện vừa đi", "unit": "" }
+  ],
+  "actors": [
+    { "id": "fn", "label": "FarmNet", "sub": "đề nghị giải ngân (DR)", "icon": "server", "x": 0, "y": 2 },
+    { "id": "outbox", "label": "Outbox", "sub": "bảng event.message", "icon": "database", "x": 1, "y": 0 },
+    { "id": "bus", "label": "Service Bus", "sub": "topic order-events", "icon": "queue", "x": 3, "y": 0 },
+    { "id": "fl", "label": "FarmLink", "sub": "chi tiền, giữ dư nợ", "icon": "bank", "x": 3, "y": 2 },
+    { "id": "bs", "label": "bank-service", "sub": "nghe ngân hàng", "icon": "server", "x": 5, "y": 2 },
+    { "id": "treas", "label": "Treasury", "sub": "người chi tiền", "icon": "person", "x": 1, "y": 4 },
+    { "id": "bank", "label": "Ngân hàng", "sub": "tài khoản TechCoop", "icon": "money", "x": 6, "y": 4 }
+  ],
+  "learn": [
+    "Trạng thái đề nghị giải ngân và ai được đẩy từng bước",
+    "Outbox và Service Bus: vì sao sự kiện đi sau khi commit",
+    "FarmLink tạo bản sao và trả trạng thái về FarmNet bằng hai đường",
+    "Chỉ dòng tiền ngân hàng chứng minh tiền đã đi"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Cần 1.000",
+      "title": "Đơn đã có hiệu lực, nhà cung cấp cần 1.000 hôm nay",
+      "body": "Đơn cà phê ở bài trước đã Active: TechCoop mua của HTX 1.000 triệu, bán cho khách 1.025 triệu, khách trả sau 30 ngày. HTX đã giao hàng và cần được trả. Số liệu minh hoạ.\n\nBO tạo một **đề nghị giải ngân** (DR, disbursement request) trên FarmNet. Tiền thật thì nằm ở ngân hàng; tới cuối bài, chỉ dòng tiền ở ngân hàng mới chứng minh tiền đã đi.",
+      "key": "Ghi một khoản giải ngân, chi nó và chứng minh nó là ba việc ở ba nơi khác nhau.",
+      "user_sees": "BO mở form Disbursement trên FarmNet, trạng thái Draft.",
+      "code": "Model `sale.disbursement`, các trạng thái ở `STATE_SELECTION`: `draft`, `to_review`, `to_check`, `confirmed`, `approve`, `disbursed`, `paid`, `refused`, `cancel` (và `uncleared`).",
+      "changes": ["FarmNet có DR nháp", "Ngân hàng giữ tiền của TechCoop"],
+      "show": ["fn", "bank"],
+      "metrics": { "fnstate": "draft", "flstatus": "—", "os": "0", "disb": "0", "ev": "—" },
+      "cite": ["services/farmnet/src/farmnet_sale_order/constants.py:9-20"]
+    },
+    {
+      "tag": "how",
+      "short": "To Check",
+      "title": "BO điền đủ rồi gửi kiểm",
+      "body": "BO điền khách, SO, nguồn vốn, ngày giải ngân, kỳ hạn, số tiền chi 1.000 và số khách phải trả 1.025, rồi bấm TO CHECK. DR sang `to_check (To check)`.\n\nFarmNet chặn nếu thiếu ngày giải ngân, nếu DR không ở nháp, hoặc nếu số còn lại để chi hay để thu bị âm.",
+      "key": "Người đề nghị là BO; từ đây DR chờ một người có quyền xác nhận.",
+      "user_sees": "Nút TO CHECK chỉ hiện ở Draft; sau đó nhãn To check.",
+      "code": "`action_to_check()` kiểm `disbursement_date`, state thuộc `draft`/`to_review`, `remaining_disbursement_amount` và `remaining_repayment_amount` không âm; ghi `to_check_uid` là người bấm và gửi email mẫu to_check.",
+      "changes": ["DR sang To check"],
+      "focus": ["fn"],
+      "metrics": { "fnstate": "to_check" },
+      "learned": [0],
+      "cite": [
+        "services/farmnet/src/farmnet_sale_order/models/disbursement.py:1130-1151",
+        "services/farmnet/src/farmnet_sale_order/views/disbursement_views.xml:126"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Confirm",
+      "title": "Người có quyền xác nhận, FarmNet ghi khách nợ 1.025",
+      "body": "Người thuộc nhóm duyệt giải ngân bấm CONFIRM. DR sang `confirmed (Confirmed)` và FarmNet ghi số khách sẽ nợ: 1.025, bằng số phải trả, không phải 1.000.\n\nServer chỉ kiểm nguồn vốn, ngày và loại Fast. Nó **không** kiểm người confirm khác người đã bấm To Check, và **không** kiểm DR đang ở To check: chỉ giao diện ẩn nút ở trạng thái khác.",
+      "key": "Tách quyền người đề nghị và người duyệt là chính sách, không phải luật trong code: một người có cả hai quyền tự làm được cả hai bước.",
+      "user_sees": "Nút CONFIRM chỉ hiện ở To check và chỉ với nhóm duyệt giải ngân hoặc nhóm duyệt Fast.",
+      "code": "`action_confirm()`: user chỉ có nhóm Fast thì chỉ confirm được `kind = fast`; thiếu `source_id` (trừ `debt_offset`, `debt_transfer`) hoặc thiếu ngày (trừ `invest`) thì `UserError`; ghi `farmlink_outstanding = repayment_amount` cho các loại trong `FARMLINK_OUTSTANDING_SYNC_TYPES`. Không có so sánh `confirm_uid` với `to_check_uid`, không có kiểm `self.state`. Nút CONFIRM ở view dùng `states=\"to_check\"`.",
+      "changes": ["DR sang Confirmed", "FarmNet ghi dư nợ 1.025"],
+      "focus": ["fn"],
+      "metrics": { "fnstate": "confirmed", "os": "1.025" },
+      "learned": [0],
+      "cite": [
+        "services/farmnet/src/farmnet_sale_order/models/disbursement.py:64-66",
+        "services/farmnet/src/farmnet_sale_order/models/disbursement.py:1033-1078",
+        "services/farmnet/src/farmnet_sale_order/views/disbursement_views.xml:128"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Outbox",
+      "title": "Vào Confirmed, FarmNet ghi một sự kiện vào hộp thư đi",
+      "body": "Confirmed là lúc FarmNet giao DR cho FarmLink. Thay vì gửi ngay ra ngoài, FarmNet chèn một dòng sự kiện trạng thái pending vào bảng của chính nó, trong cùng giao dịch database với việc đổi trạng thái DR.\n\nCách này gọi là **outbox** (hộp thư đi): DR đổi trạng thái và sự kiện cùng được lưu, hoặc cùng không. Không có chuyện báo ra ngoài một thay đổi mà database chưa giữ.",
+      "key": "Sau Confirmed, FarmNet không đổi trạng thái DR nữa: từ đây FarmLink sở hữu vòng đời và báo ngược lại.",
+      "user_sees": "Người dùng không thấy gì; dòng sự kiện nằm ở menu Event Bus của FarmNet.",
+      "code": "`DISBURSEMENT_NOTIFY_STATES = {\"confirmed\"}`; comment ngay trên ghi rõ FarmNet chỉ sở hữu vòng đời tới confirmed. `event.message.publish()` tạo envelope `{id, type, version, source, occurred_at, payload}` và dòng `status = pending`.",
+      "changes": ["Outbox xuất hiện", "Một dòng sự kiện pending"],
+      "show": ["outbox"],
+      "flows": [{ "from": "fn", "to": "outbox", "kind": "data", "label": "event.message pending" }],
+      "learned": [1],
+      "cite": [
+        "services/farmnet/src/farmnet_event_bus/constants.py:173-181",
+        "services/farmnet/src/farmnet_event_bus/models/event_message.py:146-189"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Service Bus",
+      "title": "Sau commit, sự kiện lên Service Bus",
+      "body": "Khi giao dịch commit, một tiến trình nền của FarmNet gửi dòng pending lên **Azure Service Bus**: dịch vụ hàng đợi của Azure. Bên gửi ghi vào một **topic**; mỗi bên muốn nghe có một **subscription** riêng trên topic đó và nhận bản sao của mỗi tin.\n\nService Bus giao **ít nhất một lần**: một tin có thể tới hai lần, hoặc tới sau tin mới hơn. Bên nghe phải chịu được điều đó.",
+      "key": "Sự kiện tách bên gửi khỏi bên nghe: FarmNet không cần biết ai nghe, và không chờ ai trả lời.",
+      "user_sees": "Dòng sự kiện chuyển từ pending sang đã gửi.",
+      "code": "`_trigger_outbound_dispatch()` đánh thức cron `[Event Bus] Dispatch Pending Outbound` khi commit; cron này cũng chạy mỗi phút để gửi lại dòng còn pending. Topic do env `EVENT_BUS_TOPIC_ORDER_EVENTS` chọn. farmhub cũng nghe `order.disbursement.updated` để cập nhật phân bổ kế hoạch của AM.",
+      "changes": ["Service Bus xuất hiện", "Sự kiện order.disbursement.updated đi"],
+      "show": ["bus"],
+      "flows": [{ "from": "outbox", "to": "bus", "kind": "event", "label": "disbursement.updated" }],
+      "metrics": { "ev": "disbursement.updated" },
+      "learned": [1],
+      "cite": [
+        "services/farmnet/src/farmnet_event_bus/models/event_message.py:192-220",
+        "services/farmnet/src/farmnet_event_bus/data/ir_cron_data.xml:13-22",
+        "services/farmhub/internal/api/routes.go:459"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "FarmLink nhận",
+      "title": "FarmLink nhận sự kiện và tạo bản giải ngân của mình",
+      "body": "FarmLink là hệ thống chi tiền và giữ dư nợ. Nó nhận sự kiện, lưu bản chụp DR, tìm khách theo mã số thuế hoặc số giấy tờ cá nhân, đổi loại giải ngân sang cách gọi của FarmLink, rồi tạo một bản giải ngân ở `new`.\n\nTừ đây có hai bản ghi cho cùng một khoản: DR ở FarmNet và bản giải ngân ở FarmLink.",
+      "key": "Hai hệ thống, hai bản ghi, một khoản tiền: phần còn lại của bài là giữ chúng đồng ý với nhau.",
+      "user_sees": "Bản giải ngân mới trên FarmLink, chatter ghi khách, số chi, số thu và hạn.",
+      "code": "`event.disbursement.handler._handle_event()` khoá theo id, upsert dòng staging `farmnet.integration`, rồi `_handle_disbursement()`. Nhánh tạo: tìm khách bằng `search_by_tax_id_number` hoặc `search_by_national_id`, map `trade` → `trading`, tạo `farmlink_disbursement.disbursement` và gắn `farmlink_id`.",
+      "changes": ["FarmLink xuất hiện", "Bản giải ngân FarmLink ở new"],
+      "show": ["fl"],
+      "flows": [{ "from": "bus", "to": "fl", "kind": "event", "label": "disbursement.updated" }],
+      "metrics": { "flstatus": "new" },
+      "cite": [
+        "services/farmlink/src/azure_integration/models/disbursement_event_handler.py:25-48",
+        "services/farmlink/src/farmnet/models/integration.py:472-536"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Ghi ngược",
+      "title": "FarmLink ghi mã của mình ngược vào DR",
+      "body": "Ngay trong lúc xử lý sự kiện, FarmLink gọi thẳng vào FarmNet để ghi mã bản giải ngân FarmLink lên DR. Lời gọi này dùng **XML-RPC**: giao thức gọi hàm từ xa có sẵn trong Odoo, gửi XML qua HTTP, đăng nhập bằng một user API của FarmNet.\n\nGhi ngược thất bại thì FarmLink coi sự kiện là lỗi để cron thử lại, thay vì im lặng bỏ qua.",
+      "key": "Đường ghi ngược là gọi trực tiếp, đồng bộ, do FarmLink chủ động; nó chỉ chạy khi FarmLink đang xử lý một sự kiện của DR đó.",
+      "user_sees": "DR trên FarmNet hiện mã tham chiếu FarmLink.",
+      "code": "`farmnet.client.Write(\"sale.disbursement\", id, write_back)` gọi `execute_kw(... 'write' ...)`. Bẫy: `Write` chỉ ghi thật khi `FARMNET_URL` là máy local, hoặc là host FarmNet production với `ENV == 'PROD'`; trường hợp khác trả `True` mà không ghi. `Write` trả `False` khi lỗi, và handler raise `ValidationError` để retry.",
+      "changes": ["DR có mã FarmLink"],
+      "flows": [{ "from": "fl", "to": "fn", "kind": "data", "label": "XML-RPC farmlink_ref" }],
+      "learned": [2],
+      "cite": [
+        "services/farmlink/src/farmnet/models/integration.py:570-585",
+        "services/farmlink/src/farmnet/models/client.py:67-100",
+        "services/farmlink/src/azure_integration/models/disbursement_event_handler.py:42-48"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Active",
+      "title": "Hai phút sau, FarmLink kích hoạt khoản và báo về",
+      "body": "Một cron của FarmLink chạy mỗi 2 phút, chuyển mọi bản giải ngân `new` sang active. Đổi trạng thái làm FarmLink phát một sự kiện **kết quả** cho FarmNet, nói DR nên ở approve.\n\nTrên máy local cờ áp dụng được bật, nên FarmNet nhận sự kiện và đưa DR sang approve.",
+      "key": "Sau Confirmed, trạng thái DR trên FarmNet là bản chép của trạng thái FarmLink.",
+      "user_sees": "DR trên FarmNet hiện Approved.",
+      "code": "Cron `[Disbursement] Approve New Disbursements` gọi `_cron_approve()`. `order.disbursement.settled` gom một tin mỗi bản ghi ở precommit; `DISBURSEMENT_STATUS_TO_FARMNET_STATE`: `active` → `approve`, `closed` → `paid`, `canceled` → `refused`. FarmNet `disbursement.event.handler` chỉ ghi khi `FARMNET_DISBURSEMENT_APPLY` bật.",
+      "changes": ["FarmLink sang active", "Sự kiện kết quả về FarmNet", "DR sang Approved"],
+      "focus": ["fl"],
+      "flows": [{ "from": "fl", "to": "bus", "kind": "event", "label": "disbursement.settled" }],
+      "metrics": { "fnstate": "approve", "flstatus": "active", "ev": "disbursement.settled" },
+      "learned": [2],
+      "cite": [
+        "services/farmlink/src/farmlink_disbursement/models/disbursement.py:575-587",
+        "services/farmlink/src/farmlink_disbursement/data/ir_cron.xml:25-33",
+        "services/farmlink/src/azure_integration/models/disbursement.py:26-62",
+        "services/farmlink/src/azure_integration/constants.py:249-253"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Chi tiền",
+      "title": "Treasury chi 1.000 từ tài khoản ngân hàng",
+      "body": "Treasury đánh dấu lệnh chi trên FarmNet rồi chuyển 1.000 triệu từ tài khoản TechCoop cho HTX qua ngân hàng. Đánh dấu trên FarmNet chưa phải bằng chứng; tiền đi hay chưa là chuyện của ngân hàng.",
+      "key": "Không màn hình nào của TechCoop chuyển tiền: tiền chỉ đi khi ngân hàng thực hiện lệnh.",
+      "user_sees": "Màn hình Treasury trên FarmNet có các nút LẬP LỆNH, KIỂM SOÁT, DUYỆT LỆNH.",
+      "code": "Nút LẬP LỆNH gọi `action_scheduled` trên model `treasury`; các nút này đánh dấu tiến độ trong FarmNet, không gọi ngân hàng.",
+      "changes": ["Treasury xuất hiện", "1.000 rời tài khoản TechCoop"],
+      "show": ["treas"],
+      "flows": [{ "from": "treas", "to": "bank", "kind": "money", "label": "chi 1.000 tr cho HTX" }],
+      "cite": ["services/farmnet/src/farmnet_treasury/views/treasury.xml:8-10"]
+    },
+    {
+      "tag": "how",
+      "short": "Ngân hàng báo",
+      "title": "bank-service ghi biến động và báo FarmLink",
+      "body": "bank-service là service nhận báo cáo từ ngân hàng. Thấy tài khoản TechCoop vừa bị trừ 1.000, nó ghi một **biến động** và phát sự kiện. FarmLink nhận và tạo một giao dịch ngân hàng loại chi; phí, chuyển nội bộ và chuyển giữa tài khoản của chính TechCoop bị bỏ qua.",
+      "key": "Bằng chứng tiền đã đi đến từ ngân hàng, qua bank-service, không từ người bấm nút.",
+      "user_sees": "Giao dịch mới trên FarmLink, trạng thái new.",
+      "code": "bank-service ghi outbox `bank.movement.recorded` mỗi biến động mới. FarmLink `azure_integration` nghe topic đó; `farmlink_bank` map khoản trừ tài khoản thành `bank_transaction` với `txn_type = disbursement`, chống trùng bằng `source_uuid`.",
+      "changes": ["bank-service xuất hiện", "Giao dịch chi trên FarmLink"],
+      "show": ["bs"],
+      "flows": [
+        { "from": "bank", "to": "bs", "kind": "data", "label": "báo trừ tiền" },
+        { "from": "bs", "to": "fl", "kind": "event", "label": "movement.recorded" }
+      ],
+      "metrics": { "ev": "movement.recorded" },
+      "learned": [3],
+      "cite": [
+        "services/bank-service/internal/core/services/events.go:17-18",
+        "services/farmlink/src/azure_integration/constants.py:129",
+        "services/farmlink/docs/modules/bank.md:5-24"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Post",
+      "title": "Gắn giao dịch vào khoản giải ngân và post",
+      "body": "Người dùng FarmLink gắn giao dịch chi 1.000 vào bản giải ngân rồi post. Số đã chi của FarmLink bằng tổng giao dịch chi đã post: 1.000, đủ số phải chi. Dư nợ vẫn 1.025 vì khách chưa trả đồng nào.\n\nFarmLink báo FarmNet DR đã sang `disbursed (Disbursed)`. Câu chuyện khách trả nợ tiếp ở bài sau.",
+      "key": "Disbursed nghĩa là đã có dòng tiền chi được post khớp đủ số, không phải ai đó bấm \"đã chi\".",
+      "user_sees": "DR trên FarmNet hiện Disbursed, số đã chi 1.000, dư nợ 1.025.",
+      "code": "`action_post()` ghi `status = posted`; `write()` gọi `disbursement._update()` khi giao dịch vào hoặc rời `posted`. `_compute_transactions()`: `disbursed` = tổng debit đã post, `outstanding = repayment − paid − adjust`, `disbursed_diff = amount − disbursed`. `_get_farmnet_state()` trả `disbursed` khi active và `disbursed_diff < 1`.",
+      "changes": ["Giao dịch được post", "FarmLink đã chi 1.000", "DR sang Disbursed"],
+      "focus": ["fl"],
+      "flows": [{ "from": "fl", "to": "bus", "kind": "event", "label": "disbursement.settled" }],
+      "metrics": { "fnstate": "disbursed", "disb": "1.000", "ev": "disbursement.settled" },
+      "learned": [3],
+      "cite": [
+        "services/farmlink/src/farmlink_disbursement/models/bank.py:697-708",
+        "services/farmlink/src/farmlink_disbursement/models/bank.py:871-880",
+        "services/farmlink/src/farmlink_disbursement/models/disbursement.py:503-528",
+        "services/farmlink/src/azure_integration/models/disbursement.py:44-60"
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "Trễ, lặp",
+      "title": "Tình huống: sự kiện tới hai lần, hoặc tới sau sự kiện mới hơn",
+      "body": "Tin \"approve\" bị giao lại và tới sau tin \"disbursed\". Nếu FarmNet áp tin cũ sau cùng, DR sẽ lùi từ Disbursed về Approved.\n\nHai bên đều so thời điểm xảy ra ghi trong sự kiện: tin cũ hơn tin đã áp thì bỏ; tin trùng thời điểm thì áp lại, vì áp lại cùng một tin không đổi kết quả. FarmLink còn khoá theo DR để hai lần giao cùng lúc không tạo hai bản giải ngân.",
+      "key": "Với sự kiện, \"tới hai lần\" và \"tới sai thứ tự\" là chuyện bình thường; handler phải được viết cho nó.",
+      "user_sees": "Không thấy gì nếu handler đúng; DR lùi trạng thái nếu sai.",
+      "code": "FarmNet `_is_stale()` bỏ envelope có `occurred_at` nhỏ hơn `farmlink_event_occurred_at` đã áp. FarmLink `_upsert_staging_row()` khoá `_lock_farmnet_key` và bỏ revision cũ hơn qua `_is_stale_revision()`; bằng nhau thì vẫn áp.",
+      "changes": ["Hai tin về cùng một DR tới sai thứ tự"],
+      "alert": ["bus"],
+      "flows": [{ "from": "bus", "to": "fn", "kind": "risk", "label": "tin cũ tới muộn" }],
+      "learned": [2],
+      "cite": [
+        "services/farmnet/src/farmnet_event_bus/models/disbursement_event_handler.py:136-156",
+        "services/farmlink/src/azure_integration/models/disbursement_event_handler.py:70-100",
+        "services/farmlink/src/farmnet/models/integration.py:148-163"
+      ]
+    },
+    {
+      "tag": "risk",
+      "short": "Cờ prod",
+      "title": "Rủi ro: cùng code, trên prod FarmNet có thể không áp sự kiện kết quả",
+      "body": "FarmNet chỉ áp sự kiện kết quả khi cờ `FARMNET_DISBURSEMENT_APPLY` bật. File mẫu cho local bật cờ; file mẫu cho preprod và prod tắt, và docker-compose prod mặc định tắt.\n\nKhi cờ tắt, FarmNet ghi log rồi bỏ tin, và trạng thái DR chỉ về FarmNet qua đường ghi ngược XML-RPC, lúc FarmLink xử lý một sự kiện tiếp theo của DR đó. Thấy DR đứng ở Confirmed, kiểm cờ và log trước khi kết luận \"sự kiện không tới\".",
+      "key": "Hai đường đồng bộ, một cờ chọn đường: đọc cấu hình môi trường trước khi đọc code.",
+      "user_sees": "DR đứng ở Confirmed hoặc Approved lâu hơn trên FarmLink.",
+      "code": "`handle_event()` gọi `_is_apply_enabled()`, đọc env `FARMNET_DISBURSEMENT_APPLY`; tắt thì log `LOG_FMT_DISBURSEMENT_APPLY_DISABLED` và return. Giá trị thật trên prod cần xác minh với người vận hành; bảng cờ ở bài cờ theo môi trường.",
+      "changes": ["Sự kiện kết quả bị bỏ trên FarmNet khi cờ tắt"],
+      "alert": ["fn"],
+      "flows": [{ "from": "bus", "to": "fn", "kind": "risk", "label": "bỏ qua: cờ tắt" }],
+      "predict": {
+        "question": "Trên một môi trường dùng file mẫu prod, FarmLink đã active mà DR trên FarmNet vẫn Confirmed. Nguyên nhân đầu tiên nên kiểm là gì?",
+        "options": ["Service Bus mất tin", "Cờ FARMNET_DISBURSEMENT_APPLY tắt", "Cron 2 phút của FarmLink chết"],
+        "answer": 1,
+        "explain": "File mẫu prod để cờ false: FarmNet nhận tin rồi bỏ, trạng thái chỉ về qua ghi ngược XML-RPC. Kiểm cờ và log trước khi nghi Service Bus."
+      },
+      "cite": [
+        "services/farmnet/src/farmnet_event_bus/models/disbursement_event_handler.py:44-60",
+        "services/farmnet/src/farmnet_event_bus/models/disbursement_event_handler.py:183-193",
+        "services/farmnet/.env.prod.example:125",
+        "services/farmnet/.env.example:65",
+        "services/farmnet/docker-compose.prod.yml:80"
+      ]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Một khoản giải ngân, tới lúc đã chi",
+      "body": "FarmNet: draft → to_check → confirmed → approve → disbursed; khách trả nợ tiếp ở bài sau. FarmLink: new → active. FarmNet sở hữu DR tới Confirmed, FarmLink sở hữu phần sau. Hai đường đồng bộ: sự kiện qua outbox và Service Bus, và ghi ngược bằng XML-RPC.",
+      "key": "Tiền đi chỉ được chứng minh bằng dòng ngân hàng đã post; confirm không kiểm người duyệt khác người đề nghị.",
+      "user_sees": "Thẻ dưới đây là bản tóm tắt cho Product.",
+      "code": "Xem lại các citation ở từng bước.",
+      "changes": ["Toàn bộ chuỗi trên sân khấu"],
+      "card": {
+        "title": "Thẻ Product: giải ngân",
+        "rows": [
+          ["Hệ thống ghi", "FarmNet (DR tới Confirmed)"],
+          ["Hệ thống chi", "FarmLink (dư nợ, đã chi)"],
+          ["Bằng chứng", "dòng ngân hàng qua bank-service"],
+          ["Người tham gia", "BO, người duyệt giải ngân, Treasury"],
+          ["Lỗi người dùng gặp", "DR đứng ở Confirmed; hai bên lệch"],
+          ["Chỉ số bị ảnh hưởng", "giải ngân, dư nợ"]
+        ],
+        "foot": "Đơn ví dụ: chi 1.000, khách nợ 1.025, chưa trả đồng nào."
+      }
+    }
+  ]
+}

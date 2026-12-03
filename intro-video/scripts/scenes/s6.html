@@ -1,0 +1,47 @@
+<template>
+  <style>
+    {{BASE}}
+    #s6-lt { position: absolute; left: 160px; top: 96px; width: 1600px; }
+    #s6-lt h2 { margin: 10px 0 0; font-size: 46px; }
+    #s6-q { position: absolute; left: 160px; top: 290px; width: 1240px; }
+    #s6-q .s6-qt { font-size: 36px; font-weight: 700; margin-bottom: 22px; }
+    #s6-q .s6-qt em { font-style: normal; font-family: "JBM"; color: #6f6a65; margin-right: 14px; }
+    #s6-q .s6-opt { position: relative; height: 82px; display: flex; align-items: center; gap: 22px; padding: 0 30px; margin-bottom: 14px; background: #fff; border: 1.5px solid #d6d3d1; border-radius: 16px; font-size: 32px; color: #3d3935; }
+    #s6-q .s6-opt b { font-family: "JBM"; font-weight: 500; color: #6f6a65; }
+    #s6-ok { position: absolute; inset: -1.5px; border-radius: 16px; border: 2.5px solid #1d7a35; background: #e6f4e8; }
+    #s6-q .s6-opt > b, #s6-q .s6-opt > span { position: relative; }
+    #s6-why { margin-top: 8px; padding: 26px 30px; border: 1.5px solid #a7cdb0; border-radius: 16px; background: #fafaf9; font-size: 29px; line-height: 1.5; }
+    #s6-why code { font-family: "JBM"; font-size: 24px; }
+    #s6-why .s6-cite { color: #006b6b; background: #eef6f5; padding: 2px 6px; border-radius: 4px; }
+    #s6-claim { position: absolute; left: 160px; top: 900px; font-size: 54px; margin: 0; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div id="s6-lt"><div class="eyebrow">Kiểm tra · Luồng nghiệp vụ</div><h2 class="disp">Một khoản giải ngân: FarmNet ghi, FarmLink chi, ngân hàng chứng minh</h2></div>
+    <div id="s6-q">
+      <div class="s6-qt"><em>1.</em>Sau Confirmed, ai quyết DR sang approve, disbursed, paid?</div>
+      <div class="s6-opt"><b>A</b><span>FarmNet, DR là bản ghi của nó</span></div>
+      <div class="s6-opt" id="s6-b"><div id="s6-ok"></div><b>B</b><span>FarmLink, rồi báo về FarmNet</span></div>
+      <div class="s6-opt"><b>C</b><span>Treasury, bấm DUYỆT LỆNH</span></div>
+      <div id="s6-why"><b>Đúng.</b> FarmNet chỉ sở hữu tới <code>confirmed</code> (<code class="s6-cite">services/farmnet/src/farmnet_event_bus/constants.py:173-181</code>).</div>
+    </div>
+    <h2 id="s6-claim" class="disp">Mọi khẳng định đều dẫn về file trong repo</h2>
+    {{CURSOR:s6-cur}}
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s6-lt", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.fromTo("#s6-q .s6-qt, #s6-q .s6-opt", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.07 }, 0.25);
+      tl.fromTo("#s6-ok", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo("#s6-why", { clipPath: "inset(0 0 100% 0)", opacity: 0 }, { clipPath: "inset(0 0 100% 0)", opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo("#s6-cur", { x: 1500, y: 1120 }, { x: 560 - 9, y: 474 - 5, duration: 0.7, ease: "power2.inOut" }, 0.6);
+      tl.to("#s6-cur", { scale: 0.86, duration: 0.08, transformOrigin: "16% 8%" }, 1.32);
+      tl.to("#s6-cur", { scale: 1, duration: 0.1 }, 1.4);
+      tl.to("#s6-ok", { opacity: 1, duration: 0.2, ease: "power2.out" }, 1.36);
+      tl.to("#s6-why", { clipPath: "inset(0 0 0% 0)", opacity: 1, duration: 0.45, ease: "power3.out" }, 1.6);
+      tl.to("#s6-cur", { x: 1500, y: 1130, duration: 0.6, ease: "power2.in" }, 1.9);
+      tl.fromTo("#s6-claim", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 2.1);
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>

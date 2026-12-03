@@ -1,0 +1,199 @@
+{
+  "id": "export-basics",
+  "title": "Một container điều nhân đi Dubai",
+  "subtitle": "Một AM quen bán trong nước bằng VND, trả sau 30 ngày, nay bán một container điều nhân bằng USD, đi đường biển, trả khi có giấy tờ. Bốn chỗ khác nhau lộ ra từng bước. Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "risk", "label": "Rủi ro hàng đang thuộc", "unit": "" },
+    { "id": "docs", "label": "Chứng từ", "unit": "" },
+    { "id": "fx", "label": "Tỷ giá", "unit": "đ/USD" },
+    { "id": "pl", "label": "Lãi/lỗ tỷ giá", "unit": "triệu VND" },
+    { "id": "day", "label": "Thời gian", "unit": "" }
+  ],
+  "actors": [
+    { "id": "factory", "label": "Nhà máy điều", "sub": "Bình Phước, bán cho TechCoop", "icon": "factory", "x": 0, "y": 2 },
+    { "id": "tc", "label": "TechCoop", "sub": "công ty xuất khẩu VN, sổ VND", "icon": "company", "x": 2, "y": 2 },
+    { "id": "customs", "label": "Hải quan", "sub": "cảng Cát Lái", "icon": "customs", "x": 3, "y": 5 },
+    { "id": "ship", "label": "Hãng tàu", "sub": "chở container", "icon": "ship", "x": 4, "y": 2 },
+    { "id": "buyer", "label": "Người mua", "sub": "Dubai", "icon": "globe", "x": 6, "y": 2 },
+    { "id": "bank", "label": "Ngân hàng", "sub": "chuyển giấy tờ và tiền", "icon": "bank", "x": 2, "y": 0 }
+  ],
+  "learn": [
+    "Incoterms nói rủi ro hàng chuyển ở đâu, không nói khi nào trả tiền",
+    "Bộ chứng từ, và vì sao vận đơn đặc biệt",
+    "Bốn cách trả tiền và ai chịu rủi ro trong từng cách",
+    "Pháp nhân, đồng tiền ghi sổ và lãi/lỗ tỷ giá"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Khác hẳn",
+      "title": "Đơn đầu tiên bằng USD, đi đường biển",
+      "body": "Người mua ở Dubai đặt **16 tấn điều nhân hạng W320** với giá 7.000 USD mỗi tấn: tổng **112.000 USD**. W320 là hạt điều nguyên, cỡ khoảng 320 hạt mỗi pound (khoảng 0,45 kg). Hàng giao theo điều kiện **CIF** tới cảng Jebel Ali.\n\nAM quen đơn nội địa: hoá đơn VND, xe chở tới kho khách, khách trả sau 30 ngày. Đơn này khác ở bốn chỗ: điều kiện giao hàng, giấy tờ, cách trả tiền, và đồng tiền. Số liệu là ví dụ minh hoạ.",
+      "key": "Xuất khẩu thêm bốn câu hỏi mà đơn nội địa không có: rủi ro hàng chuyển ở đâu, giấy nào chứng minh gì, ai chịu rủi ro không được trả, và sổ ghi bằng đồng tiền nào.",
+      "changes": ["TechCoop và người mua ở Dubai"],
+      "show": ["tc", "buyer"],
+      "flows": [{ "from": "buyer", "to": "tc", "kind": "request", "label": "112.000 USD, CIF" }],
+      "metrics": { "risk": "Người bán", "docs": "0/7", "fx": "—", "pl": "0", "day": "Ngày 0" }
+    },
+    {
+      "tag": "concept",
+      "short": "Incoterms",
+      "title": "CIF nói ai trả cước và rủi ro chuyển ở đâu",
+      "body": "**Incoterms** là bộ điều kiện giao hàng chuẩn quốc tế do Phòng Thương mại Quốc tế ban hành. Mỗi điều kiện là ba chữ cái, trả lời: ai lo vận chuyển, ai mua bảo hiểm, và **rủi ro hàng chuyển từ người bán sang người mua ở điểm nào**.\n\n**CIF** (tiền hàng, bảo hiểm, cước): người bán trả cước và mua bảo hiểm tới cảng đến, nhưng rủi ro chuyển sang người mua ngay khi hàng **lên tàu ở Cát Lái**. Tàu gặp bão giữa biển thì người mua chịu, và đòi công ty bảo hiểm.\n\nNhà máy giao 16 tấn cho TechCoop để đóng container. Về lý thuyết, hàng container nên dùng CIP (bản CIF cho mọi phương thức vận tải); ngành vẫn quen dùng CIF.",
+      "key": "Incoterms nói rủi ro hàng chuyển ở đâu. Nó không nói khi nào người mua trả tiền; đó là việc của điều khoản thanh toán.",
+      "changes": ["Nhà máy điều giao 16 tấn cho TechCoop"],
+      "show": ["factory"],
+      "flows": [{ "from": "factory", "to": "tc", "kind": "goods", "label": "16 tấn W320" }],
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Tờ khai",
+      "title": "Khai với hải quan trước khi hàng rời cảng",
+      "body": "TechCoop mở **tờ khai xuất khẩu**: khai hàng gì, bao nhiêu, giá trị bao nhiêu, đi đâu. Hải quan kiểm tra và cho hàng **thông quan xuất** (đã học ở bài người mua đặt luật).\n\nTờ khai là giấy đầu tiên trong bộ bảy giấy của lô này.",
+      "key": "Tờ khai chứng minh hàng đã khai báo và được phép rời Việt Nam.",
+      "changes": ["Hải quan xuất hiện", "Tờ khai xuất: 1/7"],
+      "show": ["customs"],
+      "flows": [{ "from": "tc", "to": "customs", "kind": "doc", "label": "tờ khai xuất" }],
+      "metrics": { "docs": "1/7" }
+    },
+    {
+      "tag": "how",
+      "short": "Giấy về hàng",
+      "title": "Ba giấy người bán tự lập về lô hàng",
+      "body": "- **Hoá đơn thương mại**: bán cho ai, bao nhiêu, giá nào. Chứng minh người bán đòi người mua 112.000 USD.\n- **Phiếu đóng gói** (packing list): container có bao nhiêu thùng, mỗi thùng bao nhiêu kg. Chứng minh hàng được đóng thế nào.\n- **CoA** (giấy kết quả phân tích): độ ẩm, tỷ lệ hạt vỡ, cỡ hạt. Chứng minh hàng đúng hạng W320.",
+      "key": "Giấy về hàng do người bán lập; mỗi giấy trả lời một câu người mua sẽ hỏi.",
+      "changes": ["Hoá đơn thương mại, phiếu đóng gói, CoA: 4/7"],
+      "focus": ["tc"],
+      "metrics": { "docs": "4/7" }
+    },
+    {
+      "tag": "how",
+      "short": "Giấy cơ quan",
+      "title": "Hai giấy do bên thứ ba cấp",
+      "body": "- **C/O** (giấy chứng nhận xuất xứ): hàng làm ở Việt Nam. Nhờ nó, người mua có thể được hưởng thuế nhập khẩu ưu đãi theo hiệp định thương mại.\n- **Giấy kiểm dịch thực vật** hoặc **giấy chứng nhận vệ sinh**, tuỳ nước nhập yêu cầu: hàng không mang sâu bệnh và an toàn để ăn.\n\nĐiều nhân đóng thùng hút chân không hoặc túi bơm khí CO2, nên lô này không cần giấy hun trùng (chứng nhận hàng hoặc pallet gỗ đã được xông thuốc diệt côn trùng).",
+      "key": "Giấy của cơ quan chứng minh điều mà người bán không tự nói được: xuất xứ và an toàn của hàng.",
+      "changes": ["C/O và giấy kiểm dịch: 6/7"],
+      "focus": ["tc"],
+      "metrics": { "docs": "6/7" }
+    },
+    {
+      "tag": "how",
+      "short": "Vận đơn",
+      "title": "Hàng lên tàu, hãng tàu cấp vận đơn",
+      "body": "Ngày 10, container lên tàu ở Cát Lái. Hãng tàu cấp **vận đơn** (B/L, bill of lading). Vận đơn có ba vai: biên nhận hàng đã lên tàu, bằng chứng hợp đồng chở hàng, và **giấy sở hữu hàng**: ở cảng đến, ai cầm vận đơn gốc thì nhận được hàng.\n\nTheo CIF, từ lúc này rủi ro hàng thuộc người mua. Nhưng tiền thì chưa về.",
+      "key": "Vận đơn là giấy duy nhất trong bộ mở được cửa kho ở cảng đến. Giữ vận đơn là giữ hàng.",
+      "changes": ["Hãng tàu xuất hiện", "Container lên tàu, vận đơn về tay TechCoop: 7/7", "Rủi ro hàng chuyển sang người mua"],
+      "show": ["ship"],
+      "flows": [
+        { "from": "tc", "to": "ship", "kind": "goods", "label": "1 container lên tàu" },
+        { "from": "ship", "to": "tc", "kind": "doc", "label": "vận đơn B/L" }
+      ],
+      "metrics": { "risk": "Người mua (từ lúc lên tàu)", "docs": "7/7", "day": "Ngày 10" },
+      "learned": [1]
+    },
+    {
+      "tag": "concept",
+      "short": "Cách trả tiền",
+      "title": "Bốn cách trả tiền, mỗi cách một người chịu rủi ro",
+      "body": "Xếp từ an toàn nhất tới rủi ro nhất cho người bán:\n\n1. **Trả trước**: người mua trả rồi mới nhận hàng. Người mua chịu rủi ro.\n2. **L/C** (thư tín dụng): ngân hàng của người mua cam kết trả khi người bán nộp đúng bộ giấy. Rủi ro chuyển sang ngân hàng.\n3. **Nhờ thu**: ngân hàng chỉ chuyển giấy, không cam kết trả. Người mua bỏ không lấy giấy thì người bán chịu, nhưng vẫn còn giữ hàng qua vận đơn.\n4. **Ghi sổ**: giao hàng trước, người mua trả sau 30–90 ngày. Người bán chịu hết.\n\nNgười mua nào cũng muốn ghi sổ, người bán nào cũng muốn trả trước. TechCoop đứng vào khoảng trống đó: trả tiền cho người bán sớm, để người mua trả sau.",
+      "key": "Cách trả tiền quyết định ai chịu nếu người mua không trả. Càng thuận cho người mua, người bán càng gánh nhiều.",
+      "changes": ["Thẻ bốn cách trả tiền"],
+      "card": {
+        "title": "Ai chịu rủi ro không được trả",
+        "rows": [
+          ["Trả trước", "người mua"],
+          ["L/C", "ngân hàng người mua"],
+          ["Nhờ thu", "người bán, còn giữ vận đơn"],
+          ["Ghi sổ", "người bán, không giữ gì"]
+        ],
+        "foot": "Từ trên xuống: an toàn dần ít đi cho người bán"
+      },
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "Tiền về",
+      "title": "Nhờ thu D/P: ngân hàng giao bộ giấy khi người mua trả",
+      "body": "Lô này dùng **nhờ thu D/P** (documents against payment, giao giấy khi trả tiền). TechCoop gửi bộ bảy giấy qua ngân hàng. Ngân hàng chỉ giao bộ giấy, trong đó có vận đơn, cho người mua khi người mua trả đủ 112.000 USD. Không trả thì không có vận đơn, không lấy được hàng.\n\nNgày 40, người mua trả. Ngân hàng gửi TechCoop **giấy báo có** (đã học ở bài sổ sách 101): tài khoản USD vừa được cộng 112.000 USD.",
+      "key": "Với nhờ thu D/P, vận đơn là thứ đổi lấy tiền: ngân hàng giữ giấy cho tới khi người mua trả.",
+      "changes": ["Ngân hàng xuất hiện", "Người mua trả 112.000 USD, TechCoop nhận giấy báo có"],
+      "show": ["bank"],
+      "flows": [
+        { "from": "buyer", "to": "bank", "kind": "money", "label": "112.000 USD" },
+        { "from": "bank", "to": "tc", "kind": "data", "label": "giấy báo có" }
+      ],
+      "metrics": { "day": "Ngày 40" },
+      "learned": [2]
+    },
+    {
+      "tag": "concept",
+      "short": "Ai ghi sổ",
+      "title": "Công ty nào ghi lô này vào sổ, bằng đồng tiền gì",
+      "body": "TechCoop không phải một công ty mà là một nhóm công ty. Ba công ty trong nhóm đứng tên mua bán hàng: một công ty thương mại nội địa ở Việt Nam, một công ty xuất khẩu ở Việt Nam, và một công ty ở Singapore.\n\nNhắc lại từ bài sổ sách 101: **pháp nhân ghi sổ** là công ty đứng tên giao dịch; **đồng tiền ghi sổ** là đồng tiền của sổ đó. Lô điều này do công ty xuất khẩu Việt Nam đứng tên, nên ghi vào sổ VND dù hợp đồng bằng USD. Tên thật của từng công ty ở bài đầu phần khung.",
+      "key": "Trước khi cộng số của hai lô, hỏi: công ty nào đứng tên, sổ ghi bằng đồng tiền gì. Không cộng số của các sổ khi chưa quy đổi.",
+      "changes": ["Thẻ ba công ty đứng tên mua bán"],
+      "focus": ["tc"],
+      "card": {
+        "title": "TechCoop: ba công ty đứng tên mua bán",
+        "rows": [
+          ["Công ty thương mại nội địa VN", "sổ VND"],
+          ["Công ty xuất khẩu VN (lô này)", "sổ VND"],
+          ["Công ty Singapore", "sổ USD"]
+        ],
+        "foot": "Sổ khác đồng tiền thì không cộng thẳng"
+      },
+      "learned": [3]
+    },
+    {
+      "tag": "case",
+      "short": "Tỷ giá",
+      "title": "Ghi 2.917,6 triệu, nhận về 2.900,8 triệu",
+      "body": "Ngày 10, ngày xuất hoá đơn, sổ VND ghi doanh thu theo **tỷ giá thực tế** hôm đó, 26.050 đ/USD: 112.000 × 26.050 = **2.917,6 triệu**. Khoản người mua nợ cũng ghi 2.917,6 triệu.\n\nNgày 40 tiền về, ngân hàng mua 112.000 USD của TechCoop với giá 25.900: 112.000 × 25.900 = **2.900,8 triệu**. Khoản nợ 2.917,6 triệu đã thu xong, nhưng chỉ được 2.900,8 triệu VND. Chênh 16,8 triệu là **lỗ tỷ giá đã thực hiện**: lỗ thật, vì tiền đã đổi xong.\n\nNếu lô này do công ty Singapore đứng tên, sổ USD ghi 112.000 USD và nhận 112.000 USD, không lỗ ở chiều bán. Nhưng công ty đó mua điều bằng VND, nên chịu tỷ giá ở chiều mua. Tờ khai xuất ở Cát Lái vẫn do một pháp nhân Việt Nam đứng.",
+      "key": "Hợp đồng bằng một đồng tiền, sổ ghi bằng đồng tiền khác thì giữa ngày ghi và ngày tiền về luôn có lãi hoặc lỗ tỷ giá.",
+      "changes": ["Tỷ giá đổi từ 26.050 xuống 25.900", "Lỗ tỷ giá đã thực hiện 16,8 triệu"],
+      "alert": ["bank"],
+      "metrics": { "fx": "26.050 → 25.900", "pl": "−16,8" },
+      "learned": [3]
+    },
+    {
+      "tag": "risk",
+      "short": "Tỷ giá tạm",
+      "title": "Tỷ giá tạm là số đặt chỗ, không phải tỷ giá",
+      "body": "Giả sử hoá đơn lúc đầu được ghi bằng một **tỷ giá tạm** 26.000, một con số đặt chỗ để sổ có số trong lúc chờ người nhập tỷ giá thật. Sổ lúc đó ghi 112.000 × 26.000 = 2.912 triệu.\n\nKhi có người nhập tỷ giá thật 26.050, doanh thu tăng 5,6 triệu lên 2.917,6. Khoản 5,6 triệu này **không phải lãi tỷ giá**: đó là sửa một số sai thành số đúng. Lỗ tỷ giá của lô vẫn là 16,8 triệu, tính từ tỷ giá thật.\n\nNếu không ai thay tỷ giá tạm, báo cáo sẽ ghi lỗ tỷ giá 11,2 triệu (2.912 − 2.900,8) và doanh thu thấp hơn thật 5,6 triệu.",
+      "key": "Thay tỷ giá tạm bằng tỷ giá thật là sửa dữ liệu, không phải lãi hay lỗ tỷ giá. Để quên tỷ giá tạm thì lãi lỗ sai.",
+      "changes": ["Thẻ cảnh báo tỷ giá tạm"],
+      "focus": ["tc"],
+      "card": {
+        "title": "Ba con số của cùng một hoá đơn",
+        "rows": [
+          ["Ghi bằng tỷ giá tạm 26.000", "2.912 triệu"],
+          ["Ghi bằng tỷ giá thật 26.050", "2.917,6 triệu"],
+          ["Tiền về, đổi ở 25.900", "2.900,8 triệu"],
+          ["Sửa tỷ giá tạm (sửa dữ liệu)", "+5,6 triệu"],
+          ["Lỗ tỷ giá đã thực hiện", "−16,8 triệu"]
+        ],
+        "foot": "Chỉ dòng cuối là lãi/lỗ tỷ giá"
+      },
+      "learned": [3]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Bốn chỗ xuất khẩu khác bán trong nước",
+      "body": "Lô điều đi qua bốn câu hỏi mà đơn nội địa không có. Mỗi câu có một công cụ trả lời riêng, và mỗi công cụ để lại một con số hoặc một giấy trong sổ.",
+      "key": "Incoterms cho biết rủi ro hàng. Chứng từ là bằng chứng từng bước. Cách trả tiền cho biết ai chịu nếu không được trả. Đồng tiền ghi sổ quyết định lãi/lỗ tỷ giá.",
+      "changes": ["Thẻ tổng kết lô điều"],
+      "card": {
+        "title": "Lô điều 112.000 USD",
+        "rows": [
+          ["Incoterms (CIF)", "rủi ro sang người mua khi lên tàu, ngày 10"],
+          ["Chứng từ", "7/7, vận đơn là giấy sở hữu"],
+          ["Cách trả tiền (nhờ thu D/P)", "giấy đổi lấy tiền, ngày 40"],
+          ["Đồng tiền ghi sổ (VND)", "lỗ tỷ giá đã thực hiện 16,8 triệu"]
+        ],
+        "foot": "Số liệu minh hoạ"
+      }
+    }
+  ]
+}

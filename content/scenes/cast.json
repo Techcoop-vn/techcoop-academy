@@ -1,0 +1,165 @@
+{
+  "id": "cast",
+  "title": "Ai là ai quanh một đơn",
+  "subtitle": "HTX cần tiền hôm nay cho 10 tấn cà phê. Trước khi 1.000 triệu rời tài khoản TechCoop, những ai phải chạm vào đơn này? Số liệu là ví dụ minh hoạ, tiền tính bằng triệu đồng.",
+  "metrics": [
+    { "id": "paid", "label": "Tiền đã chi", "unit": "triệu VND" },
+    { "id": "wait", "label": "Đang chờ ai", "unit": "" }
+  ],
+  "actors": [
+    { "id": "sup", "label": "HTX Cư M'gar", "sub": "nhà cung cấp", "icon": "coop", "x": 0, "y": 2 },
+    { "id": "order", "label": "Đơn 10 tấn", "sub": "mua 1.000, bán 1.025", "icon": "contract", "x": 4, "y": 2 },
+    { "id": "cust", "label": "Nhà rang Biên Hoà", "sub": "khách hàng", "icon": "factory", "x": 8, "y": 2 },
+    { "id": "am", "label": "AM", "sub": "Account Manager", "icon": "person", "x": 8, "y": 5 },
+    { "id": "bo", "label": "BO", "sub": "Biz Ops", "icon": "person", "x": 6, "y": 5 },
+    { "id": "co", "label": "CO", "sub": "Credit Ops", "icon": "team", "x": 4, "y": 5 },
+    { "id": "om", "label": "OM", "sub": "Operations Manager", "icon": "person", "x": 2, "y": 5 },
+    { "id": "qc", "label": "QC", "sub": "kiểm chất lượng", "icon": "shield", "x": 0, "y": 5 },
+    { "id": "finops", "label": "FinOps, Kế toán", "sub": "kiểm chứng từ, ghi sổ", "icon": "chart", "x": 1, "y": 0 },
+    { "id": "treas", "label": "Treasury", "sub": "ngân quỹ", "icon": "money", "x": 5, "y": 0 },
+    { "id": "fake", "label": "NCC giả", "sub": "do người trong nhà dựng", "icon": "warehouse", "x": 8, "y": 0 }
+  ],
+  "learn": [
+    "Hai bên của một đơn: nhà cung cấp và khách hàng",
+    "Bảy vai chạm vào đơn, theo thứ tự nào",
+    "Một người không đội hai mũ (chính sách công ty)"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Hai bên",
+      "title": "HTX cần 1.000 triệu hôm nay",
+      "body": "Đây là đơn của bài trước: TechCoop mua 10 tấn cà phê của HTX Cư M'gar giá 1.000 triệu và bán cho nhà rang Biên Hoà giá 1.025 triệu, trả sau 30 ngày.\n\nNhắc lại hai bên: **nhà cung cấp** (NCC) bán cho TechCoop và được trả khi đã giao hàng; **khách hàng** mua của TechCoop, trả sau trong hạn mức, và nợ TechCoop.\n\nHTX muốn có tiền ngay hôm nay. Câu hỏi của bài: những ai phải làm phần việc của mình trước khi tiền đi? Số liệu là ví dụ minh hoạ.",
+      "key": "Một đơn có hai bên ngoài công ty và nhiều người bên trong. Thanh \"Đang chờ ai\" cho biết đơn đang nằm trên bàn ai.",
+      "changes": ["HTX, đơn hàng và nhà rang xuất hiện"],
+      "show": ["sup", "order", "cust"],
+      "focus": ["sup"],
+      "flows": [
+        { "from": "sup", "to": "order", "kind": "doc", "label": "bán 10 tấn, 1.000 tr" },
+        { "from": "order", "to": "cust", "kind": "doc", "label": "bán trả sau 30 ngày" }
+      ],
+      "metrics": { "paid": "0", "wait": "AM" },
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "AM",
+      "title": "AM mang đơn về",
+      "body": "**AM** (Account Manager; trong nhà còn gọi NVKD, nhân viên kinh doanh) là chủ quan hệ với khách. AM nghe nhu cầu của nhà rang, mang đơn về, gom hồ sơ của khách, và theo khách cho tới khi khách trả xong. AM ngồi ở hub, văn phòng vùng của TechCoop.\n\nHỏi AM khi bạn cần biết: khách là ai, muốn gì, đang gặp chuyện gì.",
+      "key": "AM là người duy nhất trong bài nói chuyện với khách hằng ngày. AM mang đơn về nhưng không tự duyệt đơn.",
+      "changes": ["AM xuất hiện", "Nhà rang đặt hàng qua AM"],
+      "show": ["am"],
+      "focus": ["am"],
+      "flows": [{ "from": "cust", "to": "am", "kind": "request", "label": "10 tấn mỗi tháng" }],
+      "metrics": { "wait": "BO" }
+    },
+    {
+      "tag": "how",
+      "short": "BO",
+      "title": "BO lên giấy tờ cho đơn",
+      "body": "**BO** là Biz Ops (Business Operations, vận hành kinh doanh), không phải \"back office\". BO soạn hai hợp đồng (mua với HTX, bán với nhà rang), lên đơn mua và đơn bán, xin chữ ký, giữ hồ sơ đơn đầy đủ. Khi tới lúc trả HTX, BO cũng là người lập **đề nghị chi**: tờ yêu cầu chi tiền cho đơn.\n\nHỏi BO khi bạn cần biết: giấy tờ của đơn đang ở đâu, thiếu gì.",
+      "key": "BO giữ giấy tờ của đơn. Đề nghị chi do BO lập, nhưng người khác duyệt.",
+      "changes": ["BO xuất hiện", "AM chuyển đơn cho BO"],
+      "show": ["bo"],
+      "focus": ["bo"],
+      "flows": [{ "from": "am", "to": "bo", "kind": "request", "label": "lên đơn" }],
+      "metrics": { "wait": "CO" }
+    },
+    {
+      "tag": "how",
+      "short": "CO",
+      "title": "CO kiểm tín dụng của nhà rang",
+      "body": "**CO** là Credit Ops (Credit Operations, vận hành tín dụng); có chỗ gọi là BO2. CO kiểm nhà rang còn đủ hạn mức cho 1.025 triệu không, có khoản nào đang quá hạn không, rồi duyệt phần tín dụng của đơn.\n\nHỏi CO khi bạn cần biết: khách còn được nợ bao nhiêu, có đang trễ hạn không.",
+      "key": "CO trả lời câu hỏi \"có nên bán chịu cho khách này không\", độc lập với người mang đơn về.",
+      "changes": ["CO xuất hiện", "Hồ sơ đơn tới CO"],
+      "show": ["co"],
+      "focus": ["co"],
+      "flows": [{ "from": "bo", "to": "co", "kind": "doc", "label": "hồ sơ đơn" }],
+      "metrics": { "wait": "OM" }
+    },
+    {
+      "tag": "how",
+      "short": "OM",
+      "title": "OM duyệt ở cấp quản lý",
+      "body": "**OM** là Operations Manager, quản lý của khối vận hành. Sau khi tín dụng đã được kiểm, OM duyệt đơn ở cấp quản lý. Đơn lớn hoặc rủi ro hơn cần người duyệt cấp cao hơn; bài về tín dụng và ổ khoá tiền sẽ nói khi nào.\n\nHỏi OM khi bạn cần biết: vì sao đơn chưa được duyệt, ai duyệt tiếp.",
+      "key": "Duyệt là một việc riêng, do người không lập đơn làm.",
+      "changes": ["OM xuất hiện", "Đơn đã duyệt tín dụng tới OM"],
+      "show": ["om"],
+      "focus": ["om"],
+      "flows": [{ "from": "co", "to": "om", "kind": "doc", "label": "đã duyệt tín dụng" }],
+      "metrics": { "wait": "QC" }
+    },
+    {
+      "tag": "how",
+      "short": "QC",
+      "title": "QC kiểm lô hàng trước khi xe chạy",
+      "body": "**QC** (Quality Control, kiểm soát chất lượng) tới kho HTX: đo độ ẩm, đếm hạt lỗi, chụp ảnh, xem phiếu cân. Lô đạt thì xe chạy; lô không đạt thì dừng ở đây, trước khi có đồng nào rời TechCoop.\n\nHỏi QC khi bạn cần biết: hàng có đạt không, bằng chứng ở đâu.",
+      "key": "Bắt lỗi hàng ở kho HTX rẻ hơn nhiều so với bắt lỗi khi hàng đã tới nhà rang.",
+      "changes": ["QC xuất hiện", "QC kiểm lô tại kho HTX"],
+      "show": ["qc"],
+      "focus": ["qc"],
+      "flows": [{ "from": "qc", "to": "sup", "kind": "request", "label": "kiểm lô" }],
+      "metrics": { "wait": "FinOps" }
+    },
+    {
+      "tag": "how",
+      "short": "FinOps",
+      "title": "FinOps và Kế toán kiểm chứng từ",
+      "body": "Xe đã giao 10 tấn tới Biên Hoà, nhà rang ký biên bản giao nhận. BO lập đề nghị chi 1.000 triệu cho HTX.\n\n**FinOps** (Finance Operations, vận hành tài chính) cùng **Kế toán** kiểm: hoá đơn HTX đúng số tiền, biên bản giao nhận có chữ ký nhà rang, tài khoản ngân hàng đúng tên HTX. Đủ thì duyệt chi và ghi sổ.\n\nHỏi FinOps khi bạn cần biết: chứng từ đã đủ chưa, sổ ghi thế nào.",
+      "key": "Tiền chỉ được duyệt chi khi có hoá đơn, bằng chứng giao hàng và đúng tài khoản người nhận.",
+      "changes": ["FinOps và Kế toán xuất hiện", "Hoá đơn và biên bản giao tới FinOps"],
+      "show": ["finops"],
+      "focus": ["finops"],
+      "flows": [{ "from": "sup", "to": "finops", "kind": "doc", "label": "hoá đơn, biên bản giao" }],
+      "metrics": { "wait": "Treasury" }
+    },
+    {
+      "tag": "how",
+      "short": "Treasury",
+      "title": "Treasury bấm lệnh chuyển tiền",
+      "body": "**Treasury** (ngân quỹ) là người bấm lệnh chuyển tiền từ tài khoản ngân hàng của TechCoop, theo đề nghị chi đã duyệt. Sau đó Treasury khớp lệnh chuyển với dòng trên sao kê, để chắc tiền đã thật sự đi.\n\nHTX nhận 1.000 triệu ngay trong ngày. Bảy vai đã chạm vào đơn trước khi tiền đi.\n\nHỏi Treasury khi bạn cần biết: tiền đã đi chưa, đi lúc nào.",
+      "key": "Người bấm chuyển tiền không phải người lập hay người duyệt đề nghị chi.",
+      "changes": ["Treasury xuất hiện", "1.000 triệu tới HTX"],
+      "show": ["treas"],
+      "focus": ["treas"],
+      "flows": [{ "from": "treas", "to": "sup", "kind": "money", "label": "1.000 triệu" }],
+      "metrics": { "paid": "1.000", "wait": "không ai" },
+      "learned": [1]
+    },
+    {
+      "tag": "case",
+      "short": "Hai mũ",
+      "title": "Tình huống: BO tự duyệt đề nghị chi của mình",
+      "body": "Quay lại trước bước FinOps. Giả sử BO vừa lập đề nghị chi, vừa tự duyệt nó, và sửa số tài khoản người nhận. Treasury thấy đề nghị đã duyệt nên bấm chuyển. 1.000 triệu đi tới một \"nhà cung cấp\" do chính BO dựng lên.\n\nTiền đã mất, còn HTX thật vẫn chưa được trả. Không ai kiểm tài khoản có đúng tên HTX không, vì người kiểm cũng là người lập.\n\nChính sách công ty (handbook): người đề nghị không được coi đề nghị của mình là đã duyệt; mang đơn về, kiểm rủi ro, xác nhận vận hành và chi tiền là những việc tách cho người khác nhau. Hệ thống ép luật này tới đâu, bạn sẽ học ở phần đọc code.",
+      "key": "Một người không đội hai mũ: lập và duyệt, duyệt và chi, là hai người khác nhau.",
+      "changes": ["NCC giả xuất hiện", "1.000 triệu đi sai chỗ", "HTX vẫn chờ tiền"],
+      "show": ["fake"],
+      "alert": ["order", "fake"],
+      "flows": [{ "from": "treas", "to": "fake", "kind": "risk", "label": "1.000 tr tới NCC giả" }],
+      "metrics": { "paid": "1.000 (mất)", "wait": "HTX vẫn chờ" },
+      "learned": [2]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Bảy vai, mỗi vai một câu hỏi",
+      "body": "Một đơn 1.000 triệu đi qua bảy vai trước khi tiền rời tài khoản. Mỗi vai giữ một phần, và không vai nào vừa lập vừa duyệt.",
+      "key": "Khi cần biết điều gì về một đơn, hỏi đúng vai: mỗi vai giữ một câu trả lời.",
+      "changes": ["Toàn bộ các vai trên sân khấu"],
+      "hide": ["fake"],
+      "card": {
+        "title": "Vai và câu bạn hỏi họ",
+        "rows": [
+          ["AM, Account Manager", "khách là ai, muốn gì"],
+          ["BO, Biz Ops", "giấy tờ đơn ở đâu"],
+          ["CO, Credit Ops", "còn hạn mức, có quá hạn không"],
+          ["OM, Operations Manager", "đơn đã được duyệt chưa"],
+          ["QC", "hàng có đạt không"],
+          ["FinOps, Kế toán", "chứng từ đủ chưa, sổ ghi sao"],
+          ["Treasury", "tiền đã đi chưa"]
+        ],
+        "foot": "Bảy vai chạm vào đơn trước khi 1.000 triệu rời tài khoản."
+      }
+    }
+  ]
+}

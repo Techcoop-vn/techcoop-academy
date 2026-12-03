@@ -1,0 +1,151 @@
+{
+  "id": "people-roles",
+  "title": "Một đơn hàng chuyền qua bao nhiêu bàn tay",
+  "subtitle": "8 giờ sáng, khách gọi AM xin 20 tấn sắn lát giao trong 3 ngày. Đơn đi qua những bàn nào, mất bao lâu, và vì sao chiều hôm đó không ai trả lời được khách? Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "hand", "label": "Lần chuyển tay", "unit": "" },
+    { "id": "time", "label": "Giờ", "unit": "" },
+    { "id": "appr", "label": "Phê duyệt đã có", "unit": "" },
+    { "id": "waiting", "label": "Đang chờ ai", "unit": "" }
+  ],
+  "actors": [
+    { "id": "supplier", "label": "NCC sắn lát", "sub": "nhà cung cấp", "icon": "warehouse", "x": 0, "y": 0 },
+    { "id": "treas", "label": "Kế toán, Treasury", "sub": "kiểm chứng từ, chuyển tiền", "icon": "money", "x": 4, "y": 0 },
+    { "id": "cust", "label": "Khách", "sub": "mua sắn lát", "icon": "shop", "x": 8, "y": 0 },
+    { "id": "am", "label": "AM", "sub": "chủ quan hệ", "icon": "person", "x": 8, "y": 4 },
+    { "id": "bo", "label": "Biz Ops", "sub": "hợp đồng, đơn", "icon": "person", "x": 6, "y": 4 },
+    { "id": "co", "label": "Credit Ops", "sub": "tín dụng", "icon": "team", "x": 4, "y": 4 },
+    { "id": "om", "label": "OM", "sub": "duyệt quản lý", "icon": "person", "x": 2, "y": 4 },
+    { "id": "qc", "label": "QC", "sub": "kiểm hàng", "icon": "shield", "x": 0, "y": 4 }
+  ],
+  "learn": [
+    "Mỗi vai làm gì trong một đơn, theo thứ tự nào",
+    "Vì sao một đơn cần nhiều người",
+    "Vì sao câu \"tới đâu rồi\" khó trả lời"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "8 giờ sáng",
+      "title": "Khách gọi AM: cần 20 tấn sắn lát trong 3 ngày",
+      "body": "Ngày 1, 8:00. Một khách quen gọi AM (Account Manager, người phụ trách khách): cần 20 tấn sắn lát, giao trong 3 ngày, trả sau như mọi lần. Đơn này khoảng 120 triệu.\n\nAM nhận lời. Nhưng từ lúc nhận lời tới lúc nhà cung cấp (NCC) được trả tiền, đơn phải đi qua nhiều bàn. Thanh số liệu đếm số lần đơn chuyển từ bàn này sang bàn khác. Số liệu là ví dụ minh hoạ.",
+      "key": "Một cuộc gọi của khách khởi động cả một chuỗi người bên trong công ty.",
+      "changes": ["Khách và AM xuất hiện"],
+      "show": ["cust", "am"],
+      "focus": ["am"],
+      "flows": [{ "from": "cust", "to": "am", "kind": "request", "label": "20 tấn trong 3 ngày" }],
+      "metrics": { "hand": "0", "time": "Ngày 1, 8:00", "appr": "0", "waiting": "AM" }
+    },
+    {
+      "tag": "how",
+      "short": "AM",
+      "title": "AM kiểm Max O/S của khách rồi chuyển đơn",
+      "body": "Trước khi lên đơn, AM xem **Max O/S** của khách (maximum outstanding): trần dư nợ mà AM được phân cho khách này trong tháng. Dư nợ là số khách đang nợ TechCoop.\n\nKhách đang nợ 300 triệu. Thêm đơn 120 triệu thì dư nợ thành 420 triệu, nên AM phải phân cho khách Max O/S ít nhất 420 triệu. Đủ thì AM chuyển yêu cầu cho Biz Ops.",
+      "key": "Max O/S là phần AM chia cho từng khách trong tháng. Nó không thay hạn mức tín dụng; nó nằm dưới hạn mức.",
+      "changes": ["AM chuyển đơn cho Biz Ops"],
+      "show": ["bo"],
+      "flows": [{ "from": "am", "to": "bo", "kind": "request", "label": "lên đơn" }],
+      "metrics": { "hand": "1", "time": "Ngày 1, 9:00", "waiting": "Biz Ops" }
+    },
+    {
+      "tag": "how",
+      "short": "Biz Ops",
+      "title": "Biz Ops soạn giấy tờ và xin chữ ký",
+      "body": "**Biz Ops** (BO) soạn phụ lục hợp đồng, đơn bán cho khách, đơn mua của NCC, rồi xin chữ ký hai bên. Xong hồ sơ, BO chuyển cho Credit Ops.",
+      "key": "BO giữ giấy tờ của đơn. Giấy tờ chưa đủ thì đơn chưa đi tiếp.",
+      "changes": ["Credit Ops xuất hiện", "Hồ sơ đơn tới Credit Ops"],
+      "show": ["co"],
+      "flows": [{ "from": "bo", "to": "co", "kind": "doc", "label": "hồ sơ đơn" }],
+      "metrics": { "hand": "2", "time": "Ngày 1, 11:00", "waiting": "Credit Ops" }
+    },
+    {
+      "tag": "how",
+      "short": "Credit Ops",
+      "title": "Credit Ops kiểm hạn mức và quá hạn, duyệt tín dụng",
+      "body": "**Credit Ops** (CO) kiểm khách còn đủ hạn mức không, có khoản nào đang quá hạn không. Không có gì vướng thì CO duyệt phần tín dụng và chuyển đơn cho OM lúc 14:00.",
+      "key": "Phê duyệt đầu tiên của đơn: có nên bán chịu cho khách này không.",
+      "changes": ["OM xuất hiện", "Duyệt tín dụng xong"],
+      "show": ["om"],
+      "flows": [{ "from": "co", "to": "om", "kind": "doc", "label": "đã duyệt tín dụng" }],
+      "metrics": { "hand": "3", "time": "Ngày 1, 14:00", "appr": "1", "waiting": "OM" }
+    },
+    {
+      "tag": "how",
+      "short": "OM",
+      "title": "OM duyệt ở cấp quản lý, hẹn QC sáng mai",
+      "body": "**OM** (Operations Manager) duyệt đơn ở cấp quản lý. Đơn được chấm màu theo mức rủi ro; màu càng xấu thì người duyệt càng cao. Đơn này trong tầm OM.\n\nLúc 15:00 OM chuyển đơn cho QC, hẹn kiểm lô hàng tại kho NCC sáng hôm sau.",
+      "key": "Phê duyệt thứ hai, do một người khác người mang đơn về và người kiểm tín dụng.",
+      "changes": ["QC xuất hiện", "Đơn đủ hai phê duyệt"],
+      "show": ["qc"],
+      "flows": [{ "from": "om", "to": "qc", "kind": "request", "label": "kiểm lô sáng mai" }],
+      "metrics": { "hand": "4", "time": "Ngày 1, 15:00", "appr": "2", "waiting": "QC" },
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "QC",
+      "title": "Ngày 2, 9:00: QC kiểm lô tại kho NCC, xe chạy",
+      "body": "**QC** (kiểm soát chất lượng) tới kho NCC: đo độ ẩm, xem tạp chất, chụp ảnh, xem phiếu cân. Lô đạt. Xe đóng 20 tấn và chạy về kho khách.\n\nQC gửi kết quả kiểm cho Kế toán: lần chuyển tay thứ năm. Tiền vẫn chưa đi, vì hàng chưa tới tay khách.",
+      "key": "Hàng đạt chuẩn mới được đóng lên xe. Nhưng hàng đã lên xe vẫn chưa phải là hàng đã giao.",
+      "changes": ["NCC xuất hiện", "QC kiểm lô", "Xe chạy về kho khách"],
+      "show": ["supplier"],
+      "flows": [{ "from": "qc", "to": "supplier", "kind": "request", "label": "kiểm lô" }],
+      "metrics": { "hand": "5", "time": "Ngày 2, 9:00", "waiting": "Xe tới kho khách" }
+    },
+    {
+      "tag": "how",
+      "short": "Treasury",
+      "title": "Ngày 2, 15:00: có bằng chứng giao hàng, Treasury trả NCC",
+      "body": "Khoảng 14:00 xe tới kho khách. Hàng được cân lại và khách ký **phiếu cân** và **biên bản giao nhận**: hai tờ này là **bằng chứng giao hàng**.\n\nLúc 15:00, Kế toán kiểm hoá đơn của NCC và bằng chứng giao, tài khoản ngân hàng đúng tên NCC. Đủ thì Treasury (ngân quỹ) chuyển tiền trả NCC, rồi khớp lệnh chuyển với sao kê. Khách nợ TechCoop theo hoá đơn bán.",
+      "key": "Tiền chỉ đi khi có hoá đơn và bằng chứng giao hàng tại kho khách.",
+      "changes": ["Kế toán, Treasury xuất hiện", "Bằng chứng giao hàng tới Kế toán", "NCC được trả"],
+      "show": ["treas"],
+      "focus": ["treas"],
+      "flows": [
+        { "from": "cust", "to": "treas", "kind": "doc", "label": "phiếu cân, biên bản giao" },
+        { "from": "treas", "to": "supplier", "kind": "money", "label": "trả NCC" }
+      ],
+      "metrics": { "time": "Ngày 2, 15:00", "waiting": "không ai" },
+      "learned": [1]
+    },
+    {
+      "tag": "case",
+      "short": "Tới đâu rồi?",
+      "title": "Quay lại 13:00 ngày 1: khách hỏi \"tới đâu rồi?\"",
+      "body": "Quay lại ngày 1, 13:00. Khách gọi AM hỏi đơn tới đâu rồi. AM nhắn ba nhóm Zalo; người bên Biz Ops nói đã chuyển, người bên Credit Ops chưa thấy ai trả lời. Nửa tiếng sau AM vẫn không chắc đơn đang nằm ở bàn nào.\n\nMỗi bàn chỉ thấy phần của mình. Không có một chỗ chung để nhìn cả chuỗi, thì câu hỏi đơn giản nhất của khách lại khó trả lời nhất. Đó là lý do có màn hình chung cho AM và ứng dụng cho khách, ở bài sau.",
+      "key": "Nhiều người kiểm thì an toàn hơn, nhưng đơn càng qua nhiều tay càng khó biết nó đang ở đâu.",
+      "changes": ["Thời gian quay lại 13:00 ngày 1", "Khách hỏi tiến độ, AM không trả lời được ngay"],
+      "alert": ["am"],
+      "flows": [{ "from": "cust", "to": "am", "kind": "request", "label": "tới đâu rồi?" }],
+      "metrics": { "hand": "2", "time": "Ngày 1, 13:00 (quay lại)", "appr": "0", "waiting": "?" },
+      "predict": {
+        "question": "Ngày 1, 13:00, đơn đang nằm trên bàn ai?",
+        "options": ["AM", "Biz Ops", "Credit Ops", "OM"],
+        "answer": 2,
+        "explain": "Biz Ops chuyển hồ sơ lúc 11:00, Credit Ops duyệt xong lúc 14:00. Lúc 13:00 đơn đang ở Credit Ops."
+      },
+      "learned": [2]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Hỏi ai điều gì",
+      "body": "Từ 8:00 ngày 1 tới 15:00 ngày 2 là 31 giờ. Đơn chuyển tay 5 lần: AM → Biz Ops → Credit Ops → OM → QC → Kế toán và Treasury. Có 2 phê duyệt trước khi hàng đi, và tiền chỉ đi khi có bằng chứng giao hàng.",
+      "key": "Khi cần biết điều gì về một đơn, hỏi đúng bàn: mỗi vai giữ một câu trả lời.",
+      "changes": ["Toàn bộ chuỗi trên sân khấu"],
+      "metrics": { "hand": "5", "time": "31 giờ", "appr": "2", "waiting": "không ai" },
+      "card": {
+        "title": "Hỏi ai điều gì",
+        "rows": [
+          ["AM", "khách là ai, muốn gì"],
+          ["Biz Ops", "giấy tờ đơn đủ chưa"],
+          ["Credit Ops", "còn hạn mức, có quá hạn không"],
+          ["OM", "đơn đã duyệt chưa"],
+          ["QC", "hàng có đạt không"],
+          ["Kế toán, Treasury", "chứng từ đủ chưa, tiền đã đi chưa"]
+        ],
+        "foot": "5 lần chuyển tay, 2 phê duyệt, 31 giờ từ cuộc gọi tới lúc NCC được trả."
+      }
+    }
+  ]
+}

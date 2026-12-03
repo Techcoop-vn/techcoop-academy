@@ -1,0 +1,248 @@
+{
+  "id": "connect-customer-system",
+  "title": "Khách mở Connect xem mình còn nợ bao nhiêu",
+  "subtitle": "Chủ cơ sở sấy sắn có khoản 627 triệu đến hạn sau 5 ngày và muốn tự xem trên điện thoại: đơn nào, đã giải ngân chưa, còn nợ bao nhiêu. Mỗi lần chạm màn hình đi qua anchor-server và tc-services. Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "calls", "label": "Lượt gọi app → anchor-server", "unit": "" },
+    { "id": "cache", "label": "Cache Redis", "unit": "" },
+    { "id": "seen", "label": "Khách thấy", "unit": "" }
+  ],
+  "actors": [
+    { "id": "phone", "label": "App Connect", "sub": "điện thoại của khách", "icon": "phone", "x": 0, "y": 2 },
+    { "id": "as", "label": "anchor-server", "sub": "backend của Connect", "icon": "server", "x": 2, "y": 2 },
+    { "id": "redis", "label": "Redis", "sub": "cache 5 phút", "icon": "database", "x": 2, "y": 4 },
+    { "id": "tcs", "label": "tc-services", "sub": "đơn, giải ngân, DPD", "icon": "database", "x": 4, "y": 2 },
+    { "id": "bus", "label": "Service Bus", "sub": "sự kiện giải ngân", "icon": "queue", "x": 4, "y": 0 },
+    { "id": "zalo", "label": "Zalo, FCM", "sub": "nhóm Zalo, push", "icon": "cloud", "x": 2, "y": 0 }
+  ],
+  "learn": [
+    "Đăng nhập OTP chỉ cho số điện thoại đã liên kết sẵn với khách",
+    "anchor-server kiểm người gọi được xem khách nào",
+    "Cache Redis và lời gọi gRPC sang tc-services",
+    "Trạng thái đơn và số còn nợ được tính từ số tiền",
+    "Thông báo nhiều kênh, mỗi kênh gửi đúng một lần"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Tự xem",
+      "title": "Khách muốn tự xem mình còn nợ bao nhiêu",
+      "body": "Cơ sở sấy sắn ở bài [Bốn lớp kiểm tra khách](#l-credit-layers-story) nhận lô sắn tươi; TechCoop đã trả nhà cung cấp, và khách nợ TechCoop **627** triệu, trả sau 30 ngày. Hôm nay là ngày 25.\n\nChủ cơ sở không muốn gọi AM mỗi lần cần biết số. Họ mở **TechCoop Connect**, app cho khách hàng của TechCoop, để xem đơn, khoản giải ngân và ngày đến hạn.",
+      "key": "Scene này trả lời: một khách thấy được gì, và ai bảo đảm họ chỉ thấy dữ liệu của mình.",
+      "user_sees": "Màn đăng nhập bằng số điện thoại.",
+      "code": "App Expo/React Native ở repo `anchor-app-v2`, backend Go ở `services/anchor-server`.",
+      "changes": ["App Connect xuất hiện"],
+      "show": ["phone"],
+      "focus": ["phone"],
+      "metrics": { "calls": "0", "cache": "trống", "seen": "—" },
+      "cite": ["arch:services/techcoop-connect-app.md:3-6"],
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "OTP",
+      "title": "Đăng nhập bằng mã OTP, chỉ cho số đã được liên kết",
+      "body": "Trước màn đăng nhập, app hỏi cấu hình (bước 9 nói vì sao). Khách nhập số điện thoại; anchor-server gửi mã **OTP** (mã dùng một lần) qua SMS hoặc Zalo, khách nhập lại mã. Ba lượt gọi.\n\nĐăng nhập không tạo tài khoản. Số điện thoại phải có sẵn, và đã được liên kết với khách trong danh sách khách của tc-services: nhân viên làm việc đó ở zalo-admin, hoặc AM thêm người liên hệ. Số lạ bị từ chối và được ghi lại.\n\nĐúng mã, anchor-server cấp một **JWT**: token có chữ ký, ghi người dùng, vai trò và danh sách khách được xem.",
+      "key": "Connect chỉ mở cho người TechCoop đã gắn với một khách; tự đăng ký không có.",
+      "user_sees": "Ô nhập mã OTP, rồi màn chính.",
+      "code": "`POST /api/v1/auth/otp/initiate` → `InitiateOTP`: `GetUserByPhoneNumber`, số lạ ghi `unregistered_login_attempts` và trả `ErrPhoneNotRegistered`; `ensureCustomerContactHasAssociations`. `/otp/verify` → `VerifyOTP` → `GenerateToken` (HS256, hạn `JWT_EXPIRY_HOURS` mặc định 1440 giờ, không có refresh token).",
+      "changes": ["anchor-server xuất hiện", "Khách có JWT"],
+      "show": ["as"],
+      "flows": [{ "from": "phone", "to": "as", "kind": "request", "label": "đăng nhập OTP" }],
+      "metrics": { "calls": "3" },
+      "cite": [
+        "services/anchor-server/internal/core/services/auth_service.go:360-393",
+        "services/anchor-server/cmd/server/main.go:347-352",
+        "services/anchor-server/cmd/server/main.go:76",
+        "services/anchor-server/internal/infrastructure/security/jwt_manager.go:87"
+      ],
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Danh sách đơn",
+      "title": "App xin danh sách đơn của khách; anchor-server kiểm quyền",
+      "body": "Màn chính gọi danh sách đơn của khách, kèm mã khách trong đường dẫn. Mỗi request đi qua hai lớp: kiểm JWT (đúng chữ ký, còn hạn, người dùng còn hoạt động), rồi lớp chặn ghi: mọi route mặc định bị coi là ghi dữ liệu khách, trừ các route đọc có tên trong danh sách; route này có tên.\n\nHandler kiểm mã khách trong đường dẫn có nằm trong danh sách khách của token không; không có thì trả 403.",
+      "key": "Quyền kiểm ở anchor-server, theo khách, cho từng request.",
+      "user_sees": "Danh sách đơn đang tải.",
+      "code": "`GET /api/v1/saleorders/customer/:customerId` → `JWTAuth` → `WriteGuard` (route nằm trong `readRoutes`) → `ListSaleOrdersByCustomer`: `HasAccessToCustomer(c, customerID)` đọc claims của JWT, sai thì 403.",
+      "changes": ["Mũi tên xin danh sách đơn"],
+      "flows": [{ "from": "phone", "to": "as", "kind": "request", "label": "đơn của tôi" }],
+      "metrics": { "calls": "4" },
+      "cite": [
+        "services/anchor-server/cmd/server/main.go:840",
+        "services/anchor-server/pkg/middleware/write_guard.go:14-63",
+        "services/anchor-server/internal/adapters/http/sale_order_handler.go:158-188",
+        "services/anchor-server/pkg/middleware/jwt_auth.go:222-229"
+      ],
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Cache",
+      "title": "anchor-server hỏi Redis trước",
+      "body": "anchor-server tìm danh sách trong **Redis**, một kho dữ liệu trong bộ nhớ dùng làm cache. Khoá cache gồm mã khách, trang và cỡ trang. Lần đầu trong ngày thì trượt: chưa có gì.\n\nKhoá có số phiên bản (`v5`). Khi hình dạng dữ liệu được cache đổi, đổi số phiên bản để bỏ qua các mục cũ thay vì đọc nhầm chúng.",
+      "key": "Cache trượt thì phải hỏi nguồn; trúng thì không gọi tc-services.",
+      "user_sees": "Vẫn đang tải.",
+      "code": "`SaleOrderServiceImpl.ListSaleOrdersByCustomer`: khoá `sale_orders:customer:v5:<uuid>:page:<n>:size:<n>`, `cache.Get` trước. `saleOrderCacheVersion = \"v5\"`.",
+      "changes": ["Redis xuất hiện", "Cache trượt"],
+      "show": ["redis"],
+      "flows": [{ "from": "as", "to": "redis", "kind": "data", "label": "tìm trong cache" }],
+      "metrics": { "cache": "trượt" },
+      "cite": [
+        "services/anchor-server/internal/core/services/sale_order_service.go:120-150",
+        "services/anchor-server/internal/core/services/sale_order_service.go:47"
+      ],
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "tc-services",
+      "title": "Trượt cache thì gọi tc-services qua gRPC",
+      "body": "anchor-server không giữ đơn hay khoản giải ngân. Đơn nội địa thuộc FarmNet; tc-services giữ bản đọc của chúng, và anchor-server hỏi tc-services qua **gRPC**, có mTLS khi chạy trên server.\n\nKết quả được ghi vào Redis 5 phút. Trong 5 phút đó, khách kéo lại danh sách bao nhiêu lần cũng không chạm tới tc-services.",
+      "key": "anchor-server giữ người dùng và quyền của app; dữ liệu đơn và tiền ở nơi khác.",
+      "user_sees": "Đơn hiện ra.",
+      "code": "Adapter `tcgrpc`: `OrderService.ListOrders`, `ListOrderItems`, `DisbursementService.ListDisbursementRecords`. Kênh: mTLS khi đặt `GRPC_CERT_DIR`, không mã hoá khi để trống (chỉ ở local). Cache: `RedisCache.Set` với TTL 0 thành `DefaultTTL` 5 phút.",
+      "changes": ["tc-services xuất hiện", "Cache có dữ liệu"],
+      "show": ["tcs"],
+      "flows": [{ "from": "as", "to": "tcs", "kind": "request", "label": "đơn và giải ngân" }],
+      "metrics": { "cache": "có, hạn 5 phút" },
+      "cite": [
+        "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/order.go:232-244",
+        "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/client.go:217-223",
+        "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/connection.go:172-206",
+        "services/anchor-server/internal/adapters/cache/redis_cache.go:23-24",
+        "services/anchor-server/internal/adapters/cache/redis_cache.go:261-263",
+        "arch:system-map.md:66"
+      ],
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "Trạng thái",
+      "title": "Trạng thái đơn được tính từ ba con số",
+      "body": "App không đọc trạng thái đơn từ FarmNet. anchor-server tính nó từ giá trị đơn, phần khách đã trả và phần còn nợ:\n\n- phần chưa giải ngân = giá trị − đã trả − còn nợ = 627 − 0 − 627 = 0;\n- còn nợ 627 triệu, lớn hơn ngưỡng 50.000 đồng, nên đơn là **đã giải ngân, khách còn nợ**.\n\nKhi khách trả đủ, còn nợ về 0 và đơn thành **hoàn tất**. Số dưới 50.000 đồng được coi là sai số làm tròn.",
+      "key": "Ba trạng thái trên app (đang xử lý, đã giải ngân, hoàn tất) là kết quả tính, không phải trạng thái của FarmNet.",
+      "user_sees": "Đơn sắn 627 triệu, nhãn đã giải ngân.",
+      "code": "`domain.DeriveSaleOrderStatus(saleOrderAmount, paid, totalOutstanding)`: `processing`, `disbursed`, `completed`; `saleOrderStatusNoiseThresholdVND = 50_000`. `paid` cộng `RepaymentAmount − OutstandingAmount` của từng khoản.",
+      "changes": ["Đơn có nhãn đã giải ngân"],
+      "focus": ["as"],
+      "metrics": { "seen": "Đơn 627: đã giải ngân" },
+      "cite": [
+        "services/anchor-server/internal/core/domain/sale_order.go:18-62",
+        "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/order.go:588-605"
+      ],
+      "learned": [3]
+    },
+    {
+      "tag": "how",
+      "short": "Còn nợ",
+      "title": "Phần công nợ hỏi tc-services chia nhóm theo DPD",
+      "body": "Ô công nợ trên màn chính gọi một route riêng. anchor-server không tự cộng các khoản: nó nhờ tc-services chia số còn nợ của các khoản đã giải ngân thành bốn nhóm theo **DPD** (số ngày quá hạn = hôm nay − ngày đến hạn): quá hạn, đến hạn trong 10 ngày, trong 11–30 ngày, trên 30 ngày.\n\nNgày 25, khoản 627 đến hạn ngày 30, DPD = −5, nên nằm ở nhóm **đến hạn trong 10 ngày**.",
+      "key": "Connect và màn hình của AM đọc cùng một nguồn DPD ở tc-services.",
+      "user_sees": "Ô công nợ: 627 triệu, đến hạn trong 10 ngày.",
+      "code": "`GET /api/v1/customers/:customerUUID/payments/summary` → `GetCustomerPaymentSummary` → `DisbursementService.ListCustomerDPDBuckets` lọc trạng thái `DISBURSED`, bucket `(-inf,-30) | [-30,-10) | [-10,1) | [1,+inf)`.",
+      "changes": ["Mũi tên chia nhóm DPD"],
+      "flows": [{ "from": "as", "to": "tcs", "kind": "request", "label": "chia nhóm theo DPD" }],
+      "metrics": { "calls": "5", "seen": "+ 627 đến hạn trong 10 ngày" },
+      "cite": [
+        "services/anchor-server/cmd/server/main.go:807",
+        "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/client.go:346-363",
+        "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/mapper.go:444-458"
+      ],
+      "learned": [3]
+    },
+    {
+      "tag": "case",
+      "short": "404",
+      "title": "Khách thử mở đơn của người khác",
+      "body": "Mã đơn hiện trên màn hình, và tò mò, khách sửa mã để mở một đơn khác. Đơn đó thuộc khách khác và có thể đang nằm sẵn trong cache.\n\nTrang chi tiết đơn kiểm chủ đơn **mỗi lần**, kể cả khi đơn lấy từ cache, và hỏi danh sách khách được xem hiện tại của người dùng, không tin bản chụp trong token. Không có quyền thì trả **404 giống hệt \"không tìm thấy\"**: khách không biết đơn đó có tồn tại hay không.",
+      "key": "Từ chối bằng 404 để không lộ rằng dữ liệu có tồn tại.",
+      "user_sees": "\"Không tìm thấy đơn\".",
+      "code": "`GetSaleOrderByID`: `ownership.authorizedCustomers` đọc liên kết hiện tại, `customerAccessAllowed` so với `Order.CustomerID`, sai thì `404 Not found`. Response bỏ `customer_id` trước khi trả. Danh sách khoản giải ngân theo đơn cũng vậy: một khoản không có quyền thì cả danh sách 404.",
+      "changes": ["Cảnh báo ở anchor-server"],
+      "alert": ["as"],
+      "metrics": { "calls": "6" },
+      "cite": [
+        "services/anchor-server/internal/adapters/http/sale_order_handler.go:58-105",
+        "services/anchor-server/docs/ARCHITECTURE.md:79-96"
+      ],
+      "learned": [1]
+    },
+    {
+      "tag": "risk",
+      "short": "Bản cũ",
+      "title": "Bản app cũ vẫn chạy trên máy khách",
+      "body": "Một app trên điện thoại không cập nhật cùng lúc với server. Khách có thể dùng bản của nhiều tháng trước, nên API của anchor-server phải tiếp tục chạy cho các bản đó: thêm trường thì được, đổi nghĩa hay xoá trường mà bản cũ còn đọc thì làm hỏng app của khách.\n\nĐây là lý do app hỏi cấu hình trước khi đăng nhập: server trả phiên bản tối thiểu cho iOS và Android, đặt bằng biến môi trường. Bản thấp hơn bị yêu cầu cập nhật, không cần sửa code.",
+      "key": "Thay đổi API của Connect phải tương thích ngược với bản app đang nằm trên máy khách.",
+      "user_sees": "Bản quá cũ: hộp thoại bắt cập nhật.",
+      "code": "`GET /api/v1/app-config` không cần đăng nhập, đọc `APP_MIN_VERSION_IOS`, `APP_MIN_VERSION_ANDROID`. Comment ở `main.go` ví dụ: route admin mới chọn `/admin/users/:userID/profile` để không đụng đường dẫn app đã dùng.",
+      "changes": ["Điện thoại được làm nổi bật"],
+      "focus": ["phone"],
+      "cite": [
+        "arch:services/techcoop-connect-app.md:4-6",
+        "arch:principles.md:32-36",
+        "services/anchor-server/cmd/server/main.go:61-62",
+        "services/anchor-server/cmd/server/main.go:297-306"
+      ],
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "Sự kiện",
+      "title": "Ngày giải ngân, một sự kiện đã tới anchor-server",
+      "body": "Quay lại ngày 0: vì sao khách biết mà mở app? Khi khoản 627 được giải ngân, FarmNet phát sự kiện \"đã giải ngân\" lên Service Bus. anchor-server có một subscriber cho sự kiện này.\n\nService Bus có thể giao một tin nhiều lần. anchor-server ghi mã tin đã xử lý vào bảng riêng và bỏ qua tin lặp, rồi hỏi tc-services chi tiết khoản và đơn để soạn tin.",
+      "key": "Thông báo bắt đầu từ sự kiện của hệ thống sở hữu đơn, không từ app.",
+      "user_sees": "Chưa thấy gì.",
+      "code": "`NewDisbursementSubscriber` đăng ký `order.disbursement.disbursed`, `order.disbursement.updated` (chỉ ACK), `order.agreement.updated` (bỏ qua); chống lặp qua `processed_events` (`dedupOption`). Topic từ `ASB_DISBURSEMENTS_TOPIC`. Subscriber chạy trong process server, không ở event-processor.",
+      "changes": ["Service Bus xuất hiện", "Mũi tên sự kiện giải ngân"],
+      "show": ["bus"],
+      "flows": [{ "from": "bus", "to": "as", "kind": "event", "label": "disbursement.disbursed" }],
+      "cite": [
+        "services/anchor-server/internal/adapters/asb/setup.go:39-47",
+        "services/anchor-server/internal/adapters/asb/setup.go:128-156",
+        "services/anchor-server/cmd/server/main.go:930-933"
+      ],
+      "learned": [4]
+    },
+    {
+      "tag": "how",
+      "short": "Zalo",
+      "title": "Tin nhắn đi qua từng kênh, mỗi kênh đúng một lần",
+      "body": "anchor-server gửi theo thứ tự Zalo, rồi hộp thư trong app, rồi push lên điện thoại (FCM). Mỗi kênh có một dòng giao nhận riêng, khoá theo (loại thông báo, mã khoản giải ngân, kênh). Nếu tin tới lần nữa, kênh nào đã gửi xong thì bỏ qua; kênh nào lỗi thì thử lại mà không gửi lặp kênh kia.\n\nMặc định chỉ Zalo bật: tin vào nhóm Zalo của khách với AM. Push và hộp thư trong app phải được bật riêng.",
+      "key": "Chống gửi lặp theo từng kênh, không theo cả tin.",
+      "user_sees": "Nhóm Zalo: \"Thông báo phát sinh công nợ thanh toán mới\", 627 triệu, ngày đến hạn.",
+      "code": "`DisbursementNotificationService.Notify`: `AlreadyHandled`, `GetDisbursement`, `GetSaleOrderByID`, rồi `notifier.Notify` với `IdempotencyKey` = mã khoản. `notification_deliveries` khoá `(notification_type, idempotency_key, channel)`. Push cần `DISBURSEMENT_PUSH_ENABLED=true` (mặc định false) và cài đặt kênh trong DB.",
+      "changes": ["Zalo, FCM xuất hiện", "Mũi tên nhắn nhóm Zalo"],
+      "show": ["zalo"],
+      "flows": [{ "from": "as", "to": "zalo", "kind": "data", "label": "nhắn nhóm Zalo" }],
+      "metrics": { "seen": "+ tin Zalo ngày giải ngân" },
+      "cite": [
+        "services/anchor-server/internal/core/services/disbursement_notification_service.go:61-186",
+        "services/anchor-server/docs/ARCHITECTURE.md:156-160",
+        "services/anchor-server/docs/ARCHITECTURE.md:295-310",
+        "services/anchor-server/cmd/server/main.go:113"
+      ],
+      "learned": [4]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "App hỏi anchor-server, anchor-server hỏi tc-services",
+      "body": "- Đăng nhập OTP chỉ cho số đã liên kết sẵn; JWT mang danh sách khách được xem.\n- anchor-server kiểm quyền theo khách ở mọi request; trang chi tiết kiểm lại chủ đơn cả khi trúng cache.\n- Dữ liệu đơn và tiền ở tc-services, qua gRPC; Redis giữ 5 phút.\n- Trạng thái đơn và nhóm công nợ được tính từ số tiền và DPD của tc-services.\n- Từ chối trả 404 như không tồn tại; API phải chạy được cho bản app cũ; thông báo chống lặp theo từng kênh.",
+      "key": "App → anchor-server (REST, JWT) → tc-services (gRPC); quyền ở anchor-server, dữ liệu ở tc-services.",
+      "changes": ["Thẻ Product"],
+      "card": {
+        "title": "Thẻ Product",
+        "rows": [
+          ["Hệ thống sở hữu", "anchor-server: người dùng app, liên kết với khách, kênh Zalo, thông báo; tc-services: đơn, khoản giải ngân, DPD; FarmNet: đơn gốc"],
+          ["Người tham gia", "chủ và người liên hệ của khách, AM, nhân viên vận hành Connect (zalo-admin)"],
+          ["Lỗi người dùng thấy", "số điện thoại chưa đăng ký; số liệu cũ tới 5 phút; \"không tìm thấy đơn\"; bản app cũ bị bắt cập nhật"],
+          ["Chỉ số bị ảnh hưởng", "số khách tự xem công nợ thay vì gọi AM; tin Zalo gửi được trên tổng khoản giải ngân"]
+        ],
+        "foot": "Giao diện giấu nút không phải là phân quyền; anchor-server mới là nơi chặn."
+      },
+      "learned": []
+    }
+  ]
+}

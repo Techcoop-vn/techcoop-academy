@@ -1,0 +1,183 @@
+{
+  "id": "products-needs",
+  "title": "Mỗi nỗi đau một công cụ",
+  "subtitle": "60 AM và 500 khách chạy bằng Excel, Zalo và giấy; không ai trả lời nhanh được câu \"khách này đang nợ bao nhiêu\". Mỗi bước dựng một hệ thống cho một nhu cầu. Số liệu minh hoạ.",
+  "metrics": [
+    { "id": "needs", "label": "Nhu cầu đã có công cụ", "unit": "/6" },
+    { "id": "q", "label": "Câu hỏi trả lời được trong 1 phút", "unit": "" }
+  ],
+  "actors": [
+    { "id": "am", "label": "AM", "sub": "60+ người", "icon": "person", "x": 0, "y": 2 },
+    { "id": "customer", "label": "Khách hàng", "sub": "500+ khách", "icon": "shop", "x": 0, "y": 5 },
+    { "id": "farmnet", "label": "FarmNet", "sub": "đơn nội địa", "icon": "server", "x": 3, "y": 4 },
+    { "id": "farmlink", "label": "FarmLink", "sub": "cùng bank-service: tiền đi, tiền về", "icon": "bank", "x": 3, "y": 2 },
+    { "id": "core", "label": "tc-services", "sub": "khách gốc, chấm điểm", "icon": "database", "x": 6, "y": 2 },
+    { "id": "farmhub", "label": "FarmHub", "sub": "bàn làm việc của AM", "icon": "laptop", "x": 1, "y": 0 },
+    { "id": "farmgate", "label": "FarmGate", "sub": "xuất khẩu", "icon": "globe", "x": 7, "y": 5 },
+    { "id": "cerify", "label": "Cerify", "sub": "cùng qc-app: QC, truy xuất", "icon": "qr", "x": 9, "y": 1 }
+  ],
+  "learn": [
+    "Hệ thống nào phục vụ nhu cầu nào",
+    "Bốn nhóm sản phẩm",
+    "Câu hỏi nào thì mở hệ thống nào"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Excel và Zalo",
+      "title": "Khách hỏi \"tôi còn nợ bao nhiêu\" và AM phải đi lục sổ",
+      "body": "Hình dung TechCoop khi chưa có phần mềm riêng: hơn **60 AM** giữ hơn **500 khách** trong file Excel, xin duyệt qua nhóm Zalo, chứng từ là giấy. Khách gọi điện hỏi còn nợ bao nhiêu, AM phải mở ba file và nhắn kế toán.\n\nBài trước đã thấy một đơn chuyền qua sáu bàn tay. Khi mỗi bàn tay giữ một bản ghi riêng, không ai trả lời được trong một phút. Số người và số khách là số làm tròn, dùng để minh hoạ.",
+      "key": "Mỗi nhu cầu lặp lại hằng ngày mà chỉ trả lời được bằng cách hỏi người khác là một chỗ cần công cụ.",
+      "changes": ["AM và khách hàng xuất hiện", "Chưa có hệ thống nào"],
+      "show": ["am", "customer"],
+      "alert": ["am"],
+      "flows": [{ "from": "customer", "to": "am", "kind": "request", "label": "tôi còn nợ bao nhiêu?" }],
+      "metrics": { "needs": "0", "q": "0" },
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "FarmNet",
+      "title": "FarmNet giữ mọi đơn nội địa",
+      "body": "Nhu cầu đầu tiên là mua bán trong nước: hợp đồng khung với khách, đơn bán, đơn mua với nhà cung cấp, hàng giao thẳng, hoá đơn, và bản ghi của từng khoản giải ngân. **FarmNet** là nơi các thứ đó nằm, thay cho file Excel của từng người.",
+      "key": "FarmNet trả lời câu \"mua bán nội địa đang thế nào\".",
+      "changes": ["FarmNet xuất hiện"],
+      "show": ["farmnet"],
+      "focus": ["farmnet"],
+      "flows": [{ "from": "am", "to": "farmnet", "kind": "data", "label": "đơn nội địa" }],
+      "metrics": { "needs": "1", "q": "1" }
+    },
+    {
+      "tag": "how",
+      "short": "FarmLink",
+      "title": "FarmLink lo tiền đi, tiền về",
+      "body": "Đơn có rồi, tiền phải chạy đúng. **FarmLink** giữ hạn mức của khách, thực hiện giải ngân, nhận tiền trả nợ vào tài khoản ảo và đối soát với ngân hàng. Phần nối với ngân hàng là **bank-service**, chỉ FarmLink được gọi.\n\nKhi FarmNet có một khoản cần giải ngân, nó báo sang FarmLink; FarmLink chuyển tiền rồi báo lại.",
+      "key": "FarmLink trả lời câu \"khách này có đang nợ không, nợ bao nhiêu\".",
+      "changes": ["FarmLink xuất hiện", "FarmNet báo giải ngân sang FarmLink"],
+      "show": ["farmlink"],
+      "focus": ["farmlink"],
+      "flows": [{ "from": "farmnet", "to": "farmlink", "kind": "event", "label": "cần giải ngân" }],
+      "metrics": { "needs": "2", "q": "2" }
+    },
+    {
+      "tag": "how",
+      "short": "tc-services",
+      "title": "tc-services giữ một danh sách khách gốc cho mọi hệ thống",
+      "body": "Nếu mỗi hệ thống tự lưu khách, cùng một công ty sẽ có ba tên viết khác nhau và ba mã số thuế gõ sai khác nhau. **tc-services** giữ danh sách khách gốc, sản phẩm, điểm chấm khách, màu rủi ro của đơn và giấy tờ hồ sơ khách. Các hệ thống khác hỏi nó thay vì tự giữ bản riêng.",
+      "key": "Một khách chỉ có một bản ghi gốc; mọi hệ thống trỏ về đó.",
+      "changes": ["tc-services xuất hiện ở giữa"],
+      "show": ["core"],
+      "focus": ["core"],
+      "flows": [{ "from": "farmnet", "to": "core", "kind": "data", "label": "đơn và khách" }],
+      "metrics": { "needs": "3", "q": "3" }
+    },
+    {
+      "tag": "how",
+      "short": "FarmHub",
+      "title": "FarmHub là bàn làm việc của AM",
+      "body": "AM không mở năm hệ thống mỗi sáng. **FarmHub** gom cho AM: danh sách khách của mình, hồ sơ giấy tờ, kế hoạch tháng, khoản cần thu, đơn chờ duyệt (người duyệt bấm ngay trong Slack). Câu \"đơn tới đâu rồi\" ở bài trước giờ có chỗ để xem.",
+      "key": "FarmHub trả lời câu \"khách này là ai, ai phụ trách, cần làm gì hôm nay\".",
+      "changes": ["FarmHub xuất hiện", "FarmHub hỏi tc-services"],
+      "show": ["farmhub"],
+      "focus": ["farmhub"],
+      "flows": [{ "from": "farmhub", "to": "core", "kind": "request", "label": "khách của tôi" }],
+      "metrics": { "needs": "4", "q": "4" }
+    },
+    {
+      "tag": "how",
+      "short": "FarmGate",
+      "title": "FarmGate lo thương vụ xuất khẩu",
+      "body": "Xuất khẩu có những thứ nội địa không có: chứng từ hải quan và vận tải, nhiều đồng tiền, bên bảo lãnh và phần chia lợi nhuận. **FarmGate** giữ thương vụ xuất khẩu từ lúc mở tới lúc quyết toán, như lô tiêu ở bài trước.",
+      "key": "FarmGate trả lời câu \"thương vụ xuất khẩu đang ở chặng nào, lãi bao nhiêu\".",
+      "changes": ["FarmGate xuất hiện"],
+      "show": ["farmgate"],
+      "focus": ["farmgate"],
+      "flows": [{ "from": "farmgate", "to": "core", "kind": "data", "label": "đơn xuất khẩu" }],
+      "metrics": { "needs": "5", "q": "5" }
+    },
+    {
+      "tag": "how",
+      "short": "Cerify",
+      "title": "Cerify lo chất lượng và truy xuất",
+      "body": "Người mua hỏi \"hàng có đạt không, từ vườn nào\". **Cerify** ghi kết quả QC tại hiện trường (nhân viên QC dùng app di động **qc-app**), nối lô hàng với vùng trồng để truy xuất, và cho khách bên ngoài một không gian làm việc riêng.",
+      "key": "Cerify trả lời câu \"hàng có đạt không, đi từ đâu tới\".",
+      "changes": ["Cerify xuất hiện", "Đủ sáu hệ thống chính"],
+      "show": ["cerify"],
+      "focus": ["cerify"],
+      "flows": [{ "from": "cerify", "to": "core", "kind": "data", "label": "khách, sản phẩm" }],
+      "metrics": { "needs": "6", "q": "6" },
+      "learned": [0]
+    },
+    {
+      "tag": "case",
+      "short": "Khách vẫn gọi",
+      "title": "AM đã có FarmHub, khách vẫn phải gọi điện hỏi nợ",
+      "body": "Sáu hệ thống đã trả lời được câu hỏi của người trong công ty. Nhưng khách thì không mở được FarmHub: muốn biết còn nợ bao nhiêu, hạn trả ngày nào, khách vẫn phải gọi AM. 500 khách, mỗi khách gọi vài lần một tháng, là hàng nghìn cuộc gọi.",
+      "key": "Một công cụ cho người bên trong không trả lời được câu hỏi của người bên ngoài; cần một kênh riêng cho khách.",
+      "changes": ["Khách hàng báo đỏ"],
+      "alert": ["customer"],
+      "flows": [{ "from": "customer", "to": "am", "kind": "request", "label": "vẫn phải gọi" }]
+    },
+    {
+      "tag": "concept",
+      "short": "Bốn nhóm",
+      "title": "Các sản phẩm xếp thành bốn nhóm",
+      "body": "Tài liệu giới thiệu sản phẩm của công ty chia các công cụ thành bốn nhóm theo việc chúng phục vụ. Một hệ thống có thể chạm nhiều nhóm; nhóm chỉ giúp nhớ.",
+      "key": "Bốn nhóm: rủi ro tín dụng, bán hàng nội địa, xuất khẩu, nền tảng nội bộ.",
+      "changes": ["Thẻ bốn nhóm sản phẩm"],
+      "card": {
+        "title": "Bốn nhóm sản phẩm",
+        "rows": [
+          ["Rủi ro tín dụng và vận hành", "chấm điểm khách, màu rủi ro đơn, đọc giấy tờ"],
+          ["Bán hàng và vận hành nội địa", "FarmNet, FarmLink, FarmHub"],
+          ["Bán hàng và vận hành xuất khẩu", "FarmGate, Cerify"],
+          ["Nền tảng nội bộ", "nhân sự, dữ liệu"]
+        ],
+        "foot": "tc-services nằm dưới cả bốn nhóm: nó giữ khách gốc, điểm và màu rủi ro."
+      },
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Công cụ phụ",
+      "title": "Bốn công cụ phụ lấp các chỗ còn lại",
+      "body": "Chỗ hỏng ở bước trước có câu trả lời: **TechCoop Connect**, app di động cho khách tự xem đơn, khoản giải ngân, lịch trả và hạn mức của mình, kèm nhóm Zalo với AM. Ba công cụ còn lại phục vụ người trong công ty: **kho dữ liệu** gom số từ mọi hệ thống để làm báo cáo và dashboard; **Frappe People** lo nhân sự, chi phí và các dự án tư vấn TechCoop làm cho doanh nghiệp; **Groot** là trợ lý trả lời câu hỏi trên Slack.\n\nBốn công cụ này không lên sân khấu vì chúng không tự mang một nghiệp vụ mua bán; chúng đọc hoặc phục vụ quanh sáu hệ thống chính.",
+      "key": "Connect cho khách, kho dữ liệu cho con số, Frappe People cho nhân sự, Groot cho câu hỏi trên Slack.",
+      "changes": ["Thẻ bốn công cụ phụ"],
+      "card": {
+        "title": "Bốn công cụ phụ",
+        "rows": [
+          ["TechCoop Connect", "app cho khách tự xem nợ, lịch trả"],
+          ["Kho dữ liệu", "báo cáo, dashboard, con số tháng này"],
+          ["Frappe People", "nhân sự, chi phí, dự án tư vấn"],
+          ["Groot", "trợ lý hỏi đáp trên Slack"]
+        ],
+        "foot": "Đều dựa vào dữ liệu của sáu hệ thống chính, không thay chúng."
+      }
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Câu hỏi nào thì mở hệ thống nào",
+      "body": "Trước khi hỏi ai đó, đoán xem câu trả lời nằm ở hệ thống nào. Thẻ dưới đây là bảng tra nhanh; bản đồ hệ thống đầy đủ ở phần Systems.",
+      "key": "Mỗi câu hỏi nghiệp vụ có một hệ thống trả lời; tìm đúng hệ thống trước khi tìm người.",
+      "changes": ["Thẻ câu hỏi → hệ thống"],
+      "card": {
+        "title": "Câu hỏi → hệ thống",
+        "rows": [
+          ["Khách có đang nợ không?", "FarmLink"],
+          ["Mua bán nội địa thế nào?", "FarmNet"],
+          ["Thương vụ xuất khẩu ra sao?", "FarmGate"],
+          ["Khách là ai, ai phụ trách?", "FarmHub, tc-services"],
+          ["Hàng có đạt, từ vườn nào?", "Cerify"],
+          ["Khách tự xem nợ ở đâu?", "TechCoop Connect"],
+          ["Con số tháng này?", "Kho dữ liệu"],
+          ["Nhân sự, dự án tư vấn?", "Frappe People"],
+          ["Hỏi nhanh trên Slack?", "Groot"]
+        ],
+        "foot": "Sáu hệ thống chính mang nghiệp vụ; bốn công cụ phụ đọc hoặc phục vụ quanh chúng."
+      },
+      "learned": [2]
+    }
+  ]
+}

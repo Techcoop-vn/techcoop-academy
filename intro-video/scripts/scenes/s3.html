@@ -1,0 +1,50 @@
+<template>
+  <style>
+    {{BASE}}
+    #s3-wipe { position: absolute; inset: 0; background: #008282; z-index: 30; }
+    #s3-head { position: absolute; left: 120px; top: 120px; }
+    #s3-head h2 { margin: 12px 0 0; font-size: 72px; }
+    #s3-grid { position: absolute; left: 120px; top: 300px; width: 1680px; display: grid; grid-template-columns: repeat(4, 402px); gap: 24px; }
+    #s3-grid .s3-card { height: 235px; background: #fff; border: 1.5px solid #d6d3d1; border-radius: 18px; padding: 28px 30px; box-shadow: 0 6px 20px rgba(0,130,130,.06); }
+    #s3-grid .s3-card h3 { margin: 0 0 10px; font-family: "BVP"; font-weight: 700; font-size: 27px; white-space: nowrap; letter-spacing: -0.01em; }
+    #s3-grid .s3-card p { margin: 0; font-size: 21px; line-height: 1.38; color: #6f6a65; height: 87px; overflow: hidden; }
+    #s3-grid .s3-card span { display: block; margin-top: 14px; font-size: 21px; font-weight: 600; color: #006b6b; }
+    #s3-pick { position: absolute; inset: 0; border-radius: 18px; border: 3px solid #008282; background: #eef6f5; }
+    #s3-backend { position: relative; }
+    #s3-backend > * { position: relative; }
+    #s3-res { position: absolute; left: 120px; top: 880px; font-size: 58px; color: #006b6b; margin: 0; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div id="s3-head"><div class="eyebrow">Bước 1</div><h2 class="disp">Chọn vai trò để có lộ trình riêng</h2></div>
+    <div id="s3-grid">
+      <div class="s3-card" id="s3-backend"><div id="s3-pick"></div><h3>Backend Engineer (Go)</h3><p>tc-services, FarmHub BFF, anchor-server, Cerify, bank-service: gRPC, Postgres, sự kiện.</p><span>99 bài · khoảng 24 giờ 38 phút</span></div>
+      <div class="s3-card s3-other"><h3>Odoo / Python Engineer</h3><p>FarmGate, FarmNet, FarmLink: model, trạng thái, quyền, migration, tích hợp với tc-services.</p><span>92 bài · khoảng 23 giờ 34 phút</span></div>
+      <div class="s3-card s3-other"><h3>Frontend Engineer</h3><p>bizapp_next (FarmHub, Cerify, zalo-admin, bank-dashboard) và FarmGate web app.</p><span>83 bài · khoảng 20 giờ 32 phút</span></div>
+      <div class="s3-card s3-other"><h3>Mobile Engineer</h3><p>TechCoop Connect (React Native/Expo) và qc-app (Flutter).</p><span>72 bài · khoảng 17 giờ 51 phút</span></div>
+      <div class="s3-card s3-other"><h3>Data / Analytics Engineer</h3><p>Data warehouse (dlt, dbt, Dagster, Superset, Databricks) và định nghĩa chỉ số.</p><span>82 bài · khoảng 21 giờ 13 phút</span></div>
+      <div class="s3-card s3-other"><h3>QA Engineer</h3><p>Smoke test, test tích hợp, bằng chứng kiểm thử, các luồng nghiệp vụ end-to-end.</p><span>108 bài · khoảng 27 giờ 5 phút</span></div>
+      <div class="s3-card s3-other"><h3>Platform / DevOps Engineer</h3><p>CI/CD, Dokploy, Azure, Terraform, quan sát hệ thống, sự cố.</p><span>77 bài · khoảng 18 giờ 25 phút</span></div>
+      <div class="s3-card s3-other"><h3>Product Manager / BA</h3><p>Hiểu nghiệp vụ, hệ thống và cách đặt bài toán để team tech làm đúng việc.</p><span>73 bài · khoảng 16 giờ 47 phút</span></div>
+    </div>
+    <h2 id="s3-res" class="disp">Lộ trình Backend: 99 bài, khoảng 24 giờ 38 phút</h2>
+    {{CURSOR:s3-cur}}
+    <div id="s3-wipe"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s3-wipe", { yPercent: 0 }, { yPercent: -100, duration: 0.5, ease: "expo.inOut" }, 0);
+      tl.fromTo("#s3-head", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.out" }, 0.3);
+      tl.fromTo("#s3-grid .s3-card", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", stagger: 0.05 }, 0.35);
+      tl.fromTo("#s3-pick", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo("#s3-cur", { x: 1500, y: 1120 }, { x: 321 - 9, y: 417 - 5, duration: 0.75, ease: "power2.inOut" }, 0.95);
+      tl.to("#s3-cur", { scale: 0.86, duration: 0.08, transformOrigin: "16% 8%" }, 1.72);
+      tl.to("#s3-cur", { scale: 1, duration: 0.1 }, 1.8);
+      tl.to("#s3-pick", { opacity: 1, duration: 0.2, ease: "power2.out" }, 1.75);
+      tl.to("#s3-grid .s3-other", { opacity: 0.32, duration: 0.3, ease: "power2.out" }, 1.95);
+      tl.to("#s3-cur", { x: 1500, y: 1130, duration: 0.6, ease: "power2.in" }, 2.1);
+      tl.fromTo("#s3-res", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 2.05);
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

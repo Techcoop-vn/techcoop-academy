@@ -1,0 +1,79 @@
+<template>
+  <style>
+    {{BASE}}
+    {{MAPCSS:#s2-mapwrap}}
+    #s2-cap { position: absolute; left: 80px; top: 44px; font-size: 64px; margin: 0; }
+    #s2-mapwrap { position: absolute; left: 80px; top: 150px; width: 1760px; }
+    #s2-mapwrap svg { width: 1760px; height: auto; display: block; overflow: visible; }
+    #s2-lines { position: absolute; left: 80px; top: 150px; width: 1760px; }
+    #s2-lines div { position: absolute; left: 20px; font-family: "JBM"; font-size: 24px; color: #3d3935; white-space: nowrap; transform-origin: 0 50%; }
+    #s2-teal { position: absolute; inset: 0; background: #008282; z-index: 20; }
+    #s2-brand { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 21; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+    #s2-row { display: flex; align-items: center; gap: 44px; }
+    #s2-mark { width: 150px; height: 150px; }
+    #s2-mark rect, #s2-mark path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    #s2-word { font-family: "BVP"; font-size: 132px; font-weight: 600; letter-spacing: -0.02em; }
+    #s2-word b { font-weight: 800; }
+    #s2-sub { margin-top: 36px; font-size: 44px; font-weight: 500; color: #eef6f5; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <h2 id="s2-cap" class="disp">Một bản đồ thay cho 217 dòng chữ</h2>
+    <div id="s2-mapwrap">{{MAP:s2}}</div>
+    <div id="s2-lines">
+      <div style="top:44px">| FarmHub (account managers, collections, orders, planning) | farmhub-remix |</div>
+      <div style="top:184px">| FarmNet (B2B agri trade ERP) | Odoo UI | farmnet (Odoo) -&gt; tc-services, Service Bus |</div>
+      <div style="top:350px">| FarmLink (core banking: lending, accounts, money movement) | Odoo UI |</div>
+      <div style="top:526px">| FarmGate (cross-border trade ERP) | FarmGate web app | farmgate (Odoo) -&gt; tc-services |</div>
+      <div style="top:712px">| Banking (virtual accounts, bank webhooks, reconciliation) | bank-dashboard |</div>
+    </div>
+    <div id="s2-teal"></div>
+    <div id="s2-brand">
+      <div id="s2-row">
+        <svg id="s2-mark" viewBox="0 0 32 32"><rect id="s2-mr" x="2" y="2" width="28" height="28" rx="8"/><path id="s2-mp" d="M9 21.5c3.2-1 5.4-3.6 6.6-8.5M16 21.5c0-3.8 1.6-6.9 5-8.5M12.5 12.5l3.2 1 1-3.3"/></svg>
+        <div id="s2-word">TechCoop <b>Academy</b></div>
+      </div>
+      <div id="s2-sub">Lộ trình có thứ tự cho người mới vào team Tech</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("s2svg");
+      const bands = svg.querySelectorAll(".band");
+      tl.fromTo("#s2-lines div", { scaleY: 1, opacity: 1 }, { scaleY: 0.1, opacity: 0, duration: 0.5, ease: "power2.in", stagger: 0.05 }, 0.05);
+      tl.fromTo(bands, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "power3.out", stagger: 0.07 }, 0.2);
+      tl.fromTo("#s2-cap", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 2.6);
+      const order = [62, 168, 300, 440, 592];
+      order.forEach(function (cy, i) {
+        const nodes = Array.prototype.filter.call(svg.querySelectorAll(".node"), function (g) {
+          const r = g.querySelector("rect"); return Math.abs(+r.getAttribute("y") + 23 - cy) < 2;
+        });
+        tl.fromTo(nodes, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)", stagger: 0.035 }, 0.6 + i * 0.32);
+      });
+      svg.querySelectorAll(".edge").forEach(function (g, i) {
+        const p = g.querySelector("path");
+        const dashed = /k-use|k-event|k-db/.test(g.getAttribute("class"));
+        const at = 2.3 + (i % 18) * 0.05;
+        const mk = p.getAttribute("marker-end");
+        tl.fromTo(p, { attr: { "marker-end": "none" } }, { attr: { "marker-end": mk }, duration: 0.01 }, at + 0.5);
+        if (dashed) { tl.fromTo(p, { opacity: 0 }, { opacity: 0.38, duration: 0.5, ease: "power1.out" }, at); }
+        else {
+          const len = p.getTotalLength();
+          tl.fromTo(p, { strokeDasharray: len + " " + len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, at);
+        }
+      });
+      // tc-services grows into the teal world
+      tl.fromTo("#s2-teal", { clipPath: "inset(674px 972px 348px 621px round 12px)", opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.2);
+      tl.to("#s2-teal", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.65, ease: "expo.inOut" }, 4.3);
+      tl.set(["#s2-mapwrap", "#s2-cap", "#s2-lines"], { autoAlpha: 0 }, 5.0);
+      tl.fromTo("#s2-brand", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.9);
+      const mr = document.getElementById("s2-mr"), mp = document.getElementById("s2-mp");
+      const lr = mr.getTotalLength(), lp = mp.getTotalLength();
+      tl.fromTo(mr, { strokeDasharray: lr + " " + lr, strokeDashoffset: lr }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 4.95);
+      tl.fromTo(mp, { strokeDasharray: lp + " " + lp, strokeDashoffset: lp }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 5.3);
+      tl.fromTo("#s2-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power3.out" }, 5.25);
+      tl.fromTo("#s2-sub", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.45, ease: "power3.out" }, 5.85);
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

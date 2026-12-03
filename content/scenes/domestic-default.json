@@ -1,0 +1,170 @@
+{
+  "id": "domestic-default",
+  "title": "Khi đơn nội địa hỏng: khách không trả",
+  "subtitle": "Cơ sở sấy sắn ở Tây Ninh đã trả xong đơn đầu. Đơn thứ hai thì không. Ai làm gì, từng ngày, và cuối cùng ai chịu? Số liệu là ví dụ minh hoạ, tiền tính bằng triệu đồng.",
+  "metrics": [
+    { "id": "os", "label": "Dư nợ", "unit": "triệu VND" },
+    { "id": "dpd", "label": "Số ngày quá hạn (DPD)", "unit": "ngày" },
+    { "id": "avail", "label": "Khả dụng (hạn mức 1.000)", "unit": "triệu VND" },
+    { "id": "case", "label": "Hồ sơ thu nợ", "unit": "" },
+    { "id": "day", "label": "Thời gian", "unit": "" }
+  ],
+  "actors": [
+    { "id": "sup", "label": "NCC sắn tươi", "sub": "nhà cung cấp, đã được trả", "icon": "farmer", "x": 0, "y": 2 },
+    { "id": "tc", "label": "TechCoop", "sub": "mua của NCC, bán cho khách", "icon": "company", "x": 4, "y": 2 },
+    { "id": "cust", "label": "Cơ sở sấy sắn", "sub": "khách hàng, Tây Ninh", "icon": "factory", "x": 8, "y": 2 },
+    { "id": "am", "label": "AM", "sub": "người phụ trách khách", "icon": "person", "x": 8, "y": 5 },
+    { "id": "starch", "label": "Nhà máy tinh bột", "sub": "khách của khách", "icon": "factory", "x": 8, "y": 0 },
+    { "id": "mgr", "label": "Quản lý vùng", "sub": "cấp trên của AM", "icon": "person", "x": 5, "y": 5 },
+    { "id": "council", "label": "Hội đồng Thu hồi nợ", "sub": "một trong sáu hội đồng", "icon": "team", "x": 1, "y": 5 },
+    { "id": "lender", "label": "Bên cho vay", "sub": "cho TechCoop vay vốn", "icon": "bank", "x": 1, "y": 0 }
+  ],
+  "learn": [
+    "Hồ sơ thu nợ mở trước cả khi quá hạn",
+    "Quá hạn dừng mọi tiền mới, và việc thu nợ leo dần lên cấp cao hơn",
+    "Đơn nội địa không có bên bảo lãnh: không thu được thì TechCoop chịu"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Đơn thứ hai",
+      "title": "Đơn thứ hai: TechCoop đã trả NCC 800, khách nợ 836",
+      "body": "Cơ sở sấy sắn ở bài Từ khách lạ tới đơn đầu tiên đã trả xong đơn đầu. Hạn mức của họ vẫn là 1.000.\n\nĐơn thứ hai: TechCoop mua sắn tươi của nhà cung cấp (NCC) giá 800, bán lại cho khách giá 836, trả sau 30 ngày. Chênh 36 (4,5%) là lợi nhuận của đơn, đã nằm sẵn trong giá bán. Khi có hoá đơn của NCC và biên bản giao hàng, TechCoop trả NCC 800. Khách nợ hoá đơn bán 836, hạn ngày 30.\n\nKhả dụng = hạn mức − dư nợ = 1.000 − 836 = 164. Số liệu là ví dụ minh hoạ.",
+      "key": "Ngay từ ngày 0, tiền của TechCoop đã ra khỏi tài khoản. Từ đây, mọi rủi ro nằm ở việc khách có trả 836 hay không.",
+      "changes": ["NCC, TechCoop và khách xuất hiện", "TechCoop trả NCC 800", "Khách nợ 836"],
+      "show": ["sup", "tc", "cust"],
+      "focus": ["cust"],
+      "flows": [
+        { "from": "tc", "to": "sup", "kind": "money", "label": "trả NCC 800" },
+        { "from": "cust", "to": "tc", "kind": "doc", "label": "nợ 836, hạn ngày 30" }
+      ],
+      "metrics": { "os": "836", "dpd": "0", "avail": "164", "case": "chưa có", "day": "Ngày 0" }
+    },
+    {
+      "tag": "how",
+      "short": "Mở sớm",
+      "title": "Ngày 20: hồ sơ thu nợ tự mở, khi khoản nợ còn chưa tới hạn",
+      "body": "Còn 10 ngày nữa tới hạn. Hệ thống tự mở một **hồ sơ thu nợ** cho khách: một chỗ ghi mọi việc liên quan tới việc đòi khoản nợ này, từ cuộc gọi, lần thăm, tới người được giao theo dõi. Mỗi khách chỉ có một hồ sơ mở tại một thời điểm; hằng ngày hệ thống quét lại và tự đóng hồ sơ khi các khoản quá hạn đã được trả hết.\n\nHồ sơ mở khi một khoản sắp tới hạn trong 10 ngày, hoặc khi đã quá hạn. AM gọi nhắc khách trước hạn.",
+      "key": "Thu nợ bắt đầu trước ngày đến hạn, không phải sau.",
+      "changes": ["AM xuất hiện", "Hồ sơ thu nợ mở", "AM gọi nhắc trước hạn"],
+      "show": ["am"],
+      "focus": ["am"],
+      "flows": [{ "from": "am", "to": "cust", "kind": "request", "label": "nhắc trước hạn" }],
+      "metrics": { "case": "Mở", "day": "Ngày 20" },
+      "learned": [0]
+    },
+    {
+      "tag": "risk",
+      "short": "Quá hạn",
+      "title": "Ngày 40: khách chưa trả, quá hạn 10 ngày",
+      "body": "Ngày 30 trôi qua, khách không trả. Từ ngày 31, khoản nợ là **quá hạn**; số ngày quá hạn (DPD) là hôm nay trừ ngày đến hạn. Ngày 40, DPD là 10.\n\nNgay từ ngày quá hạn đầu tiên, khả dụng của khách về 0: TechCoop không giải ngân đơn mới cho khách này, dù hạn mức vẫn ghi 1.000.\n\nAM phải ghi **báo cáo thu nợ** vào hồ sơ: một cuộc gọi hoặc một lần thăm tận nơi, kèm đánh giá tích cực, trung lập hay tiêu cực. Tuần nào AM chưa nộp báo cáo, tin nhắc trên Slack (công cụ nhắn tin nội bộ) lại tới.",
+      "key": "Quá hạn một ngày cũng khoá tiền mới. Và từ đây, AM phải để lại dấu vết mỗi tuần.",
+      "changes": ["Thời gian tới ngày 40", "DPD 10", "Khả dụng về 0"],
+      "alert": ["cust"],
+      "flows": [{ "from": "tc", "to": "cust", "kind": "risk", "label": "quá hạn 10 ngày" }],
+      "metrics": { "dpd": "10", "avail": "0", "case": "Mở, quá hạn", "day": "Ngày 40" },
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Thăm xưởng",
+      "title": "Ngày 50: AM tới xưởng, khách trả trước 300",
+      "body": "AM tới xưởng và tìm ra lý do: nhà máy tinh bột mua sắn lát của khách đang trả chậm cho chính khách. Tiền kẹt ở một tầng xa hơn.\n\nKhách trả trước 300. Dư nợ còn 836 − 300 = 536, vẫn quá hạn, nên khả dụng vẫn là 0. AM ghi báo cáo thăm thực địa vào hồ sơ.\n\nMột việc AM không được làm: mở đơn mới để khách có tiền trả nợ cũ. Theo handbook vận hành nội địa, không cấp thêm khoản mới để né một khoản đang quá hạn.",
+      "key": "Trả một phần làm dư nợ giảm, nhưng không xoá quá hạn: phần còn lại vẫn quá hạn từ ngày 31.",
+      "changes": ["Nhà máy tinh bột xuất hiện", "Khách trả 300", "Dư nợ còn 536"],
+      "show": ["starch"],
+      "flows": [
+        { "from": "starch", "to": "cust", "kind": "risk", "label": "trả chậm cho khách" },
+        { "from": "cust", "to": "tc", "kind": "money", "label": "trả 300" }
+      ],
+      "metrics": { "os": "536", "dpd": "20", "day": "Ngày 50" }
+    },
+    {
+      "tag": "case",
+      "short": "Leo mức",
+      "title": "Ngày 70: quá hạn 40 ngày, hồ sơ được xếp mức khó",
+      "body": "Ba tuần sau, khách không trả thêm đồng nào. Hồ sơ thu nợ có một mức độ khó (nhẹ, vừa, khó), do người quản lý hồ sơ đặt. Ở ví dụ này, hồ sơ được xếp mức **khó** và quản lý vùng, cấp trên của AM, làm việc trực tiếp với chủ xưởng.\n\nHồ sơ cũng có thể được giao cho một người QC (kiểm soát chất lượng) xuống kho xem sắn lát còn đó không: hàng còn là một nguồn để thu.",
+      "key": "Càng quá hạn lâu, càng nhiều người và người ở cấp cao hơn vào cuộc.",
+      "changes": ["Quản lý vùng xuất hiện", "DPD 40", "Hồ sơ mức khó"],
+      "show": ["mgr"],
+      "focus": ["mgr"],
+      "flows": [{ "from": "mgr", "to": "cust", "kind": "request", "label": "làm việc trực tiếp" }],
+      "metrics": { "dpd": "40", "case": "Khó", "day": "Ngày 70" }
+    },
+    {
+      "tag": "how",
+      "short": "Hội đồng",
+      "title": "Hồ sơ lên Hội đồng Thu hồi nợ",
+      "body": "Từ tháng 2/2026 công ty có sáu hội đồng; một trong số đó là **Hội đồng Thu hồi nợ**, nơi ra quyết định và giám sát các khoản phải thu quá hạn, khó đòi hoặc đang tranh chấp. Quản lý vùng đưa hồ sơ của khách lên hội đồng.\n\nHội đồng quyết cụ thể những gì (lịch trả mới, biện pháp khác) chưa được xác minh trong tài liệu đã đọc. Quy chế và danh sách thành viên hiện hành do PMO giữ.",
+      "key": "Khoản lớn quá hạn lâu không còn là việc riêng của một AM: nó lên một hội đồng.",
+      "changes": ["Hội đồng Thu hồi nợ xuất hiện", "Hồ sơ thu nợ lên hội đồng"],
+      "show": ["council"],
+      "focus": ["council"],
+      "flows": [{ "from": "mgr", "to": "council", "kind": "doc", "label": "hồ sơ thu nợ" }]
+    },
+    {
+      "tag": "risk",
+      "short": "Ai chịu",
+      "title": "Ngày 121: quá hạn 91 ngày, còn 536. Ai chịu?",
+      "body": "NCC đã được trả đủ 800 từ ngày 0; với họ đơn này đã xong. Ở đơn nội địa không có bên bảo lãnh đứng sau khách. Khoản 536 nằm trên sổ của TechCoop: không thu được thì TechCoop lỗ.\n\nTiền TechCoop dùng để trả NCC có một phần là vốn vay từ **bên cho vay** của TechCoop. Trong lúc chờ khách, TechCoop vẫn trả lãi cho phần vốn đó mỗi ngày. Tiền chưa về, nhưng chi phí vốn vẫn chạy.",
+      "key": "Ở đơn nội địa, người chịu khi khách không trả là TechCoop.",
+      "changes": ["Bên cho vay xuất hiện", "DPD 91", "TechCoop chịu khoản 536"],
+      "show": ["lender"],
+      "alert": ["tc", "cust"],
+      "flows": [{ "from": "lender", "to": "tc", "kind": "risk", "label": "lãi vốn vay mỗi ngày" }],
+      "metrics": { "dpd": "91", "day": "Ngày 121" },
+      "predict": {
+        "question": "Ngày 121, khách còn nợ 536 và chưa trả. Ai chịu khoản này?",
+        "options": ["NCC sắn tươi trả lại một phần", "Bên bảo lãnh của đơn", "TechCoop", "AM phụ trách khách"],
+        "answer": 2,
+        "explain": "NCC đã được trả từ ngày 0 và không phải hoàn lại. Đơn nội địa không có bên bảo lãnh. Khoản 536 nằm trên sổ TechCoop."
+      },
+      "learned": [2]
+    },
+    {
+      "tag": "concept",
+      "short": "Con số đi đâu",
+      "title": "Hôm nay khoản này đổi nhóm trong mọi báo cáo",
+      "body": "Quá hạn được chia thành các **nhóm** theo số ngày. Bộ nhóm nội bộ của TechCoop là 1–10, 11–30, 31–60, 61–90 và trên 90. Hôm nay khoản 536 rời nhóm 61–90 và vào nhóm trên 90.\n\nVới ngân hàng, quá hạn từ 91 ngày là **nhóm 3**, tức đã là nợ xấu. Báo cáo cho nhà đầu tư dùng một bộ khác, chỉ tới nhóm 61–90; khoản này rời nhóm đó hôm nay.\n\nBên cho vay đọc các tỷ lệ này để quyết có cho TechCoop vay tiếp không. Vì vậy số ngày quá hạn phải đúng và có sớm. Bảng nối ba bộ nhóm nằm ở Từ điển Business.",
+      "key": "Ngày thứ 91 là một mốc: với ngân hàng, khoản này thành nợ xấu.",
+      "changes": ["Khoản 536 sang nhóm trên 90 ngày"]
+    },
+    {
+      "tag": "concept",
+      "short": "Câu hỏi mở",
+      "title": "Những điều chưa xác minh: đừng đoán khi viết code",
+      "body": "Tài liệu đã đọc chưa trả lời mấy câu dưới đây. Khi gặp chúng trong một ticket, hỏi chủ nghiệp vụ, đừng tự suy ra.",
+      "key": "Chỗ chưa biết thì ghi là chưa biết, và hỏi đúng người.",
+      "changes": ["Thẻ câu hỏi mở"],
+      "card": {
+        "title": "Chưa xác minh",
+        "rows": [
+          ["Phạt chậm trả", "có không, tính thế nào"],
+          ["Gia hạn, cơ cấu lại lịch trả", "làm số ngày quá hạn và nhóm báo cáo đổi ra sao"],
+          ["Xoá nợ", "làm thế nào, ai duyệt"],
+          ["Trừ nợ, chuyển nợ", "dùng khi nào"]
+        ],
+        "foot": "Gia hạn và cơ cấu lại thường là bước giữa, trước khi tới hội đồng hoặc xoá nợ."
+      }
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Kế hoạch và thực tế của đơn thứ hai",
+      "body": "Đơn được lên kế hoạch thu 836 ở ngày 30. Thực tế khách trả 300 ở ngày 50 và còn 536 quá hạn 91 ngày. Hồ sơ thu nợ mở từ ngày 20, việc đòi nợ leo từ AM lên quản lý vùng rồi lên hội đồng.",
+      "key": "So với xuất khẩu có bên bảo lãnh: ở đó bên bảo lãnh chịu lỗ trước. Ở nội địa, TechCoop chịu thẳng.",
+      "changes": ["Toàn bộ câu chuyện trên sân khấu"],
+      "card": {
+        "title": "Kế hoạch → Thực tế",
+        "rows": [
+          ["Thu tiền", "836 ngày 30 → 300 ngày 50"],
+          ["Còn nợ", "0 → 536, quá hạn 91 ngày"],
+          ["Khả dụng", "164 → 0"],
+          ["Hồ sơ thu nợ", "mở ngày 20 → lên hội đồng"],
+          ["Người chịu", "TechCoop"]
+        ],
+        "foot": "800 đã trả NCC từ ngày 0. Mỗi ngày khách chưa trả, TechCoop vẫn trả lãi vốn vay."
+      }
+    }
+  ]
+}

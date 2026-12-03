@@ -1,0 +1,207 @@
+{
+  "id": "credit-layers",
+  "title": "Từ khách lạ tới đơn đầu tiên",
+  "subtitle": "Một cơ sở sấy sắn chưa từng làm ăn với TechCoop xin mua trả sau 30 ngày. Bốn lớp kiểm tra quyết định khách được nợ bao nhiêu và từng đơn đi tiếp thế nào. Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "status", "label": "Trạng thái khách", "unit": "" },
+    { "id": "tier", "label": "Hạng", "unit": "" },
+    { "id": "limit", "label": "HMCN tổng / khả dụng", "unit": "triệu VND" },
+    { "id": "color", "label": "Màu đơn", "unit": "" },
+    { "id": "os", "label": "Dư nợ", "unit": "triệu VND" }
+  ],
+  "actors": [
+    { "id": "cust", "label": "Cơ sở sấy sắn", "sub": "Tây Ninh, khách hàng", "icon": "factory", "x": 7, "y": 2 },
+    { "id": "am", "label": "AM", "sub": "người phụ trách khách", "icon": "person", "x": 5, "y": 0 },
+    { "id": "kyc", "label": "Thẩm định hồ sơ", "sub": "E-KYC", "icon": "shield", "x": 3, "y": 0 },
+    { "id": "scoring", "label": "Chấm hạng", "sub": "theo doanh thu", "icon": "chart", "x": 1, "y": 0 },
+    { "id": "co", "label": "CO", "sub": "Credit Ops", "icon": "team", "x": 0, "y": 2 },
+    { "id": "tc", "label": "TechCoop", "sub": "mua, bán, trả trước", "icon": "company", "x": 2, "y": 2 },
+    { "id": "om", "label": "OM", "sub": "Operations Manager", "icon": "person", "x": 2, "y": 4 },
+    { "id": "sup", "label": "NCC sắn tươi", "sub": "nhà cung cấp", "icon": "farmer", "x": 0, "y": 4 }
+  ],
+  "learn": [
+    "Biết khách là ai: E-KYC (giấy tờ) và F-KYC (thực địa)",
+    "Hạn mức: tính bằng công thức, rồi bị trần của hạng chặn lại",
+    "Bốn màu của một đơn, \"xấu nhất thắng\", thiếu bằng chứng không bao giờ là Xanh",
+    "Quá hạn chặn mọi khoản tiền mới"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Khách lạ",
+      "title": "Một cơ sở sấy sắn xin mua trả sau 30 ngày",
+      "body": "Một cơ sở sấy sắn ở Tây Ninh, doanh thu khoảng **30 tỷ đồng/năm**, muốn mua sắn tươi qua TechCoop và trả sau 30 ngày, khi đã sấy và bán được sắn lát. Họ chưa từng làm ăn với TechCoop: không có lịch sử trả nợ nào để xem.\n\nAM (Account Manager, người phụ trách khách) nhận lời đề nghị. Câu hỏi của TechCoop: có nên cho khách này nợ không, và nợ tối đa bao nhiêu? Số liệu trong bài là ví dụ minh hoạ.",
+      "key": "Cho một khách lạ nợ là đặt tiền thật vào tay người mình chưa biết. Bài này là bốn lớp kiểm tra trước khi đồng đầu tiên rời TechCoop.",
+      "changes": ["Cơ sở sấy sắn và AM xuất hiện", "Khách đang ở trạng thái Khách tiềm năng"],
+      "show": ["cust", "am"],
+      "flows": [{ "from": "cust", "to": "am", "kind": "request", "label": "mua trả sau 30 ngày" }],
+      "metrics": { "status": "Khách tiềm năng", "tier": "—", "limit": "0 / 0", "color": "—", "os": "0" },
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "E-KYC",
+      "title": "Lớp 1a: thẩm định giấy tờ (E-KYC)",
+      "body": "**KYC** (Know Your Customer) là biết khách là ai. **E-KYC** là phần làm trên giấy tờ: AM thu căn cước (CCCD) của người đại diện, giấy đăng ký kinh doanh (ĐKKD) và báo cáo tài chính (BCTC) của cơ sở.\n\nGiấy tờ được đọc ra dữ liệu, rồi đối chiếu: **người đại diện theo pháp luật phải khớp trên ít nhất hai giấy**. Tên trên căn cước khác tên trên đăng ký kinh doanh là dấu hiệu phải hỏi lại.",
+      "key": "E-KYC trả lời câu hỏi \"khách có thật và đúng người không\". Nó chưa cho khách đồng nào.",
+      "changes": ["Thẩm định hồ sơ xuất hiện", "Khách chuyển sang Đang hồ sơ"],
+      "show": ["kyc"],
+      "flows": [{ "from": "am", "to": "kyc", "kind": "doc", "label": "CCCD, ĐKKD, BCTC" }],
+      "metrics": { "status": "Đang hồ sơ" },
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "F-KYC",
+      "title": "Lớp 1b: thẩm định thực địa (F-KYC)",
+      "body": "**F-KYC** (F là field, thực địa): AM tới tận xưởng, xem lò sấy, kho chứa, sổ sách, gặp chủ cơ sở. Giấy tờ có thể đẹp; lò sấy nguội và kho trống thì không giấu được.\n\nKhi hạn mức xin **trên 1 tỷ đồng**, cần thêm **F-KYC 2**: một lần thẩm định thực địa thứ hai, kỹ hơn.",
+      "key": "Hai cách nhìn bổ sung cho nhau: giấy tờ cho biết khách nói gì về mình, thực địa cho biết khách thật sự làm gì.",
+      "changes": ["AM tới xưởng của khách"],
+      "focus": ["am"],
+      "flows": [{ "from": "am", "to": "cust", "kind": "request", "label": "thăm xưởng" }],
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Chấm hạng",
+      "title": "Lớp 2: xếp hạng khách theo doanh thu",
+      "body": "Khách được xếp **hạng** theo doanh thu năm: Starter từ 5 tỷ, **Standard từ 25 tỷ**, Pro từ 50 tỷ, VIP từ 100 tỷ (và cần ít nhất 5 năm hoạt động). Dưới 5 tỷ thì chưa có hạng.\n\nDoanh thu 30 tỷ, cơ sở sấy sắn vào hạng **Standard**. Một khách có thể vừa mua vừa bán với TechCoop; hạng bên mua và hạng bên bán được chấm riêng.",
+      "key": "Hạng là một cái khung thô: nó cho biết khách thuộc cỡ nào, chưa nói khách được nợ bao nhiêu.",
+      "changes": ["Chấm hạng xuất hiện", "Khách vào hạng Standard"],
+      "show": ["scoring"],
+      "metrics": { "tier": "Standard" },
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "Công thức",
+      "title": "Lớp 3a: công thức cho ra một con số",
+      "body": "Một cách tính tham khảo lấy doanh thu một tháng rồi cộng thêm theo điểm của khách (điểm 0 tới 100, chấm từ hồ sơ):\n\n`hạn mức = doanh thu năm / 12 × (1 + điểm / 100)`\n\nVới doanh thu 30 tỷ và điểm 40: 30 / 12 × 1,4 = 2,5 × 1,4 = **3,5 tỷ**.",
+      "key": "Công thức đo khách cần bao nhiêu và có sức trả bao nhiêu. Nó chưa phải con số cuối cùng.",
+      "changes": ["Công thức cho ra 3.500 triệu"],
+      "focus": ["scoring"],
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Trần chặn lại",
+      "title": "Lớp 3b: trần của hạng chặn con số xuống 1.000",
+      "body": "**HMCN** (hạn mức công nợ) là số tiền tối đa khách được nợ TechCoop cùng lúc, sau khi đã duyệt. HMCN không được vượt **trần của hạng**: theo chính sách hạn mức nội địa (bản có hiệu lực tới 15/9/2026), trần của Standard là 1 tỷ. Công thức ra 3,5 tỷ, nên bị chặn về **1.000 triệu**.\n\nTrần là giới hạn, **không phải quyền**: khách có thể được duyệt thấp hơn, và hạng chưa tạo ra đồng khả dụng nào cho tới khi HMCN được duyệt và ghi nhận. CO (Credit Ops) ghi nhận HMCN. Vì HMCN không vượt 1 tỷ, khách này không cần F-KYC 2.",
+      "key": "Hạn mức đi hai bước: công thức đề xuất, trần của hạng chặn lại. Con số trần do chính sách đặt và có thể đổi; hỏi Credit Ops bản hiện hành.",
+      "changes": ["CO xuất hiện", "HMCN 1.000 / khả dụng 1.000", "Khách chuyển sang Có hạn mức"],
+      "show": ["co"],
+      "flows": [{ "from": "co", "to": "am", "kind": "doc", "label": "HMCN 1.000 triệu" }],
+      "metrics": { "status": "Có hạn mức", "limit": "1.000 / 1.000" },
+      "learned": [1]
+    },
+    {
+      "tag": "concept",
+      "short": "Bốn màu",
+      "title": "Lớp 4: mỗi đơn được chấm một màu",
+      "body": "Có hạn mức rồi, **mỗi đơn** vẫn được chấm riêng. Thang có bốn màu: **Xanh, Vàng, Cam, Đỏ**. Càng về Đỏ, đơn càng phải lên người duyệt cấp cao hơn.\n\nĐơn được chấm theo nhiều tiêu chí, chia hai khối: khối của AM (tiền, lời, quá hạn) và khối của OM (hợp đồng, giấy tờ). Màu của khối là màu xấu nhất trong khối; màu của đơn là màu xấu hơn trong hai khối. Tiêu chí nào thiếu dữ liệu thì bị tính là Đỏ.",
+      "key": "Xấu nhất thắng, và thiếu bằng chứng không bao giờ là Xanh. Bảng màu giúp người duyệt; người vẫn là người quyết.",
+      "changes": ["TechCoop xuất hiện ở giữa sân khấu", "Thẻ bốn màu"],
+      "show": ["tc"],
+      "card": {
+        "title": "Bốn màu của một đơn",
+        "rows": [
+          ["Xanh", "mọi tiêu chí trong ngưỡng an toàn"],
+          ["Vàng", "có tiêu chí cần chú ý"],
+          ["Cam", "rủi ro cao, cần cấp duyệt cao hơn"],
+          ["Đỏ", "vượt ngưỡng, hoặc thiếu bằng chứng"]
+        ],
+        "foot": "Màu đơn = màu xấu nhất trong mọi tiêu chí."
+      },
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "Đơn đầu",
+      "title": "Đơn đầu tiên: mua 600, bán 627, chấm ra Vàng",
+      "body": "TechCoop mua sắn tươi của nhà cung cấp (NCC) giá **600**, bán lại cho cơ sở sấy giá **627**, khách trả sau 30 ngày. Phần chênh 27 là **4,5%** trên giá mua. Một con số này vừa là lợi nhuận của đơn, vừa chứa phí cho 30 ngày TechCoop bỏ tiền ra trước.\n\nKhối AM: phải thu dự kiến 627 (Xanh, dưới 5 tỷ) · phải trả dự kiến 600 (Xanh) · lợi nhuận đơn 4,5% (**Vàng**: Xanh từ 5%, Vàng từ 4%, Cam từ 3%, Đỏ dưới 3%) · chia lợi nhuận theo ngày 4,5% cho 30 ngày (Xanh: từ 2,5% cho 30 ngày) · khách quá hạn 0 ngày (Xanh). Khối OM: Xanh.\n\nXấu nhất thắng: đơn là **Vàng**.",
+      "key": "Một tiêu chí Vàng đủ kéo cả đơn thành Vàng, dù bốn tiêu chí còn lại Xanh.",
+      "changes": ["OM xuất hiện", "Đơn đầu tiên được chấm Vàng"],
+      "show": ["om"],
+      "flows": [{ "from": "om", "to": "tc", "kind": "data", "label": "khối OM: Xanh" }],
+      "metrics": { "color": "Vàng" },
+      "predict": {
+        "question": "Khối AM có một tiêu chí Vàng, các tiêu chí khác Xanh; khối OM Xanh. Đơn màu gì?",
+        "options": ["Xanh, vì đa số Xanh", "Vàng", "Cam, vì có hai khối"],
+        "answer": 1,
+        "explain": "Màu đơn là màu xấu nhất trong mọi tiêu chí. Một tiêu chí Vàng làm cả đơn Vàng."
+      },
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "Duyệt, đi tiền",
+      "title": "Duyệt xong, TechCoop trả NCC 600, khách nợ 627",
+      "body": "Đơn Vàng đi lên cấp duyệt cao hơn đơn Xanh. Người đề nghị đơn không được tự duyệt đề nghị của mình.\n\nNCC giao sắn tươi tới xưởng, khách ký biên bản giao nhận. Khi có **hoá đơn của NCC và biên bản giao**, TechCoop trả NCC 600. Từ lúc đó khách nợ TechCoop hoá đơn bán **627**, hạn ngày 30.\n\nKhả dụng tính trên dư nợ gồm cả phí: 1.000 − 627 = **373**.",
+      "key": "Khả dụng giảm theo số khách đang nợ (627), không theo số TechCoop đã trả NCC (600).",
+      "changes": ["NCC xuất hiện", "600 từ TechCoop tới NCC", "Khách nợ 627, khả dụng 373"],
+      "show": ["sup"],
+      "flows": [
+        { "from": "tc", "to": "sup", "kind": "money", "label": "trả NCC 600" },
+        { "from": "cust", "to": "tc", "kind": "doc", "label": "nợ hoá đơn 627" }
+      ],
+      "metrics": { "status": "Đang nợ", "os": "627", "limit": "1.000 / 373" },
+      "learned": []
+    },
+    {
+      "tag": "case",
+      "short": "Vượt hạn mức",
+      "title": "Tình huống: khách xin thêm một đơn 500",
+      "body": "Tuần sau, khách xin thêm một đơn bán 500. Nếu duyệt, dư nợ sẽ là 627 + 500 = **1.127**, lớn hơn HMCN 1.000. Khả dụng chỉ còn 373.\n\nĐơn này không đi tiếp được. Hai đường: chờ khách trả bớt, hoặc xin một quyết định hạn mức mới. Quyết định hạn mức thuộc **hội đồng Tài chính**, một trong các hội đồng của công ty. Không được chia nhỏ yêu cầu hay đổi hạng khách để né cấp duyệt.",
+      "key": "Hạn mức là trên tổng số khách đang nợ, không phải trên từng đơn.",
+      "changes": ["Khách xin thêm 500", "Đơn mới vượt khả dụng"],
+      "alert": ["cust"],
+      "flows": [{ "from": "cust", "to": "am", "kind": "request", "label": "thêm đơn 500" }],
+      "learned": []
+    },
+    {
+      "tag": "risk",
+      "short": "Quá hạn",
+      "title": "Rủi ro: ngày 42 khách chưa trả, quá hạn 12 ngày",
+      "body": "Ngày 30 tới hạn, khách chưa trả. Ngày 42, khoản 627 đã **quá hạn 12 ngày**.\n\nKhi khách đang quá hạn, TechCoop dừng mọi khoản tiền mới cho khách: **khả dụng về 0**, dù HMCN vẫn 1.000. Với đơn mới, tiêu chí \"khách quá hạn\" cũng đổi từ Xanh sang Vàng (tới 30 ngày); quá 30 ngày thành Cam, quá 60 ngày thành Đỏ.",
+      "key": "Quá hạn một ngày đã đủ chặn tiền mới. Trần không đổi, nhưng khách không dùng được đồng nào.",
+      "changes": ["Ngày 42, quá hạn 12 ngày", "Khả dụng về 0"],
+      "alert": ["cust"],
+      "flows": [{ "from": "tc", "to": "cust", "kind": "risk", "label": "quá hạn 12 ngày" }],
+      "metrics": { "limit": "1.000 / 0" },
+      "learned": [3]
+    },
+    {
+      "tag": "how",
+      "short": "Thu, mở lại",
+      "title": "Khách trả 627, hạn mức mở lại",
+      "body": "AM gọi khách, khách bán được sắn lát và chuyển **627** vào tài khoản ảo của mình (số tài khoản riêng cho từng khách, để biết ai vừa trả). Dư nợ về 0, khả dụng quay lại **1.000**.\n\nĐơn mới từ đây được chấm lại từ đầu, với lịch sử trả chậm 12 ngày nằm trong hồ sơ của khách.",
+      "key": "Trả xong thì hạn mức được dùng lại; lịch sử trả nợ ở lại và là dữ liệu cho lần chấm sau.",
+      "changes": ["627 từ khách về TechCoop", "Dư nợ 0, khả dụng 1.000"],
+      "focus": ["cust"],
+      "flows": [{ "from": "cust", "to": "tc", "kind": "money", "label": "trả 627 triệu" }],
+      "metrics": { "status": "Có hạn mức", "os": "0", "limit": "1.000 / 1.000", "color": "—" },
+      "learned": []
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Bốn lớp trước khi tiền đi",
+      "body": "Một khách lạ đi qua bốn lớp trước khi TechCoop trả đồng đầu tiên: biết khách, xếp hạng, đặt hạn mức, chấm từng đơn. Quá hạn đóng vòi tiền ngay, trả xong thì mở lại.",
+      "key": "Thiếu bằng chứng không bao giờ là Xanh.",
+      "changes": ["Toàn bộ bốn lớp trên sân khấu"],
+      "card": {
+        "title": "Cơ sở sấy sắn qua bốn lớp",
+        "rows": [
+          ["1. Biết khách", "E-KYC, F-KYC"],
+          ["2. Hạng", "Standard (doanh thu 30 tỷ)"],
+          ["3. HMCN", "công thức 3.500, trần chặn về 1.000"],
+          ["4. Màu đơn", "Vàng (xấu nhất thắng)"],
+          ["Khả dụng khi nợ 627", "373"],
+          ["Khả dụng khi quá hạn", "0"]
+        ],
+        "foot": "Trần là giới hạn, không phải quyền. Thiếu bằng chứng không bao giờ là Xanh."
+      },
+      "learned": []
+    }
+  ]
+}

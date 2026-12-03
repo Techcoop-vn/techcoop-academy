@@ -1,0 +1,470 @@
+{
+  "id": "repayment-system",
+  "title": "Khách trả nợ, quá hạn và thu hồi qua bốn hệ thống",
+  "subtitle": "Khoản 1.025 triệu giải ngân ngày 1/3, đến hạn 31/3. Khách trả 400 ngày 20/3, quá hạn phần còn lại, rồi trả nốt. Mỗi hệ thống thấy gì, và ai quyết số ngày quá hạn? Số liệu minh hoạ.",
+  "metrics": [
+    {
+      "id": "day",
+      "label": "Ngày",
+      "unit": ""
+    },
+    {
+      "id": "os",
+      "label": "Dư nợ ở FarmLink",
+      "unit": "triệu VND"
+    },
+    {
+      "id": "fnstate",
+      "label": "Trạng thái DR ở FarmNet",
+      "unit": ""
+    },
+    {
+      "id": "dpd",
+      "label": "Số ngày quá hạn (DPD)",
+      "unit": "ngày"
+    },
+    {
+      "id": "case",
+      "label": "Hồ sơ thu nợ",
+      "unit": ""
+    }
+  ],
+  "actors": [
+    {
+      "id": "cust",
+      "label": "Khách hàng",
+      "sub": "app ngân hàng",
+      "icon": "phone",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "bs",
+      "label": "bank-service",
+      "sub": "tài khoản ảo (VA)",
+      "icon": "server",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "fl",
+      "label": "FarmLink",
+      "sub": "sổ cho vay",
+      "icon": "bank",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "fn",
+      "label": "FarmNet",
+      "sub": "đơn và DR nội địa",
+      "icon": "server",
+      "x": 3,
+      "y": 5
+    },
+    {
+      "id": "tcs",
+      "label": "tc-services",
+      "sub": "DPD, collection case",
+      "icon": "database",
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": "fh",
+      "label": "FarmHub",
+      "sub": "màn hình AM, scheduler",
+      "icon": "laptop",
+      "x": 5,
+      "y": 0
+    },
+    {
+      "id": "connect",
+      "label": "Connect",
+      "sub": "app khách, qua anchor-server",
+      "icon": "qr",
+      "x": 7,
+      "y": 5
+    }
+  ],
+  "learn": [
+    "Tiền vào tài khoản ảo thành giao dịch và làm dư nợ giảm thế nào",
+    "DPD do tc-services tính, và ai đọc nó",
+    "AM thấy quá hạn qua collection case, khách thấy qua Connect",
+    "Bẫy ngày và múi giờ: ba định nghĩa, một mốc nửa đêm"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Trả một phần",
+      "title": "Khách trả 400 trên khoản 1.025, mười một ngày trước hạn",
+      "body": "Bài giải ngân dừng ở chỗ khoản vay đã chi: TechCoop chi 1.000 cho nhà cung cấp ngày 1/3, khách phải trả 1.025 sau 30 ngày, tức ngày 31/3. Ngày 20/3 khách chuyển 400.\n\nBốn hệ thống phải cùng hiểu khoản trả này: FarmLink giữ sổ cho vay, FarmNet giữ DR, tc-services tính quá hạn, FarmHub và Connect hiển thị. Số liệu minh hoạ, tiền tính bằng triệu VND.",
+      "key": "Tiền khách trả chỉ là một dòng sao kê ngân hàng. Bài này đi theo dòng đó cho tới khi mọi màn hình đồng ý khách còn nợ bao nhiêu.",
+      "changes": [
+        "Khách hàng và FarmLink lên sân khấu"
+      ],
+      "user_sees": "DR ở FarmNet hiện Disbursed; FarmLink hiện khoản giải ngân trạng thái active.",
+      "show": [
+        "cust",
+        "fl"
+      ],
+      "metrics": {
+        "day": "20/3",
+        "os": "1.025",
+        "fnstate": "disbursed",
+        "dpd": "chưa đến hạn",
+        "case": "—"
+      }
+    },
+    {
+      "tag": "how",
+      "short": "Tài khoản ảo",
+      "title": "Tiền vào tài khoản ảo, FarmLink ghi một giao dịch mới",
+      "body": "Mỗi khách có một **tài khoản ảo** (VA): số tài khoản riêng mà ngân hàng gắn vào tài khoản thật của TechCoop, nên tiền vào số đó là biết ngay của khách nào. bank-service phát sự kiện, FarmLink tạo một giao dịch ngân hàng loại thu, trạng thái `new (New)`.\n\nCùng một dòng sao kê chỉ thành một giao dịch: id của dòng sao kê là khoá duy nhất. Nếu khách trên giao dịch khác khách của tài khoản ảo, FarmLink gắn cờ để người kiểm xem lại.",
+      "key": "Tài khoản ảo cho biết ai trả; khoá chống trùng bảo đảm một dòng sao kê không thành hai khoản trả.",
+      "changes": [
+        "bank-service lên sân khấu",
+        "Giao dịch 400 ở FarmLink, trạng thái new"
+      ],
+      "user_sees": "FarmLink, Bank Transactions: một dòng 400, status New, có thể có bộ lọc Customer Differs From Virtual Account.",
+      "show": [
+        "bs"
+      ],
+      "flows": [
+        {
+          "from": "cust",
+          "to": "bs",
+          "kind": "money",
+          "label": "400 vào VA"
+        },
+        {
+          "from": "bs",
+          "to": "fl",
+          "kind": "event",
+          "label": "va_payment.received"
+        }
+      ],
+      "cite": [
+        "services/farmlink/docs/modules/bank.md:9-30",
+        "services/farmlink/src/azure_integration/constants.py:128"
+      ],
+      "learned": [
+        0
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Phân bổ",
+      "title": "Gắn khoản trả vào khoản giải ngân, rồi settle",
+      "body": "Một giao dịch thu có thể trả cho một hay nhiều khoản giải ngân. Người dùng gắn 400 vào khoản 1.025 bằng một **dòng phân bổ**. Sau đó người có quyền settle bấm xác nhận: giao dịch chuyển sang `settled (Settled)`.\n\nDòng phân bổ do người dùng tạo hay có bước tự khớp chưa được trace trong code; tài liệu FarmLink vẽ người dùng làm bước này.",
+      "key": "Settle nghĩa là đã quyết khoản trả này trả cho khoản nào. Dư nợ vẫn chưa đổi.",
+      "changes": [
+        "Giao dịch 400 gắn vào khoản 1.025, trạng thái settled"
+      ],
+      "user_sees": "Nút Confirm trên giao dịch; người không có quyền settle nhận lỗi \"Only manager can settle payment transactions\".",
+      "cite": [
+        "services/farmlink/src/farmlink_disbursement/models/transaction.py:10-49",
+        "services/farmlink/src/farmlink_disbursement/models/bank.py:678-688"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Post",
+      "title": "Cron 3 phút post giao dịch, dư nợ còn 625",
+      "body": "Mỗi 3 phút một cron tìm giao dịch thu đã settle đủ điều kiện và **post**: có số tham chiếu, khách, tài khoản, đối tác, file chứng từ đính kèm, và settle đủ toàn bộ số tiền. Thiếu một điều kiện thì giao dịch đứng ở settled chờ người post tay.\n\nPost xong, FarmLink tính lại: đã trả = tổng tiền thu đã post, dư nợ = 1.025 − 400 = 625.",
+      "key": "Chỉ giao dịch đã post mới làm dư nợ giảm. Khách đã chuyển tiền mà màn hình vẫn hiện nợ đủ thường là giao dịch còn kẹt ở new hoặc settled.",
+      "changes": [
+        "Giao dịch 400 posted",
+        "Dư nợ FarmLink 1.025 → 625"
+      ],
+      "user_sees": "Giao dịch status Posted; khoản giải ngân hiện Paid 400, Outstanding 625.",
+      "metrics": {
+        "os": "625"
+      },
+      "cite": [
+        "services/farmlink/src/farmlink_disbursement/data/ir_cron.xml:4-13",
+        "services/farmlink/src/farmlink_disbursement/models/bank.py:734-780",
+        "services/farmlink/src/farmlink_disbursement/models/disbursement.py:503-522"
+      ],
+      "learned": [
+        0
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Về FarmNet",
+      "title": "FarmNet nhận bản chép của giao dịch và của dư nợ",
+      "body": "FarmLink phát hai sự kiện: một sự kiện chép giao dịch và các dòng phân bổ sang FarmNet, một sự kiện mang dư nợ mới, gộp một lần cho mỗi khoản sau khi post.\n\nFarmNet chỉ áp sự kiện dư nợ khi cờ `FARMNET_DISBURSEMENT_APPLY` bật; trong mẫu cấu hình prod cờ này tắt. Đường còn lại là FarmLink ghi ngược vào FarmNet, nhưng đường đó chạy khi FarmNet gửi sự kiện cập nhật DR. Trên prod, đường nào đưa con số 625 về FarmNet chưa được trace.",
+      "key": "Dư nợ ở FarmNet là bản chép từ FarmLink. Khi hai bên lệch, FarmLink đúng.",
+      "changes": [
+        "FarmNet lên sân khấu, nhận bản chép giao dịch"
+      ],
+      "user_sees": "Ở FarmNet, DR vẫn Disbursed; dư nợ FarmLink trên DR đổi khi bản chép tới.",
+      "show": [
+        "fn"
+      ],
+      "flows": [
+        {
+          "from": "fl",
+          "to": "fn",
+          "kind": "event",
+          "label": "transaction.updated"
+        }
+      ],
+      "cite": [
+        "services/farmnet/src/farmnet_event_bus/models/bank_transaction_event_handler.py:60-71",
+        "services/farmlink/src/azure_integration/models/disbursement.py:175-205",
+        "services/farmnet/src/farmnet_event_bus/models/disbursement_event_handler.py:44-61",
+        "services/farmnet/.env.prod.example:125",
+        "services/farmlink/src/farmnet/models/integration.py:454-455"
+      ]
+    },
+    {
+      "tag": "concept",
+      "short": "Ai tính DPD",
+      "title": "tc-services đọc DR và tính số ngày quá hạn theo giờ Việt Nam",
+      "body": "**DPD** (days past due) = hôm nay trừ ngày đến hạn. tc-services là service duy nhất được đọc thẳng database của hệ thống khác, và chỉ đọc. Nó đọc DR của FarmNet và tính DPD theo lịch Việt Nam, chỉ với DR ở approve hoặc disbursed còn dư nợ, luôn bỏ loại factoring.\n\nBên gọi tự định nghĩa các khoảng (bucket), mỗi khoảng gồm đầu dưới, không gồm đầu trên, và được phép âm cho khoản chưa đến hạn. Ngày 21/3 khoản này có DPD = −10.",
+      "key": "Số ngày quá hạn có một chủ: tc-services. Các màn hình khác nên đọc từ đây thay vì tự tính.",
+      "changes": [
+        "tc-services lên sân khấu",
+        "DPD = −10, chưa đến hạn"
+      ],
+      "user_sees": "Chưa có gì mới trên màn hình người dùng; đây là con số các màn hình sau sẽ đọc.",
+      "show": [
+        "tcs"
+      ],
+      "flows": [
+        {
+          "from": "tcs",
+          "to": "fn",
+          "kind": "data",
+          "label": "đọc DR, chỉ đọc"
+        }
+      ],
+      "metrics": {
+        "day": "21/3",
+        "dpd": "−10"
+      },
+      "cite": [
+        "services/tc-services/internal/disbursement/domain/dpd.go:10-12",
+        "services/tc-services/internal/disbursement/domain/dpd.go:98-108",
+        "services/tc-services/internal/disbursement/application/dpd_buckets.go:26-29",
+        "services/tc-services/internal/disbursement/application/dpd_buckets.go:93-95",
+        "arch:system-map.md:122-124"
+      ],
+      "learned": [
+        1
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Collection",
+      "title": "Còn 10 ngày tới hạn, FarmHub mở hồ sơ thu nợ",
+      "body": "Mỗi ngày job \"Daily Collection Process\" của FarmHub lấy các khoản đến hạn trong 10 ngày tới và các khoản đã quá hạn, bỏ factoring, rồi mở hoặc cập nhật **collection case** (hồ sơ thu nợ) cho khách ở tc-services, gắn với AM của khách.\n\nNghĩa là hồ sơ mở trước ngày đến hạn, không phải sau. Khoản đến hạn 31/3 vào hồ sơ từ lần chạy ngày 21/3.",
+      "key": "AM thấy khoản sắp đến hạn trước khi nó quá hạn. Hồ sơ thu nợ nằm ở tc-services, FarmHub chỉ điều phối.",
+      "changes": [
+        "FarmHub lên sân khấu",
+        "Collection case active"
+      ],
+      "user_sees": "FarmHub, màn hình Collections: khách xuất hiện với khoản 625 đến hạn trong 10 ngày.",
+      "show": [
+        "fh"
+      ],
+      "flows": [
+        {
+          "from": "fh",
+          "to": "tcs",
+          "kind": "request",
+          "label": "mở case"
+        }
+      ],
+      "metrics": {
+        "case": "active"
+      },
+      "cite": [
+        "services/farmhub/cmd/scheduler/main.go:66-80",
+        "services/farmhub/internal/modules/collection/link_disbursements.go:433-480",
+        "services/tc-services/internal/collectioncase/domain/collection_case.go:5-16"
+      ],
+      "learned": [
+        2
+      ]
+    },
+    {
+      "tag": "risk",
+      "short": "Quá hạn",
+      "title": "31/3 qua đi, khách còn nợ 625",
+      "body": "Ngày 1/4 khoản bắt đầu quá hạn. Ngày 11/4 khách vẫn chưa trả: DPD = 11/4 − 31/3 = 11 ngày. Dư nợ vẫn 625, DR ở FarmNet vẫn disbursed.\n\nQuá hạn làm hạn mức khả dụng của khách về 0 như ở bài Business, và đẩy khoản 625 sang bucket quá hạn trong mọi báo cáo đọc từ tc-services.",
+      "key": "DPD đếm từ ngày đến hạn, không từ ngày giải ngân.",
+      "changes": [
+        "Khoản 625 sang trạng thái quá hạn"
+      ],
+      "user_sees": "FarmHub Collections: khoản chuyển từ nhóm sắp đến hạn sang nhóm quá hạn 11–30 ngày.",
+      "alert": [
+        "fl"
+      ],
+      "metrics": {
+        "day": "11/4",
+        "dpd": "11"
+      }
+    },
+    {
+      "tag": "how",
+      "short": "Khách thấy",
+      "title": "Khách mở Connect và thấy mình quá hạn",
+      "body": "App Connect gọi anchor-server, anchor-server hỏi tc-services cùng RPC chia bucket theo DPD. Connect chỉ tính DR ở disbursed, và hiện bốn nhóm: quá hạn, đến hạn trong 10 ngày, 11–30 ngày, trên 30 ngày.\n\nAM và khách đọc cùng một nguồn DPD, nên nếu hai bên nói khác nhau thì lỗi nằm ở chỗ khác.",
+      "key": "Connect không tự tính quá hạn: nó hỏi tc-services qua anchor-server.",
+      "changes": [
+        "Connect lên sân khấu"
+      ],
+      "user_sees": "Connect, phần công nợ: 625 trong nhóm Quá hạn, kèm ngày đến hạn sớm nhất.",
+      "show": [
+        "connect"
+      ],
+      "flows": [
+        {
+          "from": "connect",
+          "to": "tcs",
+          "kind": "request",
+          "label": "payments summary"
+        }
+      ],
+      "cite": [
+        "services/anchor-server/cmd/server/main.go:807",
+        "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/client.go:346-359",
+        "connect-app:anchor-mobile/src/services/saleOrderApi.ts:350-366"
+      ],
+      "learned": [
+        2
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "Lệch 1 ngày",
+      "title": "Cùng một DR, FarmNet nói 10 ngày, Connect nói 11",
+      "body": "6 giờ 30 sáng 11/4, một người dùng FarmNet không đặt múi giờ mở DR và thấy quá hạn 10 ngày; khách mở Connect thấy 11. Ba định nghĩa đang chạy:\n\n- FarmNet tính `disbursement_overdue_days (Payment Overdue Days)` theo ngày của người xem, chỉ khi DR ở disbursed. Không có múi giờ thì theo giờ máy chủ, lúc đó vẫn là 10/4 theo UTC.\n- tc-services tính theo lịch Việt Nam, cho DR ở approve hoặc disbursed còn dư nợ.\n- Khối chấm màu của tc-services đếm DPD theo lịch Việt Nam, nhưng đếm tuổi chứng từ gốc còn thiếu theo lịch của máy database.\n\nChủ của DPD là tc-services. Con số của FarmNet là chỗ cần nghi trước.",
+      "key": "Hai màn hình lệch một ngày quá hạn thường không phải lỗi dữ liệu mà là hai định nghĩa. Hỏi định nghĩa trước khi sửa số.",
+      "changes": [
+        "FarmNet và tc-services cho hai số khác nhau"
+      ],
+      "user_sees": "FarmNet: Payment Overdue Days = 10. Connect: khoản nằm trong nhóm Quá hạn, DPD 11.",
+      "predict": {
+        "question": "FarmNet nói 10, Connect nói 11. Hệ thống nào sở hữu số ngày quá hạn?",
+        "options": [
+          "FarmNet, vì DR nằm ở FarmNet",
+          "FarmLink, vì nó giữ dư nợ",
+          "tc-services",
+          "FarmHub, vì AM theo dõi thu nợ ở đó"
+        ],
+        "answer": 2,
+        "explain": "tc-services tính DPD theo lịch Việt Nam và là nguồn cho FarmHub, anchor-server, Connect. FarmNet giữ DR và FarmLink giữ dư nợ, nhưng quá hạn được định nghĩa một chỗ."
+      },
+      "alert": [
+        "fn"
+      ],
+      "metrics": {
+        "dpd": "10 (FarmNet) / 11 (tc)"
+      },
+      "cite": [
+        "services/farmnet/src/farmnet_sale_order/models/disbursement.py:1660-1680",
+        "services/tc-services/internal/disbursement/domain/dpd.go:98-108",
+        "services/tc-services/internal/disbursement/repository/disbursement_repository.go:18-30",
+        "services/tc-services/internal/orderrisk/application/ports.go:74-83"
+      ],
+      "learned": [
+        3
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "Múi giờ cron",
+      "title": "Job thu nợ chạy lúc 00:00 theo đồng hồ nào?",
+      "body": "Quá hạn đổi lúc nửa đêm giờ Việt Nam, tức 17:00 UTC. Job thu nợ của FarmHub khai `0 0 * * *` mà không đặt múi giờ; comment trong code giả định process chạy UTC nên job chạy 7 giờ sáng Việt Nam. Job cũng tính \"hôm qua\" theo đồng hồ của process.\n\nNếu process chạy theo giờ Việt Nam, job chạy lúc nửa đêm và ranh giới \"đã quá hạn\" dời đi. Múi giờ thực của process trên prod chưa được xác minh. QA test quanh mốc 17:00 UTC.",
+      "key": "Mọi phép so ngày phải nói rõ theo lịch nào. Một cron không đặt múi giờ là một giả định chưa ai kiểm.",
+      "changes": [
+        "Chưa có gì mới trên sân khấu: bước này soi đồng hồ của FarmHub"
+      ],
+      "user_sees": "Không thấy trực tiếp; triệu chứng là khoản vào hoặc rời danh sách Collections sớm hoặc muộn một ngày.",
+      "alert": [
+        "fh"
+      ],
+      "cite": [
+        "services/farmhub/internal/infra/scheduler/scheduler.go:25-28",
+        "services/farmhub/internal/infra/scheduler/scheduler.go:75-79",
+        "services/farmhub/internal/modules/payment/service_impl.go:82-85"
+      ],
+      "learned": [
+        3
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Trả nốt",
+      "title": "Khách trả 625, khoản đóng ở mọi hệ thống",
+      "body": "Ngày 12/4 khách chuyển 625 vào tài khoản ảo. Giao dịch đi lại đúng đường cũ: new, settled, posted. Dư nợ về 0 nên FarmLink chuyển khoản giải ngân sang `closed (Closed)` và ghi ngày trả bằng ngày của khoản thu cuối. FarmNet đưa DR sang paid, qua sự kiện hoặc ghi ngược.\n\nLần chạy kế tiếp của job thu nợ xét đóng hồ sơ khi khách không còn khoản nào đủ điều kiện.",
+      "key": "Khoản vay chỉ đóng khi giao dịch cuối đã post. Hồ sơ thu nợ đóng ở lần chạy job sau đó, không ngay lúc tiền vào.",
+      "changes": [
+        "Giao dịch 625 posted",
+        "FarmLink closed, FarmNet paid",
+        "Hồ sơ chờ lần chạy sau để đóng"
+      ],
+      "user_sees": "FarmNet: DR Paid. Connect: không còn khoản quá hạn. FarmHub: hồ sơ biến khỏi danh sách sau lần chạy job.",
+      "flows": [
+        {
+          "from": "cust",
+          "to": "bs",
+          "kind": "money",
+          "label": "625 vào VA"
+        }
+      ],
+      "metrics": {
+        "day": "12/4",
+        "os": "0",
+        "fnstate": "paid",
+        "dpd": "0",
+        "case": "chờ đóng"
+      },
+      "cite": [
+        "services/farmlink/src/farmlink_disbursement/models/disbursement.py:558-567",
+        "services/farmlink/src/farmnet/models/integration.py:433-434",
+        "services/farmhub/internal/modules/collection/link_disbursements.go:527-545"
+      ]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Một khoản trả đi qua bốn hệ thống, DPD có một chủ",
+      "body": "Tiền vào tài khoản ảo, bank-service báo FarmLink, FarmLink settle và post rồi chép sang FarmNet. tc-services đọc DR và tính DPD theo lịch Việt Nam; FarmHub dùng nó để mở hồ sơ thu nợ, Connect dùng nó để báo khách.\n\nThẻ cho Product: hệ thống sở hữu là FarmLink (dư nợ) và tc-services (DPD, hồ sơ thu nợ); người tham gia là khách, AM, người settle ở FarmLink; lỗi người dùng nhận ra là khách đã trả mà vẫn hiện nợ, và hai màn hình lệch một ngày quá hạn.",
+      "key": "Dư nợ thật ở FarmLink, số ngày quá hạn thật ở tc-services. Mọi con số khác là bản chép hoặc bản tự tính cần kiểm.",
+      "changes": [
+        "Toàn bộ đường đi của khoản trả"
+      ],
+      "card": {
+        "title": "Khoản 1.025, từ 20/3 tới 12/4",
+        "rows": [
+          [
+            "Đường tiền",
+            "VA → bank-service → FarmLink → FarmNet"
+          ],
+          [
+            "Dư nợ",
+            "1.025 → 625 → 0, đổi khi post"
+          ],
+          [
+            "DPD",
+            "tc-services, lịch Việt Nam; FarmNet tự tính riêng"
+          ],
+          [
+            "AM thấy",
+            "FarmHub, hồ sơ mở 10 ngày trước hạn"
+          ],
+          [
+            "Khách thấy",
+            "Connect, qua anchor-server"
+          ]
+        ],
+        "foot": "Lỗi hay gặp: giao dịch kẹt ở settled; hai định nghĩa quá hạn lệch một ngày."
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+<template>
+  <style>
+    
+@font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "InterV"; src: url("assets/fonts/Inter-Var.ttf"); font-weight: 100 900; }
+@font-face { font-family: "JBM"; src: url("assets/fonts/JetBrainsMono-Var.ttf"); font-weight: 100 800; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #f5f5f4; color: #1c1917; font-family: "InterV", sans-serif;
+  --bg:#f5f5f4; --surface:#ffffff; --surface-2:#fafaf9; --sunk:#efeeec; --fg:#1c1917; --body:#3d3935; --muted:#6f6a65;
+  --rule:#e7e5e4; --rule-strong:#d6d3d1; --brand:#008282; --brand-ink:#006b6b; --brand-tint:#dbeae9; --brand-soft:#eef6f5;
+  --on-brand:#ffffff; --ok:#1d7a35; --ok-bg:#e6f4e8; --bad:#c0262d;
+  --k-grpc:#008282; --k-http:#2f6fd0; --k-event:#7a55c7; --k-db:#b8650a; --k-rpc:#8a6f3a; --k-ext:#78716c; --k-use:#a8a29e; }
+#root .cursor { position: absolute; left: 0; top: 0; width: 56px; height: 56px; z-index: 50; }
+#root .disp { font-family: "BVP", sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
+#root .eyebrow { font-family: "InterV"; font-weight: 700; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-ink); }
+
+    #s7-head { position: absolute; left: 110px; top: 80px; }
+    #s7-head h2 { margin: 10px 0 0; font-size: 64px; }
+    #s7-wrap { position: absolute; left: 90px; top: 250px; width: 1250px; }
+    #s7-house { width: 1250px; height: auto; display: block; }
+    #s7-house .hl { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; fill: var(--muted); font-family: "InterV"; }
+    #s7-house .hk { fill: none; stroke: var(--rule-strong); stroke-width: 1.5; }
+    #s7-house .hk.off { stroke-dasharray: 3 4; opacity: .5; }
+    #s7-house .hb rect:first-child { fill: var(--surface); stroke: var(--rule-strong); stroke-width: 1.2; }
+    #s7-house .hb.home rect:first-child { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 2; }
+    #s7-house .hb.off { opacity: .38; }
+    #s7-house .hc { font-family: "JBM"; font-size: 10.5px; fill: var(--muted); }
+    #s7-house .ht { font-family: "InterV"; font-size: 13px; font-weight: 600; fill: var(--fg); }
+    #s7-house .hm { fill: var(--sunk); }
+    #s7-house .hv { fill: var(--brand); }
+    #s7-num { position: absolute; left: 1420px; top: 300px; width: 440px; }
+    #s7-n { font-family: "BVP"; font-weight: 800; font-size: 220px; line-height: 1; letter-spacing: -0.04em; color: #008282; }
+    #s7-nl { font-size: 44px; font-weight: 600; margin-top: 6px; }
+    #s7-more { margin-top: 44px; font-size: 32px; line-height: 1.6; color: #3d3935; }
+    #s7-more b { color: #1c1917; }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+    <div id="s7-head"><div class="eyebrow">Lộ trình · Backend Engineer (Go)</div><h2 class="disp">Đi từ trên xuống, rẽ vào track của bạn</h2></div>
+    <div id="s7-wrap"><svg id="s7-house" class="house" viewBox="0 0 1000 540" role="img"><path class="hk" d="M541 89 H541"></path><path class="hk" d="M541 72 V89"></path><path class="hk" d="M208 89 H874"></path><path class="hk" d="M208 89 V106"></path><path class="hk" d="M430 89 V106"></path><path class="hk" d="M652 89 V106"></path><path class="hk" d="M874 89 V106"></path><path class="hk" d="M208 181 H874"></path><path class="hk" d="M208 164 V181"></path><path class="hk" d="M430 164 V181"></path><path class="hk" d="M652 164 V181"></path><path class="hk" d="M874 164 V181"></path><path class="hk" d="M430 181 H652"></path><path class="hk" d="M430 181 V198"></path><path class="hk" d="M652 181 V198"></path><path class="hk" d="M430 273 H652"></path><path class="hk" d="M430 256 V273"></path><path class="hk" d="M652 256 V273"></path><path class="hk" d="M541 273 H541"></path><path class="hk" d="M541 273 V290"></path><path class="hk" d="M541 365 H541"></path><path class="hk" d="M541 348 V365"></path><path class="hk" d="M177 365 H905"></path><path class="hk" d="M177 365 V382"></path><path class="hk" d="M359 365 V382"></path><path class="hk" d="M541 365 V382"></path><path class="hk" d="M723 365 V382"></path><path class="hk off" d="M905 365 V382"></path><path class="hk" d="M177 457 H905"></path><path class="hk" d="M177 440 V457"></path><path class="hk" d="M359 440 V457"></path><path class="hk" d="M541 440 V457"></path><path class="hk" d="M723 440 V457"></path><path class="hk" d="M905 440 V457"></path><path class="hk" d="M541 457 H541"></path><path class="hk" d="M541 457 V474"></path><text class="hl" x="8" y="47">Orientation</text><g class="hb" data-part="p0"><rect x="436" y="14" width="210" height="58" rx="10"></rect><text class="hc" x="446" y="31">ORI</text><text class="ht" x="446" y="48">Orientation</text><rect class="hm" x="446" y="57" width="190" height="5" rx="2.5"></rect><rect class="hv" x="446" y="57" width="0" height="5" rx="2.5"></rect></g><text class="hl" x="8" y="139">Business</text><g class="hb" data-part="m1"><rect x="103" y="106" width="210" height="58" rx="10"></rect><text class="hc" x="113" y="123">B1</text><text class="ht" x="113" y="140">Nông sản</text><rect class="hm" x="113" y="149" width="190" height="5" rx="2.5"></rect><rect class="hv" x="113" y="149" width="0" height="5" rx="2.5"></rect></g><g class="hb" data-part="m2"><rect x="325" y="106" width="210" height="58" rx="10"></rect><text class="hc" x="335" y="123">B2</text><text class="ht" x="335" y="140">Bài toán tiền</text><rect class="hm" x="335" y="149" width="190" height="5" rx="2.5"></rect><rect class="hv" x="335" y="149" width="0" height="5" rx="2.5"></rect></g><g class="hb" data-part="m3"><rect x="547" y="106" width="210" height="58" rx="10"></rect><text class="hc" x="557" y="123">B3</text><text class="ht" x="557" y="140">TechCoop</text><rect class="hm" x="557" y="149" width="190" height="5" rx="2.5"></rect><rect class="hv" x="557" y="149" width="0" height="5" rx="2.5"></rect></g><g class="hb" data-part="m4"><rect x="769" y="106" width="210" height="58" rx="10"></rect><text class="hc" x="779" y="123">B4</text><text class="ht" x="779" y="140">Rủi ro &amp; người</text><rect class="hm" x="779" y="149" width="190" height="5" rx="2.5"></rect><rect class="hv" x="779" y="149" width="0" height="5" rx="2.5"></rect></g><text class="hl" x="8" y="231">Systems</text><g class="hb" data-part="k1"><rect x="325" y="198" width="210" height="58" rx="10"></rect><text class="hc" x="335" y="215">S1</text><text class="ht" x="335" y="232">Bản đồ</text><rect class="hm" x="335" y="241" width="190" height="5" rx="2.5"></rect><rect class="hv" x="335" y="241" width="0" height="5" rx="2.5"></rect></g><g class="hb" data-part="k2"><rect x="547" y="198" width="210" height="58" rx="10"></rect><text class="hc" x="557" y="215">S2</text><text class="ht" x="557" y="232">Luồng</text><rect class="hm" x="557" y="241" width="190" height="5" rx="2.5"></rect><rect class="hv" x="557" y="241" width="0" height="5" rx="2.5"></rect></g><text class="hl" x="8" y="323">Tracks</text><g class="hb" data-part="r0"><rect x="436" y="290" width="210" height="58" rx="10"></rect><text class="hc" x="446" y="307">T0</text><text class="ht" x="446" y="324">Engineering core</text><rect class="hm" x="446" y="333" width="190" height="5" rx="2.5"></rect><rect class="hv" x="446" y="333" width="0" height="5" rx="2.5"></rect></g><g class="hb home" data-part="r1"><rect x="92" y="382" width="170" height="58" rx="10"></rect><text class="hc" x="102" y="399">T1 · track của bạn</text><text class="ht" x="102" y="416">ERP &amp; money</text><rect class="hm" x="102" y="425" width="150" height="5" rx="2.5"></rect><rect class="hv" x="102" y="425" width="0" height="5" rx="2.5"></rect></g><g class="hb" data-part="r2"><rect x="274" y="382" width="170" height="58" rx="10"></rect><text class="hc" x="284" y="399">T2</text><text class="ht" x="284" y="416">Apps</text><rect class="hm" x="284" y="425" width="150" height="5" rx="2.5"></rect><rect class="hv" x="284" y="425" width="0" height="5" rx="2.5"></rect></g><g class="hb" data-part="r3"><rect x="456" y="382" width="170" height="58" rx="10"></rect><text class="hc" x="466" y="399">T3</text><text class="ht" x="466" y="416">Data</text><rect class="hm" x="466" y="425" width="150" height="5" rx="2.5"></rect><rect class="hv" x="466" y="425" width="0" height="5" rx="2.5"></rect></g><g class="hb" data-part="r4"><rect x="638" y="382" width="170" height="58" rx="10"></rect><text class="hc" x="648" y="399">T4</text><text class="ht" x="648" y="416">Platform</text><rect class="hm" x="648" y="425" width="150" height="5" rx="2.5"></rect><rect class="hv" x="648" y="425" width="0" height="5" rx="2.5"></rect></g><g class="hb off" data-part="r5"><rect x="820" y="382" width="170" height="58" rx="10"></rect><text class="hc" x="830" y="399">T5</text><text class="ht" x="830" y="416">QA &amp; Product</text><rect class="hm" x="830" y="425" width="150" height="5" rx="2.5"></rect><rect class="hv" x="830" y="425" width="0" height="5" rx="2.5"></rect></g><text class="hl" x="8" y="507">Milestones</text><g class="hb" data-part="mai"><rect x="436" y="474" width="210" height="58" rx="10"></rect><text class="hc" x="446" y="491">MS</text><text class="ht" x="446" y="508">Milestones</text><rect class="hm" x="446" y="517" width="190" height="5" rx="2.5"></rect><rect class="hv" x="446" y="517" width="0" height="5" rx="2.5"></rect></g></svg></div>
+    <div id="s7-num">
+      <div id="s7-n">0</div>
+      <div id="s7-nl">bài học trong khoá</div>
+      <div id="s7-more"><div><b>225</b> thuật ngữ</div><div><b>589</b> câu hỏi</div><div><b>344</b> bước lab</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("s7-house");
+      tl.fromTo("#s7-head", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.out" }, 0.05);
+      const rows = {};
+      svg.querySelectorAll(".hb").forEach(function (g) { const y = g.querySelector("rect").getAttribute("y"); (rows[y] = rows[y] || []).push(g); });
+      Object.keys(rows).sort(function (a, b) { return a - b; }).forEach(function (y, i) {
+        tl.fromTo(rows[y], { opacity: 0, y: -14 }, { opacity: function (k, el) { return /\boff\b/.test(el.getAttribute("class")) ? 0.38 : 1; }, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.04 }, 0.3 + i * 0.22);
+      });
+      svg.querySelectorAll(".hk").forEach(function (p, i) {
+        const len = Math.max(1, p.getTotalLength());
+        tl.fromTo(p, { strokeDasharray: len + " " + len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.3, ease: "power1.out" }, 0.45 + i * 0.02);
+      });
+      ["p0", "m1", "m2", "m3", "m4", "k1", "k2"].forEach(function (id, i) {
+        const g = svg.querySelector('.hb[data-part="' + id + '"]'); if (!g) return;
+        const hm = g.querySelector(".hm"), hv = g.querySelector(".hv");
+        tl.fromTo(hv, { attr: { width: 0 } }, { attr: { width: +hm.getAttribute("width") }, duration: 0.45, ease: "power2.out" }, 2.0 + i * 0.16);
+      });
+      const n = document.getElementById("s7-n"), o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: 138, duration: 1.3, ease: "power2.out", onUpdate: function () { n.textContent = Math.round(o.v); } }, 1.9);
+      tl.fromTo("#s7-nl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.0);
+      tl.fromTo("#s7-more div", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out", stagger: 0.18 }, 3.2);
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>

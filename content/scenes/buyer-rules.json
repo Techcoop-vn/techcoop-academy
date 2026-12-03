@@ -1,0 +1,153 @@
+{
+  "id": "buyer-rules",
+  "title": "Hai container sầu riêng ra cửa khẩu Hữu Nghị",
+  "subtitle": "Người mua ở Trung Quốc chỉ trả tiền khi lô hàng thông quan. Lô phải đạt những gì, và một mắt xích sai thì mất bao nhiêu? Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "dk", "label": "Điều kiện để vào", "unit": "" },
+    { "id": "lo", "label": "Giá trị lô", "unit": "triệu VND" },
+    { "id": "cho", "label": "Ngày xe chờ", "unit": "ngày" },
+    { "id": "mat", "label": "Giá trị bị mất", "unit": "triệu VND" }
+  ],
+  "actors": [
+    { "id": "orchard", "label": "Vườn sầu riêng", "sub": "Krông Pắc, Đắk Lắk", "icon": "farmer", "x": 0, "y": 2 },
+    { "id": "qc", "label": "QC hiện trường", "sub": "kiểm hàng tại chỗ", "icon": "shield", "x": 1, "y": 0 },
+    { "id": "packhouse", "label": "Nơi đóng gói", "sub": "có mã được công nhận", "icon": "warehouse", "x": 1, "y": 4 },
+    { "id": "lab", "label": "Phòng kiểm nghiệm", "sub": "được phía Trung Quốc công nhận", "icon": "scale", "x": 3, "y": 0 },
+    { "id": "truck", "label": "Xe lạnh", "sub": "2 container", "icon": "truck", "x": 3, "y": 3 },
+    { "id": "border", "label": "Cửa khẩu Hữu Nghị", "sub": "Lạng Sơn", "icon": "customs", "x": 5, "y": 2 },
+    { "id": "buyer", "label": "Người mua", "sub": "Bằng Tường, Trung Quốc", "icon": "buyer", "x": 6, "y": 0 }
+  ],
+  "learn": [
+    "Bốn điều kiện để sầu riêng tươi vào Trung Quốc, một điều kiện để được giá",
+    "Vì sao một mắt xích sai làm hỏng cả container",
+    "Truy xuất nguồn gốc là bài toán dữ liệu"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Trả khi qua",
+      "title": "Người mua chỉ trả khi lô hàng thông quan",
+      "body": "Một người bán gom 36 tấn sầu riêng Ri6 ở Krông Pắc, giá 100.000 đ/kg, tức 3.600 triệu, xếp vào 2 container lạnh để chở ra cửa khẩu Hữu Nghị (Lạng Sơn). Người mua ở Bằng Tường, bên kia biên giới, chỉ trả tiền khi lô **thông quan** phía Trung Quốc, nghĩa là hải quan Trung Quốc cho hàng đi qua cửa khẩu vào nước họ.\n\nLô bị giữ lại thì người bán chưa có đồng nào. Số liệu là ví dụ minh hoạ.",
+      "key": "Người mua cuối đặt điều kiện. Lô không đạt thì người bán gánh, vì tiền chỉ về sau khi thông quan.",
+      "changes": ["Vườn ở Krông Pắc và người mua ở Bằng Tường"],
+      "show": ["orchard", "buyer"],
+      "flows": [{ "from": "buyer", "to": "orchard", "kind": "request", "label": "trả khi thông quan" }],
+      "metrics": { "dk": "0/4", "lo": "3.600", "cho": "0", "mat": "0" }
+    },
+    {
+      "tag": "how",
+      "short": "Vườn có mã",
+      "title": "Điều kiện 1: vườn có mã vùng trồng",
+      "body": "Trái phải đến từ vườn có **mã vùng trồng** được hải quan Trung Quốc công nhận. Mã này là số định danh của một vùng trồng đã được đăng ký và kiểm tra. Trái từ vườn không có mã thì không được vào theo đường chính thức.",
+      "key": "Mỗi vườn trong lô phải có mã, không chỉ phần lớn số vườn.",
+      "changes": ["Vườn có mã vùng trồng: 1 trên 4 điều kiện"],
+      "focus": ["orchard"],
+      "metrics": { "dk": "1/4" }
+    },
+    {
+      "tag": "how",
+      "short": "Đóng gói có mã",
+      "title": "Điều kiện 2: nơi đóng gói cũng có mã",
+      "body": "Trái phải đi qua một **nơi đóng gói** cũng có mã được phía Trung Quốc công nhận. Ở đây trái được phân loại, xử lý kiểm dịch, đóng thùng, dán nhãn và giữ lạnh trước khi lên xe.",
+      "key": "Nơi đóng gói là chỗ trái của nhiều vườn gộp lại thành một lô. Mã của nó đứng tên trên cả lô.",
+      "changes": ["Nơi đóng gói xuất hiện", "36 tấn trái từ vườn về nơi đóng gói"],
+      "show": ["packhouse"],
+      "flows": [{ "from": "orchard", "to": "packhouse", "kind": "goods", "label": "36 tấn trái" }],
+      "metrics": { "dk": "2/4" }
+    },
+    {
+      "tag": "how",
+      "short": "Kiểm hoá chất",
+      "title": "Điều kiện 3: kiểm nghiệm ở phòng được công nhận",
+      "body": "Mẫu trái được gửi đi kiểm kim loại nặng (như cadimi) và chất cấm, tại một **phòng kiểm nghiệm** nằm trong danh sách phía Trung Quốc công nhận. Kết quả kiểm ở phòng ngoài danh sách không được tính.",
+      "key": "Không chỉ cần kết quả đạt, mà kết quả phải đến từ đúng nơi người mua chấp nhận.",
+      "changes": ["Phòng kiểm nghiệm xuất hiện", "Mẫu đi, kết quả đạt quay về"],
+      "show": ["lab"],
+      "flows": [
+        { "from": "packhouse", "to": "lab", "kind": "doc", "label": "mẫu trái" },
+        { "from": "lab", "to": "packhouse", "kind": "doc", "label": "kết quả đạt" }
+      ],
+      "metrics": { "dk": "3/4" },
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Kiểm dịch",
+      "title": "Điều kiện 4: giấy kiểm dịch thực vật",
+      "body": "Cơ quan kiểm dịch thực vật của Việt Nam kiểm lô hàng và cấp **giấy kiểm dịch thực vật**: xác nhận trái không mang sâu bệnh mà Trung Quốc cấm. Giấy này cấp cho cả lô.",
+      "key": "Đủ bốn điều kiện thì lô được vào: mã vườn, mã nơi đóng gói, kết quả kiểm nghiệm, giấy kiểm dịch.",
+      "changes": ["Giấy kiểm dịch gắn vào lô: 4 trên 4 điều kiện"],
+      "focus": ["packhouse"],
+      "metrics": { "dk": "4/4" },
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Để được giá",
+      "title": "Giấy xuất xứ không để vào, mà để được giá",
+      "body": "Còn một tờ nữa: **giấy chứng nhận xuất xứ**, xác nhận hàng làm ra ở Việt Nam. Thiếu nó lô vẫn qua được, nhưng người mua không được hưởng thuế nhập khẩu ưu đãi, phải nộp thuế cao hơn, nên sẽ ép giá người bán. Có nó thì người mua giữ đúng giá đã thoả thuận.\n\nHợp đồng và tờ khai hải quan đã đủ. Hai container lạnh lăn bánh.",
+      "key": "Bốn điều kiện để vào, một điều kiện để được giá.",
+      "changes": ["Xe lạnh xuất hiện", "Hai container rời nơi đóng gói"],
+      "show": ["truck"],
+      "flows": [{ "from": "packhouse", "to": "truck", "kind": "goods", "label": "2 container lạnh" }],
+      "learned": [0]
+    },
+    {
+      "tag": "case",
+      "short": "Xe chờ",
+      "title": "Tình huống: chính vụ, xe chờ 6 ngày ở bãi",
+      "body": "Đang chính vụ, xe sầu riêng ùn ở cửa khẩu. Hai container chờ 6 ngày ở bãi. Trái chín thêm trong lúc chờ, người mua ép giảm 15%: 3.600 × 15% = **540**.\n\nLô vẫn thông quan, nhưng chỉ còn đáng 3.060.",
+      "key": "Đủ giấy tờ chưa chắc đủ tiền: với hàng tươi, mỗi ngày chờ là tiền mất.",
+      "changes": ["Cửa khẩu xuất hiện", "Xe chờ 6 ngày", "Giá trị lô còn 3.060"],
+      "show": ["border"],
+      "alert": ["truck"],
+      "flows": [{ "from": "truck", "to": "border", "kind": "goods", "label": "chờ 6 ngày ở bãi" }],
+      "metrics": { "lo": "3.060", "cho": "6", "mat": "540" }
+    },
+    {
+      "tag": "risk",
+      "short": "Một mã sai",
+      "title": "Nếu một vườn dùng mã của vườn khác",
+      "body": "Giả sử trong lô có trái của một vườn mượn mã vùng trồng của vườn khác, và bị phát hiện ở cửa khẩu. Giấy kiểm dịch cấp cho cả lô, nên ở cửa khẩu không tách riêng được trái của một vườn: cả container bị giữ để kiểm hoặc bị trả về.\n\nMột container sau khi giảm giá đáng 3.060 / 2 = 1.530. Mất cả container thì thiệt hại lên tới 540 + 1.530 = **2.070**. Nơi đóng gói còn có thể bị tạm dừng mã, tức các lô sau của nó cũng không đi được.",
+      "key": "Một mắt xích sai đe doạ cả container, và có thể cả nơi đóng gói.",
+      "changes": ["Cửa khẩu giữ container", "Nơi đóng gói có nguy cơ mất mã"],
+      "alert": ["packhouse", "truck"],
+      "flows": [{ "from": "border", "to": "truck", "kind": "risk", "label": "giữ container kiểm tra" }],
+      "metrics": { "mat": "tới 2.070" },
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Truy xuất",
+      "title": "Bắt mã sai ở nơi đóng gói, trước khi đóng container",
+      "body": "Quay lại nơi đóng gói. Nếu **QC hiện trường** ghi lại ảnh, phiếu cân và mã vườn cho từng xe trái về, thì trái của vườn mượn mã bị phát hiện trước khi đóng container. 2 tấn của vườn đó bị loại, thay bằng trái đạt; container đi sạch.\n\nKhả năng lần ngược từ một thùng trái về đúng vườn gọi là **truy xuất nguồn gốc**. Nếu chỉ phát hiện ở cửa khẩu thì dữ liệu này chỉ giúp khoanh lại một container và bảo vệ mã của nơi đóng gói.",
+      "key": "Truy xuất là bài toán dữ liệu: ghi đúng mã vườn cho từng xe trái ngay khi trái về, không phải ở cửa khẩu.",
+      "changes": ["QC hiện trường xuất hiện", "Dữ liệu từng xe trái vào nơi đóng gói", "Thiệt hại chỉ còn 540 do chờ"],
+      "show": ["qc"],
+      "focus": ["qc"],
+      "flows": [{ "from": "qc", "to": "packhouse", "kind": "data", "label": "ảnh, mã vườn, phiếu cân" }],
+      "metrics": { "mat": "540" },
+      "learned": [2]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Luật của người mua đi ngược về tới vườn",
+      "body": "Người mua ở Trung Quốc chỉ trả khi thông quan, nên mọi yêu cầu của nước nhập phải được đáp ứng từ vườn và nơi đóng gói ở Việt Nam.",
+      "key": "Bốn điều kiện để vào, một để được giá. Một mắt xích sai đe doạ cả container. Lỗi phải bắt ở nơi đóng gói, không chờ tới cửa khẩu.",
+      "changes": ["Toàn bộ chuỗi trên sân khấu"],
+      "card": {
+        "title": "Lô 36 tấn sầu riêng",
+        "rows": [
+          ["Để vào", "mã vườn, mã nơi đóng gói, kiểm nghiệm, kiểm dịch"],
+          ["Để được giá", "giấy chứng nhận xuất xứ"],
+          ["Xe chờ 6 ngày", "mất 540"],
+          ["Một mã sai, lộ ở cửa khẩu", "tới 2.070 và mã nơi đóng gói"],
+          ["Một mã sai, bắt ở nơi đóng gói", "loại 2 tấn, container đi sạch"]
+        ],
+        "foot": "Lô này quay lại ở bài Khi thương vụ hỏng, cùng các con số."
+      },
+      "learned": [1]
+    }
+  ]
+}

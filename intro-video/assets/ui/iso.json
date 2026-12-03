@@ -1,0 +1,2432 @@
+{
+ "middle": {
+  "viewBox": "-602.5 16 1331.8000000000002 580",
+  "grid": "M0 -413L-1224 295M102 -354L-1122 354M204 -295L-1020 413M306 -236L-918 472M408 -177L-816 531M510 -118L-714 590M612 -59L-612 649M714 0L-510 708M816 59L-408 767M918 118L-306 826M1020 177L-204 885M1122 236L-102 944M1224 295L0 1003M1326 354L102 1062M0 -413L1428 413M-102 -354L1326 472M-204 -295L1224 531M-306 -236L1122 590M-408 -177L1020 649M-510 -118L918 708M-612 -59L816 767M-714 0L714 826M-816 59L612 885M-918 118L510 944M-1020 177L408 1003M-1122 236L306 1062",
+  "actors": [
+   {
+    "id": "coop",
+    "html": "<ellipse class=\"shadow\" cx=\"-204\" cy=\"138\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M-204 90 L-156 118 L-204 146 L-252 118Z\"></path><path class=\"f-left\" d=\"M-252 118 L-204 146 L-204 162 L-252 134Z\"></path><path class=\"f-right\" d=\"M-156 118 L-204 146 L-204 162 L-156 134Z\"></path><path class=\"f-top\" d=\"M-204 90 L-156 118 L-204 146 L-252 118Z\"></path><g class=\"icon\" transform=\"translate(-219 60) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M3 21V11l5-4 5 4v10M13 21v-7l4-3 4 3v7M6 21v-4h4v4M16 21v-3h2v3M2 21h20\"></path></g>",
+    "ax": -204,
+    "ay": 118
+   },
+   {
+    "id": "tc",
+    "html": "<ellipse class=\"shadow\" cx=\"306\" cy=\"197\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M306 149 L354 177 L306 205 L258 177Z\"></path><path class=\"f-left\" d=\"M258 177 L306 205 L306 221 L258 193Z\"></path><path class=\"f-right\" d=\"M354 177 L306 205 L306 221 L354 193Z\"></path><path class=\"f-top\" d=\"M306 149 L354 177 L306 205 L258 177Z\"></path><g class=\"icon\" transform=\"translate(291 119) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M4 21V5l8-2v18M12 8l8 2v11M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M2 21h20\"></path></g>",
+    "ax": 306,
+    "ay": 177
+   },
+   {
+    "id": "qc",
+    "html": "<ellipse class=\"shadow\" cx=\"-510\" cy=\"315\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M-510 267 L-462 295 L-510 323 L-558 295Z\"></path><path class=\"f-left\" d=\"M-558 295 L-510 323 L-510 339 L-558 311Z\"></path><path class=\"f-right\" d=\"M-462 295 L-510 323 L-510 339 L-462 311Z\"></path><path class=\"f-top\" d=\"M-510 267 L-462 295 L-510 323 L-558 295Z\"></path><g class=\"icon\" transform=\"translate(-525 237) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM12 8v5M12 16h.01\"></path></g>",
+    "ax": -510,
+    "ay": 295
+   },
+   {
+    "id": "lender",
+    "html": "<ellipse class=\"shadow\" cx=\"612\" cy=\"374\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M612 326 L660 354 L612 382 L564 354Z\"></path><path class=\"f-left\" d=\"M564 354 L612 382 L612 398 L564 370Z\"></path><path class=\"f-right\" d=\"M660 354 L612 382 L612 398 L660 370Z\"></path><path class=\"f-top\" d=\"M612 326 L660 354 L612 382 L564 354Z\"></path><g class=\"icon\" transform=\"translate(597 296) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M3 9l9-5 9 5M4 9h16M6 10v8M10 10v8M14 10v8M18 10v8M3 21h18M3 18h18\"></path></g>",
+    "ax": 612,
+    "ay": 354
+   },
+   {
+    "id": "am",
+    "html": "<ellipse class=\"shadow\" cx=\"-204\" cy=\"492\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M-204 444 L-156 472 L-204 500 L-252 472Z\"></path><path class=\"f-left\" d=\"M-252 472 L-204 500 L-204 516 L-252 488Z\"></path><path class=\"f-right\" d=\"M-156 472 L-204 500 L-204 516 L-156 488Z\"></path><path class=\"f-top\" d=\"M-204 444 L-156 472 L-204 500 L-252 472Z\"></path><g class=\"icon\" transform=\"translate(-219 414) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M12 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M5 21v-1a7 7 0 0 1 14 0v1\"></path></g>",
+    "ax": -204,
+    "ay": 472
+   },
+   {
+    "id": "roaster",
+    "html": "<ellipse class=\"shadow\" cx=\"408\" cy=\"492\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M408 444 L456 472 L408 500 L360 472Z\"></path><path class=\"f-left\" d=\"M360 472 L408 500 L408 516 L360 488Z\"></path><path class=\"f-right\" d=\"M456 472 L408 500 L408 516 L456 488Z\"></path><path class=\"f-top\" d=\"M408 444 L456 472 L408 500 L360 472Z\"></path><g class=\"icon\" transform=\"translate(393 414) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M2 21V11l6-3v3l6-3v3l6-3v13H2zM6 17h2M11 17h2M16 17h2M18 8V3h2v6\"></path></g>",
+    "ax": 408,
+    "ay": 472
+   }
+  ],
+  "names": [
+   {
+    "id": "coop",
+    "html": "<rect x=\"-260.4\" y=\"170\" width=\"112.80000000000001\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"-203.99999999999997\" y=\"186\" text-anchor=\"middle\">HTX Cư M'gar</text><text class=\"ns\" x=\"-203.99999999999997\" y=\"200\" text-anchor=\"middle\">nhà cung cấp</text>"
+   },
+   {
+    "id": "roaster",
+    "html": "<rect x=\"333.1\" y=\"524\" width=\"149.8\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"408\" y=\"540\" text-anchor=\"middle\">Nhà rang Biên Hoà</text><text class=\"ns\" x=\"408\" y=\"554\" text-anchor=\"middle\">khách hàng</text>"
+   },
+   {
+    "id": "am",
+    "html": "<rect x=\"-281.1\" y=\"524\" width=\"154.20000000000002\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"-204\" y=\"540\" text-anchor=\"middle\">AM</text><text class=\"ns\" x=\"-204\" y=\"554\" text-anchor=\"middle\">người phụ trách khách</text>"
+   },
+   {
+    "id": "tc",
+    "html": "<rect x=\"235.1\" y=\"229\" width=\"141.8\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"306\" y=\"245\" text-anchor=\"middle\">TechCoop</text><text class=\"ns\" x=\"306\" y=\"259\" text-anchor=\"middle\">mua, bán, trả trước</text>"
+   },
+   {
+    "id": "qc",
+    "html": "<rect x=\"-568.5\" y=\"347\" width=\"117\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"-510\" y=\"363\" text-anchor=\"middle\">QC</text><text class=\"ns\" x=\"-510\" y=\"377\" text-anchor=\"middle\">kiểm chất lượng</text>"
+   },
+   {
+    "id": "lender",
+    "html": "<rect x=\"528.7\" y=\"406\" width=\"166.6\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"612\" y=\"422\" text-anchor=\"middle\">Chủ và bên cho vay</text><text class=\"ns\" x=\"612\" y=\"436\" text-anchor=\"middle\">nguồn tiền của TechCoop</text>"
+   }
+  ],
+  "metrics": [
+   {
+    "id": "day",
+    "label": "Ngày",
+    "unit": ""
+   },
+   {
+    "id": "paid",
+    "label": "TechCoop đã trả HTX",
+    "unit": "triệu VND"
+   },
+   {
+    "id": "owed",
+    "label": "Nhà rang đang nợ",
+    "unit": "triệu VND"
+   },
+   {
+    "id": "gp",
+    "label": "TechCoop thu thêm",
+    "unit": "triệu VND"
+   }
+  ],
+  "steps": [
+   {
+    "short": "Không tin nhau",
+    "title": "Hai bên cần nhau nhưng không tin nhau",
+    "tag": "Vấn đề",
+    "tagClass": "ptag t-problem",
+    "body": "<p>Một nhà rang cà phê ở Biên Hoà cần 10 tấn cà phê nhân mỗi tháng. Họ chỉ trả tiền <strong>30 ngày sau khi nhận hàng</strong>, vì phải rang, đóng gói, bán xong mới có tiền.</p>\n<p>HTX Cư M'gar ở Đắk Lắk có hàng, nhưng phải trả tiền cho xã viên ngay khi thu, nên muốn được trả <strong>ngay khi giao</strong>. Hai bên chưa từng làm ăn với nhau: nhà rang sợ hàng sai chất lượng, HTX sợ giao rồi không đòi được tiền.</p>\n<p>Số liệu trong bài là ví dụ minh hoạ.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Có người mua, có hàng, nhưng không ai chịu bỏ tiền trước và không ai tin bên kia. Đây là chỗ TechCoop bước vào.</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": []
+     },
+     {
+      "id": "qc",
+      "cls": []
+     },
+     {
+      "id": "lender",
+      "cls": []
+     },
+     {
+      "id": "am",
+      "cls": []
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on",
+       "active"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     }
+    ],
+    "ghosts": [],
+    "labels": [
+     {
+      "x": 51.42105112678692,
+      "y": 251.03140313674123,
+      "w": 131.2,
+      "h": 24,
+      "text": "trả sau 30 ngày?",
+      "kind": "request"
+     },
+     {
+      "x": -25.245179647690392,
+      "y": 201.472784907265,
+      "w": 111.10000000000001,
+      "h": 24,
+      "text": "cần tiền ngay",
+      "kind": "request"
+     }
+    ],
+    "metrics": {
+     "day": "Ngày 0",
+     "paid": "0",
+     "owed": "0",
+     "gp": "0"
+    }
+   },
+   {
+    "short": "AM kết nối",
+    "title": "AM biết cả hai bên và gom hồ sơ",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p><strong>AM</strong> (Account Manager) là người của TechCoop phụ trách khách. AM này ngồi ở <strong>hub</strong> Đắk Lắk, tức văn phòng vùng của TechCoop gần nơi có hàng.</p>\n<p>AM biết nhà rang cần gì và biết HTX có gì. AM gom giấy tờ của cả hai bên (đăng ký kinh doanh, sổ sách, lịch sử giao hàng) gửi về để TechCoop kiểm trước khi nhận lời.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>AM là người nối hai bên với TechCoop. Họ mang đơn về, nhưng không tự quyết đơn.</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": []
+     },
+     {
+      "id": "qc",
+      "cls": []
+     },
+     {
+      "id": "lender",
+      "cls": []
+     },
+     {
+      "id": "am",
+      "cls": [
+       "on",
+       "focus",
+       "active"
+      ]
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on",
+       "active"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M362 466 Q102 406 -158 466",
+      "kind": "request"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     }
+    ],
+    "labels": [
+     {
+      "x": 23,
+      "y": 424,
+      "w": 158,
+      "h": 24,
+      "text": "cần 10 tấn mỗi tháng",
+      "kind": "request"
+     }
+    ],
+    "metrics": {
+     "day": "Ngày 0",
+     "paid": "0",
+     "owed": "0",
+     "gp": "0"
+    }
+   },
+   {
+    "short": "Mua và bán",
+    "title": "TechCoop ký hai hợp đồng đứng tên mình",
+    "tag": "Khái niệm",
+    "tagClass": "ptag t-concept",
+    "body": "<p>TechCoop kiểm hồ sơ AM gửi về, rồi ký hai hợp đồng:</p>\n<ul><li><strong>mua</strong> 10 tấn của HTX, giá 1.000 triệu;</li><li><strong>bán</strong> đúng 10 tấn đó cho nhà rang, giá 1.025 triệu, nhà rang trả sau 30 ngày kể từ ngày giao.</li></ul>\n<p>HTX không ký gì với nhà rang. Nếu nhà rang bỏ đơn, TechCoop vẫn phải mua của HTX như đã hứa; nếu HTX không giao, TechCoop vẫn phải lo hàng cho nhà rang. TechCoop không phải một sàn chỉ giới thiệu hai bên rồi đứng ngoài.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>TechCoop là một bên của cả hai giao dịch: người mua với HTX, người bán với nhà rang. Vì đứng tên, TechCoop chịu nếu một bên bỏ.</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": [
+       "on",
+       "focus",
+       "active"
+      ]
+     },
+     {
+      "id": "qc",
+      "cls": []
+     },
+     {
+      "id": "lender",
+      "cls": []
+     },
+     {
+      "id": "am",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on",
+       "active"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q57.8951895794586 81.89751380467987 -158.3047605835879 115.17178720655096",
+      "kind": "doc"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q404.2 302.18 392.9680998968022 439.9152321738626",
+      "kind": "doc"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     },
+     {
+      "d": "M362 466 Q102 406 -158 466",
+      "kind": "request"
+     }
+    ],
+    "labels": [
+     {
+      "x": -24.552405210270692,
+      "y": 99.69875690233994,
+      "w": 158,
+      "h": 24,
+      "text": "mua 10 tấn, 1.000 tr",
+      "kind": "doc"
+     },
+     {
+      "x": 301.59999999999997,
+      "y": 298.34000000000003,
+      "w": 158,
+      "h": 24,
+      "text": "bán 10 tấn, 1.025 tr",
+      "kind": "doc"
+     }
+    ],
+    "metrics": {
+     "day": "Ngày 0",
+     "paid": "0",
+     "owed": "0",
+     "gp": "0"
+    }
+   },
+   {
+    "short": "Ai là khách",
+    "title": "Khách hàng là bên mua, nhà cung cấp là bên được trả ngay",
+    "tag": "Khái niệm",
+    "tagClass": "ptag t-concept",
+    "body": "<p>Trong TechCoop, hai từ này có nghĩa cố định:</p>\n<ul><li><strong>Khách hàng</strong> là bên <strong>mua</strong> của TechCoop, được trả sau, và <strong>nợ TechCoop</strong> trong một trần tiền gọi là <strong>hạn mức</strong> (số tiền tối đa được nợ cùng lúc). Ở đơn này: nhà rang.</li><li><strong>Nhà cung cấp</strong> (NCC) là bên <strong>bán</strong> cho TechCoop và được trả ngay. Ở đơn này: HTX.</li></ul>\n<p>Một HTX có thể là NCC ở đơn này và là khách hàng ở đơn khác, chẳng hạn khi nó mua phân bón trả chậm của TechCoop. Vai do đơn quyết định, không do loại doanh nghiệp.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Khách hàng nợ TechCoop. TechCoop trả nhà cung cấp. Hỏi \"ai là khách?\" tức là hỏi \"ai đang nợ TechCoop trong đơn này?\".</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on",
+       "focus"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "qc",
+      "cls": []
+     },
+     {
+      "id": "lender",
+      "cls": []
+     },
+     {
+      "id": "am",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on",
+       "focus"
+      ]
+     }
+    ],
+    "flows": [],
+    "ghosts": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     },
+     {
+      "d": "M362 466 Q102 406 -158 466",
+      "kind": "request"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q44.1048104205414 201.10248619532013 -158.3047605835879 115.17178720655096",
+      "kind": "doc"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q309.8 334.82 392.9680998968022 439.9152321738626",
+      "kind": "doc"
+     }
+    ],
+    "labels": [],
+    "metrics": {
+     "day": "Ngày 0",
+     "paid": "0",
+     "owed": "0",
+     "gp": "0"
+    }
+   },
+   {
+    "short": "Giao thẳng",
+    "title": "Ngày 1: hàng đi thẳng từ HTX tới nhà rang",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>Hàng không đi qua kho của TechCoop. Trước khi xe chạy, <strong>QC</strong> (người kiểm chất lượng của TechCoop) kiểm lô hàng tại kho HTX: độ ẩm, tỷ lệ hạt lỗi, cân.</p>\n<p>Xe chở 10 tấn tới Biên Hoà. Nhà rang nhận hàng và ký <strong>biên bản giao nhận</strong>, tờ giấy xác nhận đã nhận đủ hàng. Từ lúc này nhà rang nợ TechCoop 1.025 triệu theo hoá đơn bán: với TechCoop đó là một khoản phải thu, chưa phải tiền.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>TechCoop đứng tên giao dịch mà không cần cầm hàng. Vì vậy biên bản giao nhận quan trọng ngang tiền.</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "qc",
+      "cls": [
+       "on",
+       "focus"
+      ]
+     },
+     {
+      "id": "lender",
+      "cls": []
+     },
+     {
+      "id": "am",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on",
+       "active"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q71.95789774642614 340.93719372651753 368.1814848096699 452.180632963356",
+      "kind": "goods"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     },
+     {
+      "d": "M362 466 Q102 406 -158 466",
+      "kind": "request"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q44.1048104205414 201.10248619532013 -158.3047605835879 115.17178720655096",
+      "kind": "doc"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q309.8 334.82 392.9680998968022 439.9152321738626",
+      "kind": "doc"
+     }
+    ],
+    "labels": [
+     {
+      "x": 14.67894887321306,
+      "y": 302.96859686325877,
+      "w": 144.60000000000002,
+      "h": 24,
+      "text": "10 tấn, giao thẳng",
+      "kind": "goods"
+     }
+    ],
+    "metrics": {
+     "day": "Ngày 1",
+     "paid": "0",
+     "owed": "1.025",
+     "gp": "0"
+    }
+   },
+   {
+    "short": "Trả HTX",
+    "title": "Cùng ngày, có đủ giấy, TechCoop trả HTX",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>TechCoop trả HTX khi có đủ hai thứ: <strong>hoá đơn của HTX</strong> xuất cho TechCoop, và <strong>biên bản giao nhận có chữ ký nhà rang</strong>. Ngày 1 có đủ cả hai, nên HTX nhận 1.000 triệu ngay trong ngày.</p>\n<p>TechCoop không trả khi hàng chưa đi. Nếu trả trước mà hàng không tới, TechCoop mất tiền mà không có gì để bán cho nhà rang.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Tiền chỉ rời TechCoop khi hàng đã giao và có giấy chứng minh. HTX vẫn được tiền ngay, nhà rang vẫn được trả sau.</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": [
+       "on",
+       "focus",
+       "active"
+      ]
+     },
+     {
+      "id": "qc",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "lender",
+      "cls": []
+     },
+     {
+      "id": "am",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q57.8951895794586 81.89751380467987 -158.3047605835879 115.17178720655096",
+      "kind": "money"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     },
+     {
+      "d": "M362 466 Q102 406 -158 466",
+      "kind": "request"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q44.1048104205414 201.10248619532013 -158.3047605835879 115.17178720655096",
+      "kind": "doc"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q309.8 334.82 392.9680998968022 439.9152321738626",
+      "kind": "doc"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "goods"
+     }
+    ],
+    "labels": [
+     {
+      "x": 5.597594789729307,
+      "y": 99.69875690233994,
+      "w": 97.7,
+      "h": 24,
+      "text": "1.000 triệu",
+      "kind": "money"
+     }
+    ],
+    "metrics": {
+     "day": "Ngày 1",
+     "paid": "1.000",
+     "owed": "1.025",
+     "gp": "0"
+    }
+   },
+   {
+    "short": "Vốn ở đâu",
+    "title": "1.000 triệu đó là tiền của ai?",
+    "tag": "Khái niệm",
+    "tagClass": "ptag t-concept",
+    "body": "<p>Tiền trả HTX là tiền của TechCoop. Một phần là <strong>tiền của chủ</strong>: tiền các cổ đông góp vào công ty. Một phần là <strong>tiền đi vay</strong> từ các bên cho vay.</p>\n<p>Bên cho vay tính lãi cho mỗi ngày tiền của họ đang nằm ngoài. Họ còn đòi TechCoop báo cáo đúng từng khoản khách đang nợ: ai nợ, nợ bao nhiêu, đã trễ hạn chưa. Báo cáo sai thì mất lòng tin, và mất nguồn tiền cho các đơn sau.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Mỗi ngày nhà rang chưa trả là một ngày TechCoop trả lãi trên tiền vay. Sổ nợ của khách phải đúng, vì có người ngoài đọc nó.</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "qc",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "lender",
+      "cls": [
+       "on",
+       "focus",
+       "active"
+      ]
+     },
+     {
+      "id": "am",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M572.1814848096699 334.180632963356 Q487.32 210.54 345.8185151903301 184.81936703664397",
+      "kind": "money"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     },
+     {
+      "d": "M362 466 Q102 406 -158 466",
+      "kind": "request"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q44.1048104205414 201.10248619532013 -158.3047605835879 115.17178720655096",
+      "kind": "doc"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q309.8 334.82 392.9680998968022 439.9152321738626",
+      "kind": "doc"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "goods"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q57.8951895794586 81.89751380467987 -158.3047605835879 115.17178720655096",
+      "kind": "money"
+     }
+    ],
+    "labels": [
+     {
+      "x": 404.21000000000004,
+      "y": 223.01999999999998,
+      "w": 137.9,
+      "h": 24,
+      "text": "vốn góp, tiền vay",
+      "kind": "money"
+     }
+    ],
+    "metrics": {
+     "day": "Ngày 1",
+     "paid": "1.000",
+     "owed": "1.025",
+     "gp": "0"
+    }
+   },
+   {
+    "short": "Thu sau",
+    "title": "Ngày 31: nhà rang trả 1.025 triệu",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>30 ngày sau ngày giao, nhà rang trả TechCoop 1.025 triệu. Nhà rang hết nợ.</p>\n<p>Phần chênh 25 triệu đã nằm sẵn trong hoá đơn bán từ ngày ký; nó <strong>không tăng thêm theo ngày</strong>. Trong 25 đó có phí cho 30 ngày TechCoop bỏ tiền ra trước. Đây là ví dụ tối giản: một đơn thật cần phần chênh lớn hơn mới qua được bước chấm rủi ro, như bài tín dụng sẽ cho thấy.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>TechCoop trả trước ngày 1, thu sau ngày 31. Phần chênh hoá đơn trả cho 30 ngày đó.</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "qc",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "lender",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "am",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on",
+       "focus",
+       "active"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M392.9680998968022 439.9152321738626 Q404.2 302.18 321.0319001031978 197.0847678261374",
+      "kind": "money"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     },
+     {
+      "d": "M362 466 Q102 406 -158 466",
+      "kind": "request"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q44.1048104205414 201.10248619532013 -158.3047605835879 115.17178720655096",
+      "kind": "doc"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q309.8 334.82 392.9680998968022 439.9152321738626",
+      "kind": "doc"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "goods"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q57.8951895794586 81.89751380467987 -158.3047605835879 115.17178720655096",
+      "kind": "money"
+     },
+     {
+      "d": "M572.1814848096699 334.180632963356 Q430.68 308.46 345.8185151903301 184.81936703664397",
+      "kind": "money"
+     }
+    ],
+    "labels": [
+     {
+      "x": 331.74999999999994,
+      "y": 298.34000000000003,
+      "w": 97.7,
+      "h": 24,
+      "text": "1.025 triệu",
+      "kind": "money"
+     }
+    ],
+    "metrics": {
+     "day": "Ngày 31",
+     "paid": "1.000",
+     "owed": "0",
+     "gp": "25"
+    }
+   },
+   {
+    "short": "Nếu không trả",
+    "title": "Tình huống: nhà rang trả chậm",
+    "tag": "Rủi ro",
+    "tagClass": "ptag t-risk",
+    "body": "<p>Quay lại ngày 31, giả sử nhà rang chưa bán được hàng và không trả. Tới ngày 40 vẫn chưa có tiền: khoản nợ đã <strong>quá hạn</strong> 9 ngày, tức qua ngày phải trả 9 ngày mà chưa trả.</p>\n<p>HTX không bị ảnh hưởng: HTX đã nhận đủ tiền từ ngày 1. Người chịu là TechCoop: 1.000 triệu đã ra khỏi tài khoản, 25 triệu chưa về, và TechCoop vẫn trả lãi cho bên cho vay cho từng ngày chờ.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Rủi ro khách không trả nằm ở TechCoop, không nằm ở HTX. Vì vậy TechCoop phải kiểm khách trước khi bán chịu.</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "qc",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "lender",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "am",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on",
+       "active",
+       "alert"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q309.8 334.82 392.9680998968022 439.9152321738626",
+      "kind": "risk"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     },
+     {
+      "d": "M362 466 Q102 406 -158 466",
+      "kind": "request"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q44.1048104205414 201.10248619532013 -158.3047605835879 115.17178720655096",
+      "kind": "doc"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q309.8 334.82 392.9680998968022 439.9152321738626",
+      "kind": "doc"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "goods"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q57.8951895794586 81.89751380467987 -158.3047605835879 115.17178720655096",
+      "kind": "money"
+     },
+     {
+      "d": "M572.1814848096699 334.180632963356 Q430.68 308.46 345.8185151903301 184.81936703664397",
+      "kind": "money"
+     },
+     {
+      "d": "M392.9680998968022 439.9152321738626 Q404.2 302.18 321.0319001031978 197.0847678261374",
+      "kind": "money"
+     }
+    ],
+    "labels": [
+     {
+      "x": 274.5,
+      "y": 314.65999999999997,
+      "w": 117.8,
+      "h": 24,
+      "text": "quá hạn 9 ngày",
+      "kind": "risk"
+     }
+    ],
+    "metrics": {
+     "day": "Ngày 40",
+     "paid": "1.000",
+     "owed": "1.025",
+     "gp": "0"
+    }
+   },
+   {
+    "short": "Hai từ",
+    "title": "Hai từ bạn sẽ nghe mỗi ngày: giải ngân và dư nợ",
+    "tag": "Khái niệm",
+    "tagClass": "ptag t-concept",
+    "body": "<p>Lần TechCoop trả 1.000 triệu cho HTX gọi là <strong>giải ngân</strong>. Trong nhà hay nói \"trả thay khách\". Về pháp lý, TechCoop trả hoá đơn mua của chính mình, còn khách nợ hoá đơn bán; vì vậy phí nằm trong giá bán. Số nhà rang còn nợ, 1.025 triệu, gọi là <strong>dư nợ</strong>.</p>\n<p>Công ty tự mô tả mình là nhà điều phối cung ứng nông sản có công nghệ hỗ trợ, không phải công ty tài chính: trả chậm là một điều khoản trong thương vụ, không phải khoản vay riêng. Nhưng tiền chạy giống một khoản vay (ra trước, về sau, có thể trễ), nên người trong nhà và hệ thống dùng từ của bên cho vay: giải ngân, dư nợ, quá hạn.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Giải ngân là tiền ra khỏi TechCoop cho một đơn. Dư nợ là số khách còn nợ. Bên ngoài, TechCoop mua và bán; bên trong, TechCoop theo dõi như bên cho vay.</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": [
+       "on",
+       "focus"
+      ]
+     },
+     {
+      "id": "qc",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "lender",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "am",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [],
+    "ghosts": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     },
+     {
+      "d": "M362 466 Q102 406 -158 466",
+      "kind": "request"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q44.1048104205414 201.10248619532013 -158.3047605835879 115.17178720655096",
+      "kind": "doc"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q309.8 334.82 392.9680998968022 439.9152321738626",
+      "kind": "doc"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "goods"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q57.8951895794586 81.89751380467987 -158.3047605835879 115.17178720655096",
+      "kind": "money"
+     },
+     {
+      "d": "M572.1814848096699 334.180632963356 Q430.68 308.46 345.8185151903301 184.81936703664397",
+      "kind": "money"
+     },
+     {
+      "d": "M392.9680998968022 439.9152321738626 Q404.2 302.18 321.0319001031978 197.0847678261374",
+      "kind": "money"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q404.2 302.18 392.9680998968022 439.9152321738626",
+      "kind": "risk"
+     }
+    ],
+    "labels": [],
+    "metrics": {
+     "day": "Ngày 40",
+     "paid": "1.000",
+     "owed": "1.025",
+     "gp": "0"
+    }
+   },
+   {
+    "short": "Tổng kết",
+    "title": "TechCoop đứng giữa, bỏ tiền trước, thu sau",
+    "tag": "Tổng kết",
+    "tagClass": "ptag t-recap",
+    "body": "<p>TechCoop đứng tên mua của HTX và bán cho nhà rang. HTX được tiền ngay khi hàng đã giao, nhà rang được trả sau 30 ngày, còn TechCoop bỏ tiền ở giữa và chịu rủi ro nếu nhà rang không trả.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Khẩu hiệu công ty, \"Secured Supply. Zero Surprises.\", nói đúng việc này: người mua chắc có hàng, người bán chắc có tiền, TechCoop gánh phần ở giữa.</div>",
+    "actors": [
+     {
+      "id": "coop",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "tc",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "qc",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "lender",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "am",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "roaster",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [],
+    "ghosts": [
+     {
+      "d": "M368.1814848096699 452.180632963356 Q132.04210225357386 237.06280627348247 -164.18148480966988 125.81936703664398",
+      "kind": "request"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "request"
+     },
+     {
+      "d": "M362 466 Q102 406 -158 466",
+      "kind": "request"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q44.1048104205414 201.10248619532013 -158.3047605835879 115.17178720655096",
+      "kind": "doc"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q309.8 334.82 392.9680998968022 439.9152321738626",
+      "kind": "doc"
+     },
+     {
+      "d": "M-164.18148480966988 125.81936703664398 Q132.04210225357386 237.06280627348247 368.1814848096699 452.180632963356",
+      "kind": "goods"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q57.8951895794586 81.89751380467987 -158.3047605835879 115.17178720655096",
+      "kind": "money"
+     },
+     {
+      "d": "M572.1814848096699 334.180632963356 Q430.68 308.46 345.8185151903301 184.81936703664397",
+      "kind": "money"
+     },
+     {
+      "d": "M392.9680998968022 439.9152321738626 Q404.2 302.18 321.0319001031978 197.0847678261374",
+      "kind": "money"
+     },
+     {
+      "d": "M321.0319001031978 197.0847678261374 Q404.2 302.18 392.9680998968022 439.9152321738626",
+      "kind": "risk"
+     }
+    ],
+    "labels": [],
+    "metrics": {
+     "day": "Ngày 40",
+     "paid": "1.000",
+     "owed": "1.025",
+     "gp": "0"
+    }
+   }
+  ]
+ },
+ "disb": {
+  "viewBox": "-395.4 -43 803.2 757",
+  "grid": "M0 -413L-1224 295M102 -354L-1122 354M204 -295L-1020 413M306 -236L-918 472M408 -177L-816 531M510 -118L-714 590M612 -59L-612 649M714 0L-510 708M816 59L-408 767M918 118L-306 826M1020 177L-204 885M1122 236L-102 944M1224 295L0 1003M1326 354L102 1062M0 -413L1428 413M-102 -354L1326 472M-204 -295L1224 531M-306 -236L1122 590M-408 -177L1020 649M-510 -118L918 708M-612 -59L816 767M-714 0L714 826M-816 59L612 885M-918 118L510 944M-1020 177L408 1003M-1122 236L306 1062",
+  "actors": [
+   {
+    "id": "outbox",
+    "html": "<ellipse class=\"shadow\" cx=\"102\" cy=\"79\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M102 31 L150 59 L102 87 L54 59Z\"></path><path class=\"f-left\" d=\"M54 59 L102 87 L102 103 L54 75Z\"></path><path class=\"f-right\" d=\"M150 59 L102 87 L102 103 L150 75Z\"></path><path class=\"f-top\" d=\"M102 31 L150 59 L102 87 L54 59Z\"></path><g class=\"icon\" transform=\"translate(87 1) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"></path></g>",
+    "ax": 102,
+    "ay": 59
+   },
+   {
+    "id": "fn",
+    "html": "<ellipse class=\"shadow\" cx=\"-204\" cy=\"138\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M-204 90 L-156 118 L-204 146 L-252 118Z\"></path><path class=\"f-left\" d=\"M-252 118 L-204 146 L-204 162 L-252 134Z\"></path><path class=\"f-right\" d=\"M-156 118 L-204 146 L-204 162 L-156 134Z\"></path><path class=\"f-top\" d=\"M-204 90 L-156 118 L-204 146 L-252 118Z\"></path><g class=\"icon\" transform=\"translate(-219 60) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01M11 7h6M11 17h6\"></path></g>",
+    "ax": -204,
+    "ay": 118
+   },
+   {
+    "id": "bus",
+    "html": "<ellipse class=\"shadow\" cx=\"306\" cy=\"197\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M306 149 L354 177 L306 205 L258 177Z\"></path><path class=\"f-left\" d=\"M258 177 L306 205 L306 221 L258 193Z\"></path><path class=\"f-right\" d=\"M354 177 L306 205 L306 221 L354 193Z\"></path><path class=\"f-top\" d=\"M306 149 L354 177 L306 205 L258 177Z\"></path><g class=\"icon\" transform=\"translate(291 119) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M4 6h16M4 10h16M4 14h16M4 18h10M18 16l3 2-3 2\"></path></g>",
+    "ax": 306,
+    "ay": 177
+   },
+   {
+    "id": "treas",
+    "html": "<ellipse class=\"shadow\" cx=\"-306\" cy=\"315\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M-306 267 L-258 295 L-306 323 L-354 295Z\"></path><path class=\"f-left\" d=\"M-354 295 L-306 323 L-306 339 L-354 311Z\"></path><path class=\"f-right\" d=\"M-258 295 L-306 323 L-306 339 L-258 311Z\"></path><path class=\"f-top\" d=\"M-306 267 L-258 295 L-306 323 L-354 295Z\"></path><g class=\"icon\" transform=\"translate(-321 237) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M12 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M5 21v-1a7 7 0 0 1 14 0v1\"></path></g>",
+    "ax": -306,
+    "ay": 295
+   },
+   {
+    "id": "fl",
+    "html": "<ellipse class=\"shadow\" cx=\"102\" cy=\"315\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M102 267 L150 295 L102 323 L54 295Z\"></path><path class=\"f-left\" d=\"M54 295 L102 323 L102 339 L54 311Z\"></path><path class=\"f-right\" d=\"M150 295 L102 323 L102 339 L150 311Z\"></path><path class=\"f-top\" d=\"M102 267 L150 295 L102 323 L54 295Z\"></path><g class=\"icon\" transform=\"translate(87 237) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M3 9l9-5 9 5M4 9h16M6 10v8M10 10v8M14 10v8M18 10v8M3 21h18M3 18h18\"></path></g>",
+    "ax": 102,
+    "ay": 295
+   },
+   {
+    "id": "bs",
+    "html": "<ellipse class=\"shadow\" cx=\"306\" cy=\"433\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M306 385 L354 413 L306 441 L258 413Z\"></path><path class=\"f-left\" d=\"M258 413 L306 441 L306 457 L258 429Z\"></path><path class=\"f-right\" d=\"M354 413 L306 441 L306 457 L354 429Z\"></path><path class=\"f-top\" d=\"M306 385 L354 413 L306 441 L258 413Z\"></path><g class=\"icon\" transform=\"translate(291 355) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01M11 7h6M11 17h6\"></path></g>",
+    "ax": 306,
+    "ay": 413
+   },
+   {
+    "id": "bank",
+    "html": "<ellipse class=\"shadow\" cx=\"204\" cy=\"610\" rx=\"52.800000000000004\" ry=\"23.52\"></ellipse><path class=\"ring\" d=\"M204 562 L252 590 L204 618 L156 590Z\"></path><path class=\"f-left\" d=\"M156 590 L204 618 L204 634 L156 606Z\"></path><path class=\"f-right\" d=\"M252 590 L204 618 L204 634 L252 606Z\"></path><path class=\"f-top\" d=\"M204 562 L252 590 L204 618 L156 590Z\"></path><g class=\"icon\" transform=\"translate(189 532) scale(1.25)\"><rect class=\"ibg\" x=\"-3\" y=\"-3\" width=\"30\" height=\"30\" rx=\"9\"></rect><path d=\"M2 7h20v10H2zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M5.5 10v4M18.5 10v4\"></path></g>",
+    "ax": 204,
+    "ay": 590
+   }
+  ],
+  "names": [
+   {
+    "id": "fn",
+    "html": "<rect x=\"-284.2\" y=\"170\" width=\"160.4\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"-204\" y=\"186\" text-anchor=\"middle\">FarmNet</text><text class=\"ns\" x=\"-204\" y=\"200\" text-anchor=\"middle\">đề nghị giải ngân (DR)</text>"
+   },
+   {
+    "id": "outbox",
+    "html": "<rect x=\"34.19999999999999\" y=\"111\" width=\"135.60000000000002\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"102\" y=\"127\" text-anchor=\"middle\">Outbox</text><text class=\"ns\" x=\"102\" y=\"141\" text-anchor=\"middle\">bảng event.message</text>"
+   },
+   {
+    "id": "bus",
+    "html": "<rect x=\"238.2\" y=\"229\" width=\"135.60000000000002\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"306\" y=\"245\" text-anchor=\"middle\">Service Bus</text><text class=\"ns\" x=\"306\" y=\"259\" text-anchor=\"middle\">topic order-events</text>"
+   },
+   {
+    "id": "fl",
+    "html": "<rect x=\"31.099999999999994\" y=\"347\" width=\"141.8\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"102\" y=\"363\" text-anchor=\"middle\">FarmLink</text><text class=\"ns\" x=\"102\" y=\"377\" text-anchor=\"middle\">chi tiền, giữ dư nợ</text>"
+   },
+   {
+    "id": "bs",
+    "html": "<rect x=\"249.6\" y=\"465\" width=\"112.80000000000001\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"306\" y=\"481\" text-anchor=\"middle\">bank-service</text><text class=\"ns\" x=\"306\" y=\"495\" text-anchor=\"middle\">nghe ngân hàng</text>"
+   },
+   {
+    "id": "treas",
+    "html": "<rect x=\"-361.4\" y=\"347\" width=\"110.8\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"-306\" y=\"363\" text-anchor=\"middle\">Treasury</text><text class=\"ns\" x=\"-306\" y=\"377\" text-anchor=\"middle\">người chi tiền</text>"
+   },
+   {
+    "id": "bank",
+    "html": "<rect x=\"136.2\" y=\"642\" width=\"135.60000000000002\" height=\"38\" rx=\"11\"></rect><text class=\"nl\" x=\"204\" y=\"658\" text-anchor=\"middle\">Ngân hàng</text><text class=\"ns\" x=\"204\" y=\"672\" text-anchor=\"middle\">tài khoản TechCoop</text>"
+   }
+  ],
+  "metrics": [
+   {
+    "id": "fnstate",
+    "label": "FarmNet DR (state)",
+    "unit": ""
+   },
+   {
+    "id": "flstatus",
+    "label": "FarmLink (status)",
+    "unit": ""
+   },
+   {
+    "id": "os",
+    "label": "Dư nợ FarmNet ghi",
+    "unit": "triệu VND"
+   },
+   {
+    "id": "disb",
+    "label": "FarmLink đã chi",
+    "unit": "triệu VND"
+   },
+   {
+    "id": "ev",
+    "label": "Sự kiện vừa đi",
+    "unit": ""
+   }
+  ],
+  "steps": [
+   {
+    "short": "Cần 1.000",
+    "title": "Đơn đã có hiệu lực, nhà cung cấp cần 1.000 hôm nay",
+    "tag": "Vấn đề",
+    "tagClass": "ptag t-problem",
+    "body": "<p>Đơn cà phê ở bài trước đã Active: TechCoop mua của HTX 1.000 triệu, bán cho khách 1.025 triệu, khách trả sau 30 ngày. HTX đã giao hàng và cần được trả. Số liệu minh hoạ.</p>\n<p>BO tạo một <strong>đề nghị giải ngân</strong> (DR, disbursement request) trên FarmNet. Tiền thật thì nằm ở ngân hàng; tới cuối bài, chỉ dòng tiền ở ngân hàng mới chứng minh tiền đã đi.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Ghi một khoản giải ngân, chi nó và chứng minh nó là ba việc ở ba nơi khác nhau.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": []
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": []
+     },
+     {
+      "id": "treas",
+      "cls": []
+     },
+     {
+      "id": "fl",
+      "cls": []
+     },
+     {
+      "id": "bs",
+      "cls": []
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [],
+    "ghosts": [],
+    "labels": [],
+    "metrics": {
+     "fnstate": "draft",
+     "flstatus": "—",
+     "os": "0",
+     "disb": "0",
+     "ev": "—"
+    }
+   },
+   {
+    "short": "To Check",
+    "title": "BO điền đủ rồi gửi kiểm",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>BO điền khách, SO, nguồn vốn, ngày giải ngân, kỳ hạn, số tiền chi 1.000 và số khách phải trả 1.025, rồi bấm TO CHECK. DR sang <code>to_check (To check)</code>.</p>\n<p>FarmNet chặn nếu thiếu ngày giải ngân, nếu DR không ở nháp, hoặc nếu số còn lại để chi hay để thu bị âm.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Người đề nghị là BO; từ đây DR chờ một người có quyền xác nhận.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": []
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on",
+       "focus"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": []
+     },
+     {
+      "id": "treas",
+      "cls": []
+     },
+     {
+      "id": "fl",
+      "cls": []
+     },
+     {
+      "id": "bs",
+      "cls": []
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [],
+    "ghosts": [],
+    "labels": [],
+    "metrics": {
+     "fnstate": "to_check",
+     "flstatus": "—",
+     "os": "0",
+     "disb": "0",
+     "ev": "—"
+    }
+   },
+   {
+    "short": "Confirm",
+    "title": "Người có quyền xác nhận, FarmNet ghi khách nợ 1.025",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>Người thuộc nhóm duyệt giải ngân bấm CONFIRM. DR sang <code>confirmed (Confirmed)</code> và FarmNet ghi số khách sẽ nợ: 1.025, bằng số phải trả, không phải 1.000.</p>\n<p>Server chỉ kiểm nguồn vốn, ngày và loại Fast. Nó <strong>không</strong> kiểm người confirm khác người đã bấm To Check, và <strong>không</strong> kiểm DR đang ở To check: chỉ giao diện ẩn nút ở trạng thái khác.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Tách quyền người đề nghị và người duyệt là chính sách, không phải luật trong code: một người có cả hai quyền tự làm được cả hai bước.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": []
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on",
+       "focus"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": []
+     },
+     {
+      "id": "treas",
+      "cls": []
+     },
+     {
+      "id": "fl",
+      "cls": []
+     },
+     {
+      "id": "bs",
+      "cls": []
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [],
+    "ghosts": [],
+    "labels": [],
+    "metrics": {
+     "fnstate": "confirmed",
+     "flstatus": "—",
+     "os": "1.025",
+     "disb": "0",
+     "ev": "—"
+    }
+   },
+   {
+    "short": "Outbox",
+    "title": "Vào Confirmed, FarmNet ghi một sự kiện vào hộp thư đi",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>Confirmed là lúc FarmNet giao DR cho FarmLink. Thay vì gửi ngay ra ngoài, FarmNet chèn một dòng sự kiện trạng thái pending vào bảng của chính nó, trong cùng giao dịch database với việc đổi trạng thái DR.</p>\n<p>Cách này gọi là <strong>outbox</strong> (hộp thư đi): DR đổi trạng thái và sự kiện cùng được lưu, hoặc cùng không. Không có chuyện báo ra ngoài một thay đổi mà database chưa giữ.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Sau Confirmed, FarmNet không đổi trạng thái DR nữa: từ đây FarmLink sở hữu vòng đời và báo ngược lại.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": []
+     },
+     {
+      "id": "treas",
+      "cls": []
+     },
+     {
+      "id": "fl",
+      "cls": []
+     },
+     {
+      "id": "bs",
+      "cls": []
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     }
+    ],
+    "ghosts": [],
+    "labels": [
+     {
+      "x": -146.00393921684656,
+      "y": 98.2372596976352,
+      "w": 164.70000000000002,
+      "h": 24,
+      "text": "event.message pending",
+      "kind": "data"
+     }
+    ],
+    "metrics": {
+     "fnstate": "confirmed",
+     "flstatus": "—",
+     "os": "1.025",
+     "disb": "0",
+     "ev": "—"
+    }
+   },
+   {
+    "short": "Service Bus",
+    "title": "Sau commit, sự kiện lên Service Bus",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>Khi giao dịch commit, một tiến trình nền của FarmNet gửi dòng pending lên <strong>Azure Service Bus</strong>: dịch vụ hàng đợi của Azure. Bên gửi ghi vào một <strong>topic</strong>; mỗi bên muốn nghe có một <strong>subscription</strong> riêng trên topic đó và nhận bản sao của mỗi tin.</p>\n<p>Service Bus giao <strong>ít nhất một lần</strong>: một tin có thể tới hai lần, hoặc tới sau tin mới hơn. Bên nghe phải chịu được điều đó.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Sự kiện tách bên gửi khỏi bên nghe: FarmNet không cần biết ai nghe, và không chờ ai trả lời.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "treas",
+      "cls": []
+     },
+     {
+      "id": "fl",
+      "cls": []
+     },
+     {
+      "id": "bs",
+      "cls": []
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M141.81851519033012 66.81936703664398 Q185.12 144.64 266.1814848096699 157.18063296335603",
+      "kind": "event"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     }
+    ],
+    "labels": [
+     {
+      "x": 89.52351138023599,
+      "y": 161.33223456298185,
+      "w": 158,
+      "h": 24,
+      "text": "disbursement.updated",
+      "kind": "event"
+     }
+    ],
+    "metrics": {
+     "fnstate": "confirmed",
+     "flstatus": "—",
+     "os": "1.025",
+     "disb": "0",
+     "ev": "disbursement.updated"
+    }
+   },
+   {
+    "short": "FarmLink nhận",
+    "title": "FarmLink nhận sự kiện và tạo bản giải ngân của mình",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>FarmLink là hệ thống chi tiền và giữ dư nợ. Nó nhận sự kiện, lưu bản chụp DR, tìm khách theo mã số thuế hoặc số giấy tờ cá nhân, đổi loại giải ngân sang cách gọi của FarmLink, rồi tạo một bản giải ngân ở <code>new</code>.</p>\n<p>Từ đây có hai bản ghi cho cùng một khoản: DR ở FarmNet và bản giải ngân ở FarmLink.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Hai hệ thống, hai bản ghi, một khoản tiền: phần còn lại của bài là giữ chúng đồng ý với nhau.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "treas",
+      "cls": []
+     },
+     {
+      "id": "fl",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "bs",
+      "cls": []
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M266.1814848096699 184.81936703664397 Q185.12 197.36 141.81851519033012 275.180632963356",
+      "kind": "event"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 66.81936703664398 Q222.88 79.36 266.1814848096699 157.18063296335603",
+      "kind": "event"
+     }
+    ],
+    "labels": [
+     {
+      "x": 88.82876848676096,
+      "y": 179.89561682911037,
+      "w": 158,
+      "h": 24,
+      "text": "disbursement.updated",
+      "kind": "event"
+     }
+    ],
+    "metrics": {
+     "fnstate": "confirmed",
+     "flstatus": "new",
+     "os": "1.025",
+     "disb": "0",
+     "ev": "disbursement.updated"
+    }
+   },
+   {
+    "short": "Ghi ngược",
+    "title": "FarmLink ghi mã của mình ngược vào DR",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>Ngay trong lúc xử lý sự kiện, FarmLink gọi thẳng vào FarmNet để ghi mã bản giải ngân FarmLink lên DR. Lời gọi này dùng <strong>XML-RPC</strong>: giao thức gọi hàm từ xa có sẵn trong Odoo, gửi XML qua HTTP, đăng nhập bằng một user API của FarmNet.</p>\n<p>Ghi ngược thất bại thì FarmLink coi sự kiện là lỗi để cron thử lại, thay vì im lặng bỏ qua.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Đường ghi ngược là gọi trực tiếp, đồng bộ, do FarmLink chủ động; nó chỉ chạy khi FarmLink đang xử lý một sự kiện của DR đó.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "treas",
+      "cls": []
+     },
+     {
+      "id": "fl",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "bs",
+      "cls": []
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M62.1814848096699 275.180632963356 Q-22.679999999999996 151.54 -164.18148480966988 125.81936703664398",
+      "kind": "data"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 66.81936703664398 Q222.88 79.36 266.1814848096699 157.18063296335603",
+      "kind": "event"
+     },
+     {
+      "d": "M266.1814848096699 184.81936703664397 Q185.12 197.36 141.81851519033012 275.180632963356",
+      "kind": "event"
+     }
+    ],
+    "labels": [
+     {
+      "x": -98.09345843045281,
+      "y": 176.59558927413698,
+      "w": 158,
+      "h": 24,
+      "text": "XML-RPC farmlink_ref",
+      "kind": "data"
+     }
+    ],
+    "metrics": {
+     "fnstate": "confirmed",
+     "flstatus": "new",
+     "os": "1.025",
+     "disb": "0",
+     "ev": "disbursement.updated"
+    }
+   },
+   {
+    "short": "Active",
+    "title": "Hai phút sau, FarmLink kích hoạt khoản và báo về",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>Một cron của FarmLink chạy mỗi 2 phút, chuyển mọi bản giải ngân <code>new</code> sang active. Đổi trạng thái làm FarmLink phát một sự kiện <strong>kết quả</strong> cho FarmNet, nói DR nên ở approve.</p>\n<p>Trên máy local cờ áp dụng được bật, nên FarmNet nhận sự kiện và đưa DR sang approve.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Sau Confirmed, trạng thái DR trên FarmNet là bản chép của trạng thái FarmLink.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "treas",
+      "cls": []
+     },
+     {
+      "id": "fl",
+      "cls": [
+       "on",
+       "active",
+       "focus"
+      ]
+     },
+     {
+      "id": "bs",
+      "cls": []
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M141.81851519033012 275.180632963356 Q222.88 262.64 266.1814848096699 184.81936703664397",
+      "kind": "event"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 66.81936703664398 Q222.88 79.36 266.1814848096699 157.18063296335603",
+      "kind": "event"
+     },
+     {
+      "d": "M266.1814848096699 184.81936703664397 Q185.12 197.36 141.81851519033012 275.180632963356",
+      "kind": "event"
+     },
+     {
+      "d": "M62.1814848096699 275.180632963356 Q-79.32 249.46 -164.18148480966988 125.81936703664398",
+      "kind": "data"
+     }
+    ],
+    "labels": [
+     {
+      "x": 160.476488619764,
+      "y": 279.33223456298185,
+      "w": 158,
+      "h": 24,
+      "text": "disbursement.settled",
+      "kind": "event"
+     }
+    ],
+    "metrics": {
+     "fnstate": "approve",
+     "flstatus": "active",
+     "os": "1.025",
+     "disb": "0",
+     "ev": "disbursement.settled"
+    }
+   },
+   {
+    "short": "Chi tiền",
+    "title": "Treasury chi 1.000 từ tài khoản ngân hàng",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>Treasury đánh dấu lệnh chi trên FarmNet rồi chuyển 1.000 triệu từ tài khoản TechCoop cho HTX qua ngân hàng. Đánh dấu trên FarmNet chưa phải bằng chứng; tiền đi hay chưa là chuyện của ngân hàng.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Không màn hình nào của TechCoop chuyển tiền: tiền chỉ đi khi ngân hàng thực hiện lệnh.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "treas",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "fl",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bs",
+      "cls": []
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on",
+       "active"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M-266.1814848096699 302.819367036644 Q-81.04210225357387 488.43719372651753 164.18148480966988 570.1806329633561",
+      "kind": "money"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 66.81936703664398 Q222.88 79.36 266.1814848096699 157.18063296335603",
+      "kind": "event"
+     },
+     {
+      "d": "M266.1814848096699 184.81936703664397 Q185.12 197.36 141.81851519033012 275.180632963356",
+      "kind": "event"
+     },
+     {
+      "d": "M62.1814848096699 275.180632963356 Q-79.32 249.46 -164.18148480966988 125.81936703664398",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 275.180632963356 Q222.88 262.64 266.1814848096699 184.81936703664397",
+      "kind": "event"
+     }
+    ],
+    "labels": [
+     {
+      "x": -145.02105112678694,
+      "y": 450.46859686325877,
+      "w": 158,
+      "h": 24,
+      "text": "chi 1.000 tr cho HTX",
+      "kind": "money"
+     }
+    ],
+    "metrics": {
+     "fnstate": "approve",
+     "flstatus": "active",
+     "os": "1.025",
+     "disb": "0",
+     "ev": "disbursement.settled"
+    }
+   },
+   {
+    "short": "Ngân hàng báo",
+    "title": "bank-service ghi biến động và báo FarmLink",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>bank-service là service nhận báo cáo từ ngân hàng. Thấy tài khoản TechCoop vừa bị trừ 1.000, nó ghi một <strong>biến động</strong> và phát sự kiện. FarmLink nhận và tạo một giao dịch ngân hàng loại chi; phí, chuyển nội bộ và chuyển giữa tài khoản của chính TechCoop bị bỏ qua.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Bằng chứng tiền đã đi đến từ ngân hàng, qua bank-service, không từ người bấm nút.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "treas",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fl",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "bs",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on",
+       "active"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M226.96773669844188 560.0865329669164 Q283.32 511.82 283.0322633015581 430.91346703308363",
+      "kind": "data"
+     },
+     {
+      "d": "M266.1814848096699 393.180632963356 Q185.12 380.64 141.81851519033012 302.819367036644",
+      "kind": "event"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 66.81936703664398 Q222.88 79.36 266.1814848096699 157.18063296335603",
+      "kind": "event"
+     },
+     {
+      "d": "M266.1814848096699 184.81936703664397 Q185.12 197.36 141.81851519033012 275.180632963356",
+      "kind": "event"
+     },
+     {
+      "d": "M62.1814848096699 275.180632963356 Q-79.32 249.46 -164.18148480966988 125.81936703664398",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 275.180632963356 Q222.88 262.64 266.1814848096699 184.81936703664397",
+      "kind": "event"
+     },
+     {
+      "d": "M-266.1814848096699 302.819367036644 Q-20.95789774642613 384.56280627348247 164.18148480966988 570.1806329633561",
+      "kind": "money"
+     }
+    ],
+    "labels": [
+     {
+      "x": 262.0143581782734,
+      "y": 517.6235284417169,
+      "w": 104.4,
+      "h": 24,
+      "text": "báo trừ tiền",
+      "kind": "data"
+     },
+     {
+      "x": 99.57351138023598,
+      "y": 397.33223456298185,
+      "w": 137.9,
+      "h": 24,
+      "text": "movement.recorded",
+      "kind": "event"
+     }
+    ],
+    "metrics": {
+     "fnstate": "approve",
+     "flstatus": "active",
+     "os": "1.025",
+     "disb": "0",
+     "ev": "movement.recorded"
+    }
+   },
+   {
+    "short": "Post",
+    "title": "Gắn giao dịch vào khoản giải ngân và post",
+    "tag": "Cách làm",
+    "tagClass": "ptag t-how",
+    "body": "<p>Người dùng FarmLink gắn giao dịch chi 1.000 vào bản giải ngân rồi post. Số đã chi của FarmLink bằng tổng giao dịch chi đã post: 1.000, đủ số phải chi. Dư nợ vẫn 1.025 vì khách chưa trả đồng nào.</p>\n<p>FarmLink báo FarmNet DR đã sang <code>disbursed (Disbursed)</code>. Câu chuyện khách trả nợ tiếp ở bài sau.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Disbursed nghĩa là đã có dòng tiền chi được post khớp đủ số, không phải ai đó bấm \"đã chi\".</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "treas",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fl",
+      "cls": [
+       "on",
+       "active",
+       "focus"
+      ]
+     },
+     {
+      "id": "bs",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M141.81851519033012 275.180632963356 Q222.88 262.64 266.1814848096699 184.81936703664397",
+      "kind": "event"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 66.81936703664398 Q222.88 79.36 266.1814848096699 157.18063296335603",
+      "kind": "event"
+     },
+     {
+      "d": "M266.1814848096699 184.81936703664397 Q185.12 197.36 141.81851519033012 275.180632963356",
+      "kind": "event"
+     },
+     {
+      "d": "M62.1814848096699 275.180632963356 Q-79.32 249.46 -164.18148480966988 125.81936703664398",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 275.180632963356 Q222.88 262.64 266.1814848096699 184.81936703664397",
+      "kind": "event"
+     },
+     {
+      "d": "M-266.1814848096699 302.819367036644 Q-20.95789774642613 384.56280627348247 164.18148480966988 570.1806329633561",
+      "kind": "money"
+     },
+     {
+      "d": "M226.96773669844188 560.0865329669164 Q283.32 511.82 283.0322633015581 430.91346703308363",
+      "kind": "data"
+     },
+     {
+      "d": "M266.1814848096699 393.180632963356 Q185.12 380.64 141.81851519033012 302.819367036644",
+      "kind": "event"
+     }
+    ],
+    "labels": [
+     {
+      "x": 160.476488619764,
+      "y": 279.33223456298185,
+      "w": 158,
+      "h": 24,
+      "text": "disbursement.settled",
+      "kind": "event"
+     }
+    ],
+    "metrics": {
+     "fnstate": "disbursed",
+     "flstatus": "active",
+     "os": "1.025",
+     "disb": "1.000",
+     "ev": "disbursement.settled"
+    }
+   },
+   {
+    "short": "Trễ, lặp",
+    "title": "Tình huống: sự kiện tới hai lần, hoặc tới sau sự kiện mới hơn",
+    "tag": "Tình huống",
+    "tagClass": "ptag t-case",
+    "body": "<p>Tin \"approve\" bị giao lại và tới sau tin \"disbursed\". Nếu FarmNet áp tin cũ sau cùng, DR sẽ lùi từ Disbursed về Approved.</p>\n<p>Hai bên đều so thời điểm xảy ra ghi trong sự kiện: tin cũ hơn tin đã áp thì bỏ; tin trùng thời điểm thì áp lại, vì áp lại cùng một tin không đổi kết quả. FarmLink còn khoá theo DR để hai lần giao cùng lúc không tạo hai bản giải ngân.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Với sự kiện, \"tới hai lần\" và \"tới sai thứ tự\" là chuyện bình thường; handler phải được viết cho nó.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": [
+       "on",
+       "active",
+       "alert"
+      ]
+     },
+     {
+      "id": "treas",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fl",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bs",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q57.8951895794586 81.89751380467987 -158.3047605835879 115.17178720655096",
+      "kind": "risk"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 66.81936703664398 Q222.88 79.36 266.1814848096699 157.18063296335603",
+      "kind": "event"
+     },
+     {
+      "d": "M266.1814848096699 184.81936703664397 Q185.12 197.36 141.81851519033012 275.180632963356",
+      "kind": "event"
+     },
+     {
+      "d": "M62.1814848096699 275.180632963356 Q-79.32 249.46 -164.18148480966988 125.81936703664398",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 275.180632963356 Q222.88 262.64 266.1814848096699 184.81936703664397",
+      "kind": "event"
+     },
+     {
+      "d": "M-266.1814848096699 302.819367036644 Q-20.95789774642613 384.56280627348247 164.18148480966988 570.1806329633561",
+      "kind": "money"
+     },
+     {
+      "d": "M226.96773669844188 560.0865329669164 Q283.32 511.82 283.0322633015581 430.91346703308363",
+      "kind": "data"
+     },
+     {
+      "d": "M266.1814848096699 393.180632963356 Q185.12 380.64 141.81851519033012 302.819367036644",
+      "kind": "event"
+     }
+    ],
+    "labels": [
+     {
+      "x": -109.0630161299465,
+      "y": 93.92742117118527,
+      "w": 124.5,
+      "h": 24,
+      "text": "tin cũ tới muộn",
+      "kind": "risk"
+     }
+    ],
+    "metrics": {
+     "fnstate": "disbursed",
+     "flstatus": "active",
+     "os": "1.025",
+     "disb": "1.000",
+     "ev": "disbursement.settled"
+    }
+   },
+   {
+    "short": "Cờ prod",
+    "title": "Rủi ro: cùng code, trên prod FarmNet có thể không áp sự kiện kết quả",
+    "tag": "Rủi ro",
+    "tagClass": "ptag t-risk",
+    "body": "<p>FarmNet chỉ áp sự kiện kết quả khi cờ <code>FARMNET_DISBURSEMENT_APPLY</code> bật. File mẫu cho local bật cờ; file mẫu cho preprod và prod tắt, và docker-compose prod mặc định tắt.</p>\n<p>Khi cờ tắt, FarmNet ghi log rồi bỏ tin, và trạng thái DR chỉ về FarmNet qua đường ghi ngược XML-RPC, lúc FarmLink xử lý một sự kiện tiếp theo của DR đó. Thấy DR đứng ở Confirmed, kiểm cờ và log trước khi kết luận \"sự kiện không tới\".</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Hai đường đồng bộ, một cờ chọn đường: đọc cấu hình môi trường trước khi đọc code.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on",
+       "active",
+       "alert"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": [
+       "on",
+       "active"
+      ]
+     },
+     {
+      "id": "treas",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fl",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bs",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q57.8951895794586 81.89751380467987 -158.3047605835879 115.17178720655096",
+      "kind": "risk"
+     }
+    ],
+    "ghosts": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 66.81936703664398 Q222.88 79.36 266.1814848096699 157.18063296335603",
+      "kind": "event"
+     },
+     {
+      "d": "M266.1814848096699 184.81936703664397 Q185.12 197.36 141.81851519033012 275.180632963356",
+      "kind": "event"
+     },
+     {
+      "d": "M62.1814848096699 275.180632963356 Q-79.32 249.46 -164.18148480966988 125.81936703664398",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 275.180632963356 Q222.88 262.64 266.1814848096699 184.81936703664397",
+      "kind": "event"
+     },
+     {
+      "d": "M-266.1814848096699 302.819367036644 Q-20.95789774642613 384.56280627348247 164.18148480966988 570.1806329633561",
+      "kind": "money"
+     },
+     {
+      "d": "M226.96773669844188 560.0865329669164 Q283.32 511.82 283.0322633015581 430.91346703308363",
+      "kind": "data"
+     },
+     {
+      "d": "M266.1814848096699 393.180632963356 Q185.12 380.64 141.81851519033012 302.819367036644",
+      "kind": "event"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q44.1048104205414 201.10248619532013 -158.3047605835879 115.17178720655096",
+      "kind": "risk"
+     }
+    ],
+    "labels": [
+     {
+      "x": -105.71301612994651,
+      "y": 93.92742117118527,
+      "w": 117.8,
+      "h": 24,
+      "text": "bỏ qua: cờ tắt",
+      "kind": "risk"
+     }
+    ],
+    "metrics": {
+     "fnstate": "disbursed",
+     "flstatus": "active",
+     "os": "1.025",
+     "disb": "1.000",
+     "ev": "disbursement.settled"
+    }
+   },
+   {
+    "short": "Tổng kết",
+    "title": "Một khoản giải ngân, tới lúc đã chi",
+    "tag": "Tổng kết",
+    "tagClass": "ptag t-recap",
+    "body": "<p>FarmNet: draft → to_check → confirmed → approve → disbursed; khách trả nợ tiếp ở bài sau. FarmLink: new → active. FarmNet sở hữu DR tới Confirmed, FarmLink sở hữu phần sau. Hai đường đồng bộ: sự kiện qua outbox và Service Bus, và ghi ngược bằng XML-RPC.</p>",
+    "key": "<div class=\"kh\">Ý chính</div><div>Tiền đi chỉ được chứng minh bằng dòng ngân hàng đã post; confirm không kiểm người duyệt khác người đề nghị.</div>",
+    "actors": [
+     {
+      "id": "outbox",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fn",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bus",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "treas",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "fl",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bs",
+      "cls": [
+       "on"
+      ]
+     },
+     {
+      "id": "bank",
+      "cls": [
+       "on"
+      ]
+     }
+    ],
+    "flows": [],
+    "ghosts": [
+     {
+      "d": "M-158.83192010529078 106.77467311021991 Q-41.56 131.46 56.83192010529077 58.225326889780085",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 66.81936703664398 Q222.88 79.36 266.1814848096699 157.18063296335603",
+      "kind": "event"
+     },
+     {
+      "d": "M266.1814848096699 184.81936703664397 Q185.12 197.36 141.81851519033012 275.180632963356",
+      "kind": "event"
+     },
+     {
+      "d": "M62.1814848096699 275.180632963356 Q-79.32 249.46 -164.18148480966988 125.81936703664398",
+      "kind": "data"
+     },
+     {
+      "d": "M141.81851519033012 275.180632963356 Q222.88 262.64 266.1814848096699 184.81936703664397",
+      "kind": "event"
+     },
+     {
+      "d": "M-266.1814848096699 302.819367036644 Q-20.95789774642613 384.56280627348247 164.18148480966988 570.1806329633561",
+      "kind": "money"
+     },
+     {
+      "d": "M226.96773669844188 560.0865329669164 Q283.32 511.82 283.0322633015581 430.91346703308363",
+      "kind": "data"
+     },
+     {
+      "d": "M266.1814848096699 393.180632963356 Q185.12 380.64 141.81851519033012 302.819367036644",
+      "kind": "event"
+     },
+     {
+      "d": "M260.3047605835879 167.82821279344904 Q44.1048104205414 201.10248619532013 -158.3047605835879 115.17178720655096",
+      "kind": "risk"
+     }
+    ],
+    "labels": [],
+    "metrics": {
+     "fnstate": "disbursed",
+     "flstatus": "active",
+     "os": "1.025",
+     "disb": "1.000",
+     "ev": "disbursement.settled"
+    }
+   }
+  ]
+ }
+}

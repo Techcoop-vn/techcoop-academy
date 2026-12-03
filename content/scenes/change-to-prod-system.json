@@ -1,0 +1,199 @@
+{
+  "id": "change-to-prod-system",
+  "title": "Một thay đổi đi từ nhánh tới production, rồi bị rollback",
+  "subtitle": "Một sửa nhỏ ở FarmHub BFF phải lên production. Sau deploy, lỗi tăng và phải lùi lại. Số phiên bản là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "stage", "label": "Thay đổi đang ở", "unit": "" },
+    { "id": "checks", "label": "Check CI", "unit": "" },
+    { "id": "live", "label": "Production đang chạy", "unit": "" }
+  ],
+  "actors": [
+    { "id": "dev", "label": "Kỹ sư", "sub": "worktree trên laptop", "icon": "laptop", "x": 0, "y": 2 },
+    { "id": "gh", "label": "GitHub", "sub": "PR, tag, Actions", "icon": "cloud", "x": 2, "y": 0 },
+    { "id": "jenkins", "label": "Jenkins", "sub": "CI của PR", "icon": "server", "x": 2, "y": 3 },
+    { "id": "slack", "label": "Slack", "sub": "/deploy qua n8n", "icon": "phone", "x": 0, "y": 0 },
+    { "id": "acr", "label": "Registry", "sub": "image trên ACR", "icon": "database", "x": 4, "y": 0 },
+    { "id": "prod", "label": "Production", "sub": "stack Dokploy", "icon": "server", "x": 5, "y": 2 },
+    { "id": "signoz", "label": "SigNoz", "sub": "log, trace, metric", "icon": "chart", "x": 7, "y": 0 }
+  ],
+  "learn": [
+    "Worktree, pre-commit và PR vào main",
+    "Detect Changes chọn lane CI theo file đổi",
+    "Merge không deploy; tag mới deploy, và production cần người duyệt",
+    "Log chỉ tới SigNoz khi code dùng logger có context",
+    "Rollback theo từng sản phẩm; lùi image không lùi schema"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Sửa nhỏ",
+      "title": "Một sửa nhỏ ở FarmHub BFF cần lên production",
+      "body": "Kỹ sư sửa một lỗi trong farmhub, service Go đứng sau màn hình FarmHub của AM. Production đang chạy bản `farmhub/v0.50.3`. Từ laptop tới production có nhiều cổng: hook trước commit, CI, người review, người duyệt deploy. Bài này đi qua từng cổng, rồi xem chuyện gì xảy ra khi bản mới gây lỗi. Số phiên bản là ví dụ minh hoạ.",
+      "key": "Mỗi cổng chặn một loại lỗi; không cổng nào chứng minh bản mới chạy đúng trên production.",
+      "changes": ["Kỹ sư với một sửa chưa commit"],
+      "show": ["dev"],
+      "metrics": { "stage": "laptop", "checks": "chưa chạy", "live": "v0.50.3" }
+    },
+    {
+      "tag": "how",
+      "short": "Worktree",
+      "title": "Làm trong worktree riêng, hook chạy khi commit",
+      "body": "Không sửa trên `main`. `make add-worktree BRANCH=<nhánh>` tạo worktree dưới `.worktrees/`, rồi tự chạy `make setup`: nối file env dùng chung và đặt `core.hooksPath` sang `.husky`. Khi commit file trong `services/farmhub/`, hook `.husky/pre-commit` đòi file env đã nối, rồi chạy `golangci-lint fmt` và `golangci-lint run` cho riêng service đó.",
+      "key": "Hook chỉ chạy trên máy bạn và bỏ qua được; CI mới là cổng bắt buộc.",
+      "changes": ["Worktree riêng", "Hook trước commit"],
+      "focus": ["dev"],
+      "learned": [0],
+      "cite": ["tc-api:Makefile:387-404", "tc-api:.husky/pre-commit:22-31", "tc-api:.husky/pre-commit:81-89", "tc-api:CLAUDE.md:87"]
+    },
+    {
+      "tag": "how",
+      "short": "PR",
+      "title": "Mở PR vào main sau khi tự kiểm",
+      "body": "Trước khi mở PR: chạy `/simplify`, `make fmt`, `make lint`, rồi test đơn vị phải xanh. PR luôn nhắm `main` (`gh pr create --base main`).",
+      "key": "PR là nơi CI và người review bắt đầu làm việc.",
+      "changes": ["GitHub nhận PR"],
+      "show": ["gh"],
+      "flows": [{ "from": "dev", "to": "gh", "kind": "request", "label": "PR vào main" }],
+      "metrics": { "stage": "PR" },
+      "cite": ["tc-api:CLAUDE.md:89", "tc-api:CLAUDE.md:99"]
+    },
+    {
+      "tag": "how",
+      "short": "Detect",
+      "title": "Jenkins Detect Changes chọn lane cần chạy",
+      "body": "Jenkins so PR với `origin/main`, đưa danh sách file đổi vào `scripts/ci/detect-changes.sh` và ghi kết quả ra `.ci-flags.json`. File dưới `services/farmhub/` bật `run_farmhub_be` và `run_farmhub_e2e`. Đổi `services/tc-services/pkg/` hay `proto/` thì bật thêm backend FarmHub, Anchor và Cerify, vì ba service đó import client sinh từ đó. Không xác định được base thì chạy mọi check.",
+      "key": "Lane được chọn theo đường dẫn file; một file dùng chung kéo theo nhiều lane.",
+      "changes": ["Jenkins nhận PR", "File .ci-flags.json"],
+      "show": ["jenkins"],
+      "flows": [{ "from": "gh", "to": "jenkins", "kind": "event", "label": "PR mới" }],
+      "metrics": { "checks": "2 lane: farmhub-be, e2e" },
+      "learned": [1],
+      "cite": ["tc-api:Jenkinsfile:2347-2395", "scripts/ci/detect-changes.sh:200-207", "scripts/ci/detect-changes.sh:272-275", "scripts/ci/detect-changes.sh:306-317"]
+    },
+    {
+      "tag": "how",
+      "short": "Lane",
+      "title": "Lane farmhub-be chạy rồi báo trạng thái về PR",
+      "body": "Lane `farmhub-be` sinh lại API, chạy lint, phân tích tĩnh (archlint so với baseline của `main`) và test đơn vị có `-race`. Với PR, cổng coverage so package đổi với base: package mới phải đạt 80%, package đã từ 90% trở lên được miễn. Lane báo `ci/farmhub-be` về commit. Khi mọi lane được chọn đều xanh, stage CI Gate in \"Detected CI checks passed.\"",
+      "key": "Trạng thái `ci/<lane>` trên PR là bằng chứng CI, không phải lời người viết PR.",
+      "changes": ["Trạng thái ci/farmhub-be trên PR"],
+      "flows": [{ "from": "jenkins", "to": "gh", "kind": "data", "label": "ci/farmhub-be xanh" }],
+      "metrics": { "checks": "2/2 xanh" },
+      "cite": ["tc-api:Jenkinsfile:277-293", "tc-api:Jenkinsfile:2466-2545", "tc-api:Jenkinsfile:2278-2280", "tc-api:Jenkinsfile:3219-3228"]
+    },
+    {
+      "tag": "how",
+      "short": "Merge",
+      "title": "Merge vào main, production chưa đổi gì",
+      "body": "Sau review, PR được merge vào `main`. Workflow deploy production của FarmHub chỉ chạy khi có tag `farmhub/v*` được đẩy lên, hoặc khi ai đó chạy tay với một tag. Merge không tạo tag.",
+      "key": "Merge vào main không deploy production; tag mới deploy.",
+      "changes": ["Code nằm trên main"],
+      "focus": ["gh"],
+      "metrics": { "stage": "main" },
+      "learned": [2],
+      "cite": ["tc-api:.github/workflows/release-production.yml:25-33"]
+    },
+    {
+      "tag": "how",
+      "short": "Tag",
+      "title": "Lệnh /deploy trên Slack cắt bản phát hành",
+      "body": "Người phát hành gõ `/deploy` trên Slack; n8n cắt bản phát hành, tạo tag `farmhub/v0.50.4` trên `main`. Cách n8n chọn và đẩy tag không nằm trong các repo đã đọc.",
+      "key": "Tag là đơn vị phát hành: mọi image và mọi deploy đều gắn với một tag.",
+      "changes": ["Slack và n8n", "Tag mới trên GitHub"],
+      "show": ["slack"],
+      "flows": [{ "from": "slack", "to": "gh", "kind": "request", "label": "/deploy cắt tag" }],
+      "metrics": { "stage": "tag v0.50.4" },
+      "cite": ["infra:docs/cloud-setup.md:364"]
+    },
+    {
+      "tag": "how",
+      "short": "Build",
+      "title": "Tag kích bốn workflow build image",
+      "body": "Tag `farmhub/v*` kích bốn workflow: farmhub BE (image `tc-api`), tc-services, frontend (`bizapp`) và ai-service. Mỗi workflow kiểm tag nằm trên nhánh phát hành, chỉ build `linux/amd64` trên máy x64, đẩy image lên ACR và để lại một **receipt**: file nhỏ ghi image, digest và commit, giữ 90 ngày.",
+      "key": "Receipt là thứ deploy dùng để ghim đúng image; hết hạn receipt là không phát lại được bản đó.",
+      "changes": ["Image v0.50.4 trên registry", "Receipt cho từng image"],
+      "show": ["acr"],
+      "flows": [{ "from": "gh", "to": "acr", "kind": "data", "label": "image tc-api:v0.50.4" }],
+      "cite": ["tc-api:.github/workflows/build-release-tag-farmhub-be.yml:15-35", "tc-api:.github/workflows/build-release-tag-farmhub-be.yml:49-64", "tc-api:.github/workflows/build-release-tag-farmhub-be.yml:119-150"]
+    },
+    {
+      "tag": "how",
+      "short": "Deploy",
+      "title": "Preprod tự lên, production chờ người duyệt",
+      "body": "`release-preprod.yml` chờ cả bốn build xong rồi deploy preprod một lần, không cần duyệt. `release-production.yml` chờ build tối đa 45 phút, rồi job `deploy-production` gắn environment `production-gate`: phải có người duyệt mới chạy tiếp. Sau duyệt, workflow ghim bốn image vào env của stack trên Dokploy, gọi `compose.deploy`, chờ trạng thái cuối, kiểm container đã được tạo lại, rồi gọi `/api/health` tới khi trả 200 (tối đa 10 phút).",
+      "key": "Health trả 200 chỉ chứng minh service sống, chưa chứng minh thay đổi chạy đúng.",
+      "changes": ["Production chạy v0.50.4"],
+      "show": ["prod"],
+      "flows": [{ "from": "acr", "to": "prod", "kind": "data", "label": "image đã ghim" }],
+      "metrics": { "stage": "production", "live": "v0.50.4" },
+      "cite": ["tc-api:.github/workflows/release-preprod.yml:3-19", "tc-api:.github/workflows/release-production.yml:136-143", "tc-api:.github/workflows/release-production.yml:209-212", "tc-api:.github/workflows/release-production.yml:246-251", "tc-api:.github/workflows/release-production.yml:393-410"]
+    },
+    {
+      "tag": "case",
+      "short": "Lỗi tăng",
+      "title": "Health xanh, nhưng log lỗi tăng sau deploy",
+      "body": "Kỹ sư kiểm tiếp theo skill `deploy-watch`: đúng image, đã rollout, đang phục vụ, và log khởi động sạch. Trên SigNoz, log lỗi của farmhub tăng ngay sau giờ deploy. Log chỉ có ở đây vì code dùng logger có context; dòng `log.Printf` không được thu ở đâu cả.\n\nTrong repo, FarmHub chưa có file rule cảnh báo SigNoz (thư mục `observability` của nó chỉ có dashboard PostHog), nên không có gì tự báo về Slack: người deploy phải tự nhìn.",
+      "key": "Không ai nhìn log sau deploy thì lỗi chỉ được phát hiện khi người dùng kêu.",
+      "changes": ["SigNoz thấy lỗi tăng", "Production bị đánh dấu có vấn đề"],
+      "show": ["signoz"],
+      "alert": ["prod"],
+      "flows": [{ "from": "prod", "to": "signoz", "kind": "risk", "label": "log lỗi tăng" }],
+      "learned": [3],
+      "cite": ["plugins:plugins/techcoop-workflow/skills/deploy-watch/SKILL.md:16-22", "plugins:plugins/techcoop-workflow/skills/deploy-watch/SKILL.md:58-65", "tc-api:CLAUDE.md:93", "services/farmhub/observability/posthog.dashboards.production.json"]
+    },
+    {
+      "tag": "risk",
+      "short": "Log biến mất",
+      "title": "Chụp log container trước khi redeploy",
+      "body": "Rollback cũng là một lần redeploy, và redeploy xoá container cũ cùng log của nó. Có loại lỗi chỉ nằm ở đó: khi một migration tc-services chết giữa chừng, dòng `Dirty database version N` chỉ có trong log container tc-services, deploy log không nói gì. Đọc log container (Dokploy `compose-readLogs` hoặc `docker logs`) và lưu lại trước khi bấm gì.",
+      "key": "Bằng chứng nằm trong container sẽ mất ở lần redeploy kế tiếp.",
+      "changes": ["Log container được lưu trước khi lùi"],
+      "focus": ["prod"],
+      "cite": ["infra:docs/deployment-operations.md:138-151", "plugins:plugins/techcoop-workflow/skills/incident-triage/SKILL.md:54-58"]
+    },
+    {
+      "tag": "risk",
+      "short": "Schema ở lại",
+      "title": "Lùi image không lùi schema",
+      "body": "Container farmhub và tc-services chạy `migrate up` khi khởi động (nếu có `MIGRATE_DB_USER`), không bao giờ chạy `down`. Nếu v0.50.4 đã thêm migration, lùi về image v0.50.3 nghĩa là binary cũ chạy trên schema mới. Vì vậy migration phải để bản phát hành trước vẫn chạy được: chỉ thêm (cột mới cho phép null), xoá hay đổi tên để một bản sau. `migrate-down` là thao tác tay có review, xem bài [Viết migration tc-services](#l-lab-go-migration). Odoo có luật tương tự: bản trước phải khởi động và đọc được trên database đã nâng cấp.",
+      "key": "Image lùi được trong vài phút; dữ liệu và schema thì không tự lùi.",
+      "changes": ["Schema mới vẫn ở lại database"],
+      "alert": ["prod"],
+      "cite": ["services/farmhub/scripts/docker-entrypoint.sh:67-75", "services/tc-services/scripts/docker-entrypoint.sh:54-61", "tc-api:REVIEW.md:45-53"]
+    },
+    {
+      "tag": "how",
+      "short": "Rollback",
+      "title": "Chạy lại workflow production với tag trước",
+      "body": "FarmHub lùi bằng cách chạy tay `release-production.yml` với `version_tag` là `farmhub/v0.50.3`. Lần chạy này vẫn qua `production-gate`, và cần receipt của bản cũ còn hạn; hết 90 ngày thì phải chạy lại các workflow build và được duyệt. Sản phẩm khác lùi khác: FarmNet và FarmLink chạy lại workflow release với tag cũ; FarmGate theo runbook rollback của nó; Groot do quản trị viên chạy job với tag cũ. Rule SigNoz không lùi theo git revert. Xong thì kiểm lại bằng `deploy-watch`.",
+      "key": "Rollback là một lần deploy có duyệt, theo đúng đường của sản phẩm đó.",
+      "changes": ["Production quay về v0.50.3"],
+      "flows": [{ "from": "gh", "to": "prod", "kind": "request", "label": "ghim lại v0.50.3" }],
+      "metrics": { "stage": "đã lùi", "live": "v0.50.3" },
+      "learned": [4],
+      "cite": ["tc-api:.github/workflows/release-production.yml:25-33", "deploy/dev/README.md:119-126", "deploy/dev/README.md:139-141", "tc-api:.github/workflows/release-farmnet.yml:1-23", "services/farmgate/docs/release-rollback.md", "tc-api:README.md:243-245", "docs/observability-alerts.md:35-36"]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Từ nhánh tới production và đường lùi",
+      "body": "Worktree và hook bắt lỗi định dạng sớm. Detect Changes chọn lane theo file, CI Gate gom kết quả. Merge chỉ đưa code vào `main`; tag kích build, preprod tự lên, production chờ người duyệt. Sau deploy, nhìn log trên SigNoz. Khi lùi: lưu log trước, nhớ schema không lùi, và đi đúng đường rollback của sản phẩm.",
+      "key": "Một thay đổi chưa xong khi CI xanh, mà khi production chứng minh nó chạy đúng.",
+      "changes": ["Toàn bộ đường đi trên sân khấu"],
+      "card": {
+        "title": "Đường đi của một thay đổi FarmHub",
+        "rows": [
+          ["Laptop", "worktree, hook pre-commit"],
+          ["PR", "Detect Changes, lane, CI Gate"],
+          ["main", "merge, chưa deploy"],
+          ["Tag", "4 build, receipt 90 ngày"],
+          ["Preprod", "tự deploy"],
+          ["Production", "production-gate, health 200"],
+          ["Sau deploy", "deploy-watch, log SigNoz"],
+          ["Rollback", "chạy lại với tag trước"]
+        ],
+        "foot": "Đã chạy: v0.50.3 → v0.50.4 → v0.50.3. Schema của v0.50.4 vẫn ở lại."
+      }
+    }
+  ]
+}

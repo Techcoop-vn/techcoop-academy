@@ -1,0 +1,514 @@
+{
+  "id": "export-op-system",
+  "title": "Thương vụ xuất khẩu trên FarmGate: chấm màu, duyệt, Won",
+  "subtitle": "Cơ hội lô tiêu đi Trung Quốc đang ở Negotiation, đã có người mua, nhà cung cấp, bên bảo lãnh. AM bấm Next: hệ thống chấm màu, mở request duyệt, rồi tạo đơn bán. Mỗi bước code làm gì, và chỗ nào khác handbook?",
+  "metrics": [
+    {
+      "id": "stage",
+      "label": "Stage của OP",
+      "unit": ""
+    },
+    {
+      "id": "lane",
+      "label": "Màu (lane)",
+      "unit": ""
+    },
+    {
+      "id": "req",
+      "label": "Request duyệt",
+      "unit": ""
+    },
+    {
+      "id": "rec",
+      "label": "Bản ghi đã tạo",
+      "unit": ""
+    }
+  ],
+  "actors": [
+    {
+      "id": "web",
+      "label": "FarmGate web",
+      "sub": "màn hình của AM",
+      "icon": "laptop",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "api",
+      "label": "API FarmGate",
+      "sub": "farmdigital_farmgate_api",
+      "icon": "server",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "crm",
+      "label": "Cơ hội (OP)",
+      "sub": "crm.lead, Odoo",
+      "icon": "contract",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "tcs",
+      "label": "tc-services",
+      "sub": "OrderRiskService",
+      "icon": "database",
+      "x": 5,
+      "y": 0
+    },
+    {
+      "id": "appr",
+      "label": "Request duyệt",
+      "sub": "order_approval_request",
+      "icon": "team",
+      "x": 3,
+      "y": 5
+    },
+    {
+      "id": "slack",
+      "label": "Slack",
+      "sub": "thẻ duyệt, tin nhắn",
+      "icon": "phone",
+      "x": 0,
+      "y": 5
+    },
+    {
+      "id": "sales",
+      "label": "Đơn bán + GD",
+      "sub": "farmdigital_sales, farmdigital_stock",
+      "icon": "warehouse",
+      "x": 6,
+      "y": 3
+    },
+    {
+      "id": "sync",
+      "label": "Outbox",
+      "sub": "farmgate-order-events",
+      "icon": "queue",
+      "x": 8,
+      "y": 1
+    }
+  ],
+  "learn": [
+    "Màu đến từ tc-services, lỗi thì dừng, và hai cờ quyết có cổng duyệt hay không",
+    "Ba người kiểm, chuỗi duyệt theo màu, và Credit Ops trả về người lập",
+    "Won tạo gì và không tạo gì",
+    "Handbook và code khác nhau ở ba chỗ"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Chờ duyệt",
+      "title": "Lô tiêu đã đủ bên, AM cần màu và chữ ký duyệt",
+      "body": "Đây là lô tiêu ở bài thương vụ xuất khẩu: người mua ở Trung Quốc, nhà cung cấp ở Gia Lai, bên bảo lãnh đã có hạn mức. Ở phần Business, đơn này ra Đỏ vì lãi gộp thấp, rồi đi qua kiểm tra chéo và leo bậc duyệt.\n\nTrên hệ thống, thương vụ là một **cơ hội** (OP) đang ở stage `negotiation (Negotiation)`. AM muốn đi tiếp tới hợp đồng.",
+      "key": "Mọi bước của bài Business (chấm màu, kiểm, duyệt, ký) phải thành trạng thái và bản ghi trong FarmGate.",
+      "changes": [
+        "Màn hình của AM và cơ hội ở Negotiation"
+      ],
+      "user_sees": "Trang cơ hội trên FarmGate web, stage Negotiation, nút Next.",
+      "show": [
+        "web",
+        "crm"
+      ],
+      "metrics": {
+        "stage": "negotiation",
+        "lane": "—",
+        "req": "—",
+        "rec": "0"
+      }
+    },
+    {
+      "tag": "how",
+      "short": "Next",
+      "title": "AM bấm Next, API kiểm phiên bản và độ sẵn sàng",
+      "body": "Web app gọi API advance của cơ hội. API đòi cùng origin và quyền quản lý stage, khoá bản ghi rồi so **ETag**: một dấu phiên bản gửi kèm, để hai người sửa cùng lúc không đè nhau. Tiếp theo là danh sách điều kiện sẵn sàng; thiếu điều kiện chặn thì API trả lỗi và chỉ ra điều kiện đó.\n\nQua hết, API gọi hàm chuyển stage của Odoo trong một savepoint, nên lỗi ở bước sau không để lại nửa chừng.",
+      "key": "Web app không tự đổi stage: nó xin API, API kiểm rồi mới gọi Odoo.",
+      "changes": [
+        "API FarmGate lên sân khấu"
+      ],
+      "user_sees": "Bấm Next; nếu thiếu dữ liệu, thông báo chặn kèm danh sách điều kiện chưa đạt.",
+      "show": [
+        "api"
+      ],
+      "flows": [
+        {
+          "from": "web",
+          "to": "api",
+          "kind": "request",
+          "label": "POST advance"
+        },
+        {
+          "from": "api",
+          "to": "crm",
+          "kind": "request",
+          "label": "action_next_stage"
+        }
+      ],
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_farmgate_api/controllers/crm_api.py:389-397",
+        "services/farmgate/salefarmgate/farmdigital_farmgate_api/features/crm/commands.py:112-145"
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Chấm màu",
+      "title": "FarmGate hỏi tc-services màu của đơn",
+      "body": "Khi rời Negotiation, cơ hội gọi `action_score_order (Chấm màu)`. Hàm này kéo kết quả phân loại rủi ro đơn từ tc-services, với mã hệ thống là farmgate. tc-services là chủ của chấm điểm và rủi ro đơn: nó chấm, và khoá kết quả khi đơn vào duyệt.\n\nKết quả là một trong bốn màu: xanh, vàng, cam, đỏ. Lô tiêu ra đỏ, giống bài Business.",
+      "key": "Màu không do FarmGate tự quyết. FarmGate lưu màu tc-services trả về.",
+      "changes": [
+        "tc-services lên sân khấu",
+        "Màu: đỏ"
+      ],
+      "user_sees": "Ô màu của đơn trên trang cơ hội hiện Red.",
+      "show": [
+        "tcs"
+      ],
+      "flows": [
+        {
+          "from": "crm",
+          "to": "tcs",
+          "kind": "request",
+          "label": "ListOrderClassifications"
+        }
+      ],
+      "metrics": {
+        "lane": "do (Red)"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:2942-2955",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_risk_client.py:564-577",
+        "services/tc-services/internal/orderrisk/ports/grpc/handler.go:120-139",
+        "arch:system-map.md:68"
+      ],
+      "learned": [
+        0
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "tc lỗi",
+      "title": "tc-services không trả lời: đơn dừng lại",
+      "body": "Khi đường kéo màu đang bật mà tc-services lỗi, quá giờ, hoặc trả lời mà không có kết quả, FarmGate báo lỗi cho AM và không đi tiếp. Đây là **fail closed**: thà dừng còn hơn tự bịa một màu tc-services chưa ghi.\n\nKhi đường kéo tắt, FarmGate chạy một bản chấm màu cục bộ theo luật xấu nhất thắng. Bản đồ kiến trúc ghi rủi ro đơn \"không có fallback cục bộ\"; bản cục bộ này là chỗ code đi chệch, chỉ nên gặp ở máy offline và unit test.",
+      "key": "Bật kéo màu thì tc-services lỗi là đơn dừng. Thấy màu mà tc-services đang tắt nghĩa là màu đó do FarmGate tự chấm.",
+      "changes": [
+        "tc-services báo lỗi, đơn đứng ở Negotiation"
+      ],
+      "user_sees": "Thông báo \"Order risk result unavailable. Cannot score or submit for approval — please try again in a few minutes.\"",
+      "alert": [
+        "tcs"
+      ],
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:2837-2860",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_risk_simulation.py:1-23",
+        "arch:system-map.md:68"
+      ]
+    },
+    {
+      "tag": "risk",
+      "short": "Cờ quyết cổng",
+      "title": "Hai cờ quyết định có cổng duyệt hay không",
+      "body": "Hai tham số hệ thống trong Odoo quyết cổng duyệt. Cờ chỉ-hiển-thị `farmdigital_crm.order_approval_display_only` bật thì FarmGate chỉ chấm màu để hiện, không mở request, không nhắn Slack, không chặn, và đơn đi thẳng tới Contract. Cờ thứ hai là cờ bật đường kéo màu: tắt nó thì cũng không có cổng. Biến môi trường tắt tc-services cũng tắt đường kéo, kể cả khi database được khôi phục từ một bản có cờ đang bật.\n\nThấy \"không có request duyệt\" trên một môi trường, đọc cả hai cờ ở đó trước khi kết luận luồng duyệt hỏng.",
+      "key": "Không có request duyệt có thể là đúng thiết kế của môi trường đó. Đọc cờ trước khi debug.",
+      "changes": [
+        "Chưa có gì mới trên sân khấu: bước này soi hai công tắc trước cổng duyệt"
+      ],
+      "user_sees": "Với cờ chỉ-hiển-thị bật: ô màu có, không có thẻ duyệt, Next đưa đơn thẳng sang Contract.",
+      "predict": {
+        "question": "Trên một môi trường, AM bấm Next ở Negotiation, đơn có màu nhưng không có request duyệt nào. Lỗi hay cờ?",
+        "options": [
+          "Lỗi: request đã bị xoá sau khi tạo",
+          "Có thể là cờ: chỉ-hiển-thị bật, hoặc đường kéo màu tắt",
+          "Lỗi: Slack không gửi được nên request không tạo"
+        ],
+        "answer": 1,
+        "explain": "Cờ chỉ-hiển-thị bật thì chỉ chấm màu, không request, không Slack, không cổng. Cổng cũng cần đường kéo màu bật. Đọc cả hai trước khi mở bug."
+      },
+      "alert": [
+        "crm"
+      ],
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:3245-3259",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:6358-6361",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_risk_client.py:82",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_risk_client.py:552-561"
+      ],
+      "learned": [
+        0
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Gửi duyệt",
+      "title": "Cổng bật: FarmGate mở request với ba người kiểm và chuỗi theo màu",
+      "body": "Với cổng bật, Next không đưa đơn sang Contract mà mở một request duyệt và dời stage sang `toapproval (To Approval)`. Request có ba ghế kiểm (Biz Ops, Fin Ops, Credit Ops) và chuỗi duyệt theo màu: xanh và vàng chỉ Head of Exim; cam thêm Head of Global Trade; đỏ thêm CEO.\n\nLô tiêu đỏ nên chuỗi là Head of Exim, Head of Global Trade, CEO. Request bắt đầu ở trạng thái kiểm.",
+      "key": "Màu quyết độ dài chuỗi duyệt; ba người kiểm thì đơn màu nào cũng có.",
+      "changes": [
+        "Request duyệt lên sân khấu: 3 ghế kiểm + 3 bậc duyệt"
+      ],
+      "user_sees": "Stage chuyển To Approval; trang cơ hội hiện hành trình duyệt với sáu ghế.",
+      "show": [
+        "appr"
+      ],
+      "flows": [
+        {
+          "from": "crm",
+          "to": "appr",
+          "kind": "data",
+          "label": "request + 6 ghế"
+        }
+      ],
+      "metrics": {
+        "stage": "toapproval",
+        "req": "checking"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:3234-3240",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:3627-3631",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:6362-6392"
+      ],
+      "learned": [
+        1
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "AM là trưởng",
+      "title": "AM là Head of Exim: ghế đầu tiên rơi vào chính AM",
+      "body": "Ghế Head of Exim được tìm theo đơn vị của AM: người đứng đầu đơn vị mà AM là thành viên. Nếu AM chính là một trưởng đơn vị và không là thành viên đơn vị nào, code lấy đơn vị AM đứng đầu, nên ghế Head of Exim là chính AM, và AM tự duyệt bậc đầu của đơn mình.\n\nĐây là quyết định có chủ đích trong code, có test riêng. Luật \"một người không đội hai mũ\" ở bài Business là chính sách công ty, không phải điều code chặn.",
+      "key": "Code cho phép người lập tự duyệt bậc của mình. Muốn chặn, đó là thay đổi chính sách cần chủ sản phẩm quyết, không phải bug.",
+      "changes": [
+        "Ghế Head of Exim thuộc về chính AM"
+      ],
+      "user_sees": "AM thấy nút Approve trên ghế Head of Exim của đơn do mình lập.",
+      "alert": [
+        "appr"
+      ],
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:3445-3486",
+        "services/farmgate/salefarmgate/farmdigital_crm/tests/test_oa_v2_maker_separation.py:1-8"
+      ],
+      "learned": [
+        3
+      ]
+    },
+    {
+      "tag": "case",
+      "short": "Credit Ops trả",
+      "title": "Credit Ops bấm Return: request đóng, đơn về Negotiation",
+      "body": "Ba người kiểm và Head of Exim làm song song. Credit Ops thấy hồ sơ người mua thiếu và bấm Return kèm lý do chọn từ danh mục cố định. Request thành `returned (Returned to maker)`, kết thúc; FarmGate nhả kết quả màu đã khoá ở tc-services, đưa đơn về Negotiation và nhắn người lập qua Slack.\n\nCode từng có đường phủ quyết leo thêm một bậc và chặn cứng ở bậc CEO. Đường đó đã bị thay: hàm leo bậc còn trong file nhưng không còn được gọi, trạng thái chặn cứng chỉ còn ở bản ghi cũ.",
+      "key": "Trong code, Credit Ops trả đơn về người lập để sửa, không chặn vĩnh viễn. Người lập sửa xong thì nộp request mới.",
+      "changes": [
+        "Slack lên sân khấu",
+        "Request returned, stage về Negotiation"
+      ],
+      "user_sees": "Người lập nhận tin Slack \"returned to maker\" kèm lý do; cơ hội quay về Negotiation.",
+      "show": [
+        "slack"
+      ],
+      "flows": [
+        {
+          "from": "appr",
+          "to": "slack",
+          "kind": "data",
+          "label": "báo người lập"
+        }
+      ],
+      "metrics": {
+        "stage": "negotiation",
+        "req": "returned"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_approval.py:373-399",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_approval.py:912-935",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_approval.py:2261-2268",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:6451-6470",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_approval.py:761-771"
+      ],
+      "learned": [
+        1
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Nộp lại",
+      "title": "AM sửa, nộp lại, chuỗi duyệt chạy hết",
+      "body": "AM bổ sung hồ sơ và bấm Next. Đơn được chấm màu lại ngay vì kết quả cũ đã nhả; vẫn đỏ. Một request mới mở. Khi ba người kiểm xong và Head of Exim duyệt, request sang chờ bậc trên: Head of Global Trade rồi CEO, lần lượt, mỗi lượt một tin Slack cho người đang giữ ghế.\n\nCEO duyệt: request `approved`, FarmGate tự đưa đơn sang Contract. Một người duyệt bấm từ chối thì request thành rejected và đơn cũng về Negotiation.",
+      "key": "Duyệt xong thì stage tự đổi; không ai phải bấm thêm để vào Contract.",
+      "changes": [
+        "Request mới: checking → pending → approved",
+        "Stage sang Contract"
+      ],
+      "user_sees": "Mỗi người duyệt nhận một thẻ Slack tới lượt mình; trang cơ hội hiện Contract sau khi CEO duyệt.",
+      "flows": [
+        {
+          "from": "appr",
+          "to": "slack",
+          "kind": "data",
+          "label": "tới lượt duyệt"
+        },
+        {
+          "from": "appr",
+          "to": "crm",
+          "kind": "event",
+          "label": "approved"
+        }
+      ],
+      "metrics": {
+        "stage": "contract",
+        "req": "approved"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_approval.py:400-428",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_approval.py:165-175",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_approval.py:555-569",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:6451-6470"
+      ],
+      "learned": [
+        1
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Won",
+      "title": "Ký hợp đồng, Next lần cuối: Won tạo đơn bán và phiếu xuất",
+      "body": "Ở Contract, Next đưa đơn sang Won. Trước khi tạo gì, code khoá dòng cơ hội và đọc lại stage: nếu đơn vừa bị trả về Negotiation thì dừng. Nếu cơ hội đã có đơn bán thì trả lại đơn cũ, nên bấm hai lần không tạo hai đơn.\n\nWon tạo một **đơn bán** ở trạng thái `quote` và một phiếu xuất hàng (GD) ở nháp. Won **không tạo đơn mua (PO)**, dù tên hàm có chữ purchase: việc mua với nhà cung cấp làm tay.",
+      "key": "Won tạo đơn bán và phiếu xuất nháp, không tạo PO. Bấm lặp không tạo bản trùng.",
+      "changes": [
+        "Đơn bán + GD lên sân khấu",
+        "Stage Won"
+      ],
+      "user_sees": "Cơ hội hiện Won; một đơn bán trạng thái Quote và một phiếu giao hàng nháp gắn với nó.",
+      "show": [
+        "sales"
+      ],
+      "flows": [
+        {
+          "from": "crm",
+          "to": "sales",
+          "kind": "data",
+          "label": "SO quote + GD nháp"
+        }
+      ],
+      "metrics": {
+        "stage": "won",
+        "rec": "SO + GD"
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:6494-6513",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/crm.py:6569-6592",
+        "services/farmgate/salefarmgate/farmdigital_sales/models/sales.py:1926-1956"
+      ],
+      "learned": [
+        2
+      ]
+    },
+    {
+      "tag": "how",
+      "short": "Hai đường",
+      "title": "Đơn đổi: một con trỏ cho Cerify, tc-services đọc thẳng database",
+      "body": "Khi đơn bán, phiếu xuất hay PO đổi, FarmGate ghi một dòng outbox `farmgate.order.changed`: gộp một dòng mỗi đơn, đêm gửi lại các đơn còn mở. Sự kiện chỉ mang ID; Cerify nghe nó rồi đọc giá trị hiện tại qua RPC của tc-services.\n\ntc-services không nghe sự kiện này. Khi gộp đơn của hai ERP, nó đọc thẳng database FarmGate ở chế độ chỉ đọc, vì nó là service duy nhất được làm vậy.",
+      "key": "Sự kiện của FarmGate là con trỏ thay đổi cho Cerify, không phải bản sao đơn. tc-services lấy đơn bằng cách đọc database.",
+      "changes": [
+        "Outbox lên sân khấu"
+      ],
+      "user_sees": "Không có màn hình riêng; đơn mới xuất hiện ở Cerify và ở danh sách đơn gộp sau khi đồng bộ.",
+      "show": [
+        "sync"
+      ],
+      "flows": [
+        {
+          "from": "sales",
+          "to": "sync",
+          "kind": "event",
+          "label": "order.changed: chỉ ID"
+        },
+        {
+          "from": "tcs",
+          "to": "sales",
+          "kind": "data",
+          "label": "đọc DB, chỉ đọc"
+        }
+      ],
+      "cite": [
+        "services/farmgate/docs/farmgate-sync-events.md:3-8",
+        "services/tc-services/internal/order/infrastructure/repository/farmgate_order_repository.go:18-24",
+        "arch:system-map.md:122-124"
+      ]
+    },
+    {
+      "tag": "concept",
+      "short": "Ba hàng",
+      "title": "Handbook và code khác nhau ở ba hàng",
+      "body": "Handbook duyệt đơn xuất khẩu có hiệu lực từ 1/10/2026. Đặt cạnh code, ba hàng không khớp: ai duyệt, ai kiểm, ai được phủ quyết. Tên ghế trong code lấy từ thang duyệt cấu hình được, nên tên có thể đổi mà key không đổi.\n\nKhi viết ticket chạm luồng duyệt, hỏi chủ sản phẩm bảng nào là đích trước khi sửa.",
+      "key": "Handbook là chính sách, code là hành vi. Chỗ lệch không tự động là bug ở bên nào.",
+      "changes": [
+        "Thẻ ba hàng: handbook và code"
+      ],
+      "user_sees": "Tên ghế trên thẻ Slack và hành trình duyệt theo thang duyệt cấu hình, không theo handbook.",
+      "card": {
+        "title": "Handbook (từ 1/10/2026) và code",
+        "rows": [
+          [
+            "Người duyệt",
+            "Handbook: AM3 / AM2 / CCO / CEO theo màu. Code: am2 Head of Exim, am1 Head of Global Trade, ceo; AM3 đã nghỉ"
+          ],
+          [
+            "Người kiểm",
+            "Handbook: Fin Ops, Biz Ops, LRC, chỉ đơn cam và đỏ, sau AM2. Code: biz_ops, fin_ops, credit_ops, mọi màu, song song với am2"
+          ],
+          [
+            "Phủ quyết",
+            "Handbook: Risk phủ quyết khi có rủi ro đen. Code: credit_ops Return, request returned, người lập nộp lại được"
+          ]
+        ],
+        "foot": "Viết ticket: ghi rõ đích là handbook hay hành vi hiện tại."
+      },
+      "cite": [
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_approval.py:53-67",
+        "services/farmgate/salefarmgate/farmdigital_crm/models/order_approval.py:122-125",
+        "frappe:techcoop_frappe/techcoop_integrations/groot/handbook_content/global-order-approval-authority.md:59-73",
+        "frappe:techcoop_frappe/techcoop_integrations/groot/handbook_content/global-order-approval-authority.md:92"
+      ],
+      "learned": [
+        3
+      ]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Từ Negotiation tới Won: màu, cờ, ghế, đơn bán",
+      "body": "Stage đi lead → negotiation → toapproval → contract → won. Màu do tc-services quyết và lỗi thì dừng; hai cờ quyết có cổng hay không. Ba người kiểm và chuỗi theo màu; Credit Ops trả về người lập. Won tạo đơn bán và phiếu xuất nháp, không tạo PO.\n\nThẻ cho Product: hệ thống sở hữu là FarmGate (cơ hội, request duyệt) và tc-services (màu); người tham gia là AM xuất khẩu, Biz Ops, Fin Ops, Credit Ops, ba bậc duyệt; lỗi người dùng nhận ra là không có request duyệt trên một môi trường (cờ), đơn dừng vì tc-services lỗi, AM tự duyệt bậc đầu.",
+      "key": "Muốn biết vì sao một đơn đứng yên: xem màu đã có chưa, cờ nào đang bật, request ở trạng thái gì.",
+      "changes": [
+        "Toàn bộ đường đi của cơ hội"
+      ],
+      "card": {
+        "title": "Lô tiêu, từ Negotiation tới Won",
+        "rows": [
+          [
+            "Stage",
+            "negotiation → toapproval → (returned) → contract → won"
+          ],
+          [
+            "Màu",
+            "tc-services quyết; lỗi thì dừng"
+          ],
+          [
+            "Cổng",
+            "cờ chỉ-hiển-thị tắt và đường kéo màu bật"
+          ],
+          [
+            "Request",
+            "3 người kiểm + chuỗi theo màu; Return về người lập"
+          ],
+          [
+            "Won tạo",
+            "đơn bán quote + GD nháp; không PO"
+          ]
+        ],
+        "foot": "Đơn đổi: Cerify nhận con trỏ, tc-services đọc database."
+      }
+    }
+  ]
+}

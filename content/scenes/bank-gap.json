@@ -1,0 +1,180 @@
+{
+  "id": "bank-gap",
+  "title": "Chị Hoa cần 3 tỷ trong 45 ngày",
+  "subtitle": "Một cơ sở thu mua tiêu ở Chư Sê thiếu 2,2 tỷ để trả nông hộ. Ngân hàng nói 'chưa', và tiền đến từ những chỗ khác, mỗi chỗ một giá. Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "have", "label": "Vốn đã có", "unit": "tỷ" },
+    { "id": "reasons", "label": "Lý do ngân hàng ngại", "unit": "/5" },
+    { "id": "cost", "label": "Chi phí vốn", "unit": "" },
+    { "id": "ngay", "label": "Ngày", "unit": "" }
+  ],
+  "actors": [
+    { "id": "farmers", "label": "Nông hộ tiêu", "sub": "bán cho chị Hoa", "icon": "farmer", "x": 0, "y": 2 },
+    { "id": "hoa", "label": "Chị Hoa", "sub": "cơ sở thu mua tiêu, Chư Sê", "icon": "warehouse", "x": 2, "y": 2 },
+    { "id": "bank", "label": "Ngân hàng", "sub": "", "icon": "bank", "x": 2, "y": 0 },
+    { "id": "exporter", "label": "Nhà xuất khẩu", "sub": "mua tiêu, trả sau 45 ngày", "icon": "factory", "x": 5, "y": 2 },
+    { "id": "input", "label": "Đại lý vật tư", "sub": "bán phân, thuốc", "icon": "shop", "x": 0, "y": 4 },
+    { "id": "fin", "label": "Bên tài trợ", "sub": "đứng trong chuỗi", "icon": "company", "x": 4, "y": 0 }
+  ],
+  "learn": [
+    "Năm lý do ngân hàng khó cho vay nông nghiệp",
+    "Tiền thực tế đến từ đâu trong chuỗi",
+    "Vì sao chuỗi tín dụng ngầm dễ gãy",
+    "Bên tài trợ trong chuỗi khác ngân hàng ở dữ liệu nó dựa vào"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Thiếu 2,2 tỷ",
+      "title": "Chị Hoa phải trả 3 tỷ hôm nay, 45 ngày sau mới được trả",
+      "body": "Chị Hoa thu mua tiêu ở Chư Sê, Gia Lai. Nông hộ mang tới 20 tấn, giá 150.000 đ/kg: **3 tỷ**, và họ muốn nhận tiền ngay. Nhà xuất khẩu mua lại lô này nhưng **trả sau 45 ngày**. Chị có **0,8 tỷ**.\n\nChị thiếu 2,2 tỷ cho 45 ngày. Số liệu là ví dụ minh hoạ.",
+      "key": "Đây là khoảng trống vốn của bài trước, giờ ở một người cụ thể: phải trả hôm nay, được trả sau 45 ngày.",
+      "changes": ["Nông hộ, chị Hoa và nhà xuất khẩu xuất hiện", "20 tấn tiêu tới cơ sở chị Hoa"],
+      "show": ["farmers", "hoa", "exporter"],
+      "focus": ["hoa"],
+      "flows": [{ "from": "farmers", "to": "hoa", "kind": "goods", "label": "20 tấn tiêu" }],
+      "metrics": { "have": "0,8", "reasons": "0", "cost": "—", "ngay": "0" }
+    },
+    {
+      "tag": "concept",
+      "short": "Tài sản, sổ",
+      "title": "Ngân hàng hỏi tài sản và sổ sách",
+      "body": "Chị đi xin vay 2,2 tỷ. Ngân hàng hỏi hai thứ trước tiên.\n\n**Tài sản bảo đảm**, thứ ngân hàng giữ để bán nếu chị không trả: kho của chị đi thuê, sổ đỏ căn nhà giá trị thấp. **Sổ sách**: chị mua của nông hộ không có hoá đơn, nên không có giấy tờ chứng minh doanh thu.",
+      "key": "Ngân hàng cho vay dựa trên thứ nó giữ được và thứ nó kiểm được. Chị Hoa thiếu cả hai.",
+      "changes": ["Ngân hàng xuất hiện", "Chị Hoa xin vay 2,2 tỷ", "Hai lý do: tài sản, sổ sách"],
+      "show": ["bank"],
+      "flows": [{ "from": "hoa", "to": "bank", "kind": "request", "label": "xin vay 2,2 tỷ" }],
+      "metrics": { "reasons": "2" }
+    },
+    {
+      "tag": "concept",
+      "short": "Mùa vụ",
+      "title": "Chị cần trả một lần, ngân hàng muốn trả đều",
+      "body": "Chị cần tiền đúng 45 ngày mùa thu hoạch, rồi trả một lần khi nhà xuất khẩu trả chị. Sản phẩm vay quen thuộc của ngân hàng giả định người vay **trả đều hằng tháng** từ một nguồn thu đều.\n\nMột tuần trôi qua, hồ sơ vẫn đang xem.",
+      "key": "Dòng tiền nông nghiệp dồn vào mùa vụ, không khớp lịch trả nợ đều đặn.",
+      "changes": ["Lý do thứ ba: mùa vụ", "Đã chờ 7 ngày"],
+      "focus": ["bank"],
+      "metrics": { "reasons": "3", "ngay": "7" }
+    },
+    {
+      "tag": "concept",
+      "short": "Giá, chi phí",
+      "title": "Giá tiêu thất thường, khoản vay lại nhỏ",
+      "body": "Giá tiêu lên xuống mạnh theo từng mùa, nên ngân hàng khó định giá lô hàng nếu phải giữ nó làm bảo đảm. Và một khoản 2,2 tỷ tốn công thẩm định gần như một khoản lớn gấp nhiều lần, trong khi tiền lãi thu về nhỏ.\n\nHai tuần đã qua.",
+      "key": "Năm lý do: thiếu tài sản bảo đảm, thiếu sổ sách, mùa vụ, giá biến động, khoản nhỏ mà chi phí cao.",
+      "changes": ["Lý do thứ tư và thứ năm: giá, chi phí", "Đã chờ 14 ngày"],
+      "metrics": { "reasons": "5", "ngay": "14" },
+      "learned": [0]
+    },
+    {
+      "tag": "case",
+      "short": "Duyệt một phần",
+      "title": "\"Được phép cho vay\" không phải \"sẽ được cho vay\"",
+      "body": "Nghị định 156/2025 (hiệu lực từ 1/7/2025) cho phép ngân hàng cho hộ kinh doanh vay **không cần tài sản bảo đảm tới 500 triệu**. Đó là mức tối đa ngân hàng được phép, không phải mức chị chắc chắn được duyệt: ngân hàng vẫn tự đánh giá rủi ro.\n\nSau 14 ngày, ngân hàng duyệt 500 triệu, lãi 0,8% mỗi tháng (minh hoạ). Chị còn thiếu 1,7 tỷ.",
+      "key": "Chính sách mở cửa, nhưng ngân hàng vẫn quyết theo năm lý do kia. Chị được một phần nhỏ, và chậm.",
+      "changes": ["Ngân hàng giải ngân 500 triệu", "Vốn đã có 0,8 → 1,3 tỷ"],
+      "flows": [{ "from": "bank", "to": "hoa", "kind": "money", "label": "500 triệu" }],
+      "metrics": { "have": "1,3", "cost": "0,8%/tháng" }
+    },
+    {
+      "tag": "how",
+      "short": "Ứng trước",
+      "title": "Nhà xuất khẩu ứng trước, đổi lấy giá thấp hơn",
+      "body": "Chị xoay sang nguồn trong chuỗi. Nhà xuất khẩu **ứng trước** 900 triệu (30% giá trị lô), nhưng mua của chị thấp hơn 2.000 đ/kg: 20 tấn × 2.000 đ = **40 triệu** mất đi.\n\n40 triệu cho 900 triệu trong 45 ngày ≈ 4,4%, tức khoảng **3% mỗi tháng**. Không ai gọi đó là lãi; nó nằm ẩn trong giá.",
+      "key": "Tiền ứng trước trong chuỗi có giá, nhưng giá đó trốn trong giá mua bán, nên khó so sánh.",
+      "changes": ["Nhà xuất khẩu ứng 900 triệu", "Vốn đã có 1,3 → 2,2 tỷ", "Chi phí ẩn khoảng 3%/tháng"],
+      "focus": ["exporter"],
+      "flows": [{ "from": "exporter", "to": "hoa", "kind": "money", "label": "ứng trước 900 triệu" }],
+      "metrics": { "have": "2,2", "cost": "0,8–3%/tháng" }
+    },
+    {
+      "tag": "how",
+      "short": "Gối đầu",
+      "title": "Tám hộ giao trước, nhận tiền sau",
+      "body": "Phần còn thiếu, chị xin 8 nông hộ quen **gối đầu**: giao trước 800 triệu tiền hàng và nhận tiền sau 45 ngày. Đổi lại họ đòi thêm 3.000 đ/kg, khoảng 16 triệu: 2% cho 45 ngày, khoảng **1,3% mỗi tháng**, cũng ẩn trong giá.\n\nMũi tên ở đây là **hàng**, không phải tiền: nông hộ cho chị vay bằng chính hàng của họ. Chị không phải trả 800 triệu hôm nay.",
+      "key": "Trong chuỗi, ai cũng vừa đi vay vừa cho vay. Gối đầu là nông hộ cho người thu mua vay bằng hàng.",
+      "changes": ["8 hộ giao 800 triệu hàng, trả sau 45 ngày", "Đủ 3 tỷ"],
+      "flows": [{ "from": "farmers", "to": "hoa", "kind": "goods", "label": "giao trước, trả sau" }],
+      "metrics": { "have": "3,0" },
+      "learned": [1]
+    },
+    {
+      "tag": "risk",
+      "short": "Domino",
+      "title": "Một người trả chậm, cả chuỗi trả chậm",
+      "body": "Ngày 45, nhà xuất khẩu báo trả chậm 20 ngày. Chị Hoa không có tiền trả 8 hộ gối đầu. 8 hộ đó đang nợ **đại lý vật tư** tiền phân mua chịu từ đầu vụ, giờ cũng không trả được.\n\nKhông ai trong chuỗi có hợp đồng hay giấy tờ đủ để đòi. Mỗi mắt xích vừa là con nợ vừa là chủ nợ, nên một chỗ chậm kéo đổ cả hàng. Đây là **chuỗi tín dụng ngầm**.",
+      "key": "Tín dụng ngầm nhanh và quen biết, nhưng không có hợp đồng và không có ai đủ vốn để chịu một cú trễ.",
+      "changes": ["Đại lý vật tư xuất hiện", "Nông hộ không trả được nợ phân", "Ngày 65: nhà xuất khẩu mới trả"],
+      "show": ["input"],
+      "alert": ["hoa", "farmers"],
+      "flows": [{ "from": "farmers", "to": "input", "kind": "risk", "label": "nợ phân chưa trả" }],
+      "metrics": { "ngay": "65" },
+      "learned": [2]
+    },
+    {
+      "tag": "concept",
+      "short": "Trong chuỗi",
+      "title": "Làm lại từ đầu, với một bên tài trợ đứng trong chuỗi",
+      "body": "Quay lại ngày 0. Giống \"bên có vốn\" ở bài trước, nhưng điểm mới là nó **quyết định dựa vào gì**: đơn mua của nhà xuất khẩu, lịch sử giao hàng hai năm của chị Hoa, kết quả kiểm chất lượng lô tiêu.\n\nBên tài trợ trả nông hộ 2,2 tỷ thay chị; chị tự trả 0,8 tỷ. Chị **nợ bên tài trợ** 2,2 tỷ cộng phí, và tự trả từ tài khoản của mình sau khi nhà xuất khẩu trả chị. Có hợp đồng, phí ghi rõ: khoảng 2,0–2,5% mỗi 30 ngày tuỳ điểm của khách; bài này lấy 2,5% để tính.",
+      "key": "Nông hộ được trả đủ ngay, không ai phải gối đầu. Khoản nợ nằm ở một bên có hợp đồng và có vốn chịu được trễ.",
+      "changes": ["Bên tài trợ xuất hiện, trả nông hộ 2,2 tỷ", "Không cần ngân hàng, ứng trước hay gối đầu", "Chị Hoa nợ bên tài trợ"],
+      "show": ["fin"],
+      "hide": ["input"],
+      "focus": ["fin"],
+      "flows": [{ "from": "fin", "to": "farmers", "kind": "money", "label": "trả thay 2,2 tỷ" }],
+      "metrics": { "have": "3,0", "cost": "2,5%/30 ngày", "ngay": "0" }
+    },
+    {
+      "tag": "concept",
+      "short": "Một câu",
+      "title": "Hai cách nhìn một khoản cho vay",
+      "body": "Ngân hàng hỏi chị có gì để giữ. Bên tài trợ trong chuỗi hỏi hàng của chị đi đâu, ai mua, chị đã giao đúng bao nhiêu lần. Dữ liệu đó có được vì bên tài trợ đứng ngay trong giao dịch mua bán.",
+      "key": "Ngân hàng cho vay dựa trên tài sản. Bên tài trợ trong chuỗi cho vay dựa trên dòng hàng và dữ liệu.",
+      "changes": ["Thẻ một câu"],
+      "learned": [3],
+      "card": {
+        "title": "Một câu để nhớ",
+        "rows": [
+          ["Ngân hàng", "dựa trên tài sản"],
+          ["Bên tài trợ trong chuỗi", "dựa trên dòng hàng và dữ liệu"]
+        ]
+      }
+    },
+    {
+      "tag": "concept",
+      "short": "Quy ra năm",
+      "title": "Quy mọi nguồn về cùng một thước đo: % mỗi năm",
+      "body": "Ngân hàng 0,8%/tháng ≈ **9,6%/năm**, nhưng chỉ 500 triệu và chờ 14 ngày. Ứng trước của nhà xuất khẩu ≈ 3%/tháng ≈ **36%/năm**, ẩn trong giá. Gối đầu ≈ 1,3%/tháng ≈ **16%/năm**, ẩn trong giá, và làm gãy domino.\n\nBên tài trợ trong chuỗi: 2,5%/30 ngày ≈ **30%/năm**, ghi trong hợp đồng, chỉ tính cho số ngày dùng. Lô này: 2.200 triệu × 2,5% × 45/30 = **82,5 triệu**, khoảng 2,75% giá trị lô 3 tỷ.\n\n\"Có phải cho vay nặng lãi?\" Phí này ghi công khai trong hợp đồng, tách khỏi giá mua bán, và chỉ tính theo số ngày dùng. Pháp luật xếp loại khoản phí này thế nào là câu hỏi cho bộ phận pháp chế, không phải cho bài này.",
+      "key": "Không rẻ. Nhưng rẻ hơn nguồn ẩn đắt nhất, đủ số tiền, nhanh, và không làm người khác gãy theo.",
+      "changes": ["Thẻ so sánh chi phí theo năm"],
+      "card": {
+        "title": "Cùng một thước đo",
+        "rows": [
+          ["Ngân hàng", "≈ 9,6%/năm, chỉ 500 triệu"],
+          ["Nhà xuất khẩu ứng trước", "≈ 36%/năm, ẩn trong giá"],
+          ["Nông hộ gối đầu", "≈ 16%/năm, ẩn trong giá"],
+          ["Bên tài trợ trong chuỗi", "≈ 30%/năm, có hợp đồng"]
+        ],
+        "foot": "Phí lô này: 2.200 × 2,5% × 45/30 = 82,5 triệu."
+      }
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Tiền có thật đến từ đâu, và giá của nó",
+      "body": "Ngân hàng rẻ nhưng cho ít và chậm, vì năm lý do. Nguồn trong chuỗi có ngay nhưng đắt, ẩn trong giá, và gãy dây chuyền khi một người trả chậm. Bên tài trợ đứng trong chuỗi lấp khoảng trống bằng hợp đồng và dữ liệu giao dịch.",
+      "key": "Đắt hơn ngân hàng, nhưng có thật, nhanh và minh bạch. Nó dựa vào dòng hàng chứ không dựa vào sổ đỏ.",
+      "changes": ["Toàn bộ chuỗi trên sân khấu"],
+      "card": {
+        "title": "Nguồn · số tiền · chi phí",
+        "rows": [
+          ["Ngân hàng · 500 triệu", "≈ 9,6%/năm"],
+          ["Nhà xuất khẩu ứng trước · 900 triệu", "≈ 36%/năm, ẩn"],
+          ["Nông hộ gối đầu · 800 triệu", "≈ 16%/năm, ẩn"],
+          ["Bên tài trợ trong chuỗi · 2.200 triệu", "≈ 30%/năm, có hợp đồng"]
+        ],
+        "foot": "Chị Hoa trả bên tài trợ từ tài khoản của chị, sau khi nhà xuất khẩu trả chị."
+      }
+    }
+  ]
+}

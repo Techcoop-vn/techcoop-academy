@@ -1,0 +1,61 @@
+<template>
+  <style>
+    {{BASE}}
+    #s5-h { position: absolute; left: 120px; top: 70px; font-size: 72px; margin: 0; }
+    #s5-cal { position: absolute; left: 120px; top: 210px; width: 1090px; background: #fff; border: 1.5px solid #d6d3d1; border-radius: 20px; box-shadow: 0 6px 20px rgba(0,130,130,.06); overflow: hidden; }
+    #s5-cal .s5-head { padding: 22px 30px; background: #fafaf9; border-bottom: 1.5px solid #e7e5e4; font-size: 26px; font-weight: 600; }
+    #s5-cal .s5-head small { font-size: 19px; font-weight: 700; letter-spacing: .14em; color: #6f6a65; margin-right: 16px; }
+    #s5-cal .s5-body { padding: 18px 30px 24px; }
+    #s5-cal .s5-months { display: flex; margin-left: 310px; }
+    #s5-cal .s5-months span { width: 60px; text-align: center; font-family: "JBM"; font-size: 19px; color: #6f6a65; }
+    #s5-cal .s5-row { display: flex; align-items: center; height: 84px; }
+    #s5-cal .s5-name { width: 310px; flex: none; line-height: 1.2; }
+    #s5-cal .s5-name b { display: block; font-size: 27px; }
+    #s5-cal .s5-name span { display: block; font-size: 22px; color: #6f6a65; }
+    #s5-cal .s5-track { position: relative; width: 720px; height: 34px; background: #efeeec; }
+    #s5-cal .s5-seg { position: absolute; top: 0; height: 34px; background: #008282; }
+    #s5-cal .hot .s5-seg { background: #c0262d; }
+    #s5-cal .hot .s5-name b { color: #c0262d; }
+    #s5-facts { position: absolute; left: 1270px; top: 210px; width: 540px; }
+    #s5-facts .s5-ft { font-size: 26px; font-weight: 600; margin: 4px 0 18px; }
+    #s5-facts .s5-tile { background: #fff; border: 1.5px solid #d6d3d1; border-radius: 18px; padding: 26px 30px; margin-bottom: 20px; }
+    #s5-facts .s5-tile b { display: block; font-family: "BVP"; font-size: 72px; line-height: 1.05; font-weight: 800; color: #006b6b; letter-spacing: -0.02em; }
+    #s5-facts .s5-tile span { display: block; margin-top: 8px; font-size: 27px; color: #6f6a65; }
+    #s5-facts .s5-tile.risk b { color: #c0262d; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <h2 id="s5-h" class="disp">Bài học bằng hình, ít chữ</h2>
+    <div id="s5-cal">
+      <div class="s5-head"><small>LỊCH</small>Mùa thu hoạch chính (gần đúng, lệch theo tỉnh và năm)</div>
+      <div class="s5-body">
+        <div class="s5-months"><span>T1</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>T8</span><span>T9</span><span>T10</span><span>T11</span><span>T12</span></div>
+<div class="s5-row"><div class="s5-name"><b>Cà phê</b><span>Tây Nguyên</span></div><div class="s5-track"><i class="s5-seg" style="left:540px;width:180px;border-radius:15px 15px 15px 15px"></i></div></div>
+<div class="s5-row"><div class="s5-name"><b>Hồ tiêu</b><span>Tây Nguyên, Đông Nam Bộ</span></div><div class="s5-track"><i class="s5-seg" style="left:660px;width:60px;border-radius:15px 0 0 15px"></i><i class="s5-seg" style="left:0px;width:180px;border-radius:0 15px 15px 0"></i></div></div>
+<div class="s5-row"><div class="s5-name"><b>Điều</b><span>Đông Nam Bộ, rộ cuối tháng 3</span></div><div class="s5-track"><i class="s5-seg" style="left:60px;width:180px;border-radius:15px 15px 15px 15px"></i></div></div>
+<div class="s5-row"><div class="s5-name"><b>Sầu riêng</b><span>Đồng bằng sông Cửu Long</span></div><div class="s5-track"><i class="s5-seg" style="left:120px;width:180px;border-radius:15px 15px 15px 15px"></i></div></div>
+<div class="s5-row"><div class="s5-name"><b>Sầu riêng</b><span>Đông Nam Bộ</span></div><div class="s5-track"><i class="s5-seg" style="left:180px;width:240px;border-radius:15px 15px 15px 15px"></i></div></div>
+<div class="s5-row"><div class="s5-name"><b>Sầu riêng</b><span>Tây Nguyên</span></div><div class="s5-track"><i class="s5-seg" style="left:360px;width:300px;border-radius:15px 15px 15px 15px"></i></div></div>
+<div class="s5-row hot"><div class="s5-name"><b>HTX cà phê cần tiền</b><span>trả nông hộ ngay khi cân</span></div><div class="s5-track"><i class="s5-seg" style="left:540px;width:180px;border-radius:15px 15px 15px 15px"></i></div></div>
+      </div>
+    </div>
+    <div id="s5-facts">
+      <div class="s5-ft">Giá cà phê nhân trong nước 2025, đ/kg</div>
+      <div class="s5-tile"><b>133 nghìn</b><span>tháng 3</span></div>
+      <div class="s5-tile"><b>98–104 nghìn</b><span>cuối tháng 6</span></div>
+      <div class="s5-tile risk"><b>−25%</b><span>trong ba tháng</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s5-h", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.fromTo("#s5-cal", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.2);
+      document.querySelectorAll("#s5-cal .s5-row").forEach(function (row, i) {
+        tl.fromTo(row.querySelectorAll(".s5-seg"), { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out", stagger: 0.12 }, 0.6 + i * 0.2);
+      });
+      tl.fromTo("#s5-facts .s5-ft", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.1);
+      tl.fromTo("#s5-facts .s5-tile", { opacity: 0, scale: 0.9, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)", stagger: 0.5 }, 2.3);
+      window.__timelines["s5"] = tl;
+    })();
+  </script>
+</template>

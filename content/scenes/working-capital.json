@@ -1,0 +1,186 @@
+{
+  "id": "working-capital",
+  "title": "Khoảng trống vốn của một HTX cà phê",
+  "subtitle": "Xã viên muốn bán 100 tấn mỗi tháng, HTX có 5 tỷ và chỉ mua nổi 23%. Tiền đang kẹt ở đâu, và rút nó ra bằng cách nào? Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "cash", "label": "Tiền mặt HTX", "unit": "tỷ" },
+    { "id": "ccc", "label": "Số ngày tiền bị kẹt (CCC)", "unit": "ngày" },
+    { "id": "locked", "label": "Vốn bị giam", "unit": "tỷ" },
+    { "id": "share", "label": "Phần HTX mua nổi", "unit": "" },
+    { "id": "fin", "label": "Bên có vốn đang ứng", "unit": "tỷ" }
+  ],
+  "actors": [
+    { "id": "farmers", "label": "Xã viên", "sub": "trồng cà phê", "icon": "farmer", "x": 0, "y": 2 },
+    { "id": "coop", "label": "HTX cà phê", "sub": "gom hàng của xã viên", "icon": "coop", "x": 2, "y": 2 },
+    { "id": "yard", "label": "Sân phơi, kho", "sub": "của HTX", "icon": "warehouse", "x": 2, "y": 4 },
+    { "id": "exporter", "label": "Nhà máy chế biến", "sub": "nội địa, trả sau 45 ngày", "icon": "factory", "x": 5, "y": 2 },
+    { "id": "financer", "label": "Bên có vốn", "sub": "ví dụ: TechCoop", "icon": "company", "x": 3, "y": 0 }
+  ],
+  "learn": [
+    "Vốn lưu động khác vốn đầu tư",
+    "Số ngày tiền bị kẹt: CCC = DIO + DSO − DPO",
+    "Ba cách rút ngắn và vì sao chúng có giới hạn",
+    "Tài trợ thương mại chuyển khoảng trống sang ai"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "23%",
+      "title": "Xã viên muốn bán nhiều hơn số HTX trả nổi",
+      "body": "Một HTX cà phê ở Đắk Lắk gom hàng của xã viên: 100 tấn mỗi tháng, giá 100.000 đ/kg, tức 10 tỷ mỗi tháng, khoảng **333 triệu mỗi ngày**. HTX chỉ có **5 tỷ** tiền mặt.\n\n**Vốn lưu động** là tiền dùng để mua hàng hằng ngày rồi quay vòng về khi bán được. **Vốn đầu tư** là tiền mua máy sấy, xây kho, dùng nhiều năm. Bài này chỉ nói vốn lưu động. Số liệu là ví dụ minh hoạ.",
+      "key": "Vấn đề không phải HTX lỗ, mà tiền của HTX không quay về kịp để mua lô tiếp theo.",
+      "changes": ["Xã viên và HTX xuất hiện", "100 tấn mỗi tháng chờ được mua"],
+      "show": ["farmers", "coop"],
+      "focus": ["coop"],
+      "flows": [{ "from": "farmers", "to": "coop", "kind": "goods", "label": "100 tấn mỗi tháng" }],
+      "metrics": { "cash": "5", "ccc": "—", "locked": "—", "share": "—", "fin": "0" },
+      "learned": [0]
+    },
+    {
+      "tag": "concept",
+      "short": "Trả ngay",
+      "title": "Xã viên đòi tiền ngay khi cân",
+      "body": "Xã viên vừa thu hoạch, cần tiền trả công hái và nợ phân. Họ đòi tiền **ngay khi cân hàng**. HTX không được nợ ai ngày nào.\n\nSố ngày mình được nợ người bán sau khi nhận hàng gọi là **DPO**. Ở đây DPO = 0.",
+      "key": "Được nợ người bán càng lâu thì mình càng ít phải bỏ tiền ra trước. HTX này không được nợ ngày nào.",
+      "changes": ["Tiền đi từ HTX sang xã viên ngay ngày cân", "DPO = 0"],
+      "flows": [{ "from": "coop", "to": "farmers", "kind": "money", "label": "trả ngay khi cân" }],
+      "metrics": { "ccc": "0" }
+    },
+    {
+      "tag": "concept",
+      "short": "Hàng nằm",
+      "title": "Hàng nằm trên sân phơi 20 ngày",
+      "body": "Cà phê phải phơi, phân loại, rồi chờ đủ chuyến xe. Từ lúc mua tới lúc giao đi mất **20 ngày**. Trong 20 ngày đó tiền đã trả cho xã viên nằm dưới dạng hàng.\n\nSố ngày hàng nằm trong kho gọi là **DIO**. Ở đây DIO = 20.",
+      "key": "Hàng nằm trong kho là tiền đã chi nhưng chưa bán được.",
+      "changes": ["Sân phơi, kho xuất hiện", "DIO = 20, tiền kẹt 20 ngày"],
+      "show": ["yard"],
+      "flows": [{ "from": "coop", "to": "yard", "kind": "goods", "label": "phơi, phân loại 20 ngày" }],
+      "metrics": { "ccc": "20" }
+    },
+    {
+      "tag": "concept",
+      "short": "Chờ tiền",
+      "title": "Nhà máy nhận hàng, 45 ngày sau mới trả",
+      "body": "HTX giao cà phê cho một nhà máy chế biến trong nước. Nhà máy trả tiền **45 ngày sau khi nhận hàng**. Số ngày chờ người mua trả gọi là **DSO**. Ở đây DSO = 45.\n\nGhép ba con số lại được **số ngày tiền bị kẹt**, viết tắt CCC (cash conversion cycle):\n\nCCC = DIO + DSO − DPO = 20 + 45 − 0 = **65 ngày**.",
+      "key": "CCC là số ngày từ lúc tiền rời túi HTX tới lúc nó quay về. Cộng thời gian hàng nằm và thời gian chờ người mua, trừ thời gian được nợ người bán.",
+      "changes": ["Nhà máy chế biến xuất hiện", "Hàng đi sang nhà máy, tiền về sau 45 ngày", "CCC = 65"],
+      "show": ["exporter"],
+      "flows": [
+        { "from": "yard", "to": "exporter", "kind": "goods", "label": "giao 100 tấn" },
+        { "from": "exporter", "to": "coop", "kind": "money", "label": "trả sau 45 ngày" }
+      ],
+      "metrics": { "ccc": "65" },
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Băng chuyền",
+      "title": "65 ngày tiền luôn nằm ngoài, như trên băng chuyền",
+      "body": "Hình dung một băng chuyền. Mỗi ngày HTX đặt lên đó 333 triệu để mua cà phê. Tiền của ngày 1 quay về vào ngày 66, tiền của ngày 2 về vào ngày 67, cứ thế.\n\nVì vậy lúc nào trên băng chuyền cũng có 65 ngày tiền chưa về: 333 triệu × 65 ≈ **21,7 tỷ** bị giam liên tục, dù HTX bán có lãi.",
+      "key": "Vốn bị giam = tiền mua mỗi ngày × số ngày tiền bị kẹt. Đó là số tiền HTX phải có sẵn để mua hết hàng.",
+      "changes": ["Vốn bị giam: 333 triệu × 65 ≈ 21,7 tỷ"],
+      "focus": ["coop"],
+      "metrics": { "locked": "21,7" }
+    },
+    {
+      "tag": "risk",
+      "short": "Chỉ 23%",
+      "title": "5 tỷ chỉ đủ cho 23% số cà phê",
+      "body": "HTX cần 21,7 tỷ nhưng có 5 tỷ: 5 / 21,7 ≈ **23%**. HTX chỉ mua nổi khoảng 23 trong 100 tấn mỗi tháng.\n\n77% còn lại xã viên phải bán cho thương lái, thường với giá thấp hơn vì cần tiền gấp.\n\n**Đoán trước khi bấm Tiếp:** nếu HTX rút thời gian hàng nằm từ 20 xuống 12 ngày, số ngày tiền bị kẹt còn bao nhiêu?",
+      "key": "Thiếu vốn lưu động làm HTX mất hàng và xã viên mất giá, dù không ai làm ăn thua lỗ.",
+      "changes": ["HTX bị đánh dấu thiếu vốn", "Phần mua nổi: 23%"],
+      "alert": ["coop"],
+      "metrics": { "share": "23%" }
+    },
+    {
+      "tag": "how",
+      "short": "Bán nhanh",
+      "title": "Cách thứ nhất: cho hàng nằm ít ngày hơn",
+      "body": "Có ba cách rút ngắn số ngày tiền bị kẹt: giảm DIO, giảm DSO, hoặc tăng DPO. HTX thử cách thứ nhất: thuê thêm sân phơi, gọi xe sớm hơn, DIO từ 20 xuống 12.\n\nCCC = 12 + 45 − 0 = **57 ngày**. Vốn bị giam: 333 triệu × 57 ≈ 19,0 tỷ. Phần mua nổi: 5 / 19,0 ≈ 26%.",
+      "key": "Bán nhanh có giúp, nhưng ít: cà phê vẫn phải phơi, nên DIO không xuống 0 được.",
+      "changes": ["Thẻ ba cách rút ngắn, đang thử cách thứ nhất", "CCC 65 → 57, vốn bị giam 21,7 → 19,0 tỷ"],
+      "focus": ["yard"],
+      "metrics": { "ccc": "57", "locked": "19,0", "share": "26%" },
+      "predict": { "question": "DIO 20 → 12 thì CCC bao nhiêu?", "answer": "57" },
+      "card": {
+        "title": "Ba cách rút ngắn",
+        "rows": [
+          ["1. Giảm DIO: bán nhanh hơn", "đang thử: 57 ngày"],
+          ["2. Giảm DSO: thu tiền sớm hơn", "chưa thử"],
+          ["3. Tăng DPO: nợ người bán lâu hơn", "chưa thử"]
+        ]
+      }
+    },
+    {
+      "tag": "case",
+      "short": "Thu sớm?",
+      "title": "Hai cách còn lại bị từ chối",
+      "body": "HTX xin nhà máy trả sau 30 ngày thay vì 45. Nhà máy từ chối: chính họ cũng đang chờ nhà phân phối trả tiền. Cách thứ hai bị gạch.\n\nCách thứ ba là xin xã viên cho nợ. Ở bước 2 đã thấy xã viên đòi tiền ngay khi cân. Cách thứ ba cũng bị gạch.",
+      "key": "Mỗi người trong chuỗi đều muốn thu sớm và trả muộn. Ép người mua hoặc người bán chỉ đẩy khoảng trống sang họ.",
+      "changes": ["HTX xin nhà máy trả sớm và bị từ chối", "Cách thứ hai và thứ ba bị gạch"],
+      "alert": ["exporter"],
+      "flows": [{ "from": "coop", "to": "exporter", "kind": "request", "label": "trả sau 30 ngày?" }],
+      "learned": [2],
+      "card": {
+        "title": "Ba cách rút ngắn",
+        "rows": [
+          ["1. Giảm DIO: bán nhanh hơn", "được: 57 ngày"],
+          ["2. Giảm DSO: thu tiền sớm hơn", "gạch: nhà máy từ chối"],
+          ["3. Tăng DPO: nợ người bán lâu hơn", "gạch: xã viên đòi ngay"]
+        ]
+      }
+    },
+    {
+      "tag": "how",
+      "short": "Cách thứ tư",
+      "title": "Cách thứ tư: một bên có vốn trả HTX ngay",
+      "body": "Một bên có sẵn vốn đứng vào giữa: trả HTX **ngay khi giao hàng**, rồi chờ nhà máy trả sau 45 ngày. Cách này gọi là **tài trợ thương mại**: tiền gắn với một lô hàng cụ thể, và nguồn trả là tiền bán chính lô hàng đó.\n\nVới HTX, DSO về 0: CCC = 12 + 0 − 0 = **12 ngày**. Vốn bị giam: 333 triệu × 12 ≈ 4,0 tỷ. 5 tỷ đủ mua hết 100 tấn. Bên có vốn đang ứng 333 triệu × 45 ≈ **15 tỷ**.",
+      "key": "Tài trợ thương mại không làm 45 ngày biến mất. Nó đổi người phải ôm 45 ngày đó.",
+      "changes": ["Bên có vốn xuất hiện, trả HTX ngay khi giao", "CCC của HTX 57 → 12, mua nổi 100%", "Bên có vốn ứng 15 tỷ"],
+      "show": ["financer"],
+      "focus": ["financer"],
+      "flows": [{ "from": "financer", "to": "coop", "kind": "money", "label": "trả ngay khi giao" }],
+      "metrics": { "ccc": "12", "locked": "4,0", "share": "100%", "fin": "15" },
+      "card": {
+        "title": "Ba cách rút ngắn, và cách thứ tư",
+        "rows": [
+          ["1. Giảm DIO: bán nhanh hơn", "được: 57 ngày"],
+          ["2. Giảm DSO: thu tiền sớm hơn", "gạch"],
+          ["3. Tăng DPO: nợ người bán lâu hơn", "gạch"],
+          ["4. Bên có vốn trả ngay", "12 ngày"]
+        ]
+      }
+    },
+    {
+      "tag": "risk",
+      "short": "Rủi ro chuyển",
+      "title": "Khoảng 45 ngày chuyển sang bên có vốn",
+      "body": "Giờ nhà máy trả tiền cho bên có vốn sau 45 ngày. Nếu nhà máy trả chậm hoặc không trả, người mất tiền là bên có vốn, không còn là HTX.\n\nVì vậy bên có vốn thu **phí** cho số ngày tiền nằm ngoài, **thẩm định** người mua trước khi ứng, và đặt **hạn mức**: số tiền tối đa sẵn sàng ứng cho một khách cùng lúc.",
+      "key": "Ai ôm khoảng trống thì người đó chịu rủi ro, nên người đó cần phí, thẩm định và hạn mức.",
+      "changes": ["Nhà máy trả bên có vốn sau 45 ngày", "Rủi ro nhà máy không trả nằm ở bên có vốn"],
+      "alert": ["financer"],
+      "flows": [{ "from": "exporter", "to": "financer", "kind": "money", "label": "trả sau 45 ngày" }],
+      "learned": [3]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Tiền kẹt ở đâu, và ai gánh nó",
+      "body": "HTX không lỗ, nhưng 65 ngày tiền bị kẹt làm nó chỉ mua nổi 23% hàng. Bán nhanh giúp một chút; ép người mua hay người bán thì không được. Một bên có vốn đứng vào giữa đưa số ngày kẹt của HTX về 12.",
+      "key": "Khoảng trống vốn không biến mất, nó chuyển sang bên có vốn. Ôm khoảng trống đó có phí và có rủi ro: đó là chỗ TechCoop làm ăn.",
+      "changes": ["Toàn bộ chuỗi trên sân khấu"],
+      "card": {
+        "title": "Trước và sau",
+        "rows": [
+          ["Số ngày tiền bị kẹt lúc đầu", "65 ngày"],
+          ["Vốn bị giam lúc đầu", "21,7 tỷ"],
+          ["HTX mua nổi lúc đầu", "23%"],
+          ["Sau khi bán nhanh hơn", "57 ngày, 26%"],
+          ["Có bên có vốn trả ngay", "12 ngày, 100%"],
+          ["Bên có vốn đang ứng", "15 tỷ"]
+        ],
+        "foot": "15 tỷ phải thu từ nhà máy giờ nằm ở bên có vốn. Bài sau: vì sao ngân hàng thường không làm bên có vốn này."
+      }
+    }
+  ]
+}

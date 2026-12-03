@@ -1,0 +1,169 @@
+{
+  "id": "export-deal",
+  "title": "Một lô tiêu đi Trung Quốc: từ cơ hội tới quyết toán",
+  "subtitle": "Nhà cung cấp đòi cọc trước, người mua trả sau thông quan, bên bảo lãnh gần hết hạn mức. Đi theo lô tiêu ở bài lãi lỗ từ lúc mở tới lúc chia lợi nhuận. Số liệu minh hoạ, tính bằng triệu VND.",
+  "metrics": [
+    { "id": "out", "label": "Tiền TechCoop nằm ngoài", "unit": "triệu" },
+    { "id": "gos", "label": "Dư nợ bên bảo lãnh", "unit": "triệu" },
+    { "id": "avail", "label": "Hạn mức bên bảo lãnh còn", "unit": "triệu" },
+    { "id": "docs", "label": "Chứng từ bắt buộc", "unit": "" },
+    { "id": "day", "label": "Ngày", "unit": "" }
+  ],
+  "actors": [
+    { "id": "am", "label": "AM xuất khẩu", "sub": "người mở thương vụ", "icon": "person", "x": 3, "y": 4 },
+    { "id": "tc", "label": "TechCoop", "sub": "pháp nhân xuất khẩu", "icon": "company", "x": 3, "y": 2 },
+    { "id": "guarantor", "label": "Bên bảo lãnh", "sub": "hạn mức 5.000 tr", "icon": "team", "x": 0, "y": 0 },
+    { "id": "approver", "label": "Kiểm và duyệt", "sub": "FinOps, BO, R&C, cấp trên", "icon": "team", "x": 4, "y": 1 },
+    { "id": "supplier", "label": "NCC tiêu", "sub": "Gia Lai", "icon": "warehouse", "x": 0, "y": 2 },
+    { "id": "treasury", "label": "Treasury", "sub": "chuyển tiền, ngân hàng", "icon": "bank", "x": 5, "y": 0 },
+    { "id": "border", "label": "Cửa khẩu", "sub": "đường bộ", "icon": "customs", "x": 5, "y": 3 },
+    { "id": "buyer", "label": "Người mua", "sub": "Bằng Tường, Trung Quốc", "icon": "buyer", "x": 7, "y": 1 }
+  ],
+  "learn": [
+    "Một cơ hội gồm người mua, nhà cung cấp và một bên bảo lãnh có hạn mức",
+    "Màu của đơn xuất khẩu quyết định ai kiểm và ai duyệt",
+    "Chi vượt hạn mức bên bảo lãnh: không bị chặn, phải thêm BOD duyệt",
+    "Chứng từ mở ra hoá đơn bán; quyết toán khoá lợi nhuận và phần chia"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Ba điều kiện",
+      "title": "Ba bên, ba điều kiện về tiền",
+      "body": "Lô tiêu ở bài [lãi lỗ](#l-techcoop-earns-story) giờ đi thật. Nhà cung cấp (NCC) ở Gia Lai đòi **cọc 30%** khi ký và trả nốt khi giao hàng. Người mua ở Bằng Tường trả **100% sau khi hàng thông quan** phía Trung Quốc.\n\nThương vụ có một **bên bảo lãnh**. Hạn mức của họ là 5.000 triệu, và 3 thương vụ đang mở đã dùng 3.800. **Dư nợ bên bảo lãnh** là số tiền TechCoop đã chi cho các thương vụ của họ mà chưa thu về; phần còn lại của hạn mức là 1.200. Số liệu minh hoạ.",
+      "key": "TechCoop phải bỏ tiền ra trước, và phần dùng được của hạn mức bên bảo lãnh nhỏ hơn số tiền sẽ phải chi.",
+      "changes": ["TechCoop và bên bảo lãnh xuất hiện", "Hạn mức bên bảo lãnh: dùng 3.800, còn 1.200"],
+      "show": ["tc", "guarantor"],
+      "metrics": { "out": "0", "gos": "3.800", "avail": "1.200", "docs": "0/3", "day": "Ngày 0" }
+    },
+    {
+      "tag": "how",
+      "short": "Cơ hội",
+      "title": "AM mở một cơ hội",
+      "body": "**Cơ hội** là một thương vụ đang bàn, chưa ký. AM ghi đủ bốn thứ: người mua, NCC, bên bảo lãnh, và lô hàng: 10 tấn tiêu đen, mua 1.500 triệu, bán 1.550 triệu (khoảng 59.600 USD).\n\nBên bảo lãnh đi theo thương vụ từ đây tới lúc quyết toán: mọi khoản TechCoop chi cho lô này đều tính vào hạn mức của họ.",
+      "key": "Một cơ hội luôn có tên bên bảo lãnh, vì hạn mức của bên đó giới hạn số tiền TechCoop dám bỏ ra.",
+      "changes": ["AM xuất hiện", "Cơ hội mở: 10 tấn, mua 1.500, bán 1.550"],
+      "show": ["am"],
+      "flows": [{ "from": "am", "to": "tc", "kind": "data", "label": "mở cơ hội" }],
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Chấm màu",
+      "title": "Chấm màu theo bảng xuất khẩu: Đỏ",
+      "body": "Cách chấm giống bài [tín dụng](#l-credit-layers-story): mỗi tiêu chí một màu, màu xấu nhất thắng. Bảng duyệt đơn xuất khẩu (áp dụng từ 1/10/2026) có nhiều tiêu chí; bốn tiêu chí chính của lô này:\n\n- Giá trị đơn khoảng 59.600 USD, dưới 200 nghìn USD: **Xanh**\n- Cọc NCC 30%, trên 20% và không quá 30%: **Cam**\n- Lãi gộp (1.550 − 1.500) / 1.550 = 3,2%, dưới 5%: **Đỏ**\n- Người mua không có nợ quá hạn: **Xanh**\n\nĐơn là **Đỏ**. Người duyệt cuối của đơn Đỏ là CEO.",
+      "key": "Một đơn nhỏ vẫn có thể Đỏ: lãi gộp mỏng một mình đủ kéo cả đơn lên cấp cao nhất.",
+      "changes": ["Đơn được chấm màu Đỏ"],
+      "focus": ["tc"],
+      "card": {
+        "title": "Bốn tiêu chí của lô tiêu",
+        "rows": [
+          ["Giá trị đơn ≈ 59.600 USD", "Xanh"],
+          ["Cọc NCC 30%", "Cam"],
+          ["Lãi gộp 3,2%", "Đỏ"],
+          ["Nợ quá hạn 0", "Xanh"],
+          ["Đơn (xấu nhất thắng)", "Đỏ"]
+        ],
+        "total": true,
+        "foot": "Ngưỡng theo bảng duyệt đơn xuất khẩu của công ty; ngưỡng có thể đổi theo phiên bản."
+      }
+    },
+    {
+      "tag": "how",
+      "short": "Duyệt",
+      "title": "Kiểm chéo rồi leo từng bậc duyệt",
+      "body": "Đơn đi lên từng bậc, bắt đầu từ người phụ trách trực tiếp. Đơn Cam hoặc Đỏ, trước khi tới cấp có quyền duyệt, phải qua một lớp **kiểm chéo** của ba bộ phận: FinOps, BO (Biz Ops) và **R&C** (Legal, Risk & Compliance: pháp chế, rủi ro và tuân thủ; tài liệu nội bộ còn viết LRC). R&C kiểm đối tác có bị cấm vận không, có dấu hiệu rửa tiền hay gian lận không.\n\nTheo handbook, R&C có quyền phủ quyết khi thấy những rủi ro đó, và người đề nghị không được coi đề nghị của mình là đã duyệt. Đó là chính sách; hệ thống thật thực thi tới đâu, có chỗ khác handbook, học ở phần khung. Ở đây CEO duyệt.",
+      "key": "Màu quyết định đường đi: đơn càng đỏ càng nhiều người xem, và có một bộ phận được quyền nói không.",
+      "changes": ["Người kiểm và người duyệt xuất hiện", "Đơn đã duyệt"],
+      "show": ["approver"],
+      "flows": [{ "from": "approver", "to": "tc", "kind": "doc", "label": "đã duyệt" }],
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Hợp đồng",
+      "title": "Ký hợp đồng: thương vụ thành Đã ký",
+      "body": "TechCoop ký hai hợp đồng đứng tên mình: mua với NCC, bán với người mua. Thương vụ chuyển sang **Đã ký**. Từ đây có hai bản ghi mới: **đơn bán** cho người mua, và **lô giao hàng**, nơi gom hàng, chứng từ, chi phí và sau cùng là lợi nhuận của chuyến này.",
+      "key": "Đã ký là lúc thương vụ thành việc phải làm: có đơn bán để thu tiền và có lô giao hàng để theo dõi.",
+      "changes": ["NCC xuất hiện", "Thương vụ: Đã ký", "Đơn bán và lô giao hàng được tạo"],
+      "show": ["supplier"],
+      "flows": [{ "from": "tc", "to": "supplier", "kind": "doc", "label": "hợp đồng mua" }]
+    },
+    {
+      "tag": "how",
+      "short": "Cọc 30%",
+      "title": "Chi cọc 450 qua đúng chuỗi chi tiền",
+      "body": "Cọc 30% × 1.500 = **450**. Phiếu chi đi đúng chuỗi ở bài [ổ khoá tiền](#l-money-controls-story): BO đề nghị → FinOps kiểm → người duyệt → Treasury chuyển → khớp sao kê thì mới là Đã trả.\n\nDư nợ bên bảo lãnh 3.800 + 450 = 4.250; hạn mức còn 5.000 − 4.250 = 750.",
+      "key": "Mỗi đồng chi cho lô này làm phần còn lại của hạn mức bên bảo lãnh nhỏ đi.",
+      "changes": ["Treasury xuất hiện", "450 tới NCC", "Hạn mức bên bảo lãnh còn 750"],
+      "show": ["treasury"],
+      "flows": [{ "from": "treasury", "to": "supplier", "kind": "money", "label": "cọc 450 tr" }],
+      "metrics": { "out": "450", "gos": "4.250", "avail": "750" }
+    },
+    {
+      "tag": "case",
+      "short": "Vượt hạn mức",
+      "title": "Ngày 15: khoản chi lớn hơn phần hạn mức còn lại",
+      "body": "Ngày 15 NCC giao hàng, TechCoop phải trả nốt **1.050**, mà hạn mức bên bảo lãnh chỉ còn **750**. Phiếu chi hiện cờ **vượt hạn mức bên bảo lãnh**.\n\nPhiếu không bị chặn. Nó phải qua thêm một bậc: **BOD** duyệt. BOD duyệt, Treasury chi. Dư nợ 4.250 + 1.050 = 5.300; hạn mức còn 5.000 − 5.300 = **−300**.",
+      "key": "Vượt hạn mức bên bảo lãnh không làm dừng thương vụ; nó chuyển quyết định lên BOD và để lại dấu vết.",
+      "changes": ["Bên bảo lãnh bị đánh dấu: vượt hạn mức 300", "1.050 tới NCC sau khi BOD duyệt"],
+      "alert": ["guarantor"],
+      "flows": [{ "from": "treasury", "to": "supplier", "kind": "money", "label": "1.050 tr (BOD duyệt)" }],
+      "metrics": { "out": "1.500", "gos": "5.300", "avail": "−300", "day": "Ngày 15" },
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "Chứng từ",
+      "title": "Đủ ba chứng từ: lô đi và hoá đơn bán ra đời",
+      "body": "Tờ khai hải quan, hoá đơn thương mại và chứng từ vận tải đã đủ: lô giao hàng chuyển sang **Đang vận chuyển**, và hoá đơn cho người mua ra đời cùng lúc. Ngày 18 xe ra cửa khẩu.\n\nHàng đi đường bộ. Chứng từ vận tải đường bộ chỉ là biên nhận chở hàng, không phải **giấy sở hữu** như vận đơn đường biển ở bài [xuất khẩu](#l-export-basics-story). Giữ giấy không giữ được hàng: nếu người mua không trả, TechCoop không còn gì trong tay để đổi lấy tiền.",
+      "key": "Chứng từ mở ra hoá đơn bán, nhưng ở đường bộ chúng không giữ hàng thay TechCoop.",
+      "changes": ["Cửa khẩu xuất hiện", "Đủ 3/3 chứng từ", "Hoá đơn 1.550 cho người mua"],
+      "show": ["border"],
+      "flows": [{ "from": "supplier", "to": "border", "kind": "goods", "label": "10 tấn qua biên giới" }],
+      "metrics": { "docs": "3/3", "day": "Ngày 18" },
+      "learned": [3]
+    },
+    {
+      "tag": "how",
+      "short": "Tiền về",
+      "title": "Ngày 25: người mua trả, sổ khớp sao kê",
+      "body": "Ngày 20 lô thông quan phía Trung Quốc. Ngày 25 người mua trả **1.550** vào tài khoản của TechCoop. Dòng tiền vào khớp sao kê, hoá đơn thành **Đã thanh toán**.\n\nTiền nằm ngoài về 0. Dư nợ bên bảo lãnh 5.300 − 1.500 = 3.800; hạn mức còn lại về 1.200.",
+      "key": "Hạn mức của bên bảo lãnh chỉ được trả lại khi tiền thật của người mua đã về.",
+      "changes": ["Người mua xuất hiện", "1.550 về TechCoop", "Hạn mức bên bảo lãnh còn 1.200"],
+      "show": ["buyer"],
+      "flows": [{ "from": "buyer", "to": "treasury", "kind": "money", "label": "1.550 tr" }],
+      "metrics": { "out": "0", "gos": "3.800", "avail": "1.200", "day": "Ngày 25" }
+    },
+    {
+      "tag": "how",
+      "short": "Quyết toán",
+      "title": "Quyết toán: khoá lợi nhuận, chi phần chia",
+      "body": "FinOps đóng lô giao hàng; lợi nhuận bị khoá, không ai sửa được nữa. Bậc thang như bài lãi lỗ:\n\n- Lãi gộp 1.550 − 1.500 = 50; trừ chi phí 12 → lãi ròng **38**\n- Phí TechCoop giữ: 450 × 2,5% × 25/30 + 1.050 × 2,5% × 10/30 = 9,375 + 8,75 = **18,125**\n- Phần chia: 38 − 18,125 = **19,875** cho bên bảo lãnh\n\nKhoản 19,875 cũng là một phiếu chi, đi lại đúng chuỗi chi tiền.",
+      "key": "Quyết toán là lúc con số được khoá; phần chia chỉ được chi sau khi tiền người mua đã về.",
+      "changes": ["Lô giao hàng đã đóng", "19,875 tới bên bảo lãnh"],
+      "flows": [{ "from": "treasury", "to": "guarantor", "kind": "money", "label": "19,875 tr" }],
+      "learned": [3]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Kế hoạch → Thực tế của lô tiêu",
+      "body": "Thương vụ đi từ đầu tới cuối mà không hỏng, nhưng có một lúc vượt hạn mức bên bảo lãnh. Người kiểm khác người chi. Vượt hạn mức không bị chặn mà phải lên BOD. Lợi nhuận chỉ có khi lô đã đóng.",
+      "key": "Hàng, tiền và chứng từ chạy song song; xuất khẩu thêm màu duyệt trước khi ký và bên bảo lãnh cùng gánh sau khi đóng.",
+      "changes": ["Thẻ tổng kết của thương vụ"],
+      "card": {
+        "title": "Kế hoạch → Thực tế",
+        "rows": [
+          ["Tiền TechCoop nằm ngoài", "0 → 1.500 (ngày 15) → 0 (ngày 25)"],
+          ["Hạn mức bên bảo lãnh còn", "1.200 → 750 → −300 → 1.200"],
+          ["Màu đơn, người duyệt cuối", "Đỏ, CEO"],
+          ["Lãi ròng", "38"],
+          ["Phí TechCoop giữ", "18,125"],
+          ["Phần chia cho bên bảo lãnh", "19,875"]
+        ],
+        "foot": "Đơn vị triệu VND. Nếu người mua không trả, bên bảo lãnh bù trước; phần họ không bù nổi là lỗ của TechCoop (bài sau)."
+      }
+    }
+  ]
+}

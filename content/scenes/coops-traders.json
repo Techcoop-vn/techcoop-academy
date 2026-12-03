@@ -1,0 +1,160 @@
+{
+  "id": "coops-traders",
+  "title": "Hợp tác xã, thương lái, đại lý",
+  "subtitle": "30 hộ ở Cư M'gar bán lẻ bị trả thấp hơn 3.000 đ/kg. Họ lập hợp tác xã, và đụng ngay bài toán tiền mặt. Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "tv", "label": "Thành viên", "unit": "hộ" },
+    { "id": "von", "label": "Vốn góp", "unit": "triệu VND" },
+    { "id": "gom", "label": "HTX gom được", "unit": "tấn" },
+    { "id": "gia", "label": "Hộ nhận", "unit": "đ/kg" },
+    { "id": "tien", "label": "Tiền mặt HTX", "unit": "triệu VND" }
+  ],
+  "actors": [
+    { "id": "households", "label": "30 nông hộ", "sub": "mỗi hộ 3 tấn", "icon": "farmer", "x": 0, "y": 2 },
+    { "id": "trader", "label": "Thương lái", "sub": "trả tiền mặt", "icon": "person", "x": 3, "y": 0 },
+    { "id": "coop", "label": "HTX Cư M'gar", "sub": "30 thành viên", "icon": "coop", "x": 2, "y": 2 },
+    { "id": "input", "label": "Đại lý vật tư", "sub": "phân bón", "icon": "shop", "x": 1, "y": 4 },
+    { "id": "roaster", "label": "Nhà máy rang xay", "sub": "trả sau 30 ngày", "icon": "factory", "x": 5, "y": 2 },
+    { "id": "depot", "label": "Đại lý thu mua", "sub": "nhận ký gửi", "icon": "warehouse", "x": 4, "y": 4 }
+  ],
+  "learn": [
+    "HTX là gì, khác công ty ở đâu",
+    "Vì sao bán chung được giá tốt hơn, và vì sao nó làm HTX thiếu tiền",
+    "Trung gian làm những việc gì"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Bán lẻ",
+      "title": "Mỗi hộ bán vài tấn và bị trả thấp",
+      "body": "Ở Cư M'gar, Đắk Lắk, có 30 hộ trồng cà phê, mỗi hộ có 3 tấn cà phê nhân sau vụ. Thương lái tới vườn trả 92.000 đ/kg, trong khi đại lý ở huyện đang mua 95.000 đ/kg.\n\nMột hộ 3 tấn không đủ sức chở hàng lên huyện hay mặc cả. Chênh 3.000 đ/kg trên 3 tấn là 9 triệu mỗi hộ. Số liệu trong bài là ví dụ minh hoạ.",
+      "key": "Bán lẻ từng hộ thì yếu thế: lượng nhỏ, cần tiền ngay, không có lựa chọn.",
+      "changes": ["30 nông hộ và thương lái xuất hiện"],
+      "show": ["households", "trader"],
+      "alert": ["households"],
+      "flows": [{ "from": "trader", "to": "households", "kind": "request", "label": "trả 92.000 đ/kg" }],
+      "metrics": { "tv": "0", "von": "0", "gom": "0", "gia": "92.000", "tien": "0" }
+    },
+    {
+      "tag": "concept",
+      "short": "Lập HTX",
+      "title": "30 hộ góp vốn lập hợp tác xã",
+      "body": "**Hợp tác xã** (HTX) là một tổ chức do chính các hộ góp vốn lập ra, được pháp luật công nhận như một **pháp nhân**: có tên, tài khoản và sổ sách riêng, ký được hợp đồng. Hai luật làm nó khác một công ty:\n\n- **Một người một phiếu.** Quyền biểu quyết không theo số vốn góp.\n- **Chia theo mức dùng dịch vụ.** Thu nhập của HTX chia chủ yếu theo việc mỗi thành viên mua, bán qua HTX bao nhiêu, nên ai bán qua HTX nhiều thì được chia nhiều.\n\nMỗi hộ góp 20 triệu: 30 × 20 = 600 triệu.",
+      "key": "Ở công ty, ai góp nhiều vốn thì quyết nhiều. Ở HTX, thành viên vừa là chủ vừa là người dùng dịch vụ.",
+      "changes": ["HTX xuất hiện", "600 triệu vốn góp vào tài khoản HTX"],
+      "show": ["coop"],
+      "focus": ["coop"],
+      "flows": [{ "from": "households", "to": "coop", "kind": "money", "label": "góp 20 triệu/hộ" }],
+      "metrics": { "tv": "30", "von": "600", "tien": "600" },
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Mua chung",
+      "title": "HTX mua phân sỉ rồi bán chịu cho thành viên",
+      "body": "Mua lẻ, 30 hộ sẽ trả tổng cộng khoảng 326 triệu cho lượng phân cần dùng. HTX mua sỉ một lần với giá **300 triệu**, rẻ hơn khoảng 8%.\n\nHTX bán chịu lại cho thành viên: lấy phân bây giờ, trả sau khi bán cà phê cuối vụ. Tiền mặt của HTX còn 600 − 300 = 300 triệu.",
+      "key": "Mua chung cho giá sỉ, nhưng HTX phải bỏ tiền ra trước và chờ thành viên trả.",
+      "changes": ["Đại lý vật tư xuất hiện", "Phân đi tới HTX, 300 triệu đi tới đại lý"],
+      "show": ["input"],
+      "flows": [
+        { "from": "input", "to": "coop", "kind": "goods", "label": "phân 300 triệu" },
+        { "from": "coop", "to": "input", "kind": "money", "label": "300 triệu" }
+      ],
+      "metrics": { "tien": "300" },
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Bán chung",
+      "title": "HTX ký bán 90 tấn cho nhà máy rang xay",
+      "body": "Gom 30 hộ × 3 tấn = 90 tấn, HTX đủ lớn để bán thẳng cho một nhà máy rang xay trong nước. Giá 97.000 đ/kg, tổng **8.730 triệu**, nhưng nhà máy **trả sau 30 ngày** kể từ khi nhận hàng.\n\nHTX hứa trả thành viên 95.000 đ/kg và giữ lại 2.000 đ/kg (180 triệu) để trả chi phí chở, phơi, sổ sách.",
+      "key": "Bán chung nâng giá hộ nhận từ 92.000 lên 95.000 đ/kg, vì lô lớn bỏ qua được một tầng trung gian.",
+      "changes": ["Nhà máy rang xay xuất hiện", "Hợp đồng 90 tấn, tiền về sau 30 ngày"],
+      "show": ["roaster"],
+      "flows": [{ "from": "coop", "to": "roaster", "kind": "goods", "label": "90 tấn, trả sau 30 ngày" }],
+      "metrics": { "gom": "90", "gia": "95.000" },
+      "learned": [1]
+    },
+    {
+      "tag": "risk",
+      "short": "Kẹt tiền",
+      "title": "Thành viên đòi tiền ngay khi cân",
+      "body": "Ngày giao hàng, thành viên muốn nhận tiền ngay như khi bán cho thương lái: 95.000 × 90 tấn = **8.550 triệu**. Nợ phân thì họ trả sau khi nhận tiền.\n\nHTX chỉ có 300 triệu tiền mặt, còn nhà máy 30 ngày nữa mới trả. HTX thiếu 8.550 − 300 = **8.250 triệu**.",
+      "key": "Bán chung được giá hơn, nhưng đẩy HTX vào đúng chỗ của mọi trung gian: phải trả người bán trước khi người mua trả mình.",
+      "changes": ["HTX bị đánh dấu: thiếu 8.250 triệu", "Thành viên đòi tiền"],
+      "alert": ["coop"],
+      "predict": {
+        "question": "Thành viên đòi được trả ngay khi cân. HTX thiếu bao nhiêu tiền mặt?",
+        "options": ["Không thiếu, đã có vốn góp", "300 triệu", "8.250 triệu", "8.730 triệu"],
+        "answer": 2,
+        "explain": "Phải trả 95.000 × 90 tấn = 8.550 triệu, trong tay còn 300 triệu sau khi mua phân: thiếu 8.250 triệu."
+      },
+      "flows": [{ "from": "households", "to": "coop", "kind": "request", "label": "đòi 8.550 triệu" }],
+      "learned": [1]
+    },
+    {
+      "tag": "case",
+      "short": "Bán ra ngoài",
+      "title": "Thương lái trả cao hơn, một phần thành viên bỏ đi",
+      "body": "Thấy HTX chưa có tiền, thương lái trả 96.000 đ/kg tiền mặt ngay, cao hơn mức HTX hứa. 12 hộ (36 tấn) bán ra ngoài.\n\nHTX chỉ gom được 54 tấn và giao thiếu 36 tấn so với hợp đồng 90 tấn với nhà máy. Uy tín của HTX với người mua giảm, dù lỗi bắt đầu từ chuyện thiếu tiền.",
+      "key": "Khi giá ngoài cao hơn và trả tiền ngay, thành viên bán ra ngoài. HTX thiếu tiền thì mất luôn cả hàng.",
+      "changes": ["36 tấn đi sang thương lái", "HTX gom được 54/90 tấn"],
+      "alert": ["coop"],
+      "flows": [{ "from": "households", "to": "trader", "kind": "goods", "label": "36 tấn bán ngoài" }],
+      "metrics": { "gom": "54" },
+      "learned": [1]
+    },
+    {
+      "tag": "concept",
+      "short": "Ký gửi",
+      "title": "Ký gửi: gửi hàng ở kho đại lý, chốt giá sau",
+      "body": "Có hộ không bán ngay mà **ký gửi**: để cà phê ở kho đại lý thu mua, chờ giá lên mới chốt bán. Thực chất là nông hộ cho đại lý mượn hàng, thường chỉ có giấy viết tay. Đại lý có thể bán hoặc cầm cố số hàng đó.\n\nKhi giá tăng nhanh, nhiều hộ chốt giá cùng lúc và đại lý không đủ tiền trả. Năm 2012 ở Đắk Lắk, theo báo chí dẫn Sở Công Thương tỉnh, 43 doanh nghiệp và đại lý cà phê vỡ nợ, khoảng 300 tỷ đồng và 3.000 tấn cà phê ký gửi.",
+      "key": "Ký gửi là cho mượn hàng dựa trên lòng tin. Khi đại lý vỡ nợ, nông hộ chỉ còn tờ giấy viết tay.",
+      "changes": ["Đại lý thu mua xuất hiện", "Hàng gửi ở kho đại lý, chưa có tiền"],
+      "show": ["depot"],
+      "alert": ["depot"],
+      "flows": [{ "from": "households", "to": "depot", "kind": "goods", "label": "gửi hàng, chốt giá sau" }],
+      "learned": [2]
+    },
+    {
+      "tag": "concept",
+      "short": "Năm việc",
+      "title": "Trung gian vừa ép giá, vừa gánh rủi ro",
+      "body": "Thương lái, đại lý, HTX đều là trung gian. Họ ăn chênh lệch, nhưng cũng đang làm năm việc mà nếu họ không làm thì phải có ai khác làm thay. Biên lợi nhuận của họ không phải lúc nào cũng dày.",
+      "key": "Muốn thay hoặc giúp một trung gian thì phải làm được các việc đó tốt hơn, không chỉ cắt bớt một khâu.",
+      "changes": ["Thẻ năm việc của trung gian"],
+      "focus": ["trader", "coop", "depot"],
+      "card": {
+        "title": "Trung gian làm gì",
+        "rows": [
+          ["1", "Gom hàng phân tán"],
+          ["2", "Ứng tiền trước cho người bán"],
+          ["3", "Chịu rủi ro giá khi ôm hàng"],
+          ["4", "Phân loại sơ bộ"],
+          ["5", "Truyền yêu cầu chất lượng"]
+        ],
+        "foot": "HTX thiếu tiền ở việc thứ 2."
+      },
+      "learned": [2]
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "HTX ở giữa chuỗi, thiếu tiền đúng lúc thu hoạch",
+      "body": "30 hộ lập HTX để mua chung, bán chung và được giá hơn. Nhưng vì người mua trả sau còn thành viên đòi tiền ngay, HTX kẹt tiền ở đúng mùa thu hoạch, và mất hàng khi thương lái trả giá cao hơn.",
+      "key": "HTX là một trung gian do chính nông hộ làm chủ. Nó giải được bài toán giá, nhưng chưa giải được bài toán tiền.",
+      "changes": ["Toàn bộ chuỗi trên sân khấu"],
+      "card": {
+        "title": "Kế hoạch và thực tế của HTX",
+        "rows": [
+          ["Giá hộ nhận", "92.000 → 95.000 đ/kg"],
+          ["Tiền thiếu lúc thu hoạch", "8.250 triệu"],
+          ["Hàng gom được", "54/90 tấn"],
+          ["Ký gửi", "cho mượn hàng, chỉ có giấy viết tay"]
+        ],
+        "foot": "Có pháp nhân và sổ sách, HTX dễ kiểm tra hơn 30 hộ lẻ."
+      },
+      "learned": [0, 1, 2]
+    }
+  ]
+}

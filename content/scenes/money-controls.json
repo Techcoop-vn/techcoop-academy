@@ -1,0 +1,192 @@
+{
+  "id": "money-controls",
+  "title": "Ổ khoá tiền",
+  "subtitle": "Một phiếu chi 800 triệu cho nhà cung cấp. Nếu một người vừa tạo, vừa duyệt, vừa bấm chuyển thì sao? Số liệu là ví dụ minh hoạ.",
+  "metrics": [
+    { "id": "people", "label": "Người đã chạm", "unit": "" },
+    { "id": "state", "label": "Trạng thái phiếu", "unit": "" },
+    { "id": "out", "label": "Tiền đã rời tài khoản", "unit": "triệu VND" },
+    { "id": "match", "label": "Khớp sao kê", "unit": "" }
+  ],
+  "actors": [
+    { "id": "bo", "label": "BO", "sub": "Biz Ops, đề nghị", "icon": "person", "x": 0, "y": 2 },
+    { "id": "finops", "label": "FinOps, Kế toán", "sub": "kiểm, ghi sổ", "icon": "team", "x": 2, "y": 0 },
+    { "id": "approver", "label": "Người duyệt", "sub": "khác người đề nghị", "icon": "person", "x": 4, "y": 0 },
+    { "id": "treasury", "label": "Treasury", "sub": "ngân quỹ, bấm chuyển", "icon": "money", "x": 4, "y": 2 },
+    { "id": "bank", "label": "Ngân hàng", "sub": "giữ tài khoản, sao kê", "icon": "bank", "x": 6, "y": 2 },
+    { "id": "vendor", "label": "Nhà cung cấp", "sub": "NCC", "icon": "warehouse", "x": 6, "y": 4 }
+  ],
+  "learn": [
+    "Tách quyền: phê duyệt, giữ tiền, ghi sổ, đối soát",
+    "\"Đã trả\" chỉ khi khớp bằng chứng từ ngân hàng, và giới hạn của giấy báo nhập tay",
+    "Dấu hiệu gian lận và sai sót thường gặp",
+    "Bốn điều dev và QA không được làm"
+  ],
+  "steps": [
+    {
+      "tag": "problem",
+      "short": "Một người?",
+      "title": "Nếu một người làm hết thì sao?",
+      "body": "TechCoop cần trả một nhà cung cấp (NCC) 800 triệu cho một đơn mua. Giả sử chỉ một người lo trọn: tạo phiếu chi, tự duyệt, tự bấm chuyển, tự ghi sổ.\n\nNgười đó có thể trả 800 triệu cho một \"nhà cung cấp\" do chính mình dựng lên, rồi ghi sổ là đã trả NCC thật. Không ai khác nhìn thấy. Số liệu trong bài là ví dụ minh hoạ.",
+      "key": "Ổ khoá tiền không dựa vào việc tin từng người, mà vào việc không ai một mình đi hết chuỗi.",
+      "changes": ["BO xuất hiện, phiếu chi ở trạng thái Nháp"],
+      "show": ["bo"],
+      "focus": ["bo"],
+      "metrics": { "people": "1", "state": "Nháp", "out": "0", "match": "Chưa" },
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "Đề nghị",
+      "title": "BO tạo phiếu chi kèm hoá đơn mua",
+      "body": "BO (Biz Ops) tạo **phiếu chi**: tờ đề nghị chi 800 triệu cho NCC, kèm **hoá đơn mua đã được xác nhận** và số tài khoản ngân hàng của NCC. Thiếu hoá đơn đã xác nhận thì phiếu không gửi đi được.\n\nBO gửi phiếu sang bước kiểm.",
+      "key": "Người đề nghị chỉ đề nghị. Từ đây phiếu đi qua tay người khác.",
+      "changes": ["FinOps và Kế toán xuất hiện", "Phiếu chuyển sang Chờ kiểm"],
+      "show": ["finops"],
+      "flows": [{ "from": "bo", "to": "finops", "kind": "doc", "label": "phiếu chi + hoá đơn" }],
+      "metrics": { "state": "Chờ kiểm" },
+      "learned": []
+    },
+    {
+      "tag": "how",
+      "short": "Kiểm",
+      "title": "FinOps và Kế toán kiểm từng dòng",
+      "body": "FinOps (vận hành tài chính) và Kế toán kiểm: hoá đơn đúng số tiền và đúng đơn mua, tỷ giá nếu trả bằng ngoại tệ, và **tài khoản nhận đúng tên NCC**. Kế toán cũng là người **ghi sổ** khoản chi.",
+      "key": "Người kiểm không phải người đề nghị: một sai sót hay một ý đồ của BO phải qua được mắt người thứ hai.",
+      "changes": ["Người thứ hai chạm vào phiếu"],
+      "focus": ["finops"],
+      "metrics": { "people": "2", "state": "Đang xem xét" },
+      "learned": []
+    },
+    {
+      "tag": "case",
+      "short": "Tài khoản lạ",
+      "title": "Tình huống: tài khoản NCC vừa đổi hai ngày trước",
+      "body": "FinOps thấy số tài khoản của NCC vừa được đổi hai ngày trước, và tên chủ tài khoản khác tên công ty NCC. Đây là dấu hiệu gian lận thường gặp: kẻ gian giả làm NCC, gửi \"thông báo đổi tài khoản\".\n\nFinOps trả phiếu về cho BO. Ai đó gọi NCC theo **số điện thoại đã có từ trước**, không theo số ghi trong thông báo mới, để xác minh. NCC xác nhận đúng là họ đổi ngân hàng; tài khoản mới đúng tên công ty được cập nhật.",
+      "key": "Tài khoản người nhận vừa đổi, tên không khớp, yêu cầu gấp: ba dấu hiệu phải dừng lại kiểm.",
+      "changes": ["NCC xuất hiện, bị đánh dấu", "Phiếu bị trả về BO"],
+      "show": ["vendor"],
+      "alert": ["vendor"],
+      "flows": [{ "from": "finops", "to": "bo", "kind": "risk", "label": "trả về: TK lạ" }],
+      "metrics": { "state": "Trả về" },
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "Duyệt",
+      "title": "Đã xác minh, phiếu lên người duyệt",
+      "body": "BO gửi lại phiếu, FinOps kiểm xong và gửi duyệt. Chính sách công ty: **người duyệt khác người đề nghị**.\n\nNếu khoản chi làm vượt phần hạn mức còn lại của bên bảo lãnh (bên cam kết gánh lỗ cho thương vụ, gặp ở bài lãi lỗ xuất khẩu), phiếu cần thêm một cấp duyệt: **BOD** (Board of Directors). Đây là tên dùng trong tài liệu duyệt nội bộ; trong từng ngữ cảnh là Ban giám đốc hay Hội đồng quản trị thì đang được xác nhận. Phiếu 800 này nằm trong hạn mức, không cần BOD.",
+      "key": "Duyệt là một quyền tách riêng: người duyệt chịu trách nhiệm cho việc tiền được phép đi.",
+      "changes": ["Người duyệt xuất hiện", "Phiếu Đã duyệt"],
+      "show": ["approver"],
+      "flows": [{ "from": "finops", "to": "approver", "kind": "doc", "label": "gửi duyệt" }],
+      "metrics": { "people": "3", "state": "Đã duyệt" },
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Lệnh chi",
+      "title": "Treasury nhận phiếu đã duyệt",
+      "body": "**Treasury** (ngân quỹ) giữ quyền bấm chuyển tiền từ tài khoản ngân hàng của TechCoop. Treasury chỉ chi theo phiếu đã duyệt.",
+      "key": "Người giữ tiền không phải người duyệt, và người duyệt không bấm chuyển được.",
+      "changes": ["Treasury xuất hiện"],
+      "show": ["treasury"],
+      "flows": [{ "from": "approver", "to": "treasury", "kind": "doc", "label": "phiếu đã duyệt" }],
+      "metrics": { "people": "4" },
+      "learned": [0]
+    },
+    {
+      "tag": "how",
+      "short": "Bấm chuyển",
+      "title": "Treasury bấm lệnh chuyển 800 triệu",
+      "body": "Treasury lập lệnh chuyển 800 triệu trên ngân hàng điện tử. Ngân hàng trừ tài khoản của TechCoop. Phiếu chuyển sang **Đã chi**.\n\nBốn người đã chạm vào phiếu, mỗi người giữ một khâu khác nhau.",
+      "key": "Đã chi nghĩa là TechCoop đã ra lệnh. Chưa có nghĩa là NCC đã nhận được tiền.",
+      "changes": ["Ngân hàng xuất hiện", "800 rời tài khoản TechCoop"],
+      "show": ["bank"],
+      "flows": [{ "from": "treasury", "to": "bank", "kind": "money", "label": "lệnh chuyển 800" }],
+      "metrics": { "state": "Đã chi", "out": "800" },
+      "learned": []
+    },
+    {
+      "tag": "concept",
+      "short": "Chưa đã trả",
+      "title": "Bấm chuyển chưa chứng minh tiền đã tới",
+      "body": "Lệnh chuyển có thể bị ngân hàng trả lại, sai số tài khoản, hoặc bị chuyển trùng (như lệnh 100 triệu bị trả lại của chị Hoa ở bài sổ sách). Bằng chứng tốt nhất là một nguồn **bên ngoài** TechCoop: dữ liệu từ ngân hàng.\n\nNguồn đó không giống nhau ở mọi nơi. Ở đơn nội địa, ngân hàng đẩy thẳng dòng giao dịch vào, và dòng đó bị khoá, nhân viên không sửa được. Ở xuất khẩu, **giấy báo** của ngân hàng do Treasury nhập tay hoặc tải file lên, và người có quyền vẫn sửa được trước khi chốt. Khi đó bằng chứng là file giấy báo gốc cùng lịch sử ai đã sửa gì.",
+      "key": "Hỏi mọi con số \"đã trả\": bằng chứng đến từ đâu, và ai sửa được nó?",
+      "changes": ["Thẻ: hai nguồn bằng chứng"],
+      "card": {
+        "title": "Bằng chứng tiền đã đi",
+        "rows": [
+          ["Nội địa", "ngân hàng đẩy dòng giao dịch vào, khoá, không sửa"],
+          ["Xuất khẩu", "giấy báo do Treasury nhập hoặc tải lên, sửa được"],
+          ["Khi sửa được", "giữ file gốc và lịch sử sửa"]
+        ],
+        "foot": "\"Đã bấm chuyển\" không phải bằng chứng."
+      },
+      "learned": [1]
+    },
+    {
+      "tag": "how",
+      "short": "Khớp",
+      "title": "Giấy báo nợ khớp phiếu, phiếu thành Đã trả",
+      "body": "NCC nhận 800 triệu. Ngân hàng gửi **giấy báo nợ** (thông báo tài khoản vừa bị trừ tiền, đã gặp ở bài sổ sách) và sao kê có dòng −800 với đúng người nhận.\n\nDòng đó được gắn với phiếu chi. Khi bằng chứng ngân hàng phủ đủ số tiền của phiếu, phiếu chuyển sang **Đã trả**. Trạng thái này do hệ thống đặt khi khớp; **không ai bấm \"Đã trả\" bằng tay**.",
+      "key": "Đối soát là khâu thứ tư: so cái TechCoop ghi với cái ngân hàng ghi.",
+      "changes": ["NCC nhận 800", "Dòng sao kê −800 khớp phiếu", "Phiếu Đã trả"],
+      "focus": ["bank"],
+      "flows": [
+        { "from": "bank", "to": "vendor", "kind": "money", "label": "800 triệu" },
+        { "from": "bank", "to": "treasury", "kind": "data", "label": "giấy báo nợ −800" }
+      ],
+      "metrics": { "state": "Đã trả", "match": "Có" },
+      "learned": [1]
+    },
+    {
+      "tag": "case",
+      "short": "Bấm hai lần",
+      "title": "Tình huống: màn hình treo, Treasury bấm lại",
+      "body": "Quay lại lúc bấm chuyển. Giả sử màn hình ngân hàng điện tử treo, Treasury tưởng lệnh chưa đi và bấm lại. Ngân hàng thực hiện cả hai: sao kê có **hai dòng −800**, tiền rời tài khoản là 1.600.\n\nPhiếu chỉ có 800. Đối soát khớp được một dòng; dòng thứ hai không khớp phiếu nào và lộ ra ngay trong ngày, thay vì nằm im tới cuối tháng.",
+      "key": "Đối soát với sao kê bắt được sai sót mà không ai cố ý gây ra.",
+      "changes": ["Lệnh trùng 800", "Sao kê có một dòng thừa"],
+      "alert": ["treasury"],
+      "flows": [{ "from": "treasury", "to": "bank", "kind": "risk", "label": "lệnh trùng 800" }],
+      "metrics": { "out": "1.600", "match": "1 khớp, 1 thừa" },
+      "predict": {
+        "question": "Màn hình treo, Treasury bấm lại lệnh 800. Sao kê có mấy dòng −800?",
+        "options": ["1 dòng, ngân hàng tự gộp", "2 dòng", "0 dòng, cả hai lệnh bị huỷ"],
+        "answer": 1,
+        "explain": "Ngân hàng thực hiện mọi lệnh hợp lệ. Hai lần bấm là hai dòng; chỉ đối soát mới chỉ ra dòng thừa."
+      },
+      "learned": [2]
+    },
+    {
+      "tag": "how",
+      "short": "Thu hồi",
+      "title": "NCC hoàn 800, nhật ký cho biết chuyện gì đã xảy ra",
+      "body": "TechCoop liên hệ NCC, NCC hoàn lại 800 triệu. Sao kê có dòng +800, tiền đã rời tài khoản về lại 800, sổ và sao kê khớp.\n\nNhật ký thao tác cho biết ai đã bấm, lúc nào, bấm mấy lần. Không có nhật ký thì không biết lỗi do máy hay do người.",
+      "key": "Mỗi thao tác trên tiền phải để lại dấu vết: ai, lúc nào, đổi gì.",
+      "changes": ["800 từ NCC về TechCoop", "Đối soát khớp trở lại"],
+      "flows": [{ "from": "vendor", "to": "bank", "kind": "money", "label": "hoàn 800 triệu" }],
+      "metrics": { "out": "800", "match": "Có" },
+      "learned": []
+    },
+    {
+      "tag": "recap",
+      "short": "Tổng kết",
+      "title": "Bốn người, bốn khâu, một nguồn bằng chứng bên ngoài",
+      "body": "Phiếu 800 đi qua bốn người: BO đề nghị, FinOps và Kế toán kiểm và ghi sổ, người duyệt cho phép, Treasury bấm chuyển. Phiếu chỉ thành Đã trả khi khớp bằng chứng từ ngân hàng.\n\nTách quyền là **chính sách của công ty**. Phần mềm ép luật này tới đâu (có chỗ bật tắt bằng cấu hình, có ngoại lệ) học ở các bài hệ thống sau.",
+      "key": "Dev và QA đang xây chính cái ổ khoá này: một nút tiện tay có thể mở toang nó.",
+      "changes": ["Toàn bộ chuỗi trên sân khấu"],
+      "card": {
+        "title": "Bốn điều dev và QA không làm",
+        "rows": [
+          ["1", "không cho tự duyệt phiếu của mình, kể cả để test"],
+          ["2", "không thêm nút đánh dấu \"Đã trả\" bằng tay"],
+          ["3", "đổi quyền người dùng là đổi kiểm soát nội bộ"],
+          ["4", "field tiền phải có lịch sử thay đổi"]
+        ],
+        "foot": "Bốn khâu tách nhau: phê duyệt, giữ tiền, ghi sổ, đối soát."
+      },
+      "learned": [3]
+    }
+  ]
+}

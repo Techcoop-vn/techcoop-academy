@@ -1,0 +1,19 @@
+# build output: python3 build.py
+dist/
+
+# working notes, kept out of the published repo
+research/
+game/
+
+# intro video: local caches, renders and licensed audio
+intro-video/.hyperframes/
+intro-video/.media/
+intro-video/.thumbnails/
+intro-video/.waveform-cache/
+intro-video/renders/
+intro-video/assets/bgm/
+intro-video/assets/sfx/
+intro-video/node_modules/
+
+.DS_Store
+__pycache__/

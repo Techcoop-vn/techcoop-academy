@@ -1,0 +1,43 @@
+<template>
+  <style>
+    {{BASE}}
+    #s8-claim { position: absolute; left: 140px; top: 340px; width: 1680px; }
+    #s8-claim .disp { font-size: 94px; margin: 0; white-space: nowrap; }
+    #s8-claim .s8-l2 { color: #008282; }
+    #s8-end { position: absolute; inset: 0; background: #008282; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+    #s8-row { display: flex; align-items: center; gap: 40px; }
+    #s8-mark { width: 140px; height: 140px; }
+    #s8-mark rect, #s8-mark path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    #s8-word { font-family: "BVP"; font-size: 120px; font-weight: 600; letter-spacing: -0.02em; }
+    #s8-word b { font-weight: 800; }
+    #s8-btn { margin-top: 64px; padding: 24px 40px; border-radius: 14px; background: #fff; color: #006b6b; font-size: 36px; font-weight: 600; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+    <div id="s8-claim">
+      <h1 class="disp" id="s8-l1">Từ ngày đầu đến khi tự ship được</h1>
+      <h1 class="disp s8-l2" id="s8-l2">thay đổi xuyên hệ thống</h1>
+    </div>
+    <div id="s8-end">
+      <div id="s8-row">
+        <svg id="s8-mark" viewBox="0 0 32 32"><rect id="s8-mr" x="2" y="2" width="28" height="28" rx="8"/><path id="s8-mp" d="M9 21.5c3.2-1 5.4-3.6 6.6-8.5M16 21.5c0-3.8 1.6-6.9 5-8.5M12.5 12.5l3.2 1 1-3.3"/></svg>
+        <div id="s8-word">TechCoop <b>Academy</b></div>
+      </div>
+      <div id="s8-btn">Bắt đầu: Học ở TechCoop Academy thế nào</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s8-l1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 0.1);
+      tl.fromTo("#s8-l2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 0.55);
+      tl.fromTo("#s8-end", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", duration: 0.6, ease: "expo.inOut" }, 2.6);
+      const mr = document.getElementById("s8-mr"), mp = document.getElementById("s8-mp");
+      const lr = mr.getTotalLength(), lp = mp.getTotalLength();
+      tl.fromTo(mr, { strokeDasharray: lr + " " + lr, strokeDashoffset: lr }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 3.1);
+      tl.fromTo(mp, { strokeDasharray: lp + " " + lp, strokeDashoffset: lp }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 3.45);
+      tl.fromTo("#s8-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power3.out" }, 3.4);
+      tl.fromTo("#s8-btn", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 3.95);
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>

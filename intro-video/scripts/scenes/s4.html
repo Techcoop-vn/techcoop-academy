@@ -1,0 +1,63 @@
+<template>
+  <style>
+    {{BASE}}
+    {{MAPCSS:#s4-cam}}
+    #s4-stage { position: absolute; left: 0; top: 0; width: 1240px; height: 1080px; overflow: hidden; background: #f5f5f4; }
+    #s4-cam { position: absolute; left: 0; top: 0; width: 1400px; transform-origin: 0 0; }
+    #s4-cam svg { width: 1400px; height: auto; display: block; }
+    #s4-panel { position: absolute; left: 1270px; top: 110px; width: 590px; background: #fff; border: 1.5px solid #d6d3d1; border-radius: 20px; padding: 40px 40px 36px; box-shadow: 0 6px 20px rgba(0,130,130,.08); }
+    #s4-panel h3 { margin: 6px 0 12px; font-family: "BVP"; font-weight: 700; font-size: 52px; letter-spacing: -0.02em; }
+    #s4-panel p { margin: 0; font-size: 26px; line-height: 1.4; color: #3d3935; }
+    #s4-panel dt { margin-top: 24px; font-size: 19px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6f6a65; }
+    #s4-panel dd { margin: 6px 0 0; font-size: 23px; line-height: 1.4; color: #3d3935; }
+    #s4-panel .s4-conn { display: flex; align-items: baseline; gap: 12px; margin: 8px 0; font-size: 24px; }
+    #s4-panel .s4-conn i { flex: none; width: 26px; border-top: 4px solid; transform: translateY(-5px); }
+    #s4-panel .s4-btn { display: inline-block; margin-top: 26px; padding: 14px 24px; border-radius: 12px; background: #008282; color: #fff; font-weight: 600; font-size: 24px; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div id="s4-stage"><div id="s4-cam">{{MAP:s4}}</div></div>
+    <div id="s4-panel">
+      <div class="eyebrow">Backend</div>
+      <h3>farmgate</h3>
+      <p>ERP cho thương mại xuyên biên giới: bán, mua, kho, CRM, duyệt thanh toán. Sở hữu đơn hàng xuất khẩu.</p>
+      <dl style="margin:0">
+        <dt>Công nghệ</dt><dd>Odoo 16, Python 3.10, PostgreSQL 17; web app React Router trong frontend/</dd>
+        <dt>Kết nối</dt>
+        <dd>
+          <div class="s4-conn"><i style="border-color:#2f6fd0"></i><span>← <b>FarmGate web</b>: OpenAPI farmgate-v1</span></div>
+          <div class="s4-conn"><i style="border-color:#008282"></i><span>→ <b>tc-services</b>: partner, order risk</span></div>
+          <div class="s4-conn"><i style="border-color:#b8650a"></i><span>← <b>tc-services</b>: đọc DB salefarmgate</span></div>
+          <div class="s4-conn"><i style="border-color:#b8650a"></i><span>← <b>Data warehouse</b>: postgres_fdw</span></div>
+        </dd>
+      </dl>
+      <div class="s4-btn">Mở trang farmgate →</div>
+    </div>
+    {{CURSOR:s4-cur}}
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("s4svg");
+      const HL = ["12", "24", "25", "51"], NB = ["farmgate", "farmgate-web", "tc-services", "dwh"];
+      // camera: push in on farmgate (svg 225,300 -> screen 271,420 at 1.75x)
+      tl.fromTo("#s4-cam", { x: 40, y: 60, scale: 1.12 }, { x: -122.5, y: -105, scale: 1.75, duration: 0.8, ease: "expo.inOut" }, 0);
+      tl.fromTo("#s4-cur", { x: 1100, y: 1120 }, { x: 271 - 9, y: 420 - 5, duration: 0.7, ease: "power2.inOut" }, 0.65);
+      tl.to("#s4-cur", { scale: 0.86, duration: 0.08, transformOrigin: "16% 8%" }, 1.38);
+      tl.to("#s4-cur", { scale: 1, duration: 0.1 }, 1.46);
+      svg.querySelectorAll(".node").forEach(function (g) {
+        const id = g.getAttribute("data-id"), base = g.getAttribute("class");
+        const cls = id === "farmgate" ? base + " sel" : NB.indexOf(id) >= 0 ? base + " hl" : base + " dim";
+        tl.set(g, { attr: { class: cls } }, 1.42);
+      });
+      svg.querySelectorAll(".edge").forEach(function (g) {
+        const base = g.getAttribute("class");
+        tl.set(g, { attr: { class: base + (HL.indexOf(g.getAttribute("data-i")) >= 0 ? " hl" : " dim") } }, 1.42);
+      });
+      tl.set(svg.querySelector('.edge[data-i="25"] .lbl'), { y: 46 }, 0);
+      tl.to("#s4-cur", { x: 1100, y: 1130, duration: 0.6, ease: "power2.in" }, 1.9);
+      tl.fromTo("#s4-panel", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.55);
+      tl.fromTo("#s4-panel .s4-conn", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out", stagger: 0.14 }, 2.1);
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>
