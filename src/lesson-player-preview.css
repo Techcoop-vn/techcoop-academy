@@ -1,0 +1,38 @@
+.lesson-player-preview-route .main { padding-block: 16px 40px; }
+.lesson-player-preview { max-width: 1600px; margin: 0 auto; container-type: inline-size; }
+.lesson-player-preview__screen { display: flex; flex-direction: column; height: calc(100dvh - var(--top) - 32px); }
+.lesson-player-preview__nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.lesson-player-preview__notice { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.lesson-player-preview__player { flex: 1; min-height: 0; min-width: 0; }
+/* Academy owns this mapping; the shared package knows only inherited --lp-* tokens. */
+.lesson-player-preview__player {
+  --lp-background: var(--bg); --lp-surface: var(--surface); --lp-surface-alt: var(--surface-2);
+  --lp-sunk: var(--sunk); --lp-heading: var(--fg); --lp-text: var(--body); --lp-muted: var(--muted);
+  --lp-border: var(--rule); --lp-border-strong: var(--rule-strong); --lp-muted-soft: var(--sunk);
+  --lp-primary: var(--brand); --lp-primary-ink: var(--brand-ink); --lp-primary-soft: var(--brand-tint);
+  --lp-on-primary: var(--on-brand); --lp-focus: var(--brand); --lp-shadow: var(--shadow);
+  --lp-success: var(--ok); --lp-success-soft: var(--ok-bg);
+  --lp-warning: var(--warn); --lp-warning-soft: var(--warn-bg);
+  --lp-danger: var(--bad); --lp-danger-soft: var(--bad-bg);
+  --lp-info: var(--info); --lp-info-soft: var(--info-bg);
+  --lp-font-body: var(--sans); --lp-font-heading: var(--display); --lp-font-mono: var(--mono);
+  /* Keep the renderer's measured mono face: textW() and existing node geometry agree. */
+  --lp-font-diagram: 'LessonPlayer Mono', var(--mono);
+  --lp-radius-sm: var(--r-sm); --lp-radius: var(--r); --lp-radius-lg: var(--r-lg);
+  --lp-stage: var(--st-bg); --lp-diagram-grid: var(--st-grid); --lp-grid-opacity: 1;
+  --lp-diagram-edge: var(--st-edge); --lp-diagram-ink: var(--st-ink);
+  --lp-diagram-shadow: #000; --lp-pill-shadow-opacity: 0;
+  --lp-active-dash: 7 6; --lp-history-dash: 3 5; --lp-history-opacity: .45;
+  --lp-metric-value-min-height: 2lh;
+  --lp-flow-res: var(--f-money); --lp-flow-heavy: var(--f-goods); --lp-flow-alt: var(--f-doc);
+  --lp-flow-req: var(--f-data); --lp-flow-ping: var(--f-request); --lp-flow-msg: var(--f-event);
+  --lp-flow-bad: var(--f-risk);
+}
+.lesson-player-preview__player > div { height: 100%; }
+.lesson-player-preview__context { margin-top: 20px; padding: 16px; border: 1px solid var(--rule); border-radius: 12px; }
+.lesson-player-preview__context p { margin-top: 12px; }
+.lesson-player-preview-link { margin: 0 0 12px; font-size: 14px; }
+@container (max-width: 800px) {
+  .lesson-player-preview__screen { height: auto; }
+  .lesson-player-preview__player, .lesson-player-preview__player > div { height: auto; }
+}

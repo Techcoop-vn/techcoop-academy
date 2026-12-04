@@ -1,0 +1,241 @@
+{
+  "id": "sample",
+  "title": "Một yêu cầu mẫu",
+  "summary": "Dữ liệu giả: một yêu cầu đi từ người đọc đến dịch vụ và kho lưu.",
+  "level": "beginner",
+  "minutes": 2,
+  "parts": [],
+  "nodes": {
+    "reader": {
+      "kind": "people",
+      "label": "Người đọc",
+      "color": "green",
+      "about": "Gửi một yêu cầu mẫu."
+    },
+    "service": {
+      "kind": "box",
+      "label": "Dịch vụ",
+      "color": "blue",
+      "about": "Xử lý yêu cầu mẫu."
+    },
+    "store": {
+      "kind": "store",
+      "label": "Kho lưu",
+      "color": "purple",
+      "about": "Giữ dữ liệu giả."
+    }
+  },
+  "links": {
+    "request": {
+      "from": "reader",
+      "to": "service",
+      "about": "Một yêu cầu mẫu."
+    },
+    "save": {
+      "from": "service",
+      "to": "store",
+      "about": "Một bản ghi mẫu."
+    }
+  },
+  "metrics": [
+    {
+      "id": "requests",
+      "label": "Yêu cầu",
+      "unit": ""
+    }
+  ],
+  "legend": [
+    {
+      "kind": "req",
+      "label": "Yêu cầu"
+    },
+    {
+      "kind": "write",
+      "label": "Ghi dữ liệu"
+    }
+  ],
+  "goals": [
+    {
+      "step": 2,
+      "text": "Theo dõi một yêu cầu qua các thành phần."
+    }
+  ],
+  "steps": [
+    {
+      "short": "Gửi",
+      "chapter": "setup",
+      "title": "Gửi yêu cầu",
+      "body": [
+        "Người đọc gửi **một yêu cầu mẫu**."
+      ],
+      "changes": [],
+      "metrics": {
+        "requests": 1
+      },
+      "scene": {
+        "entities": {
+          "reader": {
+            "kind": "people",
+            "x": -8,
+            "y": 0,
+            "w": 5,
+            "d": 5,
+            "count": 3,
+            "label": "Người đọc"
+          },
+          "service": {
+            "kind": "box",
+            "x": 0,
+            "y": 0,
+            "s": 4,
+            "h": 46,
+            "label": [
+              "Dịch vụ"
+            ],
+            "color": "blue"
+          }
+        },
+        "links": {
+          "request": {
+            "from": "reader",
+            "to": "service",
+            "pts": [
+              [
+                -8,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "heads": "end",
+            "style": "solid",
+            "label": "",
+            "fail": 0
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "request"
+            ],
+            "kind": "req",
+            "rate": 1.2,
+            "speed": 1,
+            "hold": 0,
+            "after": 0,
+            "bounce": false
+          }
+        ]
+      }
+    },
+    {
+      "short": "Lưu",
+      "chapter": "solution",
+      "title": "Lưu kết quả",
+      "body": [
+        "Dịch vụ gửi kết quả đến ==kho lưu==.",
+        {
+          "list": [
+            "Quan sát luồng đi qua từng thành phần.",
+            "Nhấp vào hình để đọc vai trò."
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Dùng V để xem luồng theo thời gian."
+      },
+      "changes": [
+        "+ Thêm kho lưu"
+      ],
+      "metrics": {
+        "requests": 2
+      },
+      "scene": {
+        "entities": {
+          "reader": {
+            "kind": "people",
+            "x": -8,
+            "y": 0,
+            "w": 5,
+            "d": 5,
+            "count": 3,
+            "label": "Người đọc"
+          },
+          "service": {
+            "kind": "box",
+            "x": 0,
+            "y": 0,
+            "s": 4,
+            "h": 46,
+            "label": [
+              "Dịch vụ"
+            ],
+            "color": "blue"
+          },
+          "store": {
+            "kind": "store",
+            "x": 8,
+            "y": 0,
+            "label": "Kho lưu",
+            "color": "purple"
+          }
+        },
+        "links": {
+          "request": {
+            "from": "reader",
+            "to": "service",
+            "pts": [
+              [
+                -8,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "heads": "end",
+            "style": "solid",
+            "label": "",
+            "fail": 0
+          },
+          "save": {
+            "from": "service",
+            "to": "store",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "heads": "end",
+            "style": "solid",
+            "label": "",
+            "fail": 0
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "request",
+              "save"
+            ],
+            "kind": "write",
+            "rate": 1.2,
+            "speed": 1,
+            "hold": 0,
+            "after": 0,
+            "bounce": false
+          }
+        ]
+      }
+    }
+  ]
+}

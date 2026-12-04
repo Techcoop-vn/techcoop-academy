@@ -1216,23 +1216,52 @@ def build(args):
     if args.dry:
         print("dry run: nothing written")
         return 1 if errors else 0
+    player_dir = ROOT / "packages" / "lesson-player" / "dist"
+    player_assets = []
+    if args.lesson_player_pilots:
+        player_assets = ["academy-lesson-player.js", "THIRD-PARTY-NOTICES.txt"]
+        missing = [name for name in player_assets if not (player_dir / name).is_file()]
+        if missing:
+            print("pilot assets missing: %s; run npm --prefix packages/lesson-player ci "
+                  "&& npm --prefix packages/lesson-player run build:academy first" % ", ".join(missing), file=sys.stderr)
+            return 1
+        if (player_dir / "academy-lesson-player.js.LEGAL.txt").is_file():
+            player_assets.append("academy-lesson-player.js.LEGAL.txt")
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "data").mkdir(parents=True)
     content_json = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     (DIST / "data" / "content.json").write_text(content_json, encoding="utf-8")
     css = (SRC / "app.css").read_text(encoding="utf-8")
-    scripts = [(SRC / name).read_text(encoding="utf-8") for name in ("diagrams.js", "scene.js", "app.js")]
+    script_names = ["diagrams.js", "scene.js"]
+    if args.lesson_player_pilots:
+        script_names.append("lesson-player-preview.js")
+        css += "\n" + (SRC / "lesson-player-preview.css").read_text(encoding="utf-8")
+    script_names.append("app.js")
+    scripts = [(SRC / name).read_text(encoding="utf-8") for name in script_names]
     shell = (SRC / "index.html").read_text(encoding="utf-8")
     stats = "%d bài · %d thuật ngữ · %d hệ thống" % (len(data["lessons"]), len(data["glossary"]), len([n for n in data["system"].get("nodes", []) if n.get("service")]))
     shell = shell.replace("{{STATS}}", stats).replace("{{BUILT}}", data["meta"]["builtAt"])
-    for name in ("app.css", "diagrams.js", "scene.js", "app.js"):
+    for name in ["app.css"] + script_names:
         shutil.copy(SRC / name, DIST / name)
-    page = shell.replace("{{STYLE}}", '<link rel="stylesheet" href="app.css">')
-    page = page.replace("{{SCRIPTS}}", '<script src="diagrams.js"></script>\n<script src="scene.js"></script>\n<script src="app.js"></script>').replace("{{DATA}}", "")
+    for name in player_assets:
+        shutil.copy(player_dir / name, DIST / name)
+    style_links = '<link rel="stylesheet" href="app.css">'
+    if args.lesson_player_pilots:
+        shutil.copy(SRC / "lesson-player-preview.css", DIST / "lesson-player-preview.css")
+        style_links += '\n<link rel="stylesheet" href="lesson-player-preview.css">'
+    page = shell.replace("{{STYLE}}", style_links)
+    page = page.replace("{{SCRIPTS}}", "\n".join('<script src="%s"></script>' % name for name in script_names)).replace("{{DATA}}", "")
     (DIST / "index.html").write_text(page, encoding="utf-8")
     single = shell.replace("{{STYLE}}", "<style>\n%s\n</style>" % css)
-    single = single.replace("{{DATA}}", '<script type="application/json" id="academy-data">%s</script>' % json_for_script(data))
+    inline_data = '<script type="application/json" id="academy-data">%s</script>' % json_for_script(data)
+    if args.lesson_player_pilots:
+        # Inert JSON, not executable JS: normal standalone routes do not parse/run the player.
+        inline_data += '\n<script type="application/json" id="academy-player-source">%s</script>' % json_for_script(
+            (player_dir / "academy-lesson-player.js").read_text(encoding="utf-8"))
+        inline_data += '\n<script type="text/plain" id="lesson-player-notices">%s</script>' % html.escape(
+            (player_dir / "THIRD-PARTY-NOTICES.txt").read_text(encoding="utf-8"))
+    single = single.replace("{{DATA}}", inline_data)
     single = single.replace("{{SCRIPTS}}", "\n".join("<script>\n%s\n</script>" % s.replace("</script", "<\\/script") for s in scripts))
     (DIST / "standalone.html").write_text("<!doctype html>\n<html lang=\"vi\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n</head>\n<body>\n" + single + "\n</body>\n</html>\n", encoding="utf-8")
 
@@ -1276,6 +1305,7 @@ if __name__ == "__main__":
     ap.add_argument("--only", default="", help="comma-separated lesson ids: print warnings and errors for these lessons only")
     ap.add_argument("--repos", default=str(ROOT.parent), help="folder that holds tc-api/, techcoop-architecture/ ...")
     ap.add_argument("--words", action="store_true", help="report prose length per lesson against the budget in AUTHORING.md")
+    ap.add_argument("--lesson-player-pilots", action="store_true", help="include the two opt-in shared-player previews (requires npm run build:academy assets)")
     a = ap.parse_args()
     if a.words:
         sys.exit(words_report(set(x for x in a.only.split(",") if x)))
