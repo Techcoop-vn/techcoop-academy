@@ -412,7 +412,9 @@
     var p = partOf(id), miss = l.prereq.filter(function (x) { return !isDone(x); });
     var sc = l.scene && DATA.scenes ? DATA.scenes[l.scene] : null;
     var crumbs = '<div class="crumbs"><a href="#path">Lộ trình</a><span>›</span><span>' + esc(p ? (p.code ? p.code + " · " : "") + p.title : "") + "</span></div>";
-    var h = (sc ? '<div class="lesson-story">' + crumbs + '<header class="lesson-head"><h1>' + esc(l.title) + '</h1><p class="sub">' + (sc.subtitle || esc(l.summary)) + '</p><div class="row">' + lvBars(l.level) + kindChip(l.kind) + '<span class="chip">' + l.minutes + " phút</span><span class=\"chip\">" + sc.steps.length + ' bước</span></div></header><div id="sceneHost"></div></div>' : "") +
+    var previewLink = sc && window.LessonPlayerPreview && window.LessonPlayerPreview.supports(id)
+      ? '<p class="lesson-player-preview-link"><a href="#preview-' + id + '">Xem thử shared lesson player</a> · không ghi tiến độ</p>' : "";
+    var h = (sc ? '<div class="lesson-story">' + crumbs + '<header class="lesson-head"><h1>' + esc(l.title) + '</h1><p class="sub">' + (sc.subtitle || esc(l.summary)) + '</p><div class="row">' + lvBars(l.level) + kindChip(l.kind) + '<span class="chip">' + l.minutes + " phút</span><span class=\"chip\">" + sc.steps.length + ' bước</span></div></header>' + previewLink + '<div id="sceneHost"></div></div>' : "") +
       '<div class="lesson-layout"><article>' + (sc ? "" : crumbs) +
       '<header class="lesson-head"' + (sc ? ' hidden' : "") + '><h1>' + esc(l.title) + '</h1><div class="row">' + lvBars(l.level) + kindChip(l.kind) + '<span class="chip">' + l.minutes + " phút</span>" +
       l.roles.map(function (r) { var ro = roleObj(r); return r === "all" ? '<span class="chip brand">Mọi vai trò</span>' : ro ? '<span class="chip' + (r === role ? " brand" : "") + '">' + esc(ro.short) + "</span>" : ""; }).join("") +
@@ -773,6 +775,7 @@
 
   /* ------------------------------------------------------------------ router */
   function route() {
+    if (window.LessonPlayerPreview) window.LessonPlayerPreview.destroy();
     var h = (location.hash || "#home").slice(1) || "home";
     setNav(h);
     $("#shell").classList.remove("nav-open");
@@ -787,6 +790,12 @@
     else if (h === "mentor") viewMentor();
     else if (h === "search") viewSearch();
     else if (h === "guide") viewGuide();
+    else if (h.indexOf("preview-") === 0 && window.LessonPlayerPreview && window.LessonPlayerPreview.supports(h.slice(8))) {
+      var previewLesson = LESSONS[h.slice(8)];
+      if (previewLesson && DATA.scenes && DATA.scenes[previewLesson.scene])
+        window.LessonPlayerPreview.mount(main, previewLesson, DATA.scenes[previewLesson.scene], DATA.curriculum.levels);
+      else notFound();
+    }
     else if (h.indexOf("l-") === 0) viewLesson(h.slice(2));
     else if (h.indexOf("svc-") === 0) viewService(h.slice(4));
     else if (h.indexOf("g-") === 0) viewGlossary(h.slice(2));
