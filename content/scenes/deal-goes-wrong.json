@@ -1,13 +1,13 @@
 {
   "id": "deal-goes-wrong",
   "title": "Khi thương vụ hỏng: ai chịu, chịu bao nhiêu",
-  "subtitle": "Lô sầu riêng Krông Pắc ở bài người mua đặt luật, nhìn bằng sổ của TechCoop: một container bị trả về ở kiểm dịch. Lỗ đi qua bậc thang lợi nhuận tới ai? Số liệu minh hoạ, tính bằng triệu VND.",
+  "subtitle": "Lô sầu riêng Krông Pắc ở bài người mua đặt luật, nhìn bằng sổ của TechCoop: một container bị trả về ở kiểm dịch. Lỗ đi qua bậc thang lợi nhuận tới ai? Số liệu minh hoạ.",
   "metrics": [
-    { "id": "rev", "label": "Doanh thu", "unit": "triệu" },
+    { "id": "rev", "label": "Doanh thu", "unit": "VND" },
     { "id": "net", "label": "Lãi ròng", "unit": "triệu" },
     { "id": "fee", "label": "Phí tài trợ", "unit": "triệu" },
-    { "id": "share", "label": "Lợi nhuận để chia", "unit": "triệu" },
-    { "id": "gpay", "label": "Bên bảo lãnh phải trả", "unit": "triệu" }
+    { "id": "share", "label": "Lợi nhuận để chia", "unit": "VND" },
+    { "id": "gpay", "label": "Bên bảo lãnh phải trả", "unit": "VND" }
   ],
   "actors": [
     { "id": "supplier", "label": "Nơi đóng gói", "sub": "Krông Pắc, nhà cung cấp", "icon": "warehouse", "x": 0, "y": 2 },
@@ -27,22 +27,22 @@
       "tag": "problem",
       "short": "Kế hoạch",
       "title": "Kế hoạch ban đầu của lô sầu riêng, trước khi xe đi",
-      "body": "Quay lại kế hoạch ban đầu của lô sầu riêng ở bài [người mua đặt luật](#l-buyer-rules-story), trước khi xe lăn bánh. Lần này giả sử chuyến xe không kẹt ở bãi, nên chưa có khoản mất 540 của bài đó.\n\nTechCoop mua của nơi đóng gói 36 tấn, 2 container, giá **3.360**. Bán cho người mua 2 × 1.800 = **3.600**. Chi phí xe lạnh, kiểm nghiệm và các phí khác **96**. Lãi ròng 3.600 − 3.360 − 96 = **144**. Số liệu minh hoạ.",
-      "key": "Lãi ròng kế hoạch chỉ 144 trên lô 3.600: chưa tới 4%, một container hỏng là đủ xoá sạch.",
-      "changes": ["Nơi đóng gói, TechCoop và người mua xuất hiện", "Kế hoạch: doanh thu 3.600, lãi ròng 144"],
+      "body": "Quay lại kế hoạch ban đầu của lô sầu riêng ở bài [người mua đặt luật](#l-buyer-rules-story), trước khi xe lăn bánh. Lần này giả sử chuyến xe không kẹt ở bãi, nên chưa có khoản mất 540 triệu của bài đó.\n\nTechCoop mua của nơi đóng gói 36 tấn, 2 container, giá **3,36 tỷ**. Bán cho người mua 2 × 1,8 tỷ = **3,6 tỷ**. Chi phí xe lạnh, kiểm nghiệm và các phí khác **96 triệu**. Lãi ròng 3,6 tỷ − 3,36 tỷ − 96 triệu = **144 triệu**. Số liệu minh hoạ.",
+      "key": "Lãi ròng kế hoạch chỉ 144 triệu trên lô 3,6 tỷ: chưa tới 4%, một container hỏng là đủ xoá sạch.",
+      "changes": ["Nơi đóng gói, TechCoop và người mua xuất hiện", "Kế hoạch: doanh thu 3,6 tỷ, lãi ròng 144 triệu"],
       "show": ["supplier", "tc", "buyer"],
       "flows": [{ "from": "supplier", "to": "tc", "kind": "goods", "label": "2 container" }],
-      "metrics": { "rev": "3.600", "net": "144", "fee": "0", "share": "0", "gpay": "0" }
+      "metrics": { "rev": "3,6 tỷ", "net": "144", "fee": "0", "share": "0", "gpay": "0" }
     },
     {
       "tag": "how",
       "short": "Phí, phần chia",
       "title": "Kế hoạch tiếp: phí của TechCoop và phần chia",
-      "body": "Tiền TechCoop nằm ngoài khoảng 40 ngày, từ lúc trả nơi đóng gói tới lúc người mua trả. Phí tài trợ: 3.360 × 2,5% × 40/30 = **112** (tính gộp cả khoản cho đơn giản).\n\nPhần còn lại là lợi nhuận để chia cho bên bảo lãnh: 144 − 112 = **32**.",
+      "body": "Tiền TechCoop nằm ngoài khoảng 40 ngày, từ lúc trả nơi đóng gói tới lúc người mua trả. Phí tài trợ: 3,36 tỷ × 2,5% × 40/30 = **112 triệu** (tính gộp cả khoản cho đơn giản).\n\nPhần còn lại là lợi nhuận để chia cho bên bảo lãnh: 144 triệu − 112 triệu = **32 triệu**.",
       "key": "TechCoop lấy phí trước; bên bảo lãnh hưởng phần còn lại, nên họ cũng là người đầu tiên thấy phần đó âm.",
-      "changes": ["Bên bảo lãnh xuất hiện", "Phí 112, phần chia dự kiến 32"],
+      "changes": ["Bên bảo lãnh xuất hiện", "Phí 112 triệu, phần chia dự kiến 32 triệu"],
       "show": ["guarantor"],
-      "metrics": { "fee": "112", "share": "32" }
+      "metrics": { "fee": "112", "share": "32 triệu" }
     },
     {
       "tag": "case",
@@ -59,18 +59,18 @@
       "tag": "how",
       "short": "Bán nội địa",
       "title": "Quay đầu, bán ở chợ đầu mối với giá cứu",
-      "body": "Mất khoảng hai tuần để quay đầu, trái chín thêm. Container 2 bán ở chợ đầu mối được **720** thay vì 1.800; cước quay đầu **36**.\n\n- Doanh thu 1.800 + 720 = **2.520**\n- Chi phí 96 + 36 = 132\n- Lãi ròng 2.520 − 3.360 − 132 = **−972**",
-      "key": "Hàng bị trả về vì kiểm dịch vẫn bán được trong nước, nhưng ở giá cứu: lỗ nằm ở chênh giữa 1.800 và 720.",
-      "changes": ["Chợ đầu mối xuất hiện", "18 tấn bán nội địa", "Lãi ròng −972"],
+      "body": "Mất khoảng hai tuần để quay đầu, trái chín thêm. Container 2 bán ở chợ đầu mối được **720 triệu** thay vì 1,8 tỷ; cước quay đầu **36 triệu**.\n\n- Doanh thu 1,8 tỷ + 720 triệu = **2,52 tỷ**\n- Chi phí 96 triệu + 36 triệu = 132 triệu\n- Lãi ròng 2,52 tỷ − 3,36 tỷ − 132 triệu = **−972 triệu**",
+      "key": "Hàng bị trả về vì kiểm dịch vẫn bán được trong nước, nhưng ở giá cứu: lỗ nằm ở chênh giữa 1,8 tỷ và 720 triệu.",
+      "changes": ["Chợ đầu mối xuất hiện", "18 tấn bán nội địa", "Lãi ròng −972 triệu"],
       "show": ["market"],
       "flows": [{ "from": "tc", "to": "market", "kind": "goods", "label": "18 tấn bán nội địa" }],
-      "metrics": { "rev": "2.520", "net": "−972" },
+      "metrics": { "rev": "2,52 tỷ", "net": "−972" },
       "card": {
         "title": "Nếu lý do là an toàn thực phẩm",
         "rows": [
           ["Bị trả vì sinh vật gây hại", "Bán nội địa được, giá cứu"],
           ["Bị trả vì vượt kim loại nặng", "Không bán làm thực phẩm ở đâu cả"],
-          ["Doanh thu của container đó", "720 → 0, cộng chi phí huỷ"]
+          ["Doanh thu của container đó", "720 triệu → 0, cộng chi phí huỷ"]
         ],
         "foot": "Hàng không đạt an toàn thực phẩm không có đường bán khác; khi đó chỉ còn chi phí huỷ."
       },
@@ -80,46 +80,46 @@
       "tag": "risk",
       "short": "Thêm ngày",
       "title": "Tiền nằm ngoài lâu hơn, phí tăng",
-      "body": "Tiền của container 2 về muộn hơn khoảng 20 ngày. Tính gộp như ở bước 2: tiền nằm ngoài 60 ngày thay vì 40. Phí 3.360 × 2,5% × 60/30 = **168**.\n\nDòng thứ hai của bảng rủi ro: **thanh khoản** → theo dõi số ngày tiền nằm ngoài và hạn mức.",
+      "body": "Tiền của container 2 về muộn hơn khoảng 20 ngày. Tính gộp như ở bước 2: tiền nằm ngoài 60 ngày thay vì 40. Phí 3,36 tỷ × 2,5% × 60/30 = **168 triệu**.\n\nDòng thứ hai của bảng rủi ro: **thanh khoản** → theo dõi số ngày tiền nằm ngoài và hạn mức.",
       "key": "Hỏng hàng còn kéo theo hỏng thời gian: mỗi ngày chờ làm phí tăng.",
-      "changes": ["Phí 112 → 168", "Bảng rủi ro: dòng 2"],
+      "changes": ["Phí 112 triệu → 168 triệu", "Bảng rủi ro: dòng 2"],
       "metrics": { "fee": "168" }
     },
     {
       "tag": "how",
       "short": "Quyết toán âm",
       "title": "Quyết toán: phần chia âm",
-      "body": "FinOps đóng lô và khoá con số. Phần chia = lãi ròng − phí = −972 − 168 = **−1.140**.\n\nTechCoop vẫn giữ phí 168 cho việc bỏ tiền trước. Phần âm không biến mất: nó thành khoản bên bảo lãnh phải trả.",
+      "body": "FinOps đóng lô và khoá con số. Phần chia = lãi ròng − phí = −972 triệu − 168 triệu = **−1,14 tỷ**.\n\nTechCoop vẫn giữ phí 168 triệu cho việc bỏ tiền trước. Phần âm không biến mất: nó thành khoản bên bảo lãnh phải trả.",
       "key": "Phí của TechCoop đứng trước phần chia trên bậc thang, nên lỗ của lô hàng dồn hết xuống phần chia.",
-      "changes": ["Lô đã đóng", "Phần chia −1.140"],
-      "metrics": { "share": "−1.140" },
+      "changes": ["Lô đã đóng", "Phần chia −1,14 tỷ"],
+      "metrics": { "share": "−1,14 tỷ" },
       "predict": {
-        "question": "Lãi ròng −972, phí 168. Lợi nhuận để chia là bao nhiêu (triệu)?",
+        "question": "Lãi ròng −972 triệu, phí 168 triệu. Lợi nhuận để chia là bao nhiêu (triệu)?",
         "answer": "-1140",
-        "explain": "Phần chia = lãi ròng − phí = −972 − 168 = −1.140. Phí không bị giảm vì lô lỗ."
+        "explain": "Phần chia = lãi ròng − phí = −972 triệu − 168 triệu = −1,14 tỷ (nhập −1140). Phí không bị giảm vì lô lỗ."
       }
     },
     {
       "tag": "how",
       "short": "Bảo lãnh trả",
-      "title": "Bên bảo lãnh trả TechCoop 1.140",
-      "body": "Bên bảo lãnh trả TechCoop **1.140**. Sau khoản này TechCoop về đúng chỗ đã định: −972 + 1.140 = 168, bằng phí.\n\nNếu nơi đóng gói cũng là bên bảo lãnh và TechCoop còn nợ họ tiền hàng (ví dụ phần giữ lại chờ kết quả chất lượng), khoản 1.140 có thể **trừ vào tiền TechCoop còn nợ họ** thay vì chuyển tiền.",
+      "title": "Bên bảo lãnh trả TechCoop 1,14 tỷ",
+      "body": "Bên bảo lãnh trả TechCoop **1,14 tỷ**. Sau khoản này TechCoop về đúng chỗ đã định: −972 triệu + 1,14 tỷ = 168 triệu, bằng phí.\n\nNếu nơi đóng gói cũng là bên bảo lãnh và TechCoop còn nợ họ tiền hàng (ví dụ phần giữ lại chờ kết quả chất lượng), khoản 1,14 tỷ có thể **trừ vào tiền TechCoop còn nợ họ** thay vì chuyển tiền.",
       "key": "Bên bảo lãnh hưởng lãi thì gánh lỗ: họ trả đúng phần âm để TechCoop giữ được phí.",
-      "changes": ["1.140 từ bên bảo lãnh về TechCoop"],
-      "flows": [{ "from": "guarantor", "to": "tc", "kind": "money", "label": "1.140 tr" }],
-      "metrics": { "gpay": "1.140" },
+      "changes": ["1,14 tỷ từ bên bảo lãnh về TechCoop"],
+      "flows": [{ "from": "guarantor", "to": "tc", "kind": "money", "label": "1,14 tỷ" }],
+      "metrics": { "gpay": "1,14 tỷ" },
       "learned": [1]
     },
     {
       "tag": "case",
       "short": "Không trả nổi",
-      "title": "Bên bảo lãnh chỉ trả được 240",
-      "body": "Giả sử bên bảo lãnh chỉ trả được **240**. TechCoop hụt 1.140 − 240 = **900**: không thu được phí 168, và mất thêm 732 tiền hàng (−972 + 240 = −732).\n\nDòng thứ ba: **tín dụng của chính bên bảo lãnh** → mỗi bên bảo lãnh có hạn mức, vượt thì BOD duyệt. Dòng thứ tư: **bảo lãnh trùng NCC**. Nếu NCC vừa nhận cọc vừa là bên bảo lãnh và không giao hàng, TechCoop mất cả cọc lẫn bảo lãnh cùng lúc. Vì vậy cọc càng cao màu đơn càng xấu: trên 20% là Cam, trên 30% là Đỏ.",
+      "title": "Bên bảo lãnh chỉ trả được 240 triệu",
+      "body": "Giả sử bên bảo lãnh chỉ trả được **240 triệu**. TechCoop hụt 1,14 tỷ − 240 triệu = **900 triệu**: không thu được phí 168 triệu, và mất thêm 732 triệu tiền hàng (−972 triệu + 240 triệu = −732 triệu).\n\nDòng thứ ba: **tín dụng của chính bên bảo lãnh** → mỗi bên bảo lãnh có hạn mức, vượt thì BOD duyệt. Dòng thứ tư: **bảo lãnh trùng NCC**. Nếu NCC vừa nhận cọc vừa là bên bảo lãnh và không giao hàng, TechCoop mất cả cọc lẫn bảo lãnh cùng lúc. Vì vậy cọc càng cao màu đơn càng xấu: trên 20% là Cam, trên 30% là Đỏ.",
       "key": "Cam kết bảo lãnh chỉ đáng bằng khả năng trả của người cam kết.",
-      "changes": ["Bên bảo lãnh bị đánh dấu: chỉ trả 240", "Bảng rủi ro: dòng 3 và 4"],
+      "changes": ["Bên bảo lãnh bị đánh dấu: chỉ trả 240 triệu", "Bảng rủi ro: dòng 3 và 4"],
       "alert": ["guarantor"],
-      "flows": [{ "from": "guarantor", "to": "tc", "kind": "risk", "label": "chỉ trả 240 tr" }],
-      "metrics": { "gpay": "1.140 (thu được 240)" }
+      "flows": [{ "from": "guarantor", "to": "tc", "kind": "risk", "label": "chỉ trả 240 triệu" }],
+      "metrics": { "gpay": "1,14 tỷ (thu được 240 triệu)" }
     },
     {
       "tag": "risk",
@@ -159,10 +159,10 @@
       "card": {
         "title": "Kế hoạch → Thực tế",
         "rows": [
-          ["Doanh thu", "3.600 → 2.520"],
-          ["Lãi ròng", "144 → −972"],
-          ["Phí tài trợ", "112 → 168"],
-          ["Phần chia", "32 → −1.140"],
+          ["Doanh thu", "3,6 tỷ → 2,52 tỷ"],
+          ["Lãi ròng", "144 triệu → −972 triệu"],
+          ["Phí tài trợ", "112 triệu → 168 triệu"],
+          ["Phần chia", "32 triệu → −1,14 tỷ"],
           ["Chất lượng, luật thị trường", "QC, kiểm trước khi đi"],
           ["Thanh khoản", "Theo dõi số ngày, hạn mức"],
           ["Tín dụng", "Thẩm định, hạng, hạn mức"],

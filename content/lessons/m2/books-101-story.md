@@ -21,16 +21,14 @@ sources:
 
 ## Làm
 
-Số là triệu VND.
-
 ```reveal
-title: 1. 8 hộ đòi đủ 3.000 ngay ngày 0. Chị Hoa thiếu bao nhiêu?
-Cần 3.000 + 40 chi phí, có 2.240: thiếu **800**, đúng khoản phải trả hộ ứng cho chị.
+title: 1. 8 hộ đòi đủ 3 tỷ ngay ngày 0. Chị Hoa thiếu bao nhiêu?
+Cần 3 tỷ + 40 triệu chi phí, có 2,24 tỷ: thiếu **800 triệu**, đúng khoản phải trả hộ ứng cho chị.
 ```
 
 ```reveal
-title: 2. Ngày 45 nhận 2.000, nốt 1.100 sau; đã trả 800. Lợi nhuận, tiền, phải thu?
-Lợi nhuận vẫn **60** (tính khi bán), tiền **1.200**, phải thu **1.100**.
+title: 2. Ngày 45 nhận 2 tỷ, nốt 1,1 tỷ sau; đã trả 800 triệu. Lợi nhuận, tiền, phải thu?
+Lợi nhuận vẫn **60 triệu** (tính khi bán), tiền **1,2 tỷ**, phải thu **1,1 tỷ**.
 ```
 
 ```reveal
@@ -39,24 +37,24 @@ Lệnh có thể bị trả lại, treo, chuyển hai lần; chỉ "Đã trả" 
 ```
 
 ```reveal
-title: 4. Sổ VND 5.000 triệu, sổ USD 200.000 USD. Tổng 5.000 + 200.000?
+title: 4. Sổ VND 5 tỷ, sổ USD 200.000 USD. Tổng 5 tỷ + 200.000 USD?
 Không: quy về một đồng tiền theo tỷ giá đã chọn rồi cộng, ghi rõ tỷ giá.
 ```
 
 ## Kiểm tra
 
 ```quiz
-? Xuất hoá đơn 3.100, trả sau 45 ngày. Hôm đó gì đổi?
+? Xuất hoá đơn 3,1 tỷ, trả sau 45 ngày. Hôm đó gì đổi?
 - Tiền trong tài khoản tăng
 + Phải thu tăng, tiền không đổi
 - Phải trả tăng vì nợ hàng
 ! Tiền chỉ tăng khi ngân hàng báo có ngày 45.
 
-? Tiền 0, phải thu 3.100, phải trả 800, vốn 2.240. Lời bao nhiêu?
-- 860, vì 3.100 − 2.240
-+ 60, vì 3.100 = 800 + 2.240 + 60
-- 100, mỗi hộ được 100
-! Có gì = Nợ ai + Của mình.
+? Tiền 0, phải thu 3,1 tỷ, phải trả 800 triệu, vốn 2,24 tỷ. Lời bao nhiêu?
+- 860 triệu, vì 3,1 tỷ − 2,24 tỷ
++ 60 triệu, phần còn lại sau nợ và vốn
+- 100 triệu, mỗi hộ được 100 triệu
+! Có gì = Nợ ai + Của mình: 3,1 tỷ = 800 triệu + 2,24 tỷ + 60 triệu.
 
 ? Giấy báo nợ cho chị Hoa biết gì?
 + Tài khoản vừa bị trừ tiền

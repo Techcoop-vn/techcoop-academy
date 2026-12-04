@@ -1,7 +1,7 @@
 {
   "id": "repayment-system",
   "title": "Khách trả nợ, quá hạn và thu hồi qua bốn hệ thống",
-  "subtitle": "Khoản 1.025 triệu giải ngân ngày 1/3, đến hạn 31/3. Khách trả 400 ngày 20/3, quá hạn phần còn lại, rồi trả nốt. Mỗi hệ thống thấy gì, và ai quyết số ngày quá hạn? Số liệu minh hoạ.",
+  "subtitle": "Khoản 1,025 tỷ giải ngân ngày 1/3, đến hạn 31/3. Khách trả 400 triệu ngày 20/3, quá hạn phần còn lại, rồi trả nốt. Mỗi hệ thống thấy gì, và ai quyết số ngày quá hạn? Số liệu minh hoạ.",
   "metrics": [
     {
       "id": "day",
@@ -11,7 +11,7 @@
     {
       "id": "os",
       "label": "Dư nợ ở FarmLink",
-      "unit": "triệu VND"
+      "unit": "VND"
     },
     {
       "id": "fnstate",
@@ -97,8 +97,8 @@
     {
       "tag": "problem",
       "short": "Trả một phần",
-      "title": "Khách trả 400 trên khoản 1.025, mười một ngày trước hạn",
-      "body": "Bài giải ngân dừng ở chỗ khoản vay đã chi: TechCoop chi 1.000 cho nhà cung cấp ngày 1/3, khách phải trả 1.025 sau 30 ngày, tức ngày 31/3. Ngày 20/3 khách chuyển 400.\n\nBốn hệ thống phải cùng hiểu khoản trả này: FarmLink giữ sổ cho vay, FarmNet giữ DR, tc-services tính quá hạn, FarmHub và Connect hiển thị. Số liệu minh hoạ, tiền tính bằng triệu VND.",
+      "title": "Khách trả 400 triệu trên khoản 1,025 tỷ, mười một ngày trước hạn",
+      "body": "Bài giải ngân dừng ở chỗ khoản vay đã chi: TechCoop chi 1 tỷ cho nhà cung cấp ngày 1/3, khách phải trả 1,025 tỷ sau 30 ngày, tức ngày 31/3. Ngày 20/3 khách chuyển 400 triệu.\n\nBốn hệ thống phải cùng hiểu khoản trả này: FarmLink giữ sổ cho vay, FarmNet giữ DR, tc-services tính quá hạn, FarmHub và Connect hiển thị. Số liệu minh hoạ.",
       "key": "Tiền khách trả chỉ là một dòng sao kê ngân hàng. Bài này đi theo dòng đó cho tới khi mọi màn hình đồng ý khách còn nợ bao nhiêu.",
       "changes": [
         "Khách hàng và FarmLink lên sân khấu"
@@ -110,7 +110,7 @@
       ],
       "metrics": {
         "day": "20/3",
-        "os": "1.025",
+        "os": "1,025 tỷ",
         "fnstate": "disbursed",
         "dpd": "chưa đến hạn",
         "case": "—"
@@ -124,9 +124,9 @@
       "key": "Tài khoản ảo cho biết ai trả; khoá chống trùng bảo đảm một dòng sao kê không thành hai khoản trả.",
       "changes": [
         "bank-service lên sân khấu",
-        "Giao dịch 400 ở FarmLink, trạng thái new"
+        "Giao dịch 400 triệu ở FarmLink, trạng thái new"
       ],
-      "user_sees": "FarmLink, Bank Transactions: một dòng 400, status New, có thể có bộ lọc Customer Differs From Virtual Account.",
+      "user_sees": "FarmLink, Bank Transactions: một dòng 400 triệu, status New, có thể có bộ lọc Customer Differs From Virtual Account.",
       "show": [
         "bs"
       ],
@@ -135,7 +135,7 @@
           "from": "cust",
           "to": "bs",
           "kind": "money",
-          "label": "400 vào VA"
+          "label": "400 triệu vào VA"
         },
         {
           "from": "bs",
@@ -156,10 +156,10 @@
       "tag": "how",
       "short": "Phân bổ",
       "title": "Gắn khoản trả vào khoản giải ngân, rồi settle",
-      "body": "Một giao dịch thu có thể trả cho một hay nhiều khoản giải ngân. Người dùng gắn 400 vào khoản 1.025 bằng một **dòng phân bổ**. Sau đó người có quyền settle bấm xác nhận: giao dịch chuyển sang `settled (Settled)`.\n\nDòng phân bổ do người dùng tạo hay có bước tự khớp chưa được trace trong code; tài liệu FarmLink vẽ người dùng làm bước này.",
+      "body": "Một giao dịch thu có thể trả cho một hay nhiều khoản giải ngân. Người dùng gắn 400 triệu vào khoản 1,025 tỷ bằng một **dòng phân bổ**. Sau đó người có quyền settle bấm xác nhận: giao dịch chuyển sang `settled (Settled)`.\n\nDòng phân bổ do người dùng tạo hay có bước tự khớp chưa được trace trong code; tài liệu FarmLink vẽ người dùng làm bước này.",
       "key": "Settle nghĩa là đã quyết khoản trả này trả cho khoản nào. Dư nợ vẫn chưa đổi.",
       "changes": [
-        "Giao dịch 400 gắn vào khoản 1.025, trạng thái settled"
+        "Giao dịch 400 triệu gắn vào khoản 1,025 tỷ, trạng thái settled"
       ],
       "user_sees": "Nút Confirm trên giao dịch; người không có quyền settle nhận lỗi \"Only manager can settle payment transactions\".",
       "cite": [
@@ -170,16 +170,16 @@
     {
       "tag": "how",
       "short": "Post",
-      "title": "Cron 3 phút post giao dịch, dư nợ còn 625",
-      "body": "Mỗi 3 phút một cron tìm giao dịch thu đã settle đủ điều kiện và **post**: có số tham chiếu, khách, tài khoản, đối tác, file chứng từ đính kèm, và settle đủ toàn bộ số tiền. Thiếu một điều kiện thì giao dịch đứng ở settled chờ người post tay.\n\nPost xong, FarmLink tính lại: đã trả = tổng tiền thu đã post, dư nợ = 1.025 − 400 = 625.",
+      "title": "Cron 3 phút post giao dịch, dư nợ còn 625 triệu",
+      "body": "Mỗi 3 phút một cron tìm giao dịch thu đã settle đủ điều kiện và **post**: có số tham chiếu, khách, tài khoản, đối tác, file chứng từ đính kèm, và settle đủ toàn bộ số tiền. Thiếu một điều kiện thì giao dịch đứng ở settled chờ người post tay.\n\nPost xong, FarmLink tính lại: đã trả = tổng tiền thu đã post, dư nợ = 1,025 tỷ − 400 triệu = 625 triệu.",
       "key": "Chỉ giao dịch đã post mới làm dư nợ giảm. Khách đã chuyển tiền mà màn hình vẫn hiện nợ đủ thường là giao dịch còn kẹt ở new hoặc settled.",
       "changes": [
-        "Giao dịch 400 posted",
-        "Dư nợ FarmLink 1.025 → 625"
+        "Giao dịch 400 triệu posted",
+        "Dư nợ FarmLink 1,025 tỷ → 625 triệu"
       ],
-      "user_sees": "Giao dịch status Posted; khoản giải ngân hiện Paid 400, Outstanding 625.",
+      "user_sees": "Giao dịch status Posted; khoản giải ngân hiện Paid 400 triệu, Outstanding 625 triệu.",
       "metrics": {
-        "os": "625"
+        "os": "625 triệu"
       },
       "cite": [
         "services/farmlink/src/farmlink_disbursement/data/ir_cron.xml:4-13",
@@ -194,7 +194,7 @@
       "tag": "how",
       "short": "Về FarmNet",
       "title": "FarmNet nhận bản chép của giao dịch và của dư nợ",
-      "body": "FarmLink phát hai sự kiện: một sự kiện chép giao dịch và các dòng phân bổ sang FarmNet, một sự kiện mang dư nợ mới, gộp một lần cho mỗi khoản sau khi post.\n\nFarmNet chỉ áp sự kiện dư nợ khi cờ `FARMNET_DISBURSEMENT_APPLY` bật; trong mẫu cấu hình prod cờ này tắt. Đường còn lại là FarmLink ghi ngược vào FarmNet, nhưng đường đó chạy khi FarmNet gửi sự kiện cập nhật DR. Trên prod, đường nào đưa con số 625 về FarmNet chưa được trace.",
+      "body": "FarmLink phát hai sự kiện: một sự kiện chép giao dịch và các dòng phân bổ sang FarmNet, một sự kiện mang dư nợ mới, gộp một lần cho mỗi khoản sau khi post.\n\nFarmNet chỉ áp sự kiện dư nợ khi cờ `FARMNET_DISBURSEMENT_APPLY` bật; trong mẫu cấu hình prod cờ này tắt. Đường còn lại là FarmLink ghi ngược vào FarmNet, nhưng đường đó chạy khi FarmNet gửi sự kiện cập nhật DR. Trên prod, đường nào đưa con số 625 triệu về FarmNet chưa được trace.",
       "key": "Dư nợ ở FarmNet là bản chép từ FarmLink. Khi hai bên lệch, FarmLink đúng.",
       "changes": [
         "FarmNet lên sân khấu, nhận bản chép giao dịch"
@@ -266,7 +266,7 @@
         "FarmHub lên sân khấu",
         "Collection case active"
       ],
-      "user_sees": "FarmHub, màn hình Collections: khách xuất hiện với khoản 625 đến hạn trong 10 ngày.",
+      "user_sees": "FarmHub, màn hình Collections: khách xuất hiện với khoản 625 triệu đến hạn trong 10 ngày.",
       "show": [
         "fh"
       ],
@@ -293,11 +293,11 @@
     {
       "tag": "risk",
       "short": "Quá hạn",
-      "title": "31/3 qua đi, khách còn nợ 625",
-      "body": "Ngày 1/4 khoản bắt đầu quá hạn. Ngày 11/4 khách vẫn chưa trả: DPD = 11/4 − 31/3 = 11 ngày. Dư nợ vẫn 625, DR ở FarmNet vẫn disbursed.\n\nQuá hạn làm hạn mức khả dụng của khách về 0 như ở bài Business, và đẩy khoản 625 sang bucket quá hạn trong mọi báo cáo đọc từ tc-services.",
+      "title": "31/3 qua đi, khách còn nợ 625 triệu",
+      "body": "Ngày 1/4 khoản bắt đầu quá hạn. Ngày 11/4 khách vẫn chưa trả: DPD = 11/4 − 31/3 = 11 ngày. Dư nợ vẫn 625 triệu, DR ở FarmNet vẫn disbursed.\n\nQuá hạn làm hạn mức khả dụng của khách về 0 như ở bài Business, và đẩy khoản 625 triệu sang bucket quá hạn trong mọi báo cáo đọc từ tc-services.",
       "key": "DPD đếm từ ngày đến hạn, không từ ngày giải ngân.",
       "changes": [
-        "Khoản 625 sang trạng thái quá hạn"
+        "Khoản 625 triệu sang trạng thái quá hạn"
       ],
       "user_sees": "FarmHub Collections: khoản chuyển từ nhóm sắp đến hạn sang nhóm quá hạn 11–30 ngày.",
       "alert": [
@@ -317,7 +317,7 @@
       "changes": [
         "Connect lên sân khấu"
       ],
-      "user_sees": "Connect, phần công nợ: 625 trong nhóm Quá hạn, kèm ngày đến hạn sớm nhất.",
+      "user_sees": "Connect, phần công nợ: 625 triệu trong nhóm Quá hạn, kèm ngày đến hạn sớm nhất.",
       "show": [
         "connect"
       ],
@@ -400,11 +400,11 @@
     {
       "tag": "how",
       "short": "Trả nốt",
-      "title": "Khách trả 625, khoản đóng ở mọi hệ thống",
-      "body": "Ngày 12/4 khách chuyển 625 vào tài khoản ảo. Giao dịch đi lại đúng đường cũ: new, settled, posted. Dư nợ về 0 nên FarmLink chuyển khoản giải ngân sang `closed (Closed)` và ghi ngày trả bằng ngày của khoản thu cuối. FarmNet đưa DR sang paid, qua sự kiện hoặc ghi ngược.\n\nLần chạy kế tiếp của job thu nợ xét đóng hồ sơ khi khách không còn khoản nào đủ điều kiện.",
+      "title": "Khách trả 625 triệu, khoản đóng ở mọi hệ thống",
+      "body": "Ngày 12/4 khách chuyển 625 triệu vào tài khoản ảo. Giao dịch đi lại đúng đường cũ: new, settled, posted. Dư nợ về 0 nên FarmLink chuyển khoản giải ngân sang `closed (Closed)` và ghi ngày trả bằng ngày của khoản thu cuối. FarmNet đưa DR sang paid, qua sự kiện hoặc ghi ngược.\n\nLần chạy kế tiếp của job thu nợ xét đóng hồ sơ khi khách không còn khoản nào đủ điều kiện.",
       "key": "Khoản vay chỉ đóng khi giao dịch cuối đã post. Hồ sơ thu nợ đóng ở lần chạy job sau đó, không ngay lúc tiền vào.",
       "changes": [
-        "Giao dịch 625 posted",
+        "Giao dịch 625 triệu posted",
         "FarmLink closed, FarmNet paid",
         "Hồ sơ chờ lần chạy sau để đóng"
       ],
@@ -414,7 +414,7 @@
           "from": "cust",
           "to": "bs",
           "kind": "money",
-          "label": "625 vào VA"
+          "label": "625 triệu vào VA"
         }
       ],
       "metrics": {
@@ -440,7 +440,7 @@
         "Toàn bộ đường đi của khoản trả"
       ],
       "card": {
-        "title": "Khoản 1.025, từ 20/3 tới 12/4",
+        "title": "Khoản 1,025 tỷ, từ 20/3 tới 12/4",
         "rows": [
           [
             "Đường tiền",
@@ -448,7 +448,7 @@
           ],
           [
             "Dư nợ",
-            "1.025 → 625 → 0, đổi khi post"
+            "1,025 tỷ → 625 triệu → 0, đổi khi post"
           ],
           [
             "DPD",

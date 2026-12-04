@@ -1,11 +1,11 @@
 {
   "id": "export-money-system",
   "title": "Tiền xuất khẩu trên FarmGate",
-  "subtitle": "Lô tiêu cần trả nốt 1.050 cho nhà cung cấp, đưa hàng đi, thu tiền, đóng lô, chia lợi nhuận. Ở phần Business ta nói không ai một mình đi hết chuỗi chi tiền; code giữ luật đó tới đâu? Số liệu minh hoạ, cùng số với bài Business.",
+  "subtitle": "Lô tiêu cần trả nốt 1,05 tỷ cho nhà cung cấp, đưa hàng đi, thu tiền, đóng lô, chia lợi nhuận. Ở phần Business ta nói không ai một mình đi hết chuỗi chi tiền; code giữ luật đó tới đâu? Số liệu minh hoạ, cùng số với bài Business.",
   "metrics": [
     {
       "id": "pstate",
-      "label": "Phiếu chi 1.050",
+      "label": "Phiếu chi 1,05 tỷ",
       "unit": ""
     },
     {
@@ -26,7 +26,7 @@
     {
       "id": "pool",
       "label": "Pool commission",
-      "unit": "triệu VND"
+      "unit": "VND"
     }
   ],
   "actors": [
@@ -120,9 +120,9 @@
   "steps": [
     {
       "tag": "problem",
-      "short": "Phiếu 1.050",
-      "title": "Lô tiêu cần trả nốt 1.050 cho nhà cung cấp",
-      "body": "Lô tiêu Gia Lai ở bài [Một thương vụ xuất khẩu](#l-export-deal-story): cọc 450 đã chi, nhà cung cấp (NCC) đã giao hàng, giờ TechCoop phải trả nốt **1.050**. Hạn mức của bên bảo lãnh chỉ còn 750. Số liệu minh hoạ, cùng số với bài Business.\n\nBO tạo phiếu chi trên FarmGate. Phiếu nằm ở `draft (Draft)`. Từ đây ta đi theo phiếu này qua năm người, rồi theo lô hàng tới lúc chia lợi nhuận.",
+      "short": "Phiếu 1,05 tỷ",
+      "title": "Lô tiêu cần trả nốt 1,05 tỷ cho nhà cung cấp",
+      "body": "Lô tiêu Gia Lai ở bài [Một thương vụ xuất khẩu](#l-export-deal-story): cọc 450 triệu đã chi, nhà cung cấp (NCC) đã giao hàng, giờ TechCoop phải trả nốt **1,05 tỷ**. Hạn mức của bên bảo lãnh chỉ còn 750 triệu. Số liệu minh hoạ, cùng số với bài Business.\n\nBO tạo phiếu chi trên FarmGate. Phiếu nằm ở `draft (Draft)`. Từ đây ta đi theo phiếu này qua năm người, rồi theo lô hàng tới lúc chia lợi nhuận.",
       "key": "Câu hỏi của scene: luật \"không ai một mình đi hết chuỗi chi tiền\" ở phần Business được code giữ tới đâu?",
       "user_sees": "Form phiếu chi loại Vendor Payment, nhãn trạng thái Draft.",
       "code": "Model `farmdigital_buy.payment`, field `status` (Selection, key khác nhãn: `toconfirm` là \"To approve\", `done` là \"Approved\", `reject` là \"Revise\"). Phiếu trả NCC có `payment_type = phieuchimuahang`.",
@@ -285,7 +285,7 @@
       "tag": "how",
       "short": "Vượt hạn mức",
       "title": "Vượt hạn mức bên bảo lãnh: hệ thống đẩy phiếu sang BOD",
-      "body": "Quay lại phiếu 1.050, cờ vẫn tắt như mặc định. Người duyệt bấm Duyệt. Phiếu gắn với đơn bán của lô, và 1.050 lớn hơn 750 còn lại trong hạn mức bên bảo lãnh. Người duyệt không chọn được hướng đi: hệ thống tự đặt phiếu sang `bod_approve (BOD approving)`.\n\nỞ trạng thái này chỉ người giữ quyền duyệt của BOD bấm tiếp được. BOD duyệt, phiếu thành Approved.",
+      "body": "Quay lại phiếu 1,05 tỷ, cờ vẫn tắt như mặc định. Người duyệt bấm Duyệt. Phiếu gắn với đơn bán của lô, và 1,05 tỷ lớn hơn 750 triệu còn lại trong hạn mức bên bảo lãnh. Người duyệt không chọn được hướng đi: hệ thống tự đặt phiếu sang `bod_approve (BOD approving)`.\n\nỞ trạng thái này chỉ người giữ quyền duyệt của BOD bấm tiếp được. BOD duyệt, phiếu thành Approved.",
       "key": "Bậc BOD do hệ thống quyết theo con số, không do người duyệt chọn.",
       "user_sees": "Nhãn BOD approving; người duyệt thường không còn thấy nút Approve.",
       "code": "`action_confirm`: cộng `payment_for_so_ids.amount` theo `partner_credit`, so với `available`; vượt thì ghi `status = bod_approve`, `exceed_available = True`, `to_bod_approve_by`. Ở `bod_approve` capability là `payment.approve_bod` (`PAYMENT_TRANSITION_STATE_CAPABILITIES`); BOD giữ `payment.approve_bod`, không giữ `payment.approve`.",
@@ -328,7 +328,7 @@
       "tag": "how",
       "short": "Treasury chi",
       "title": "Treasury chi tiền: phiếu thành Disbursed",
-      "body": "Treasury chuyển 1.050 trên ngân hàng điện tử. FarmGate không tự chuyển tiền; nó chỉ ghi lại. Treasury mở wizard cập nhật giao dịch trên phiếu và xác nhận, phiếu sang `disbursed (Disbursed)`.\n\nDisbursed nghĩa là TechCoop đã ra lệnh chi. Chưa phải bằng chứng tiền đã tới NCC.",
+      "body": "Treasury chuyển 1,05 tỷ trên ngân hàng điện tử. FarmGate không tự chuyển tiền; nó chỉ ghi lại. Treasury mở wizard cập nhật giao dịch trên phiếu và xác nhận, phiếu sang `disbursed (Disbursed)`.\n\nDisbursed nghĩa là TechCoop đã ra lệnh chi. Chưa phải bằng chứng tiền đã tới NCC.",
       "key": "Disbursed là lời khai của Treasury; bằng chứng đến ở bước sau.",
       "user_sees": "Wizard \"Update transaction detail\" trên phiếu đã Approved.",
       "code": "`farmdigital_buy.payment_update_wizard.action_confirm_update` ghi `status = disbursed`; quyền `payment.disburse` kiểm trong `_check_treasury_disbursement_allowed`. FarmGate chưa đi qua FarmLink để chi (known deviation trong system map).",
@@ -344,7 +344,7 @@
           "from": "treas",
           "to": "pay",
           "kind": "money",
-          "label": "đã chi 1.050"
+          "label": "đã chi 1,05 tỷ"
         }
       ],
       "metrics": {
@@ -361,7 +361,7 @@
       "tag": "how",
       "short": "Khớp giấy báo",
       "title": "Giấy báo nợ được post: hệ thống chuyển phiếu sang Paid",
-      "body": "Treasury tạo một **giấy báo nợ** (thông báo tài khoản bị trừ tiền) trên FarmGate: gõ tay, hoặc tải file PDF giấy báo của ngân hàng để hệ thống đọc ra các ô. Treasury gắn phiếu 1.050 vào giấy báo rồi chốt hai bước: Settle, rồi Post.\n\nKhi giấy báo đã post phủ đủ số tiền của phiếu, chính hệ thống chuyển phiếu sang `paid (Paid)`. Không người dùng nào bấm Paid được.",
+      "body": "Treasury tạo một **giấy báo nợ** (thông báo tài khoản bị trừ tiền) trên FarmGate: gõ tay, hoặc tải file PDF giấy báo của ngân hàng để hệ thống đọc ra các ô. Treasury gắn phiếu 1,05 tỷ vào giấy báo rồi chốt hai bước: Settle, rồi Post.\n\nKhi giấy báo đã post phủ đủ số tiền của phiếu, chính hệ thống chuyển phiếu sang `paid (Paid)`. Không người dùng nào bấm Paid được.",
       "key": "Paid chỉ do hệ thống đặt, khi giấy báo đã post phủ đủ phiếu.",
       "user_sees": "Form Bank Transaction loại Debit Advice, nút Settle rồi Post; phiếu chi tự đổi nhãn sang Paid.",
       "code": "`farmdigital_sales.bank_transaction`: `make_settle` → `_settle` (`draft` → `settle`); `make_confirm` → `_post` → `status = done` (nhãn Posted), rồi `_settle_linked_payments` → `_auto_settle` → `sudo().action_paid()`. `action_paid` ném `AccessError` nếu không chạy sudo. PDF MB Bank đọc bằng `_parse_mbbank_attachment`.",
@@ -377,7 +377,7 @@
           "from": "treas",
           "to": "bt",
           "kind": "doc",
-          "label": "giấy báo nợ 1.050"
+          "label": "giấy báo nợ 1,05 tỷ"
         },
         {
           "from": "bt",
@@ -497,14 +497,14 @@
       "tag": "how",
       "short": "Đóng lô",
       "title": "Đóng lô khoá lợi nhuận; commission chi phần chia",
-      "body": "Hàng tới nơi, GD thành Delivered. FinOps điền đủ thông số quyết toán (thuế VAT, kỳ và tỷ lệ chia lợi nhuận, phí môi giới, hoa hồng, ít nhất một file phí) rồi đóng lô: GD sang `closed (Closed)` và con số quyết toán bị đóng băng. Phần chia của lô tiêu là **19,875**, như ở phần Business.\n\nMột **Commission** gom các GD đã đóng theo người thụ hưởng và công ty; ở lô này người thụ hưởng là bên bảo lãnh. Pool dương thì chi ra bằng một phiếu chi, và phiếu đó đi lại đúng chuỗi từ bước 2.",
+      "body": "Hàng tới nơi, GD thành Delivered. FinOps điền đủ thông số quyết toán (thuế VAT, kỳ và tỷ lệ chia lợi nhuận, phí môi giới, hoa hồng, ít nhất một file phí) rồi đóng lô: GD sang `closed (Closed)` và con số quyết toán bị đóng băng. Phần chia của lô tiêu là **19,875 triệu**, như ở phần Business.\n\nMột **Commission** gom các GD đã đóng theo người thụ hưởng và công ty; ở lô này người thụ hưởng là bên bảo lãnh. Pool dương thì chi ra bằng một phiếu chi, và phiếu đó đi lại đúng chuỗi từ bước 2.",
       "key": "Sau khi đóng lô, lợi nhuận không còn tự tính lại; commission chỉ chia con số đã đóng băng.",
       "user_sees": "Wizard Close Settlement; màn Commission với Pool và nút tạo Payment.",
       "code": "`close_settlement_wizard.action_confirm` gọi `action_closed`: cần nhóm `delivery.close`, rồi `_check_config_complete_for_close`; vào `closed` thì `_freeze_settlement`. Commission line chỉ nhận GD `xuat` đã `closed`, `amount` là Total Shared Profit lúc thêm; `pool_amount` là tổng các line. Pool > 0 trả bằng payment loại `post_settlement_commission`.",
       "changes": [
         "Commission xuất hiện",
         "GD closed",
-        "Phiếu chi phần chia 19,875"
+        "Phiếu chi phần chia 19,875 triệu"
       ],
       "show": [
         "comm"
@@ -514,12 +514,12 @@
           "from": "comm",
           "to": "pay",
           "kind": "money",
-          "label": "phiếu chi 19,875"
+          "label": "phiếu chi 19,875 triệu"
         }
       ],
       "metrics": {
         "gdstate": "closed",
-        "pool": "19,875"
+        "pool": "19,875 triệu"
       },
       "cite": [
         "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/wizard_close_settlement.py:217-260",
@@ -536,13 +536,13 @@
     {
       "tag": "case",
       "short": "Pool âm",
-      "title": "Tình huống: lô sầu riêng hỏng, pool âm −1.140",
-      "body": "Lô sầu riêng ở bài [Khi thương vụ xuất khẩu hỏng](#l-deal-goes-wrong-story) đóng với phần chia **−1.140**. Commission của nó có pool âm: không có gì để chi, ngược lại bên bảo lãnh phải trả TechCoop.\n\nHệ thống không cho tạo phiếu chi từ pool âm. Tiền được thu bằng một phiếu thu cùng loại, người trả chọn tay trên phiếu thu; hoặc cấn vào hoá đơn, bill còn mở. Phí 168 của TechCoop không bị giảm vì lô lỗ.",
+      "title": "Tình huống: lô sầu riêng hỏng, pool âm −1,14 tỷ",
+      "body": "Lô sầu riêng ở bài [Khi thương vụ xuất khẩu hỏng](#l-deal-goes-wrong-story) đóng với phần chia **−1,14 tỷ**. Commission của nó có pool âm: không có gì để chi, ngược lại bên bảo lãnh phải trả TechCoop.\n\nHệ thống không cho tạo phiếu chi từ pool âm. Tiền được thu bằng một phiếu thu cùng loại, người trả chọn tay trên phiếu thu; hoặc cấn vào hoá đơn, bill còn mở. Phí 168 triệu của TechCoop không bị giảm vì lô lỗ.",
       "key": "Dấu của pool quyết định chiều tiền: dương thì chi, âm thì thu.",
       "user_sees": "Lỗi \"... has a pool below 0: the partner owes it, so it is collected with Receipts\" khi tạo Payment.",
       "code": "`payout.py`: Payment phục vụ pool khi `pool_amount > 0`, Receipt khi `< 0`, cùng `payment_type = post_settlement_commission`. Receipt hoa hồng bắt chọn khách tay; offset hoá đơn và bill cũng tiêu pool.",
       "changes": [
-        "Pool −1.140",
+        "Pool −1,14 tỷ",
         "Phiếu thu từ bên bảo lãnh"
       ],
       "alert": [
@@ -553,11 +553,11 @@
           "from": "comm",
           "to": "inv",
           "kind": "risk",
-          "label": "thu 1.140 từ bảo lãnh"
+          "label": "thu 1,14 tỷ từ bảo lãnh"
         }
       ],
       "metrics": {
-        "pool": "−1.140"
+        "pool": "−1,14 tỷ"
       },
       "cite": [
         "services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/commission/payout.py:198-222",

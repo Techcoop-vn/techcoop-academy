@@ -1,10 +1,10 @@
 {
   "id": "techcoop-earns",
   "title": "Lô tiêu 1,55 tỷ: công ty được bao nhiêu",
-  "subtitle": "AM hỏi: lô tiêu 1,55 tỷ thì công ty được bao nhiêu? Chưa ai tách được lãi của thương vụ, phí TechCoop giữ và phần đem chia. Số liệu là ví dụ minh hoạ, đơn vị triệu VND, đã bỏ thuế và tỷ giá cho gọn.",
+  "subtitle": "AM hỏi: lô tiêu 1,55 tỷ thì công ty được bao nhiêu? Chưa ai tách được lãi của thương vụ, phí TechCoop giữ và phần đem chia. Số liệu là ví dụ minh hoạ, đã bỏ thuế và tỷ giá cho gọn.",
   "metrics": [
-    { "id": "rev", "label": "Doanh thu", "unit": "triệu VND" },
-    { "id": "cogs", "label": "Giá vốn", "unit": "triệu VND" },
+    { "id": "rev", "label": "Doanh thu", "unit": "VND" },
+    { "id": "cogs", "label": "Giá vốn", "unit": "VND" },
     { "id": "net", "label": "Lãi (gộp → ròng)", "unit": "triệu VND" },
     { "id": "fee", "label": "Phí tài trợ TechCoop giữ", "unit": "triệu VND" },
     { "id": "share", "label": "Lợi nhuận để chia", "unit": "triệu VND" }
@@ -27,7 +27,7 @@
       "tag": "problem",
       "short": "Lãi ở đâu",
       "title": "Lô tiêu 1,55 tỷ thì công ty được bao nhiêu?",
-      "body": "TechCoop, đứng tên là pháp nhân xuất khẩu, bán **10 tấn tiêu đen** cho một người mua ở Trung Quốc. Người mua trả 100% sau khi hàng **thông quan** bên Trung Quốc.\n\nAM hỏi \"công ty được bao nhiêu\". Câu trả lời có ba con số khác nhau, và mỗi con số thuộc về một người. Số liệu là ví dụ minh hoạ, đơn vị triệu VND.",
+      "body": "TechCoop, đứng tên là pháp nhân xuất khẩu, bán **10 tấn tiêu đen** cho một người mua ở Trung Quốc. Người mua trả 100% sau khi hàng **thông quan** bên Trung Quốc.\n\nAM hỏi \"công ty được bao nhiêu\". Câu trả lời có ba con số khác nhau, và mỗi con số thuộc về một người. Số liệu là ví dụ minh hoạ.",
       "key": "Một thương vụ có lãi chưa có nghĩa là TechCoop giữ hết phần lãi đó.",
       "changes": ["TechCoop, pháp nhân xuất khẩu"],
       "show": ["tc"],
@@ -36,36 +36,36 @@
     {
       "tag": "how",
       "short": "Doanh thu",
-      "title": "Hoá đơn bán: 1.550 triệu",
-      "body": "TechCoop xuất hoá đơn bán 10 tấn cho người mua, tổng **1.550 triệu**. Đây là **doanh thu**: số tiền người mua phải trả, chưa trừ gì.\n\nNhắc lại từ bài sổ sách 101: hoá đơn chưa phải tiền. Tiền chỉ về sau thông quan.",
+      "title": "Hoá đơn bán: 1,55 tỷ",
+      "body": "TechCoop xuất hoá đơn bán 10 tấn cho người mua, tổng **1,55 tỷ**. Đây là **doanh thu**: số tiền người mua phải trả, chưa trừ gì.\n\nNhắc lại từ bài sổ sách 101: hoá đơn chưa phải tiền. Tiền chỉ về sau thông quan.",
       "key": "Doanh thu là bậc đầu tiên của bậc thang, chưa phải lãi.",
-      "changes": ["Người mua xuất hiện", "Hoá đơn bán 1.550"],
+      "changes": ["Người mua xuất hiện", "Hoá đơn bán 1,55 tỷ"],
       "show": ["buyer"],
-      "flows": [{ "from": "tc", "to": "buyer", "kind": "doc", "label": "hoá đơn 1.550 tr" }],
-      "metrics": { "rev": "1.550" }
+      "flows": [{ "from": "tc", "to": "buyer", "kind": "doc", "label": "hoá đơn 1,55 tỷ" }],
+      "metrics": { "rev": "1,55 tỷ" }
     },
     {
       "tag": "how",
       "short": "Giá vốn",
-      "title": "Mua 1.500 triệu: cọc trước, trả nốt khi nhận hàng",
-      "body": "TechCoop mua 10 tấn của nhà cung cấp (NCC) ở Gia Lai, 150.000 đ/kg: **giá vốn 1.500 triệu**. NCC đòi **cọc 30%**: ngày 0 trả 450, ngày 15 nhận hàng thì trả nốt 1.050.\n\nDoanh thu trừ giá vốn là **lãi gộp**: 1.550 − 1.500 = **50**.",
+      "title": "Mua 1,5 tỷ: cọc trước, trả nốt khi nhận hàng",
+      "body": "TechCoop mua 10 tấn của nhà cung cấp (NCC) ở Gia Lai, 150.000 đ/kg: **giá vốn 1,5 tỷ**. NCC đòi **cọc 30%**: ngày 0 trả 450 triệu, ngày 15 nhận hàng thì trả nốt 1,05 tỷ.\n\nDoanh thu trừ giá vốn là **lãi gộp**: 1,55 tỷ − 1,5 tỷ = **50 triệu**.",
       "key": "Lãi gộp = doanh thu − giá vốn. Từ ngày 0, tiền của TechCoop đã nằm ngoài, ở chỗ NCC.",
-      "changes": ["NCC xuất hiện", "Tiền đi: cọc 450 ngày 0, phần còn 1.050 ngày 15", "Lãi gộp 50"],
+      "changes": ["NCC xuất hiện", "Tiền đi: cọc 450 triệu ngày 0, phần còn 1,05 tỷ ngày 15", "Lãi gộp 50 triệu"],
       "show": ["supplier"],
       "flows": [
-        { "from": "tc", "to": "supplier", "kind": "money", "label": "cọc 450, rồi 1.050 tr" }
+        { "from": "tc", "to": "supplier", "kind": "money", "label": "cọc 450 triệu, rồi 1,05 tỷ" }
       ],
-      "metrics": { "cogs": "1.500", "net": "50 (gộp)" }
+      "metrics": { "cogs": "1,5 tỷ", "net": "50 (gộp)" }
     },
     {
       "tag": "how",
       "short": "Chi phí",
       "title": "Chi phí giao thương: 12 triệu",
-      "body": "Đưa hàng tới người mua tốn thêm: xe 8, bao bì 3, phí ngân hàng 1. Tổng **chi phí giao thương** 12.\n\nLãi gộp trừ chi phí giao thương là **lãi ròng** của thương vụ: 50 − 12 = **38**.",
+      "body": "Đưa hàng tới người mua tốn thêm: xe 8 triệu, bao bì 3 triệu, phí ngân hàng 1 triệu. Tổng **chi phí giao thương** 12 triệu.\n\nLãi gộp trừ chi phí giao thương là **lãi ròng** của thương vụ: 50 triệu − 12 triệu = **38 triệu**.",
       "key": "Lãi ròng = lãi gộp − chi phí giao thương. Đây là margin của thương vụ, chưa chia cho ai.",
-      "changes": ["Chi phí giao thương 12", "Lãi ròng 38"],
+      "changes": ["Chi phí giao thương 12 triệu", "Lãi ròng 38 triệu"],
       "show": ["truck"],
-      "flows": [{ "from": "tc", "to": "truck", "kind": "money", "label": "xe, bao bì, phí NH 12" }],
+      "flows": [{ "from": "tc", "to": "truck", "kind": "money", "label": "xe, bao bì, phí NH 12 triệu" }],
       "metrics": { "net": "38 (ròng)" },
       "learned": [0]
     },
@@ -73,11 +73,11 @@
       "tag": "concept",
       "short": "Phí tài trợ",
       "title": "Phí tài trợ: tiền nằm ngoài bao lâu thì trả bấy lâu",
-      "body": "Người mua trả 1.550 ở ngày 25. TechCoop đã bỏ tiền trước: 450 nằm ngoài 25 ngày (ngày 0 tới 25), 1.050 nằm ngoài 10 ngày (ngày 15 tới 25). Mức phí ví dụ: 2,5% cho mỗi 30 ngày, tính riêng cho từng khoản:\n\n- 450 × 2,5% × 25/30 = 9,375\n- 1.050 × 2,5% × 10/30 = 8,75\n\nCộng **18,125**. Đây là **phí tài trợ**, phần TechCoop giữ cho việc bỏ tiền trước.",
+      "body": "Người mua trả 1,55 tỷ ở ngày 25. TechCoop đã bỏ tiền trước: 450 triệu nằm ngoài 25 ngày (ngày 0 tới 25), 1,05 tỷ nằm ngoài 10 ngày (ngày 15 tới 25). Mức phí ví dụ: 2,5% cho mỗi 30 ngày, tính riêng cho từng khoản:\n\n- 450 triệu × 2,5% × 25/30 = 9,375 triệu\n- 1,05 tỷ × 2,5% × 10/30 = 8,75 triệu\n\nCộng **18,125 triệu**. Đây là **phí tài trợ**, phần TechCoop giữ cho việc bỏ tiền trước.",
       "key": "Phí tài trợ tính trên từng khoản tiền TechCoop bỏ ra, nhân số ngày khoản đó nằm ngoài. Người mua trả càng muộn, phí càng cao.",
-      "changes": ["Người mua trả 1.550 ở ngày 25", "Phí tài trợ 18,125"],
+      "changes": ["Người mua trả 1,55 tỷ ở ngày 25", "Phí tài trợ 18,125 triệu"],
       "focus": ["tc"],
-      "flows": [{ "from": "buyer", "to": "tc", "kind": "money", "label": "1.550 tr, ngày 25" }],
+      "flows": [{ "from": "buyer", "to": "tc", "kind": "money", "label": "1,55 tỷ, ngày 25" }],
       "metrics": { "fee": "18,125" },
       "learned": [1]
     },
@@ -95,11 +95,11 @@
     {
       "tag": "how",
       "short": "Phần chia",
-      "title": "Lãi ròng trừ phí: 19,875 đem chia",
-      "body": "**Lợi nhuận để chia** = lãi ròng − phí tài trợ = 38 − 18,125 = **19,875**. TechCoop chuyển phần này cho bên bảo lãnh theo điều khoản thương vụ.\n\nTechCoop giữ 18,125 phí; bên bảo lãnh nhận 19,875.",
+      "title": "Lãi ròng trừ phí: 19,875 triệu đem chia",
+      "body": "**Lợi nhuận để chia** = lãi ròng − phí tài trợ = 38 triệu − 18,125 triệu = **19,875 triệu**. TechCoop chuyển phần này cho bên bảo lãnh theo điều khoản thương vụ.\n\nTechCoop giữ 18,125 triệu phí; bên bảo lãnh nhận 19,875 triệu.",
       "key": "Lợi nhuận để chia là phần còn lại sau khi TechCoop đã lấy phí của mình.",
-      "changes": ["19,875 chuyển cho bên bảo lãnh"],
-      "flows": [{ "from": "tc", "to": "guarantor", "kind": "money", "label": "phần chia 19,875 tr" }],
+      "changes": ["19,875 triệu chuyển cho bên bảo lãnh"],
+      "flows": [{ "from": "tc", "to": "guarantor", "kind": "money", "label": "phần chia 19,875 triệu" }],
       "metrics": { "share": "19,875" }
     },
     {
@@ -112,11 +112,11 @@
       "card": {
         "title": "Ba thứ hay bị trộn",
         "rows": [
-          ["Margin (lãi ròng)", "38: bán trừ giá vốn và chi phí, chưa chia"],
-          ["Phí tài trợ", "18,125: TechCoop giữ"],
-          ["Lợi nhuận để chia", "19,875: về bên bảo lãnh"]
+          ["Margin (lãi ròng)", "38 triệu: bán trừ giá vốn và chi phí, chưa chia"],
+          ["Phí tài trợ", "18,125 triệu: TechCoop giữ"],
+          ["Lợi nhuận để chia", "19,875 triệu: về bên bảo lãnh"]
         ],
-        "foot": "38 = 18,125 + 19,875"
+        "foot": "38 triệu = 18,125 triệu + 19,875 triệu"
       },
       "learned": [2]
     },
@@ -124,13 +124,13 @@
       "tag": "case",
       "short": "Kẹt 10 ngày",
       "title": "Thông quan chậm, người mua trả ngày 35",
-      "body": "Hàng bị giữ ở cửa khẩu thêm 10 ngày. Người mua trả ở ngày 35 thay vì 25. Mỗi khoản tiền nằm ngoài thêm 10 ngày:\n\n- 450 × 2,5% × 35/30 = 13,125\n- 1.050 × 2,5% × 20/30 = 17,5\n\nPhí thành **30,625**. Lãi ròng vẫn 38, nên phần chia còn 38 − 30,625 = **7,375**.",
+      "body": "Hàng bị giữ ở cửa khẩu thêm 10 ngày. Người mua trả ở ngày 35 thay vì 25. Mỗi khoản tiền nằm ngoài thêm 10 ngày:\n\n- 450 triệu × 2,5% × 35/30 = 13,125 triệu\n- 1,05 tỷ × 2,5% × 20/30 = 17,5 triệu\n\nPhí thành **30,625 triệu**. Lãi ròng vẫn 38 triệu, nên phần chia còn 38 triệu − 30,625 triệu = **7,375 triệu**.",
       "key": "Chậm 10 ngày không đổi lãi ròng, nhưng đẩy phí lên và ép phần chia xuống. Bên bảo lãnh chịu, TechCoop vẫn giữ đủ phí.",
-      "changes": ["Người mua trả chậm 10 ngày", "Phí 18,125 → 30,625", "Phần chia 19,875 → 7,375"],
+      "changes": ["Người mua trả chậm 10 ngày", "Phí 18,125 triệu → 30,625 triệu", "Phần chia 19,875 triệu → 7,375 triệu"],
       "alert": ["buyer"],
       "predict": {
         "question": "Người mua trả ngày 35 thay vì 25. Phí tài trợ là bao nhiêu?",
-        "options": ["18,125, vì phí đã chốt từ đầu", "26,875, chỉ khoản 1.050 nằm thêm", "30,625, cả hai khoản nằm thêm 10 ngày"],
+        "options": ["18,125 triệu, vì phí đã chốt từ đầu", "26,875 triệu, chỉ khoản 1,05 tỷ nằm thêm", "30,625 triệu, cả hai khoản nằm thêm 10 ngày"],
         "answer": 2
       },
       "metrics": { "fee": "30,625", "share": "7,375" },
@@ -140,11 +140,11 @@
       "tag": "case",
       "short": "Claim",
       "title": "Người mua trừ 20 triệu vì độ ẩm vượt",
-      "body": "Người mua đo lại, thấy độ ẩm vượt mức hợp đồng và đòi bồi thường (**claim**) 20 triệu: họ chỉ trả 1.530. Hoá đơn vẫn là 1.550; khoản 20 ghi vào chi phí giao thương, nâng chi phí từ 12 lên 32.\n\nLãi ròng còn 50 − 32 = **18**. Phần chia: 18 − 30,625 = **−12,625**. Phần chia âm nghĩa là bên bảo lãnh phải trả TechCoop 12,625 theo cam kết bù lỗ.",
+      "body": "Người mua đo lại, thấy độ ẩm vượt mức hợp đồng và đòi bồi thường (**claim**) 20 triệu: họ chỉ trả 1,53 tỷ. Hoá đơn vẫn là 1,55 tỷ; khoản 20 triệu ghi vào chi phí giao thương, nâng chi phí từ 12 triệu lên 32 triệu.\n\nLãi ròng còn 50 triệu − 32 triệu = **18 triệu**. Phần chia: 18 triệu − 30,625 triệu = **−12,625 triệu**. Phần chia âm nghĩa là bên bảo lãnh phải trả TechCoop 12,625 triệu theo cam kết bù lỗ.",
       "key": "Khi lãi ròng nhỏ hơn phí, phần chia âm và bên bảo lãnh bù phần thiếu. TechCoop vẫn giữ đủ phí, miễn là bên bảo lãnh trả được.",
-      "changes": ["Claim 20: chi phí 12 → 32, lãi ròng 38 → 18", "Bên bảo lãnh trả TechCoop 12,625"],
+      "changes": ["Claim 20 triệu: chi phí 12 triệu → 32 triệu, lãi ròng 38 triệu → 18 triệu", "Bên bảo lãnh trả TechCoop 12,625 triệu"],
       "alert": ["guarantor"],
-      "flows": [{ "from": "guarantor", "to": "tc", "kind": "money", "label": "bù lỗ 12,625 tr" }],
+      "flows": [{ "from": "guarantor", "to": "tc", "kind": "money", "label": "bù lỗ 12,625 triệu" }],
       "metrics": { "net": "18 (ròng)", "share": "−12,625" },
       "learned": [3]
     },
@@ -158,13 +158,13 @@
       "card": {
         "title": "Kế hoạch → Thực tế",
         "rows": [
-          ["Doanh thu trên hoá đơn", "1.550 → 1.550"],
-          ["Chi phí giao thương", "12 → 32"],
-          ["Lãi ròng", "38 → 18"],
-          ["Phí tài trợ TechCoop giữ", "18,125 → 30,625"],
-          ["Lợi nhuận để chia", "19,875 → −12,625"]
+          ["Doanh thu trên hoá đơn", "1,55 tỷ → 1,55 tỷ"],
+          ["Chi phí giao thương", "12 triệu → 32 triệu"],
+          ["Lãi ròng", "38 triệu → 18 triệu"],
+          ["Phí tài trợ TechCoop giữ", "18,125 triệu → 30,625 triệu"],
+          ["Lợi nhuận để chia", "19,875 triệu → −12,625 triệu"]
         ],
-        "foot": "Số liệu minh hoạ, triệu VND"
+        "foot": "Số liệu minh hoạ"
       }
     }
   ]

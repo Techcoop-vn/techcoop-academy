@@ -22,8 +22,8 @@ sources:
 ## Khởi động
 
 ```reveal
-title: Vì sao HTX thiếu 8.250 triệu đúng ngày giao?
-Trả thành viên 8.550 triệu khi cân, nhà máy trả sau 30 ngày.
+title: Vì sao HTX thiếu 8,25 tỷ đúng ngày giao?
+Trả thành viên 8,55 tỷ khi cân, nhà máy trả sau 30 ngày.
 ```
 
 ## Hiểu

@@ -25,17 +25,17 @@ Ngưỡng dùng đúng như câu chuyện ở trên.
 
 ```reveal
 title: 1. Doanh thu 60 tỷ/năm, điểm 50. Hạn mức tối đa? Cần F-KYC 2?
-Công thức ra 7,5 tỷ nhưng hạng **Pro** (từ 50 tỷ) trần **3.000 triệu**, là trần chứ không phải quyền; xin trên 1 tỷ nên **cần F-KYC 2**.
+Công thức ra 7,5 tỷ nhưng hạng **Pro** (từ 50 tỷ) trần **3 tỷ**, là trần chứ không phải quyền; xin trên 1 tỷ nên **cần F-KYC 2**.
 ```
 
 ```reveal
-title: 2. Mua 800, bán 830, trả sau 30 ngày, còn lại Xanh. Màu gì?
-30/800 = **3,75%** (3% tới dưới 4%) là **Cam**, theo ngày vẫn Xanh; xấu nhất thắng nên **Cam**.
+title: 2. Mua 800 triệu, bán 830 triệu, trả sau 30 ngày, còn lại Xanh. Màu gì?
+30 triệu / 800 triệu = **3,75%** (3% tới dưới 4%) là **Cam**, theo ngày vẫn Xanh; xấu nhất thắng nên **Cam**.
 ```
 
 ```reveal
-title: 3. Nợ 627 (HMCN 1.000, chưa quá hạn), xin đơn bán 330?
-Trong hạn mức (khả dụng 373), sau đó còn **43**; đơn vẫn phải chấm màu và duyệt riêng.
+title: 3. Nợ 627 triệu (HMCN 1 tỷ, chưa quá hạn), xin đơn bán 330 triệu?
+Trong hạn mức (khả dụng 373 triệu), sau đó còn **43 triệu**; đơn vẫn phải chấm màu và duyệt riêng.
 ```
 
 ```reveal
@@ -47,19 +47,19 @@ Thiếu dữ liệu tính **Đỏ**; nếu tính Xanh thì không nộp gì là 
 
 ```quiz
 ? Doanh thu 30 tỷ, công thức ra 3,5 tỷ, trần Standard 1 tỷ. HMCN tối đa?
-- 3.500 triệu, theo công thức
-+ 1.000 triệu, trần chặn lại
-- 2.500 triệu, doanh thu một tháng
+- 3,5 tỷ, theo công thức
++ 1 tỷ, trần chặn lại
+- 2,5 tỷ, doanh thu một tháng
 ! Con số trần có thể đổi theo bản chính sách hiện hành.
 
-? HMCN 1.000, trả NCC 600, khách nợ 627. Khả dụng?
-- 400, trừ số đã trả NCC
-- 1.000, chưa tới hạn
-+ 373, trừ số khách nợ
-! Dư nợ 627 đã gồm phí 30 ngày.
+? HMCN 1 tỷ, trả NCC 600 triệu, khách nợ 627 triệu. Khả dụng?
+- 400 triệu, trừ số đã trả NCC
+- 1 tỷ, chưa tới hạn
++ 373 triệu, trừ số khách nợ
+! Dư nợ 627 triệu đã gồm phí 30 ngày.
 
-? Quá hạn 5 ngày, HMCN 1.000, nợ 627. Đơn mới 200?
-- Được, vẫn dưới 1.000
+? Quá hạn 5 ngày, HMCN 1 tỷ, nợ 627 triệu. Đơn mới 200 triệu?
+- Được, vẫn dưới 1 tỷ
 + Không, khả dụng đã về 0
 - Được, nếu đơn chấm Xanh
 ! Trả xong khoản quá hạn thì khả dụng mở lại.

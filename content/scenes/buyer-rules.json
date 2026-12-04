@@ -4,9 +4,9 @@
   "subtitle": "Người mua ở Trung Quốc chỉ trả tiền khi lô hàng thông quan. Lô phải đạt những gì, và một mắt xích sai thì mất bao nhiêu? Số liệu là ví dụ minh hoạ.",
   "metrics": [
     { "id": "dk", "label": "Điều kiện để vào", "unit": "" },
-    { "id": "lo", "label": "Giá trị lô", "unit": "triệu VND" },
+    { "id": "lo", "label": "Giá trị lô", "unit": "VND" },
     { "id": "cho", "label": "Ngày xe chờ", "unit": "ngày" },
-    { "id": "mat", "label": "Giá trị bị mất", "unit": "triệu VND" }
+    { "id": "mat", "label": "Giá trị bị mất", "unit": "VND" }
   ],
   "actors": [
     { "id": "orchard", "label": "Vườn sầu riêng", "sub": "Krông Pắc, Đắk Lắk", "icon": "farmer", "x": 0, "y": 2 },
@@ -27,12 +27,12 @@
       "tag": "problem",
       "short": "Trả khi qua",
       "title": "Người mua chỉ trả khi lô hàng thông quan",
-      "body": "Một người bán gom 36 tấn sầu riêng Ri6 ở Krông Pắc, giá 100.000 đ/kg, tức 3.600 triệu, xếp vào 2 container lạnh để chở ra cửa khẩu Hữu Nghị (Lạng Sơn). Người mua ở Bằng Tường, bên kia biên giới, chỉ trả tiền khi lô **thông quan** phía Trung Quốc, nghĩa là hải quan Trung Quốc cho hàng đi qua cửa khẩu vào nước họ.\n\nLô bị giữ lại thì người bán chưa có đồng nào. Số liệu là ví dụ minh hoạ.",
+      "body": "Một người bán gom 36 tấn sầu riêng Ri6 ở Krông Pắc, giá 100.000 đ/kg, tức 3,6 tỷ, xếp vào 2 container lạnh để chở ra cửa khẩu Hữu Nghị (Lạng Sơn). Người mua ở Bằng Tường, bên kia biên giới, chỉ trả tiền khi lô **thông quan** phía Trung Quốc, nghĩa là hải quan Trung Quốc cho hàng đi qua cửa khẩu vào nước họ.\n\nLô bị giữ lại thì người bán chưa có đồng nào. Số liệu là ví dụ minh hoạ.",
       "key": "Người mua cuối đặt điều kiện. Lô không đạt thì người bán gánh, vì tiền chỉ về sau khi thông quan.",
       "changes": ["Vườn ở Krông Pắc và người mua ở Bằng Tường"],
       "show": ["orchard", "buyer"],
       "flows": [{ "from": "buyer", "to": "orchard", "kind": "request", "label": "trả khi thông quan" }],
-      "metrics": { "dk": "0/4", "lo": "3.600", "cho": "0", "mat": "0" }
+      "metrics": { "dk": "0/4", "lo": "3,6 tỷ", "cho": "0", "mat": "0" }
     },
     {
       "tag": "how",
@@ -96,24 +96,24 @@
       "tag": "case",
       "short": "Xe chờ",
       "title": "Tình huống: chính vụ, xe chờ 6 ngày ở bãi",
-      "body": "Đang chính vụ, xe sầu riêng ùn ở cửa khẩu. Hai container chờ 6 ngày ở bãi. Trái chín thêm trong lúc chờ, người mua ép giảm 15%: 3.600 × 15% = **540**.\n\nLô vẫn thông quan, nhưng chỉ còn đáng 3.060.",
+      "body": "Đang chính vụ, xe sầu riêng ùn ở cửa khẩu. Hai container chờ 6 ngày ở bãi. Trái chín thêm trong lúc chờ, người mua ép giảm 15%: 3,6 tỷ × 15% = **540 triệu**.\n\nLô vẫn thông quan, nhưng chỉ còn đáng 3,06 tỷ.",
       "key": "Đủ giấy tờ chưa chắc đủ tiền: với hàng tươi, mỗi ngày chờ là tiền mất.",
-      "changes": ["Cửa khẩu xuất hiện", "Xe chờ 6 ngày", "Giá trị lô còn 3.060"],
+      "changes": ["Cửa khẩu xuất hiện", "Xe chờ 6 ngày", "Giá trị lô còn 3,06 tỷ"],
       "show": ["border"],
       "alert": ["truck"],
       "flows": [{ "from": "truck", "to": "border", "kind": "goods", "label": "chờ 6 ngày ở bãi" }],
-      "metrics": { "lo": "3.060", "cho": "6", "mat": "540" }
+      "metrics": { "lo": "3,06 tỷ", "cho": "6", "mat": "540 triệu" }
     },
     {
       "tag": "risk",
       "short": "Một mã sai",
       "title": "Nếu một vườn dùng mã của vườn khác",
-      "body": "Giả sử trong lô có trái của một vườn mượn mã vùng trồng của vườn khác, và bị phát hiện ở cửa khẩu. Giấy kiểm dịch cấp cho cả lô, nên ở cửa khẩu không tách riêng được trái của một vườn: cả container bị giữ để kiểm hoặc bị trả về.\n\nMột container sau khi giảm giá đáng 3.060 / 2 = 1.530. Mất cả container thì thiệt hại lên tới 540 + 1.530 = **2.070**. Nơi đóng gói còn có thể bị tạm dừng mã, tức các lô sau của nó cũng không đi được.",
+      "body": "Giả sử trong lô có trái của một vườn mượn mã vùng trồng của vườn khác, và bị phát hiện ở cửa khẩu. Giấy kiểm dịch cấp cho cả lô, nên ở cửa khẩu không tách riêng được trái của một vườn: cả container bị giữ để kiểm hoặc bị trả về.\n\nMột container sau khi giảm giá đáng 3,06 tỷ / 2 = 1,53 tỷ. Mất cả container thì thiệt hại lên tới 540 triệu + 1,53 tỷ = **2,07 tỷ**. Nơi đóng gói còn có thể bị tạm dừng mã, tức các lô sau của nó cũng không đi được.",
       "key": "Một mắt xích sai đe doạ cả container, và có thể cả nơi đóng gói.",
       "changes": ["Cửa khẩu giữ container", "Nơi đóng gói có nguy cơ mất mã"],
       "alert": ["packhouse", "truck"],
       "flows": [{ "from": "border", "to": "truck", "kind": "risk", "label": "giữ container kiểm tra" }],
-      "metrics": { "mat": "tới 2.070" },
+      "metrics": { "mat": "tới 2,07 tỷ" },
       "learned": [1]
     },
     {
@@ -122,11 +122,11 @@
       "title": "Bắt mã sai ở nơi đóng gói, trước khi đóng container",
       "body": "Quay lại nơi đóng gói. Nếu **QC hiện trường** ghi lại ảnh, phiếu cân và mã vườn cho từng xe trái về, thì trái của vườn mượn mã bị phát hiện trước khi đóng container. 2 tấn của vườn đó bị loại, thay bằng trái đạt; container đi sạch.\n\nKhả năng lần ngược từ một thùng trái về đúng vườn gọi là **truy xuất nguồn gốc**. Nếu chỉ phát hiện ở cửa khẩu thì dữ liệu này chỉ giúp khoanh lại một container và bảo vệ mã của nơi đóng gói.",
       "key": "Truy xuất là bài toán dữ liệu: ghi đúng mã vườn cho từng xe trái ngay khi trái về, không phải ở cửa khẩu.",
-      "changes": ["QC hiện trường xuất hiện", "Dữ liệu từng xe trái vào nơi đóng gói", "Thiệt hại chỉ còn 540 do chờ"],
+      "changes": ["QC hiện trường xuất hiện", "Dữ liệu từng xe trái vào nơi đóng gói", "Thiệt hại chỉ còn 540 triệu do chờ"],
       "show": ["qc"],
       "focus": ["qc"],
       "flows": [{ "from": "qc", "to": "packhouse", "kind": "data", "label": "ảnh, mã vườn, phiếu cân" }],
-      "metrics": { "mat": "540" },
+      "metrics": { "mat": "540 triệu" },
       "learned": [2]
     },
     {
@@ -141,8 +141,8 @@
         "rows": [
           ["Để vào", "mã vườn, mã nơi đóng gói, kiểm nghiệm, kiểm dịch"],
           ["Để được giá", "giấy chứng nhận xuất xứ"],
-          ["Xe chờ 6 ngày", "mất 540"],
-          ["Một mã sai, lộ ở cửa khẩu", "tới 2.070 và mã nơi đóng gói"],
+          ["Xe chờ 6 ngày", "mất 540 triệu"],
+          ["Một mã sai, lộ ở cửa khẩu", "tới 2,07 tỷ và mã nơi đóng gói"],
           ["Một mã sai, bắt ở nơi đóng gói", "loại 2 tấn, container đi sạch"]
         ],
         "foot": "Lô này quay lại ở bài Khi thương vụ hỏng, cùng các con số."

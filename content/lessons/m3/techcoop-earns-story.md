@@ -20,38 +20,38 @@ sources:
 
 ## Làm
 
-Mọi số là triệu VND, phí 2,5% mỗi 30 ngày.
+Phí 2,5% mỗi 30 ngày.
 
 ```reveal
 title: 1. Cọc 50% thay vì 30%, người mua vẫn trả ngày 25. Phí và phần chia?
-750 × 2,5% × 25/30 + 750 × 2,5% × 10/30 = **21,875**, phần chia **16,125**: cọc càng cao, phần chia càng mỏng.
+750 triệu × 2,5% × 25/30 + 750 triệu × 2,5% × 10/30 = **21,875 triệu**, phần chia **16,125 triệu**: cọc càng cao, phần chia càng mỏng.
 ```
 
 ```reveal
 title: 2. Người mua trả ngày 45, không claim. Phần chia?
-Phí 16,875 + 26,25 = **43,125**, phần chia **−5,125**: bên bảo lãnh bù TechCoop 5,125.
+Phí 16,875 triệu + 26,25 triệu = **43,125 triệu**, phần chia **−5,125 triệu**: bên bảo lãnh bù TechCoop 5,125 triệu.
 ```
 
 ```reveal
 title: 3. "Lô này TechCoop lãi 38 triệu." Sai ở đâu?
-38 là lãi ròng chưa chia: TechCoop giữ phí 18,125, bên bảo lãnh 19,875.
+38 triệu là lãi ròng chưa chia: TechCoop giữ phí 18,125 triệu, bên bảo lãnh 19,875 triệu.
 ```
 
 ```reveal
-title: 4. Bảo lãnh hạn mức 5.000, đã dùng 4.800; lô cần 1.500?
-Còn 200 không đủ: thương vụ phải chờ hoặc xin cấp duyệt cao hơn.
+title: 4. Bảo lãnh hạn mức 5 tỷ, đã dùng 4,8 tỷ; lô cần 1,5 tỷ?
+Còn 200 triệu không đủ: thương vụ phải chờ hoặc xin cấp duyệt cao hơn.
 ```
 
 ## Kiểm tra
 
 ```quiz
-? Doanh thu 1.550, giá vốn 1.500, chi phí 12. Lãi ròng?
-- 50
-+ 38
-- 19,875
-! Lãi gộp 50 − chi phí 12; trừ tiếp phí mới ra phần chia.
+? Doanh thu 1,55 tỷ, giá vốn 1,5 tỷ, chi phí 12 triệu. Lãi ròng?
+- 50 triệu
++ 38 triệu
+- 19,875 triệu
+! Lãi gộp 50 triệu − chi phí 12 triệu; trừ tiếp phí mới ra phần chia.
 
-? Vì sao phí tính riêng cho cọc 450 và khoản 1.050?
+? Vì sao phí tính riêng cho cọc 450 triệu và khoản 1,05 tỷ?
 + Mỗi khoản nằm ngoài số ngày khác
 - Cọc chịu phí cao hơn
 - NCC xuất hai hoá đơn
@@ -63,7 +63,7 @@ Còn 200 không đủ: thương vụ phải chờ hoặc xin cấp duyệt cao h
 - Cho mượn uy tín, không trả tiền
 ! Đổi lại họ hưởng phần lãi sau phí.
 
-? Sau claim 20, lãi ròng 18, phí 30,625. Ai trả 12,625?
+? Sau claim 20 triệu, lãi ròng 18 triệu, phí 30,625 triệu. Ai trả 12,625 triệu?
 - TechCoop tự chịu
 - Người mua trả thêm
 + Bên bảo lãnh, theo cam kết

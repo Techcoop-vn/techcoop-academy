@@ -36,7 +36,7 @@ Không gì: vận đơn đã gửi thẳng người mua; khoảng trống này l
 
 ```reveal
 title: 3. Hoá đơn ở 26.050, tiền về đổi ở 26.200. Lô 112.000 USD lãi hay lỗ?
-**Lãi tỷ giá đã thực hiện 16,8 triệu** (2.934,4 − 2.917,6).
+**Lãi tỷ giá đã thực hiện 16,8 triệu** (2 tỷ 934,4 triệu − 2 tỷ 917,6 triệu).
 ```
 
 ```reveal

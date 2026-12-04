@@ -7,7 +7,7 @@ minutes: 8
 roles: [all]
 prereq: [products-needs-story, export-deal-story]
 scene: numbers
-summary: CEO hỏi dư nợ và nhận 1.100, 700, 500; thêm 5.300 theo bên bảo lãnh. Ba tỷ lệ quá hạn, bốn bộ bucket, ba cơ sở doanh thu, và năm câu hỏi trước khi dùng một con số.
+summary: CEO hỏi dư nợ và nhận 1,1 tỷ, 700 triệu, 500 triệu; thêm 5,3 tỷ theo bên bảo lãnh. Ba tỷ lệ quá hạn, bốn bộ bucket, ba cơ sở doanh thu, và năm câu hỏi trước khi dùng một con số.
 verified: 2026-11-26
 goals:
   - Từ một danh mục khoản giải ngân, tính được dư nợ sổ cho vay, dư nợ chuẩn, phần quá hạn, tỷ lệ bất kỳ quá hạn, PAR30 và PAR90
@@ -23,24 +23,24 @@ sources:
 
 ### Một danh mục mới
 
-Ngày 31/07, một khách khác có năm khoản (minh hoạ, triệu VND).
+Ngày 31/07, một khách khác có năm khoản (minh hoạ).
 
 | Khoản | Số dư | Tình trạng |
 |---|---|---|
-| K1 | 250 | chưa đến hạn |
-| K2 | 150 | quá hạn 5 ngày |
-| K3 | 80 | quá hạn 35 ngày |
-| K4 | 20 | quá hạn 95 ngày |
-| K5 | 300 | loại factoring |
+| K1 | 250 triệu | chưa đến hạn |
+| K2 | 150 triệu | quá hạn 5 ngày |
+| K3 | 80 triệu | quá hạn 35 ngày |
+| K4 | 20 triệu | quá hạn 95 ngày |
+| K5 | 300 triệu | loại factoring |
 
 ```reveal
 title: 1. Dư nợ sổ cho vay, dư nợ chuẩn, phần quá hạn?
-Sổ cho vay **800**; chuẩn (bỏ factoring) **500**; quá hạn K2 + K3 + K4 = **250**.
+Sổ cho vay **800 triệu**; chuẩn (bỏ factoring) **500 triệu**; quá hạn K2 + K3 + K4 = **250 triệu**.
 ```
 
 ```reveal
 title: 2. Bất kỳ quá hạn, PAR30, PAR90?
-Trên 500: bất kỳ **50%**; PAR30 (K3 + K4) **20%**; PAR90 (K4) **4%**.
+Trên 500 triệu: bất kỳ **50%**; PAR30 (K3 + K4) **20%**; PAR90 (K4) **4%**.
 ```
 
 ```reveal
@@ -55,21 +55,21 @@ title: 4. Không trả gì thêm, 26 ngày sau PAR30? Vì sao nhảy?
 
 ```reveal
 title: 5. Một bảng tính ra PAR30 = 12,5%. Lệch do trễ hay định nghĩa?
-100 / 800, lấy cả factoring làm mẫu: **lệch do định nghĩa**, không bao giờ tự hết.
+100 triệu / 800 triệu, lấy cả factoring làm mẫu: **lệch do định nghĩa**, không bao giờ tự hết.
 ```
 
 ```reveal
-title: 6. Cộng 1.550 triệu VND với 60.000 USD thành "61.550"?
+title: 6. Cộng thẳng 1,55 tỷ VND với 60.000 USD thành một con số?
 Chưa quy đổi: quy về một đồng theo tỷ giá ghi rõ rồi mới cộng.
 ```
 
 ## Kiểm tra
 
 ```quiz
-? Danh mục 700: C 150 trễ 51 ngày, D 50 trễ 121 ngày. PAR30?
-- 50 / 700 ≈ 7%
-- 500 / 700 ≈ 71%
-+ 200 / 700 ≈ 29%
+? Danh mục 700 triệu: C 150 triệu trễ 51 ngày, D 50 triệu trễ 121 ngày. PAR30?
+- 50 triệu / 700 triệu ≈ 7%
+- 500 triệu / 700 triệu ≈ 71%
++ 200 triệu / 700 triệu ≈ 29%
 ! 7% là PAR90, 71% là bất kỳ quá hạn.
 
 ? Phải thu xuất khẩu có nhóm 0–10 rất lớn. Đọc sao?
@@ -84,10 +84,10 @@ Chưa quy đổi: quy về một đồng theo tỷ giá ghi rõ rồi mới cộ
 + Lệch do trễ, sẽ tự khớp
 ! Kho dữ liệu cập nhật khoảng 30 phút một lần.
 
-? Dư nợ theo bảo lãnh 5.300 cộng 1.100 của khách nội địa?
+? Dư nợ theo bảo lãnh 5,3 tỷ cộng 1,1 tỷ của khách nội địa?
 - Được, đều là tiền chờ thu
 + Không, khác "của ai"
-- Được, nếu cùng triệu VND
+- Được, nếu cùng là VND
 ! Cùng đơn vị chưa đủ, phải cùng định nghĩa.
 ```
 

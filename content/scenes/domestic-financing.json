@@ -4,7 +4,7 @@
   "subtitle": "Một công ty thu mua cần 5 tấn cà phê nhưng chỉ trả được sau 30 ngày; hợp tác xã muốn tiền ngay. Theo dõi hạn mức, tiền và giấy tờ qua từng bước. Số liệu là ví dụ minh hoạ.",
   "metrics": [
     { "id": "day", "label": "Thời gian", "unit": "" },
-    { "id": "limit", "label": "Hạn mức tổng / khả dụng", "unit": "triệu VND" },
+    { "id": "limit", "label": "Hạn mức tổng / khả dụng", "unit": "VND" },
     { "id": "advance", "label": "Đã giải ngân", "unit": "triệu VND" },
     { "id": "owed", "label": "Khách đang nợ (dư nợ)", "unit": "triệu VND" },
     { "id": "dpd", "label": "Số ngày quá hạn (DPD)", "unit": "ngày" }
@@ -27,7 +27,7 @@
       "tag": "problem",
       "short": "Thiếu tiền",
       "title": "Khách cần hàng hôm nay, chỉ trả được sau 30 ngày",
-      "body": "Một công ty thu mua cà phê ở Đắk Lắk cần 5 tấn cà phê nhân của một hợp tác xã (HTX), giá 100.000 đ/kg, tức 500 triệu. Họ chỉ trả được sau 30 ngày, khi chính họ bán xong hàng. HTX muốn nhận tiền ngay khi giao, vì thành viên cần tiền sau vụ thu hoạch.\n\nSố liệu trong bài là ví dụ minh hoạ, mọi số tiền tính bằng triệu VND.",
+      "body": "Một công ty thu mua cà phê ở Đắk Lắk cần 5 tấn cà phê nhân của một hợp tác xã (HTX), giá 100.000 đ/kg, tức 500 triệu. Họ chỉ trả được sau 30 ngày, khi chính họ bán xong hàng. HTX muốn nhận tiền ngay khi giao, vì thành viên cần tiền sau vụ thu hoạch.\n\nSố liệu trong bài là ví dụ minh hoạ.",
       "key": "Bên mua muốn trả sau, bên bán muốn tiền ngay. Khoảng 30 ngày ở giữa là chỗ TechCoop vào.",
       "changes": ["HTX (nhà cung cấp) và công ty thu mua (khách hàng)"],
       "show": ["supplier", "customer"],
@@ -51,25 +51,25 @@
       "tag": "how",
       "short": "Hạn mức",
       "title": "TechCoop kiểm khách và cho một trần tiền",
-      "body": "Trước đơn đầu tiên, TechCoop kiểm công ty thu mua: giấy tờ, tình hình kinh doanh, lịch sử trả tiền. Sau đó TechCoop cho khách một trần tiền gọi là **hạn mức**: khách được nợ TechCoop tối đa 2.000 cùng lúc.\n\nThanh số liệu ghi hạn mức thành hai số. **Tổng** là trần. **Khả dụng** là phần còn dùng được: tổng trừ số khách đang nợ. Cách kiểm khách nằm ở bài Từ khách lạ tới đơn đầu tiên.",
+      "body": "Trước đơn đầu tiên, TechCoop kiểm công ty thu mua: giấy tờ, tình hình kinh doanh, lịch sử trả tiền. Sau đó TechCoop cho khách một trần tiền gọi là **hạn mức**: khách được nợ TechCoop tối đa 2 tỷ cùng lúc.\n\nThanh số liệu ghi hạn mức thành hai số. **Tổng** là trần. **Khả dụng** là phần còn dùng được: tổng trừ số khách đang nợ. Cách kiểm khách nằm ở bài Từ khách lạ tới đơn đầu tiên.",
       "key": "Hạn mức giới hạn số tiền TechCoop có thể mất ở một khách. Khách nợ thêm thì khả dụng giảm; khách trả thì khả dụng tăng lại.",
-      "changes": ["TechCoop xuất hiện", "Hạn mức tổng 2.000, khả dụng 2.000"],
+      "changes": ["TechCoop xuất hiện", "Hạn mức tổng 2 tỷ, khả dụng 2 tỷ"],
       "show": ["tc"],
       "focus": ["tc"],
-      "flows": [{ "from": "tc", "to": "customer", "kind": "doc", "label": "hạn mức 2.000" }],
-      "metrics": { "limit": "2.000 / 2.000" },
+      "flows": [{ "from": "tc", "to": "customer", "kind": "doc", "label": "hạn mức 2 tỷ" }],
+      "metrics": { "limit": "2 tỷ / 2 tỷ" },
       "learned": [0]
     },
     {
       "tag": "how",
       "short": "Mua và bán",
-      "title": "TechCoop mua của HTX 500, bán cho khách 512,5",
-      "body": "TechCoop ký hai đơn đứng tên mình. **Đơn mua**: mua 5 tấn của HTX giá 500. **Đơn bán**: bán đúng 5 tấn đó cho công ty thu mua giá 512,5, trả sau 30 ngày.\n\nPhần chênh 12,5 là phí cho 30 ngày TechCoop bỏ tiền trước. Nó **nằm sẵn trong giá bán** ngay từ ngày ký, không phải một khoản lãi tính thêm sau.",
+      "title": "TechCoop mua của HTX 500 triệu, bán cho khách 512,5 triệu",
+      "body": "TechCoop ký hai đơn đứng tên mình. **Đơn mua**: mua 5 tấn của HTX giá 500 triệu. **Đơn bán**: bán đúng 5 tấn đó cho công ty thu mua giá 512,5 triệu, trả sau 30 ngày.\n\nPhần chênh 12,5 triệu là phí cho 30 ngày TechCoop bỏ tiền trước. Nó **nằm sẵn trong giá bán** ngay từ ngày ký, không phải một khoản lãi tính thêm sau.",
       "key": "Hai đơn, hai bên: HTX bán cho TechCoop (nhà cung cấp), công ty thu mua mua của TechCoop (khách hàng).",
       "changes": ["Đơn mua với HTX", "Đơn bán với công ty thu mua"],
       "flows": [
-        { "from": "tc", "to": "supplier", "kind": "doc", "label": "đơn mua: 5 tấn, 500" },
-        { "from": "tc", "to": "customer", "kind": "doc", "label": "đơn bán: 5 tấn, 512,5" }
+        { "from": "tc", "to": "supplier", "kind": "doc", "label": "đơn mua: 5 tấn, 500 triệu" },
+        { "from": "tc", "to": "customer", "kind": "doc", "label": "đơn bán: 5 tấn, 512,5 triệu" }
       ],
       "learned": [1, 3]
     },
@@ -86,29 +86,29 @@
     {
       "tag": "how",
       "short": "Giải ngân",
-      "title": "Có hoá đơn và biên bản, TechCoop trả HTX 500",
-      "body": "Khi có hoá đơn của HTX và biên bản giao nhận có chữ ký của khách, TechCoop trả HTX 500. Lần trả này gọi là **giải ngân**.\n\nCùng lúc, khách nợ TechCoop theo hoá đơn bán: 512,5, hạn ngày 30. Khả dụng tính trên số khách đang nợ, gồm cả phí: 2.000 − 512,5 = **1.487,5**.",
-      "key": "Ngày tiền đi ra, khách đã nợ đủ 512,5. Khả dụng giảm theo số đang nợ, không theo số đã trả HTX.",
-      "changes": ["500 từ TechCoop tới HTX", "Khách nợ 512,5, khả dụng 1.487,5"],
+      "title": "Có hoá đơn và biên bản, TechCoop trả HTX 500 triệu",
+      "body": "Khi có hoá đơn của HTX và biên bản giao nhận có chữ ký của khách, TechCoop trả HTX 500 triệu. Lần trả này gọi là **giải ngân**.\n\nCùng lúc, khách nợ TechCoop theo hoá đơn bán: 512,5 triệu, hạn ngày 30. Khả dụng tính trên số khách đang nợ, gồm cả phí: 2 tỷ − 512,5 triệu = **1 tỷ 487,5 triệu**.",
+      "key": "Ngày tiền đi ra, khách đã nợ đủ 512,5 triệu. Khả dụng giảm theo số đang nợ, không theo số đã trả HTX.",
+      "changes": ["500 triệu từ TechCoop tới HTX", "Khách nợ 512,5 triệu, khả dụng 1 tỷ 487,5 triệu"],
       "focus": ["tc"],
       "flows": [{ "from": "tc", "to": "supplier", "kind": "money", "label": "500 triệu" }],
-      "metrics": { "limit": "2.000 / 1.487,5", "advance": "500", "owed": "512,5" },
+      "metrics": { "limit": "2 tỷ / 1 tỷ 487,5 triệu", "advance": "500", "owed": "512,5" },
       "learned": [0]
     },
     {
       "tag": "concept",
       "short": "Phí",
-      "title": "Phí 12,5 không lớn thêm theo ngày",
-      "body": "12,5 trên 500 là 2,5% cho 30 ngày. Số này đã ghi trên hoá đơn bán, nên tới ngày 30 khách vẫn nợ đúng 512,5, không phải 500 cộng thêm mỗi ngày một ít.\n\nKhách trả sớm thì được TechCoop trả lại một khoản **chiết khấu** theo số ngày trả sớm (chính sách áp dụng từ 01/01/2026), nên phí thực tế chỉ có thể giảm. Mức phí tuỳ điểm của khách, khoảng 2,0–2,5% cho 30 ngày. Đây là ví dụ tối giản: bài Từ khách lạ tới đơn đầu tiên cho thấy một đơn chỉ chênh 2,5% còn bị soi thế nào.",
-      "key": "Phí nằm trong giá bán từ ngày đầu. Trả sớm làm phí giảm; trả đúng hạn thì phí giữ nguyên 12,5.",
+      "title": "Phí 12,5 triệu không lớn thêm theo ngày",
+      "body": "12,5 triệu trên 500 triệu là 2,5% cho 30 ngày. Số này đã ghi trên hoá đơn bán, nên tới ngày 30 khách vẫn nợ đúng 512,5 triệu, không phải 500 triệu cộng thêm mỗi ngày một ít.\n\nKhách trả sớm thì được TechCoop trả lại một khoản **chiết khấu** theo số ngày trả sớm (chính sách áp dụng từ 01/01/2026), nên phí thực tế chỉ có thể giảm. Mức phí tuỳ điểm của khách, khoảng 2,0–2,5% cho 30 ngày. Đây là ví dụ tối giản: bài Từ khách lạ tới đơn đầu tiên cho thấy một đơn chỉ chênh 2,5% còn bị soi thế nào.",
+      "key": "Phí nằm trong giá bán từ ngày đầu. Trả sớm làm phí giảm; trả đúng hạn thì phí giữ nguyên 12,5 triệu.",
       "changes": ["Thời gian tới ngày đáo hạn (ngày 30)"],
       "metrics": { "day": "Ngày 30" },
       "card": {
         "title": "Phí của đơn này",
         "rows": [
-          ["Giá bán cho khách", "512,5"],
-          ["Giá mua của HTX", "500"],
-          ["Phí (2,5% cho 30 ngày)", "12,5"],
+          ["Giá bán cho khách", "512,5 triệu"],
+          ["Giá mua của HTX", "500 triệu"],
+          ["Phí (2,5% cho 30 ngày)", "12,5 triệu"],
           ["Cộng thêm theo ngày", "không"],
           ["Trả sớm", "được chiết khấu"]
         ],
@@ -119,31 +119,31 @@
     {
       "tag": "how",
       "short": "Khách trả nợ",
-      "title": "Ngày 30, khách chuyển 512,5 vào tài khoản ảo",
-      "body": "Mỗi khách có một **tài khoản ảo**: một số tài khoản riêng cho khách đó, gắn với tài khoản thu tiền của TechCoop ở ngân hàng. Nhờ số riêng, TechCoop biết ngay ai vừa trả mà không phải đọc nội dung chuyển khoản.\n\nKhoản tiền khớp với hoá đơn bán, dư nợ về 0, khả dụng quay lại 2.000.",
+      "title": "Ngày 30, khách chuyển 512,5 triệu vào tài khoản ảo",
+      "body": "Mỗi khách có một **tài khoản ảo**: một số tài khoản riêng cho khách đó, gắn với tài khoản thu tiền của TechCoop ở ngân hàng. Nhờ số riêng, TechCoop biết ngay ai vừa trả mà không phải đọc nội dung chuyển khoản.\n\nKhoản tiền khớp với hoá đơn bán, dư nợ về 0, khả dụng quay lại 2 tỷ.",
       "key": "Một khoản nợ chỉ coi là đã trả khi có dòng tiền thật trên sao kê ngân hàng khớp với nó.",
-      "changes": ["Ngân hàng xuất hiện", "512,5 từ khách vào tài khoản ảo", "Dư nợ 0, khả dụng 2.000"],
+      "changes": ["Ngân hàng xuất hiện", "512,5 triệu từ khách vào tài khoản ảo", "Dư nợ 0, khả dụng 2 tỷ"],
       "show": ["bank"],
       "focus": ["bank"],
-      "flows": [{ "from": "customer", "to": "bank", "kind": "money", "label": "512,5 vào TK ảo" }],
-      "metrics": { "owed": "0", "limit": "2.000 / 2.000" },
+      "flows": [{ "from": "customer", "to": "bank", "kind": "money", "label": "512,5 triệu vào TK ảo" }],
+      "metrics": { "owed": "0", "limit": "2 tỷ / 2 tỷ" },
       "learned": [3]
     },
     {
       "tag": "risk",
       "short": "Trả chậm",
       "title": "Tình huống: ngày 30 khách chưa trả",
-      "body": "Quay lại ngày 30, giả sử khách chưa bán được hàng và chưa trả. Từ ngày sau hạn, mỗi ngày trôi qua là một ngày **quá hạn**. Số ngày quá hạn viết tắt là DPD (days past due): hôm nay trừ ngày đáo hạn. Ngày 45, DPD là 15.\n\nKhi khách đang quá hạn, dù chỉ một ngày, TechCoop dừng giải ngân đơn mới cho khách đó: khả dụng về 0, dù trần vẫn là 2.000.",
+      "body": "Quay lại ngày 30, giả sử khách chưa bán được hàng và chưa trả. Từ ngày sau hạn, mỗi ngày trôi qua là một ngày **quá hạn**. Số ngày quá hạn viết tắt là DPD (days past due): hôm nay trừ ngày đáo hạn. Ngày 45, DPD là 15.\n\nKhi khách đang quá hạn, dù chỉ một ngày, TechCoop dừng giải ngân đơn mới cho khách đó: khả dụng về 0, dù trần vẫn là 2 tỷ.",
       "key": "Quá hạn khoá hạn mức. Khách không được nợ thêm cho tới khi trả xong khoản quá hạn.",
       "changes": ["Thời gian tới ngày 45", "Khách quá hạn 15 ngày", "Khả dụng về 0"],
       "alert": ["customer"],
       "flows": [{ "from": "tc", "to": "customer", "kind": "risk", "label": "quá hạn 15 ngày" }],
-      "metrics": { "day": "Ngày 45", "owed": "512,5", "limit": "2.000 / 0", "dpd": "15" },
+      "metrics": { "day": "Ngày 45", "owed": "512,5", "limit": "2 tỷ / 0", "dpd": "15" },
       "predict": {
-        "question": "Ngày 45 khách vẫn nợ 512,5, quá hạn 15 ngày. Hạn mức khả dụng còn bao nhiêu?",
-        "options": ["1.487,5", "1.500", "0", "2.000"],
+        "question": "Ngày 45 khách vẫn nợ 512,5 triệu, quá hạn 15 ngày. Hạn mức khả dụng còn bao nhiêu?",
+        "options": ["1 tỷ 487,5 triệu", "1,5 tỷ", "0", "2 tỷ"],
         "answer": 2,
-        "explain": "Khách đang quá hạn thì TechCoop dừng giải ngân mới: khả dụng về 0, trần tổng vẫn 2.000."
+        "explain": "Khách đang quá hạn thì TechCoop dừng giải ngân mới: khả dụng về 0, trần tổng vẫn 2 tỷ."
       },
       "learned": [2]
     },
@@ -151,13 +151,13 @@
       "tag": "how",
       "short": "Thu hồi",
       "title": "AM gọi khách, khách trả đủ ngày 52",
-      "body": "AM (Account Manager, người phụ trách khách) thấy khoản quá hạn trên màn hình làm việc hằng ngày của mình và gọi khách, hỏi khi nào trả, có cần xuống tận nơi không.\n\nNgày 52, khách trả đủ 512,5 vào tài khoản ảo. Dư nợ về 0, DPD về 0, khả dụng quay lại 2.000.",
+      "body": "AM (Account Manager, người phụ trách khách) thấy khoản quá hạn trên màn hình làm việc hằng ngày của mình và gọi khách, hỏi khi nào trả, có cần xuống tận nơi không.\n\nNgày 52, khách trả đủ 512,5 triệu vào tài khoản ảo. Dư nợ về 0, DPD về 0, khả dụng quay lại 2 tỷ.",
       "key": "Đòi nợ là việc của người, nhưng biết phải gọi ai và gọi lúc nào là nhờ số liệu.",
-      "changes": ["AM xuất hiện", "Khách trả đủ ngày 52", "DPD 0, khả dụng 2.000"],
+      "changes": ["AM xuất hiện", "Khách trả đủ ngày 52", "DPD 0, khả dụng 2 tỷ"],
       "show": ["am"],
       "focus": ["am"],
       "flows": [{ "from": "am", "to": "customer", "kind": "request", "label": "gọi đòi nợ" }],
-      "metrics": { "day": "Ngày 52", "owed": "0", "limit": "2.000 / 2.000", "dpd": "0" },
+      "metrics": { "day": "Ngày 52", "owed": "0", "limit": "2 tỷ / 2 tỷ", "dpd": "0" },
       "learned": [2]
     },
     {
@@ -172,13 +172,13 @@
         "rows": [
           ["Khách hàng", "công ty thu mua, nợ TechCoop"],
           ["Nhà cung cấp", "HTX, được trả ngay"],
-          ["TechCoop trả HTX", "500"],
-          ["Khách trả TechCoop", "512,5"],
-          ["Phí trong giá bán", "12,5"],
-          ["Khả dụng khi khách đang nợ", "1.487,5"],
+          ["TechCoop trả HTX", "500 triệu"],
+          ["Khách trả TechCoop", "512,5 triệu"],
+          ["Phí trong giá bán", "12,5 triệu"],
+          ["Khả dụng khi khách đang nợ", "1 tỷ 487,5 triệu"],
           ["Khả dụng khi khách quá hạn", "0"]
         ],
-        "foot": "Phí chỉ thành tiền khi khách trả. Khách không trả thì TechCoop mất cả 500 đã trả HTX."
+        "foot": "Phí chỉ thành tiền khi khách trả. Khách không trả thì TechCoop mất cả 500 triệu đã trả HTX."
       },
       "learned": [3]
     }

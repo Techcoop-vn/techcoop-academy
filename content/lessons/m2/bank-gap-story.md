@@ -25,12 +25,12 @@ Quy về %/năm: %/tháng × 12. Tính trước khi xem thẻ.
 
 ```reveal
 title: 1. Thương lái ứng vựa 600 triệu 30 ngày, đổi lại bán rẻ 1.500 đ/kg trên 20 tấn. Chi phí ẩn?
-30 triệu / 600 = **5% cho 30 ngày**, khoảng **60%/năm**, không ai gọi là lãi.
+30 triệu / 600 triệu = **5% cho 30 ngày**, khoảng **60%/năm**, không ai gọi là lãi.
 ```
 
 ```reveal
 title: 2. Nhà xuất khẩu trả sớm ngày 30, chị Hoa trả bên tài trợ ngay. Phí?
-2.200 triệu × 2,5% × 30/30 = **55 triệu**, thay vì 82,5 triệu nếu đủ 45 ngày.
+2,2 tỷ × 2,5% × 30/30 = **55 triệu**, thay vì 82,5 triệu nếu đủ 45 ngày.
 ```
 
 ```reveal

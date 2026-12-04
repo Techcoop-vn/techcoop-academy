@@ -35,7 +35,7 @@ Mở file, tự trả lời trước.
 | Khách xem công nợ | anchor-server | `services/anchor-server/internal/adapters/clients/grpc/tcgrpc/client.go:346-359` |
 
 ```reveal
-title: 1. "Chuyển 400 từ sáng, app vẫn nợ 1.025." Vì sao chưa post?
+title: 1. "Chuyển 400 triệu từ sáng, app vẫn nợ 1,025 tỷ." Vì sao chưa post?
 Cron chỉ post khi đủ điều kiện, kể cả **có file đính kèm**; thiếu một điều là đứng ở settled (`services/farmlink/src/farmlink_disbursement/models/bank.py:748-780`).
 ```
 
@@ -57,7 +57,7 @@ Ngày 21/3: job lấy cả khoản đến hạn trong 10 ngày tới (`time.Now(
 ## Kiểm tra
 
 ```quiz
-? Chuyển 400, bước nào làm dư nợ 1.025 xuống 625?
+? Chuyển 400 triệu, bước nào làm dư nợ 1,025 tỷ xuống 625 triệu?
 - bank-service phát sự kiện tiền vào
 - Người dùng settle giao dịch
 + Giao dịch được post, tay hoặc cron 3 phút
@@ -76,7 +76,7 @@ Ngày 21/3: job lấy cả khoản đến hạn trong 10 ngày tới (`time.Now(
 + Không, cờ áp để false
 ! FARMNET_DISBURSEMENT_APPLY false, handler bỏ qua (`services/farmnet/.env.prod.example:125`); local bật.
 
-? Trả nốt 625 ngày 12/4. Hồ sơ đóng khi nào?
+? Trả nốt 625 triệu ngày 12/4. Hồ sơ đóng khi nào?
 - Khi bank-service báo tiền vào
 - Khi FarmLink sang closed
 + Lần chạy tiếp theo của job hằng ngày

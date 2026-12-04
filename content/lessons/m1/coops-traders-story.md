@@ -37,7 +37,7 @@ Che hai cột phải, tự đoán rồi mới đọc.
 
 ```reveal
 title: 1. 40 hộ × 2,5 tấn, trả 96.000 đ/kg khi cân, có 400 triệu, người mua trả sau 30 ngày. Thiếu?
-100 tấn × 96.000 = 9.600 triệu; thiếu **9.200 triệu** suốt 30 ngày.
+100 tấn × 96.000 = 9,6 tỷ; thiếu **9,2 tỷ** suốt 30 ngày.
 ```
 
 ```reveal
@@ -64,7 +64,7 @@ Thường chỉ tờ giấy viết tay; chủ nợ lớn (thường là ngân h�
 + Nhà máy trả sau 30 ngày
 - Giá thấp hơn giá đã hứa
 - Vốn góp đã chia làm lãi
-! Trả 8.550 triệu khi cân, có 300 triệu.
+! Trả 8,55 tỷ khi cân, có 300 triệu.
 
 ? Câu nào đúng về thương lái, đại lý?
 - Khâu thừa, cắt đi là xong

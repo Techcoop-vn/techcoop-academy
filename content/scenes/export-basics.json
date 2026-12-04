@@ -148,8 +148,8 @@
     {
       "tag": "case",
       "short": "Tỷ giá",
-      "title": "Ghi 2.917,6 triệu, nhận về 2.900,8 triệu",
-      "body": "Ngày 10, ngày xuất hoá đơn, sổ VND ghi doanh thu theo **tỷ giá thực tế** hôm đó, 26.050 đ/USD: 112.000 × 26.050 = **2.917,6 triệu**. Khoản người mua nợ cũng ghi 2.917,6 triệu.\n\nNgày 40 tiền về, ngân hàng mua 112.000 USD của TechCoop với giá 25.900: 112.000 × 25.900 = **2.900,8 triệu**. Khoản nợ 2.917,6 triệu đã thu xong, nhưng chỉ được 2.900,8 triệu VND. Chênh 16,8 triệu là **lỗ tỷ giá đã thực hiện**: lỗ thật, vì tiền đã đổi xong.\n\nNếu lô này do công ty Singapore đứng tên, sổ USD ghi 112.000 USD và nhận 112.000 USD, không lỗ ở chiều bán. Nhưng công ty đó mua điều bằng VND, nên chịu tỷ giá ở chiều mua. Tờ khai xuất ở Cát Lái vẫn do một pháp nhân Việt Nam đứng.",
+      "title": "Ghi 2 tỷ 917,6 triệu, nhận về 2 tỷ 900,8 triệu",
+      "body": "Ngày 10, ngày xuất hoá đơn, sổ VND ghi doanh thu theo **tỷ giá thực tế** hôm đó, 26.050 đ/USD: 112.000 × 26.050 = **2 tỷ 917,6 triệu**. Khoản người mua nợ cũng ghi 2 tỷ 917,6 triệu.\n\nNgày 40 tiền về, ngân hàng mua 112.000 USD của TechCoop với giá 25.900: 112.000 × 25.900 = **2 tỷ 900,8 triệu**. Khoản nợ 2 tỷ 917,6 triệu đã thu xong, nhưng chỉ được 2 tỷ 900,8 triệu VND. Chênh 16,8 triệu là **lỗ tỷ giá đã thực hiện**: lỗ thật, vì tiền đã đổi xong.\n\nNếu lô này do công ty Singapore đứng tên, sổ USD ghi 112.000 USD và nhận 112.000 USD, không lỗ ở chiều bán. Nhưng công ty đó mua điều bằng VND, nên chịu tỷ giá ở chiều mua. Tờ khai xuất ở Cát Lái vẫn do một pháp nhân Việt Nam đứng.",
       "key": "Hợp đồng bằng một đồng tiền, sổ ghi bằng đồng tiền khác thì giữa ngày ghi và ngày tiền về luôn có lãi hoặc lỗ tỷ giá.",
       "changes": ["Tỷ giá đổi từ 26.050 xuống 25.900", "Lỗ tỷ giá đã thực hiện 16,8 triệu"],
       "alert": ["bank"],
@@ -160,16 +160,16 @@
       "tag": "risk",
       "short": "Tỷ giá tạm",
       "title": "Tỷ giá tạm là số đặt chỗ, không phải tỷ giá",
-      "body": "Giả sử hoá đơn lúc đầu được ghi bằng một **tỷ giá tạm** 26.000, một con số đặt chỗ để sổ có số trong lúc chờ người nhập tỷ giá thật. Sổ lúc đó ghi 112.000 × 26.000 = 2.912 triệu.\n\nKhi có người nhập tỷ giá thật 26.050, doanh thu tăng 5,6 triệu lên 2.917,6. Khoản 5,6 triệu này **không phải lãi tỷ giá**: đó là sửa một số sai thành số đúng. Lỗ tỷ giá của lô vẫn là 16,8 triệu, tính từ tỷ giá thật.\n\nNếu không ai thay tỷ giá tạm, báo cáo sẽ ghi lỗ tỷ giá 11,2 triệu (2.912 − 2.900,8) và doanh thu thấp hơn thật 5,6 triệu.",
+      "body": "Giả sử hoá đơn lúc đầu được ghi bằng một **tỷ giá tạm** 26.000, một con số đặt chỗ để sổ có số trong lúc chờ người nhập tỷ giá thật. Sổ lúc đó ghi 112.000 × 26.000 = 2 tỷ 912 triệu.\n\nKhi có người nhập tỷ giá thật 26.050, doanh thu tăng 5,6 triệu lên 2 tỷ 917,6 triệu. Khoản 5,6 triệu này **không phải lãi tỷ giá**: đó là sửa một số sai thành số đúng. Lỗ tỷ giá của lô vẫn là 16,8 triệu, tính từ tỷ giá thật.\n\nNếu không ai thay tỷ giá tạm, báo cáo sẽ ghi lỗ tỷ giá 11,2 triệu (2 tỷ 912 triệu − 2 tỷ 900,8 triệu) và doanh thu thấp hơn thật 5,6 triệu.",
       "key": "Thay tỷ giá tạm bằng tỷ giá thật là sửa dữ liệu, không phải lãi hay lỗ tỷ giá. Để quên tỷ giá tạm thì lãi lỗ sai.",
       "changes": ["Thẻ cảnh báo tỷ giá tạm"],
       "focus": ["tc"],
       "card": {
         "title": "Ba con số của cùng một hoá đơn",
         "rows": [
-          ["Ghi bằng tỷ giá tạm 26.000", "2.912 triệu"],
-          ["Ghi bằng tỷ giá thật 26.050", "2.917,6 triệu"],
-          ["Tiền về, đổi ở 25.900", "2.900,8 triệu"],
+          ["Ghi bằng tỷ giá tạm 26.000", "2 tỷ 912 triệu"],
+          ["Ghi bằng tỷ giá thật 26.050", "2 tỷ 917,6 triệu"],
+          ["Tiền về, đổi ở 25.900", "2 tỷ 900,8 triệu"],
           ["Sửa tỷ giá tạm (sửa dữ liệu)", "+5,6 triệu"],
           ["Lỗ tỷ giá đã thực hiện", "−16,8 triệu"]
         ],

@@ -3,8 +3,8 @@
   "title": "Sổ sách 101: lời mà không có tiền",
   "subtitle": "Vụ sau, chị Hoa tự góp vốn mua một lô tiêu mới. Cuối tháng sổ báo lời, nhưng tài khoản trống. Theo dõi sổ và tiền đi tách nhau thế nào. Số liệu là ví dụ minh hoạ.",
   "metrics": [
-    { "id": "tien", "label": "Tiền trong tài khoản", "unit": "triệu VND" },
-    { "id": "thu", "label": "Phải thu", "unit": "triệu VND" },
+    { "id": "tien", "label": "Tiền trong tài khoản", "unit": "VND" },
+    { "id": "thu", "label": "Phải thu", "unit": "VND" },
     { "id": "tra", "label": "Phải trả", "unit": "triệu VND" },
     { "id": "ln", "label": "Lợi nhuận", "unit": "triệu VND" },
     { "id": "day", "label": "Thời gian", "unit": "" }
@@ -26,26 +26,26 @@
       "tag": "problem",
       "short": "Lời mà hết tiền",
       "title": "Cuối tháng sổ báo lời 60 triệu, tài khoản không còn đồng nào",
-      "body": "Đây là **vụ sau** của chị Hoa, một lô tiêu khác với lô ở bài trước. Lần này chị không vay ai: chị **tự góp 2.240 triệu** vào tài khoản của cơ sở.\n\nCuối tháng chị xem sổ và nói \"tháng này lời 60 triệu\". Nhưng 8 nông hộ đang chờ tiền, và tài khoản của chị không còn đồng nào để trả họ. Số liệu trong bài là ví dụ minh hoạ.",
+      "body": "Đây là **vụ sau** của chị Hoa, một lô tiêu khác với lô ở bài trước. Lần này chị không vay ai: chị **tự góp 2,24 tỷ** vào tài khoản của cơ sở.\n\nCuối tháng chị xem sổ và nói \"tháng này lời 60 triệu\". Nhưng 8 nông hộ đang chờ tiền, và tài khoản của chị không còn đồng nào để trả họ. Số liệu trong bài là ví dụ minh hoạ.",
       "key": "Lời và tiền là hai con số khác nhau. Bài này cho thấy vì sao chúng tách nhau, bằng đúng ba từ cần để đọc các bài sau.",
-      "changes": ["Chị Hoa và cuốn sổ của chị", "Tiền trong tài khoản: 2.240 (vốn chị tự góp)"],
+      "changes": ["Chị Hoa và cuốn sổ của chị", "Tiền trong tài khoản: 2,24 tỷ (vốn chị tự góp)"],
       "show": ["hoa", "book"],
       "alert": ["hoa"],
-      "metrics": { "tien": "2.240", "thu": "0", "tra": "0", "ln": "0", "day": "Ngày 0" }
+      "metrics": { "tien": "2,24 tỷ", "thu": "0", "tra": "0", "ln": "0", "day": "Ngày 0" }
     },
     {
       "tag": "how",
       "short": "Mua",
       "title": "Chị mua 20 tấn, trả ngay một phần, nợ phần còn lại",
-      "body": "Chị mua 20 tấn tiêu của 8 hộ: 20.000 kg × 150.000 đ/kg = **3.000 triệu**. Chị trả ngay 2.200 triệu. 8 hộ đồng ý nhận 800 triệu còn lại khi nhà xuất khẩu trả tiền cho chị, mỗi hộ 100 triệu.\n\nSố tiền mình còn nợ người khác gọi là **phải trả**.",
-      "key": "Hàng đã về tay chị, nhưng 800 triệu chưa trả. Sổ ghi chị đang có một khoản phải trả 800.",
-      "changes": ["8 nông hộ giao 20 tấn tiêu", "Tiền: 2.240 − 2.200 = 40", "Phải trả: 800"],
+      "body": "Chị mua 20 tấn tiêu của 8 hộ: 20.000 kg × 150.000 đ/kg = **3 tỷ**. Chị trả ngay 2,2 tỷ. 8 hộ đồng ý nhận 800 triệu còn lại khi nhà xuất khẩu trả tiền cho chị, mỗi hộ 100 triệu.\n\nSố tiền mình còn nợ người khác gọi là **phải trả**.",
+      "key": "Hàng đã về tay chị, nhưng 800 triệu chưa trả. Sổ ghi chị đang có một khoản phải trả 800 triệu.",
+      "changes": ["8 nông hộ giao 20 tấn tiêu", "Tiền: 2,24 tỷ − 2,2 tỷ = 40 triệu", "Phải trả: 800 triệu"],
       "show": ["farmers"],
       "flows": [
         { "from": "farmers", "to": "hoa", "kind": "goods", "label": "20 tấn tiêu" },
-        { "from": "hoa", "to": "farmers", "kind": "money", "label": "trả ngay 2.200" }
+        { "from": "hoa", "to": "farmers", "kind": "money", "label": "trả ngay 2,2 tỷ" }
       ],
-      "metrics": { "tien": "40", "tra": "800" },
+      "metrics": { "tien": "40 triệu", "tra": "800" },
       "learned": [0]
     },
     {
@@ -54,37 +54,37 @@
       "title": "Thuê xe, mua bao, trả công phân loại: 40 triệu",
       "body": "Để giao được hàng, chị thuê xe, mua bao và trả công người phân loại hạt. Tổng **40 triệu**, trả từ tài khoản của cơ sở.\n\nTài khoản về 0.",
       "key": "Chi phí làm tiền đi ra ngay, dù hàng chưa bán được đồng nào.",
-      "changes": ["Tiền: 40 − 40 = 0"],
+      "changes": ["Tiền: 40 triệu − 40 triệu = 0"],
       "focus": ["hoa"],
       "metrics": { "tien": "0" }
     },
     {
       "tag": "how",
       "short": "Bán",
-      "title": "Chị giao hàng và xuất hoá đơn 3.100 triệu",
-      "body": "Cũng trong ngày 0, chị giao 20 tấn cho nhà xuất khẩu và xuất **hoá đơn** 3.100 triệu. Nhà xuất khẩu trả sau 45 ngày.\n\nHoá đơn đã ra, nhưng tiền chưa về. Số tiền người khác còn nợ mình gọi là **phải thu**.\n\nĐoán trước khi bấm Tiếp: hôm nay chị lời bao nhiêu, và tài khoản còn bao nhiêu?",
+      "title": "Chị giao hàng và xuất hoá đơn 3,1 tỷ",
+      "body": "Cũng trong ngày 0, chị giao 20 tấn cho nhà xuất khẩu và xuất **hoá đơn** 3,1 tỷ. Nhà xuất khẩu trả sau 45 ngày.\n\nHoá đơn đã ra, nhưng tiền chưa về. Số tiền người khác còn nợ mình gọi là **phải thu**.\n\nĐoán trước khi bấm Tiếp: hôm nay chị lời bao nhiêu, và tài khoản còn bao nhiêu?",
       "key": "Xuất hoá đơn không làm tài khoản tăng đồng nào. Nó chỉ tạo ra một khoản phải thu.",
-      "changes": ["Nhà xuất khẩu nhận 20 tấn và hoá đơn", "Phải thu: 3.100", "Tiền vẫn là 0"],
+      "changes": ["Nhà xuất khẩu nhận 20 tấn và hoá đơn", "Phải thu: 3,1 tỷ", "Tiền vẫn là 0"],
       "show": ["exporter"],
       "flows": [
         { "from": "hoa", "to": "exporter", "kind": "goods", "label": "20 tấn" },
-        { "from": "hoa", "to": "exporter", "kind": "doc", "label": "hoá đơn 3.100" }
+        { "from": "hoa", "to": "exporter", "kind": "doc", "label": "hoá đơn 3,1 tỷ" }
       ],
-      "metrics": { "thu": "3.100" },
+      "metrics": { "thu": "3,1 tỷ" },
       "learned": [0]
     },
     {
       "tag": "concept",
       "short": "Lời ≠ tiền",
       "title": "Lời 60 triệu, tiền 0",
-      "body": "**Doanh thu** là số ghi trên hoá đơn bán: 3.100. **Giá vốn** là tiền mua chính lô hàng đó: 3.000. Trừ thêm chi phí 40:\n\n3.100 − 3.000 − 40 = **lợi nhuận 60**.\n\nLợi nhuận là con số trên sổ, tính từ lúc bán. Tiền là con số trong tài khoản, chỉ đổi khi tiền thật đi vào hoặc đi ra. Tới cuối tháng, nhà xuất khẩu chưa trả, nên chị lời 60 mà tiền vẫn 0.",
+      "body": "**Doanh thu** là số ghi trên hoá đơn bán: 3,1 tỷ. **Giá vốn** là tiền mua chính lô hàng đó: 3 tỷ. Trừ thêm chi phí 40 triệu:\n\n3,1 tỷ − 3 tỷ − 40 triệu = **lợi nhuận 60 triệu**.\n\nLợi nhuận là con số trên sổ, tính từ lúc bán. Tiền là con số trong tài khoản, chỉ đổi khi tiền thật đi vào hoặc đi ra. Tới cuối tháng, nhà xuất khẩu chưa trả, nên chị lời 60 triệu mà tiền vẫn 0.",
       "key": "Lời được ghi khi bán; tiền chỉ có khi người mua trả. Giữa hai lúc đó, người bán phải tự lo tiền.",
-      "changes": ["Lợi nhuận: 60", "Thời gian tới cuối tháng, tiền vẫn 0"],
+      "changes": ["Lợi nhuận: 60 triệu", "Thời gian tới cuối tháng, tiền vẫn 0"],
       "focus": ["book"],
       "metrics": { "ln": "60", "day": "Ngày 30" },
       "predict": {
         "question": "Hôm nay chị Hoa lời bao nhiêu, và tài khoản còn bao nhiêu?",
-        "options": ["Lời 60, tiền 0", "Lời 3.100, tiền 3.100", "Lời 100, tiền 60"],
+        "options": ["Lời 60 triệu, tiền 0", "Lời 3,1 tỷ, tiền 3,1 tỷ", "Lời 100 triệu, tiền 60 triệu"],
         "answer": 0
       },
       "learned": [1]
@@ -93,7 +93,7 @@
       "tag": "concept",
       "short": "Một hình",
       "title": "Bảng cân đối: có gì bằng nợ ai cộng của mình",
-      "body": "Mọi thứ chị Hoa đang có đều đến từ một trong hai nguồn: tiền của người khác (chị còn nợ) hoặc tiền của chính chị (vốn góp và phần lời). Viết thành một đẳng thức, gọi là **bảng cân đối**:\n\n**Có gì = Nợ ai + Của mình**\n\nCó gì: tiền 0 + phải thu 3.100 = 3.100. Nợ ai: phải trả 800. Của mình: vốn 2.240 + lời 60 = 2.300. Và 3.100 = 800 + 2.300.",
+      "body": "Mọi thứ chị Hoa đang có đều đến từ một trong hai nguồn: tiền của người khác (chị còn nợ) hoặc tiền của chính chị (vốn góp và phần lời). Viết thành một đẳng thức, gọi là **bảng cân đối**:\n\n**Có gì = Nợ ai + Của mình**\n\nCó gì: tiền 0 + phải thu 3,1 tỷ = 3,1 tỷ. Nợ ai: phải trả 800 triệu. Của mình: vốn 2,24 tỷ + lời 60 triệu = 2,3 tỷ. Và 3,1 tỷ = 800 triệu + 2,3 tỷ.",
       "key": "Hai vế luôn bằng nhau. Không bằng là sổ ghi sai ở đâu đó.",
       "changes": ["Thẻ bảng cân đối của chị Hoa ở cuối tháng"],
       "focus": ["book"],
@@ -101,12 +101,12 @@
         "title": "Có gì = Nợ ai + Của mình",
         "rows": [
           ["Có gì: tiền", "0"],
-          ["Có gì: phải thu", "3.100"],
-          ["Nợ ai: phải trả", "800"],
-          ["Của mình: vốn góp", "2.240"],
-          ["Của mình: lời", "60"]
+          ["Có gì: phải thu", "3,1 tỷ"],
+          ["Nợ ai: phải trả", "800 triệu"],
+          ["Của mình: vốn góp", "2,24 tỷ"],
+          ["Của mình: lời", "60 triệu"]
         ],
-        "foot": "3.100 = 800 + 2.300"
+        "foot": "3,1 tỷ = 800 triệu + 2,3 tỷ"
       },
       "learned": [1]
     },
@@ -114,56 +114,56 @@
       "tag": "how",
       "short": "Tiền về",
       "title": "Ngày 45 nhà xuất khẩu trả, ngân hàng gửi giấy báo có",
-      "body": "Ngày 45, nhà xuất khẩu chuyển 3.100 triệu vào tài khoản của chị. Ngân hàng gửi **giấy báo có**: thông báo tài khoản vừa được cộng tiền.\n\nKhoản phải thu biến thành tiền thật. Phải thu về 0.",
+      "body": "Ngày 45, nhà xuất khẩu chuyển 3,1 tỷ vào tài khoản của chị. Ngân hàng gửi **giấy báo có**: thông báo tài khoản vừa được cộng tiền.\n\nKhoản phải thu biến thành tiền thật. Phải thu về 0.",
       "key": "Phải thu chỉ thành tiền khi có một dòng tiền vào thật, được ngân hàng báo.",
-      "changes": ["Ngân hàng xuất hiện", "Tiền: 0 + 3.100 = 3.100", "Phải thu: 0"],
+      "changes": ["Ngân hàng xuất hiện", "Tiền: 0 + 3,1 tỷ = 3,1 tỷ", "Phải thu: 0"],
       "show": ["bank"],
       "flows": [
-        { "from": "exporter", "to": "bank", "kind": "money", "label": "3.100 triệu" },
+        { "from": "exporter", "to": "bank", "kind": "money", "label": "3,1 tỷ" },
         { "from": "bank", "to": "hoa", "kind": "data", "label": "giấy báo có" }
       ],
-      "metrics": { "tien": "3.100", "thu": "0", "day": "Ngày 45" },
+      "metrics": { "tien": "3,1 tỷ", "thu": "0", "day": "Ngày 45" },
       "learned": [2]
     },
     {
       "tag": "how",
       "short": "Trả nông hộ",
       "title": "Chị lập 8 lệnh chuyển, mỗi lệnh 100 triệu",
-      "body": "Chị lập 8 lệnh chuyển khoản, mỗi hộ 100 triệu, tổng 800. Mỗi khi ngân hàng trừ tiền cho một lệnh, ngân hàng gửi một **giấy báo nợ**: thông báo tài khoản vừa bị trừ tiền.\n\nChưa chờ đủ giấy báo nợ, chị ghi vào sổ: đã trả đủ 8 hộ. Theo sổ, tiền còn 3.100 − 800 = 2.300, phải trả về 0.",
+      "body": "Chị lập 8 lệnh chuyển khoản, mỗi hộ 100 triệu, tổng 800 triệu. Mỗi khi ngân hàng trừ tiền cho một lệnh, ngân hàng gửi một **giấy báo nợ**: thông báo tài khoản vừa bị trừ tiền.\n\nChưa chờ đủ giấy báo nợ, chị ghi vào sổ: đã trả đủ 8 hộ. Theo sổ, tiền còn 3,1 tỷ − 800 triệu = 2,3 tỷ, phải trả về 0.",
       "key": "Sổ ghi theo việc chị đã làm. Nó chưa chắc khớp với việc ngân hàng đã làm.",
-      "changes": ["8 lệnh chuyển 800 tới các nông hộ", "Theo sổ: tiền 2.300, phải trả 0"],
+      "changes": ["8 lệnh chuyển 800 triệu tới các nông hộ", "Theo sổ: tiền 2,3 tỷ, phải trả 0"],
       "flows": [
-        { "from": "hoa", "to": "farmers", "kind": "money", "label": "8 lệnh, 800" }
+        { "from": "hoa", "to": "farmers", "kind": "money", "label": "8 lệnh, 800 triệu" }
       ],
-      "metrics": { "tien": "2.300 (sổ)", "tra": "0 (sổ)" },
+      "metrics": { "tien": "2,3 tỷ (sổ)", "tra": "0 (sổ)" },
       "learned": [2]
     },
     {
       "tag": "case",
       "short": "Đối soát",
       "title": "Sổ ghi 8 lệnh, sao kê chỉ có 7",
-      "body": "Cuối ngày chị lấy **sao kê** (danh sách mọi dòng tiền vào ra mà ngân hàng ghi trên tài khoản) và so với sổ từng dòng. Sổ có 8 lệnh trả nông hộ, sao kê chỉ có 7 dòng trừ tiền, tổng 700.\n\nMột lệnh 100 triệu bị ngân hàng **trả lại** vì sai số tài khoản. Hộ thứ 8 chưa nhận được tiền, dù sổ ghi đã trả. Tài khoản thật còn 2.400, chị thật ra vẫn nợ 100.\n\nViệc so từng dòng của sổ với sao kê gọi là **đối soát**.",
+      "body": "Cuối ngày chị lấy **sao kê** (danh sách mọi dòng tiền vào ra mà ngân hàng ghi trên tài khoản) và so với sổ từng dòng. Sổ có 8 lệnh trả nông hộ, sao kê chỉ có 7 dòng trừ tiền, tổng 700 triệu.\n\nMột lệnh 100 triệu bị ngân hàng **trả lại** vì sai số tài khoản. Hộ thứ 8 chưa nhận được tiền, dù sổ ghi đã trả. Tài khoản thật còn 2,4 tỷ, chị thật ra vẫn nợ 100 triệu.\n\nViệc so từng dòng của sổ với sao kê gọi là **đối soát**.",
       "key": "Sổ do mình ghi; sao kê do ngân hàng ghi. Khi hai bên lệch, sao kê là tiền thật.",
-      "changes": ["Ngân hàng trả lại một lệnh 100", "Thật: tiền 2.400, phải trả 100"],
+      "changes": ["Ngân hàng trả lại một lệnh 100 triệu", "Thật: tiền 2,4 tỷ, phải trả 100 triệu"],
       "alert": ["bank"],
       "flows": [
-        { "from": "bank", "to": "hoa", "kind": "risk", "label": "trả lại lệnh 100" }
+        { "from": "bank", "to": "hoa", "kind": "risk", "label": "trả lại lệnh 100 triệu" }
       ],
-      "metrics": { "tien": "2.400 (thật)", "tra": "100 (thật)" },
+      "metrics": { "tien": "2,4 tỷ (thật)", "tra": "100 (thật)" },
       "learned": [2]
     },
     {
       "tag": "how",
       "short": "Sửa",
       "title": "Chị chuyển lại 100 triệu vào đúng tài khoản",
-      "body": "Chị gọi hộ thứ 8, lấy đúng số tài khoản và chuyển lại 100 triệu. Lần này sao kê có dòng trừ tiền thứ 8; sổ và sao kê khớp nhau.\n\nTiền còn 2.400 − 100 = 2.300. Phải trả về 0, lần này là thật.",
+      "body": "Chị gọi hộ thứ 8, lấy đúng số tài khoản và chuyển lại 100 triệu. Lần này sao kê có dòng trừ tiền thứ 8; sổ và sao kê khớp nhau.\n\nTiền còn 2,4 tỷ − 100 triệu = 2,3 tỷ. Phải trả về 0, lần này là thật.",
       "key": "Một khoản chỉ coi là đã trả khi có dòng tương ứng trên sao kê.",
-      "changes": ["Lệnh 100 chuyển lại thành công", "Tiền: 2.300, phải trả: 0, sổ khớp sao kê"],
+      "changes": ["Lệnh 100 triệu chuyển lại thành công", "Tiền: 2,3 tỷ, phải trả: 0, sổ khớp sao kê"],
       "focus": ["hoa"],
       "flows": [
-        { "from": "hoa", "to": "farmers", "kind": "money", "label": "100 (chuyển lại)" }
+        { "from": "hoa", "to": "farmers", "kind": "money", "label": "100 triệu (chuyển lại)" }
       ],
-      "metrics": { "tien": "2.300", "tra": "0" },
+      "metrics": { "tien": "2,3 tỷ", "tra": "0" },
       "learned": [2]
     },
     {
@@ -179,21 +179,21 @@
       "tag": "recap",
       "short": "Tổng kết",
       "title": "Hoá đơn không phải tiền, lời không phải tiền, chỉ sao kê là tiền",
-      "body": "Lô tiêu này lời 60 triệu. Suốt 45 ngày, khoản lời đó nằm trong phải thu, không nằm trong tài khoản. Tới ngày 45, sau khi trả đủ nông hộ, tài khoản có 2.300 = vốn 2.240 + lời 60.\n\nCác bài sau dùng lại đúng những từ này: phải thu và phải trả, giấy báo có và giấy báo nợ, đối soát, pháp nhân.",
+      "body": "Lô tiêu này lời 60 triệu. Suốt 45 ngày, khoản lời đó nằm trong phải thu, không nằm trong tài khoản. Tới ngày 45, sau khi trả đủ nông hộ, tài khoản có 2,3 tỷ = vốn 2,24 tỷ + lời 60 triệu.\n\nCác bài sau dùng lại đúng những từ này: phải thu và phải trả, giấy báo có và giấy báo nợ, đối soát, pháp nhân.",
       "key": "Lời không phải tiền. Hoá đơn không phải tiền. Chỉ dòng trên sao kê mới là tiền.",
       "changes": ["Thẻ tổng kết lô tiêu"],
       "card": {
         "title": "Lô tiêu vụ sau",
         "rows": [
-          ["Doanh thu", "3.100"],
-          ["Lợi nhuận", "60"],
+          ["Doanh thu", "3,1 tỷ"],
+          ["Lợi nhuận", "60 triệu"],
           ["Tiền ngày 30", "0"],
-          ["Tiền ngày 45, đã trả nông hộ", "2.300 = 2.240 + 60"],
+          ["Tiền ngày 45, đã trả nông hộ", "2,3 tỷ = 2,24 tỷ + 60 triệu"],
           ["Phải thu / phải trả", "người khác nợ mình / mình nợ người khác"],
           ["Báo có / báo nợ", "tiền vào / tiền ra"],
           ["Đối soát", "sổ khớp sao kê từng dòng"]
         ],
-        "foot": "Số liệu minh hoạ, đơn vị triệu VND"
+        "foot": "Số liệu minh hoạ"
       }
     }
   ]

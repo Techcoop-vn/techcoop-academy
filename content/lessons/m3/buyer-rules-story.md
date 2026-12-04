@@ -21,8 +21,6 @@ sources:
 
 ## Làm
 
-Mọi số là triệu VND.
-
 ```reveal
 title: 1. Đủ giấy tờ, nhưng mẫu trái kiểm ở phòng ngoài danh sách công nhận. Vào được không?
 Không: chỉ tính kết quả đạt từ phòng được phía Trung Quốc công nhận.
@@ -35,7 +33,7 @@ Vẫn thông quan, nhưng người mua mất thuế ưu đãi nên đòi giảm 
 
 ```reveal
 title: 3. Xe chờ 4 ngày thay vì 6, bị ép giảm 10%. Lô còn bao nhiêu?
-3.600 × 10% = **360**, lô còn **3.240**, mỗi container 1.620.
+3,6 tỷ × 10% = **360 triệu**, lô còn **3,24 tỷ**, mỗi container 1,62 tỷ.
 ```
 
 ```reveal
@@ -64,11 +62,11 @@ Mã vườn, phiếu cân, ảnh xe, giờ nhận, để lần thùng về đún
 + Ở đó còn tách được từng vườn
 ! Trước khi đóng container, loại 2 tấn vườn sai là xong.
 
-? Hai container 3.600, bị ép giảm 15%. Lô mất bao nhiêu?
-- 1.080
-+ 540
-- 270
-! 3.600 × 15% = 540, lô còn 3.060.
+? Hai container 3,6 tỷ, bị ép giảm 15%. Lô mất bao nhiêu?
+- 1,08 tỷ
++ 540 triệu
+- 270 triệu
+! 3,6 tỷ × 15% = 540 triệu, lô còn 3,06 tỷ.
 ```
 
 ## Đọc thêm

@@ -20,16 +20,14 @@ sources:
 
 ## Làm
 
-Mọi số là triệu VND.
-
 ```reveal
-title: 1. Khách nợ 512,5, hạn mức 2.000. Đơn hai bán 1.025. Khả dụng còn?
-2.000 − 512,5 − 1.025 = **462,5**; nếu đơn hai bán 1.600 thì vượt trần, phải chờ khách trả bớt.
+title: 1. Khách nợ 512,5 triệu, hạn mức 2 tỷ. Đơn hai bán 1,025 tỷ. Khả dụng còn?
+2 tỷ − 512,5 triệu − 1,025 tỷ = **462,5 triệu**; nếu đơn hai bán 1,6 tỷ thì vượt trần, phải chờ khách trả bớt.
 ```
 
 ```reveal
-title: 2. Khách trả 512,5 sớm 10 ngày, 750 đồng/triệu/ngày. Phí còn?
-512,5 × 750 × 10 ≈ **3,84 triệu**; phí còn 12,5 − 3,84 ≈ **8,66 triệu**.
+title: 2. Khách trả 512,5 triệu sớm 10 ngày, 750 đồng/triệu/ngày. Phí còn?
+512,5 triệu × 750 × 10 ≈ **3,84 triệu**; phí còn 12,5 triệu − 3,84 triệu ≈ **8,66 triệu**.
 
 | Luật chiết khấu | |
 |---|---|
@@ -40,28 +38,28 @@ title: 2. Khách trả 512,5 sớm 10 ngày, 750 đồng/triệu/ngày. Phí cò
 
 ```reveal
 title: 3. "Khách trả chậm càng tốt, phí cứ tăng." Sai ở đâu?
-Phí 12,5 cố định từ ngày 0; trả chậm chỉ làm khả dụng về 0, có khi mất cả 500 ([Khi đơn nội địa hỏng](#l-domestic-default-story)).
+Phí 12,5 triệu cố định từ ngày 0; trả chậm chỉ làm khả dụng về 0, có khi mất cả 500 triệu ([Khi đơn nội địa hỏng](#l-domestic-default-story)).
 ```
 
 ```reveal
 title: 4. Đáo hạn ngày 30, hôm nay ngày 41. DPD và khả dụng?
-DPD **11 ngày** (tính từ ngày đáo hạn); khả dụng **0** vì đang quá hạn, dù trần vẫn 2.000.
+DPD **11 ngày** (tính từ ngày đáo hạn); khả dụng **0** vì đang quá hạn, dù trần vẫn 2 tỷ.
 ```
 
 ## Kiểm tra
 
 ```quiz
-? Vừa trả HTX 500 ở ngày 0, khách nợ bao nhiêu?
-- 500, phí cộng khi trả
-+ 512,5, phí trong hoá đơn
-- 500 + khoảng 0,42/ngày
+? Vừa trả HTX 500 triệu ở ngày 0, khách nợ bao nhiêu?
+- 500 triệu, phí cộng khi trả
++ 512,5 triệu, phí trong hoá đơn
+- 500 triệu + khoảng 0,42 triệu/ngày
 ! Phí không cộng dồn theo ngày.
 
-? Hạn mức 2.000, khách nợ 512,5, chưa tới hạn. Khả dụng?
-- 1.500
-- 2.000
-+ 1.487,5
-! Trừ cả phí: 2.000 − 512,5.
+? Hạn mức 2 tỷ, khách nợ 512,5 triệu, chưa tới hạn. Khả dụng?
+- 1 tỷ 500 triệu
+- 2 tỷ, vì chưa tới hạn
++ 1 tỷ 487,5 triệu
+! Trừ cả phí: 2 tỷ − 512,5 triệu.
 
 ? Đáo hạn ngày 30, hôm nay ngày 45, chưa trả. DPD?
 - 45 ngày, từ ngày giải ngân
@@ -70,9 +68,9 @@ DPD **11 ngày** (tính từ ngày đáo hạn); khả dụng **0** vì đang qu
 ! DPD (days past due) = hôm nay trừ ngày đáo hạn.
 
 ? Rủi ro lớn nhất của TechCoop trong đơn này?
-- Phí 12,5 sai vài trăm nghìn
+- Phí 12,5 triệu sai vài trăm nghìn
 - HTX giao thiếu vài bao
-+ Khách không trả, mất cả 500
++ Khách không trả, mất cả 500 triệu
 ! Nên kiểm khách và theo dõi quá hạn là trung tâm.
 ```
 

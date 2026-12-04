@@ -7,7 +7,7 @@ minutes: 13
 roles: [all]
 prereq: [flow-export-op-story, money-controls-story]
 scene: export-money-system
-summary: Đi theo phiếu chi 1.050 của lô tiêu qua năm người trên FarmGate, rồi theo GD tới lúc đóng lô và chia lợi nhuận; thấy cổng kiểm quyền luôn chạy, còn tách quyền chỉ chạy khi bật cờ, và giấy báo "đã trả" là bản ghi do người nhập.
+summary: Đi theo phiếu chi 1,05 tỷ của lô tiêu qua năm người trên FarmGate, rồi theo GD tới lúc đóng lô và chia lợi nhuận; thấy cổng kiểm quyền luôn chạy, còn tách quyền chỉ chạy khi bật cờ, và giấy báo "đã trả" là bản ghi do người nhập.
 verified: 2026-11-26
 goals:
   - Kể được các trạng thái của phiếu chi, ai bấm từng bước, và hai trạng thái chỉ hệ thống đặt được
@@ -24,8 +24,8 @@ sources:
 ## Khởi động
 
 ```reveal
-title: Phiếu trả nốt 1.050 ở bài lô tiêu cần thêm bậc nào?
-BOD, vì hạn mức bảo lãnh chỉ còn 750; không bị chặn, chỉ thêm một bậc ([Một thương vụ xuất khẩu](#l-export-deal-story)).
+title: Phiếu trả nốt 1,05 tỷ ở bài lô tiêu cần thêm bậc nào?
+BOD, vì hạn mức bảo lãnh chỉ còn 750 triệu; không bị chặn, chỉ thêm một bậc ([Một thương vụ xuất khẩu](#l-export-deal-story)).
 ```
 
 ```reveal
@@ -64,7 +64,7 @@ Cờ `farmdigital_buy.enforce_payment_sod` (mặc định tắt) và `base.group
 
 ```reveal
 title: 2. Phiếu Disbursed ba ngày, Treasury xin nút Paid?
-Không nên có: `_auto_settle` đặt Paid khi giấy báo đã Posted phủ đủ 1.050 (`services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/payment/bank_transaction_capacity_fx.py:341-354`).
+Không nên có: `_auto_settle` đặt Paid khi giấy báo đã Posted phủ đủ 1,05 tỷ (`services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/payment/bank_transaction_capacity_fx.py:341-354`).
 ```
 
 ```reveal
@@ -73,7 +73,7 @@ Không: bỏ kiểm khi `company_export == "farmgatesg"`; vận đơn, packing l
 ```
 
 ```reveal
-title: 4. Phần chia −1.140, BO tạo Payment "trả âm"?
+title: 4. Phần chia −1,14 tỷ, BO tạo Payment "trả âm"?
 Báo lỗi: pool âm thu bằng Receipt `post_settlement_commission` (`services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/commission/payout.py:215-216`) hoặc cấn hoá đơn, bill còn mở.
 ```
 
@@ -92,7 +92,7 @@ Báo lỗi: pool âm thu bằng Receipt `post_settlement_commission` (`services/
 - Tắt, chỉ với nhóm admin
 ! `test_sod_stays_off_when_flag_is_zero` (`services/farmgate/salefarmgate/farmdigital_buy/tests/test_payment_transition_guards.py:302-307`).
 
-? Phiếu 1.050 vượt `available` bảo lãnh, bấm Approve?
+? Phiếu 1,05 tỷ vượt `available` bảo lãnh, bấm Approve?
 - Về Revise để giảm số tiền
 - Sang Approved, kèm cảnh báo
 + Sang BOD approving, chờ BOD

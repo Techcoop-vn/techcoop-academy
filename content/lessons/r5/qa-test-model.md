@@ -112,12 +112,12 @@ title: Oracle xung đột: cùng DR, 6 giờ 30 sáng giờ Việt Nam
 
 ### Bài tập: mô hình cho chuỗi giải ngân
 
-Câu chuyện [Một khoản giải ngân](#l-flow-disbursement-story): TechCoop chi 1.000 cho HTX, khách trả 1.025 sau 30 ngày.
+Câu chuyện [Một khoản giải ngân](#l-flow-disbursement-story): TechCoop chi 1 tỷ cho HTX, khách trả 1,025 tỷ sau 30 ngày.
 
 | # | Viết ra |
 |---|---|
 | 1 | Sáu chiều, mỗi chiều 3–5 giá trị; ghi `FARMNET_DISBURSEMENT_APPLY` |
-| 2 | Oracle cho: DR confirmed, FarmLink chi 1.000, khách nợ 1.025 |
+| 2 | Oracle cho: DR confirmed, FarmLink chi 1 tỷ, khách nợ 1,025 tỷ |
 | 3 | Năm ô rủi ro nhất, có hai ô "Chưa làm" ở trên |
 
 ```reveal
@@ -130,7 +130,7 @@ title: Đáp án tham khảo
 | 4 | `FARMNET_DISBURSEMENT_APPLY` tắt như prod | Không tự sang approve |
 | 5 | Hạn hôm nay, 16:59 và 17:01 UTC | DPD 0 rồi 1; `DPD()` |
 
-Oracle: DR theo `confirm_uid` trên FarmNet; chi 1.000 theo dòng sao kê; nợ 1.025 theo FarmLink, không theo `farmlink_outstanding`.
+Oracle: DR theo `confirm_uid` trên FarmNet; chi 1 tỷ theo dòng sao kê; nợ 1,025 tỷ theo FarmLink, không theo `farmlink_outstanding`.
 ```
 
 ```check

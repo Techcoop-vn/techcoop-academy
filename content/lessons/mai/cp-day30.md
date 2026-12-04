@@ -183,7 +183,7 @@ Mười câu ôn trộn B1–B4 và S2, đạt từ **8/10**.
 - Mở đơn nhỏ trong hạn mức tổng
 ! Quá hạn khoá khả dụng. Ôn: [Khi đơn nội địa hỏng](#l-domestic-default-story).
 
-? Phiếu chi 1.050 vượt hạn mức bảo lãnh, bấm Approve. Phiếu đi đâu?
+? Phiếu chi 1,05 tỷ vượt hạn mức bảo lãnh, bấm Approve. Phiếu đi đâu?
 + Sang BOD approving, chờ quyền BOD
 - Sang Done vì người duyệt có quyền
 - Bị từ chối, phải tách hai phiếu

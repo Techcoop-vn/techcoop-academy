@@ -7,7 +7,7 @@ minutes: 10
 roles: [all]
 prereq: [export-basics-story, credit-layers-story, money-controls-story]
 scene: export-deal
-summary: Lô tiêu 1.550 triệu ở bài lãi lỗ đi thật từ lúc mở cơ hội, chấm màu, duyệt, chi cọc, vượt hạn mức bên bảo lãnh, chứng từ, tiền về tới quyết toán và chia lợi nhuận.
+summary: Lô tiêu 1,55 tỷ ở bài lãi lỗ đi thật từ lúc mở cơ hội, chấm màu, duyệt, chi cọc, vượt hạn mức bên bảo lãnh, chứng từ, tiền về tới quyết toán và chia lợi nhuận.
 verified: 2026-11-26
 goals:
   - Chấm màu một đơn xuất khẩu theo bốn tiêu chí và nói ai phải kiểm, ai duyệt cuối
@@ -87,7 +87,7 @@ Giá rớt thì người mua tìm lỗi để đòi giảm (**claim**) hoặc ho
 
 ## Làm
 
-Mọi số là triệu VND; kiểm bằng thanh số liệu trên sân khấu.
+Kiểm bằng thanh số liệu trên sân khấu.
 
 ```reveal
 title: 1. NCC chỉ đòi cọc 20%. Đơn còn Đỏ không?
@@ -95,17 +95,17 @@ Còn: cọc xuống Vàng, nhưng lãi gộp 3,2% dưới 5% vẫn **Đỏ**.
 ```
 
 ```reveal
-title: 2. Dư nợ bảo lãnh giảm 500 trước ngày 15. Phiếu 1.050 có lên BOD?
-Không: 5.000 − 3.750 = **1.250** > 1.050, đi chuỗi duyệt thường.
+title: 2. Dư nợ bảo lãnh giảm 500 triệu trước ngày 15. Phiếu 1,05 tỷ có lên BOD?
+Không: 5 tỷ − 3,75 tỷ = **1,25 tỷ** > 1,05 tỷ, đi chuỗi duyệt thường.
 ```
 
 ```reveal
 title: 3. Người mua trả ngày 35 thay vì 25. Phần chia còn?
-Hạn mức âm **20 ngày**; phí 13,125 + 17,5 = **30,625**, phần chia **7,375**.
+Hạn mức âm **20 ngày**; phí 13,125 triệu + 17,5 triệu = **30,625 triệu**, phần chia **7,375 triệu**.
 ```
 
 ```reveal
-title: 4. 1.550 về từ công ty nước thứ ba, hợp đồng không nhắc. Làn nào?
+title: 4. 1,55 tỷ về từ công ty nước thứ ba, hợp đồng không nhắc. Làn nào?
 **Làn Đỏ**: phụ lục và giấy trong 5 ngày làm việc, R&C sàng lọc; tính vào trần 10% của tiêu.
 ```
 
@@ -123,17 +123,17 @@ Không: chứng từ đường bộ không phải giấy sở hữu, hàng đã 
 - FinOps, BO, R&C bỏ phiếu
 ! FinOps, BO, R&C kiểm chéo, không thay người duyệt.
 
-? Phiếu 1.050 lớn hơn hạn mức còn 750. Chuyện gì?
+? Phiếu 1,05 tỷ lớn hơn hạn mức còn 750 triệu. Chuyện gì?
 - Bị chặn tới khi thương vụ cũ trả
-- Chi 750 trước, 300 chờ sau
+- Chi 750 triệu trước, 300 triệu chờ sau
 + Gắn cờ vượt, thêm BOD duyệt
-! Vượt hạn mức không chặn chi; sau khi chi còn −300.
+! Vượt hạn mức không chặn chi; sau khi chi còn −300 triệu.
 
-? Người mua trả 1.550 ngày 25. Hạn mức bảo lãnh đổi sao?
-+ Từ −300 về 1.200
-- Từ −300 lên 1.250
+? Người mua trả 1,55 tỷ ngày 25. Hạn mức bảo lãnh đổi sao?
++ Từ −300 triệu về 1,2 tỷ
+- Từ −300 triệu lên 1,25 tỷ
 - Không đổi tới khi chia xong
-! Dư nợ giảm đúng 1.500 đã chi: 5.300 − 1.500 = 3.800.
+! Dư nợ giảm đúng 1,5 tỷ đã chi: 5,3 tỷ − 1,5 tỷ = 3,8 tỷ.
 
 ? Tiền về từ tài khoản cá nhân giám đốc bên mua?
 - Làn Vàng, cùng nhóm

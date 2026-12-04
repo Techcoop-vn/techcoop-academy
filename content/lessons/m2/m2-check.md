@@ -41,20 +41,20 @@ title: Xem đáp án bài 1
 | | |
 |---|---|
 | CCC | DIO + DSO − DPO = 15 + 30 − 5 = **40 ngày** |
-| Vốn bị giam | 200 triệu × 40 = **8.000 triệu** |
+| Vốn bị giam | 200 triệu × 40 = **8 tỷ** |
 | Lỗi hay gặp | Cộng DPO ra 50 ngày; DPO phải **trừ** |
 
 Sai thì ôn [Khoảng trống vốn](#l-working-capital-story), bước 4 và 5.
 ```
 
-### Bài 2. Lời 60 mà không trả được nông hộ
+### Bài 2. Lời 60 triệu mà không trả được nông hộ
 
-| Chị Hoa | Triệu |
+| Chị Hoa | Số tiền |
 |---|---|
-| Mua 20 tấn tiêu | 3.000: trả ngay 2.200, nợ 8 hộ 800 |
-| Thuê xe, bao, công | 40 |
-| Hoá đơn, trả sau 45 ngày | 3.100 |
-| Sổ cuối tháng | Lời 60, nhưng không trả được 8 hộ |
+| Mua 20 tấn tiêu | 3 tỷ: trả ngay 2,2 tỷ, nợ 8 hộ 800 triệu |
+| Thuê xe, bao, công | 40 triệu |
+| Hoá đơn, trả sau 45 ngày | 3,1 tỷ |
+| Sổ cuối tháng | Lời 60 triệu, nhưng không trả được 8 hộ |
 
 Viết hai, ba câu: vì sao?
 
@@ -62,9 +62,9 @@ Viết hai, ba câu: vì sao?
 title: Thang 3 điểm cho bài 2
 | Ý, mỗi ý 1 điểm | |
 |---|---|
-| Lời là số trên sổ | 3.100 − 3.000 − 40 = 60, không phải tiền |
-| Tiền nằm ở phải thu | 3.100, ngày 45 mới về |
-| Tiền mặt đã ra hết | Vốn 2.240 chi hết, tài khoản về 0 |
+| Lời là số trên sổ | 3,1 tỷ − 3 tỷ − 40 triệu = 60 triệu, không phải tiền |
+| Tiền nằm ở phải thu | 3,1 tỷ, ngày 45 mới về |
+| Tiền mặt đã ra hết | Vốn 2,24 tỷ chi hết, tài khoản về 0 |
 | 0 điểm | "Chị tiêu hoang", "tính sai lời" |
 
 Dưới 2 điểm thì ôn [Sổ sách 101](#l-books-101-story), bước 5 và 6.

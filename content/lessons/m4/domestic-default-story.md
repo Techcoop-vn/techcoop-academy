@@ -22,21 +22,21 @@ sources:
 
 ## Làm
 
-Mọi số là triệu VND; hạn mức 1.000.
+Hạn mức 1 tỷ.
 
 ```reveal
-title: 1. Ngày 45, chưa trả 300: dư nợ, DPD, khả dụng?
-Dư nợ **836**, DPD **15**, khả dụng **0**; quá hạn không đổi trần, chỉ khoá phần dùng được.
+title: 1. Ngày 45, chưa trả 300 triệu: dư nợ, DPD, khả dụng?
+Dư nợ **836 triệu**, DPD **15**, khả dụng **0**; quá hạn không đổi trần, chỉ khoá phần dùng được.
 ```
 
 ```reveal
-title: 2. Ngày 50 trả 300. "DPD về 0, mở khả dụng 464 đi"?
-Sai: 536 còn lại vẫn quá hạn từ ngày 31, DPD **20**, khả dụng **0**.
+title: 2. Ngày 50 trả 300 triệu. "DPD về 0, mở khả dụng 464 triệu đi"?
+Sai: 536 triệu còn lại vẫn quá hạn từ ngày 31, DPD **20**, khả dụng **0**.
 ```
 
 ```reveal
-title: 3. Trả đủ 536 ở ngày 80. Hồ sơ thu nợ cần gì?
-Khả dụng về **1.000**; hệ thống quét mỗi sáng và tự đóng hồ sơ hết quá hạn.
+title: 3. Trả đủ 536 triệu ở ngày 80. Hồ sơ thu nợ cần gì?
+Khả dụng về **1 tỷ**; hệ thống quét mỗi sáng và tự đóng hồ sơ hết quá hạn.
 ```
 
 ```reveal
@@ -64,10 +64,10 @@ Xuất khẩu: bên bảo lãnh, trong hạn mức; đơn sắn: TechCoop.
 - Ngày 40, quá hạn đủ 10 ngày
 ! Hoặc khi đã quá hạn.
 
-? Ngày 50 trả 300 trên 836 hạn ngày 30. Đúng là?
-+ Dư nợ 536, DPD 20, khả dụng 0
-- Dư nợ 536, DPD 0, khả dụng 464
-- Dư nợ 836, DPD 20, khả dụng 0
+? Ngày 50 trả 300 triệu trên 836 triệu hạn ngày 30. Đúng là?
++ Dư nợ 536 triệu, DPD 20, khả dụng 0
+- Dư nợ 536 triệu, DPD 0, khả dụng 464 triệu
+- Dư nợ 836 triệu, DPD 20, khả dụng 0
 ! Phần còn lại vẫn quá hạn từ ngày 31.
 
 ? Quá hạn 91 ngày: ngân hàng Việt Nam xếp nhóm nào?
@@ -76,7 +76,7 @@ Xuất khẩu: bên bảo lãnh, trong hạn mức; đơn sắn: TechCoop.
 - Nhóm 61–90 nội bộ
 ! Thông tư 31/2024/TT-NHNN: 91–180 ngày là nhóm 3.
 
-? Khách không bao giờ trả 536. Ai chịu?
+? Khách không bao giờ trả 536 triệu. Ai chịu?
 - NCC, hoàn tiền hàng
 - Bên bảo lãnh, như mọi đơn
 + TechCoop, nợ nằm trên sổ

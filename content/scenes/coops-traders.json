@@ -39,7 +39,7 @@
       "tag": "concept",
       "short": "Lập HTX",
       "title": "30 hộ góp vốn lập hợp tác xã",
-      "body": "**Hợp tác xã** (HTX) là một tổ chức do chính các hộ góp vốn lập ra, được pháp luật công nhận như một **pháp nhân**: có tên, tài khoản và sổ sách riêng, ký được hợp đồng. Hai luật làm nó khác một công ty:\n\n- **Một người một phiếu.** Quyền biểu quyết không theo số vốn góp.\n- **Chia theo mức dùng dịch vụ.** Thu nhập của HTX chia chủ yếu theo việc mỗi thành viên mua, bán qua HTX bao nhiêu, nên ai bán qua HTX nhiều thì được chia nhiều.\n\nMỗi hộ góp 20 triệu: 30 × 20 = 600 triệu.",
+      "body": "**Hợp tác xã** (HTX) là một tổ chức do chính các hộ góp vốn lập ra, được pháp luật công nhận như một **pháp nhân**: có tên, tài khoản và sổ sách riêng, ký được hợp đồng. Hai luật làm nó khác một công ty:\n\n- **Một người một phiếu.** Quyền biểu quyết không theo số vốn góp.\n- **Chia theo mức dùng dịch vụ.** Thu nhập của HTX chia chủ yếu theo việc mỗi thành viên mua, bán qua HTX bao nhiêu, nên ai bán qua HTX nhiều thì được chia nhiều.\n\nMỗi hộ góp 20 triệu: 30 × 20 triệu = 600 triệu.",
       "key": "Ở công ty, ai góp nhiều vốn thì quyết nhiều. Ở HTX, thành viên vừa là chủ vừa là người dùng dịch vụ.",
       "changes": ["HTX xuất hiện", "600 triệu vốn góp vào tài khoản HTX"],
       "show": ["coop"],
@@ -52,7 +52,7 @@
       "tag": "how",
       "short": "Mua chung",
       "title": "HTX mua phân sỉ rồi bán chịu cho thành viên",
-      "body": "Mua lẻ, 30 hộ sẽ trả tổng cộng khoảng 326 triệu cho lượng phân cần dùng. HTX mua sỉ một lần với giá **300 triệu**, rẻ hơn khoảng 8%.\n\nHTX bán chịu lại cho thành viên: lấy phân bây giờ, trả sau khi bán cà phê cuối vụ. Tiền mặt của HTX còn 600 − 300 = 300 triệu.",
+      "body": "Mua lẻ, 30 hộ sẽ trả tổng cộng khoảng 326 triệu cho lượng phân cần dùng. HTX mua sỉ một lần với giá **300 triệu**, rẻ hơn khoảng 8%.\n\nHTX bán chịu lại cho thành viên: lấy phân bây giờ, trả sau khi bán cà phê cuối vụ. Tiền mặt của HTX còn 600 triệu − 300 triệu = 300 triệu.",
       "key": "Mua chung cho giá sỉ, nhưng HTX phải bỏ tiền ra trước và chờ thành viên trả.",
       "changes": ["Đại lý vật tư xuất hiện", "Phân đi tới HTX, 300 triệu đi tới đại lý"],
       "show": ["input"],
@@ -67,7 +67,7 @@
       "tag": "how",
       "short": "Bán chung",
       "title": "HTX ký bán 90 tấn cho nhà máy rang xay",
-      "body": "Gom 30 hộ × 3 tấn = 90 tấn, HTX đủ lớn để bán thẳng cho một nhà máy rang xay trong nước. Giá 97.000 đ/kg, tổng **8.730 triệu**, nhưng nhà máy **trả sau 30 ngày** kể từ khi nhận hàng.\n\nHTX hứa trả thành viên 95.000 đ/kg và giữ lại 2.000 đ/kg (180 triệu) để trả chi phí chở, phơi, sổ sách.",
+      "body": "Gom 30 hộ × 3 tấn = 90 tấn, HTX đủ lớn để bán thẳng cho một nhà máy rang xay trong nước. Giá 97.000 đ/kg, tổng **8,73 tỷ**, nhưng nhà máy **trả sau 30 ngày** kể từ khi nhận hàng.\n\nHTX hứa trả thành viên 95.000 đ/kg và giữ lại 2.000 đ/kg (180 triệu) để trả chi phí chở, phơi, sổ sách.",
       "key": "Bán chung nâng giá hộ nhận từ 92.000 lên 95.000 đ/kg, vì lô lớn bỏ qua được một tầng trung gian.",
       "changes": ["Nhà máy rang xay xuất hiện", "Hợp đồng 90 tấn, tiền về sau 30 ngày"],
       "show": ["roaster"],
@@ -79,17 +79,17 @@
       "tag": "risk",
       "short": "Kẹt tiền",
       "title": "Thành viên đòi tiền ngay khi cân",
-      "body": "Ngày giao hàng, thành viên muốn nhận tiền ngay như khi bán cho thương lái: 95.000 × 90 tấn = **8.550 triệu**. Nợ phân thì họ trả sau khi nhận tiền.\n\nHTX chỉ có 300 triệu tiền mặt, còn nhà máy 30 ngày nữa mới trả. HTX thiếu 8.550 − 300 = **8.250 triệu**.",
+      "body": "Ngày giao hàng, thành viên muốn nhận tiền ngay như khi bán cho thương lái: 95.000 × 90 tấn = **8,55 tỷ**. Nợ phân thì họ trả sau khi nhận tiền.\n\nHTX chỉ có 300 triệu tiền mặt, còn nhà máy 30 ngày nữa mới trả. HTX thiếu 8,55 tỷ − 300 triệu = **8,25 tỷ**.",
       "key": "Bán chung được giá hơn, nhưng đẩy HTX vào đúng chỗ của mọi trung gian: phải trả người bán trước khi người mua trả mình.",
-      "changes": ["HTX bị đánh dấu: thiếu 8.250 triệu", "Thành viên đòi tiền"],
+      "changes": ["HTX bị đánh dấu: thiếu 8,25 tỷ", "Thành viên đòi tiền"],
       "alert": ["coop"],
       "predict": {
         "question": "Thành viên đòi được trả ngay khi cân. HTX thiếu bao nhiêu tiền mặt?",
-        "options": ["Không thiếu, đã có vốn góp", "300 triệu", "8.250 triệu", "8.730 triệu"],
+        "options": ["Không thiếu, đã có vốn góp", "300 triệu", "8,25 tỷ", "8,73 tỷ"],
         "answer": 2,
-        "explain": "Phải trả 95.000 × 90 tấn = 8.550 triệu, trong tay còn 300 triệu sau khi mua phân: thiếu 8.250 triệu."
+        "explain": "Phải trả 95.000 × 90 tấn = 8,55 tỷ, trong tay còn 300 triệu sau khi mua phân: thiếu 8,25 tỷ."
       },
-      "flows": [{ "from": "households", "to": "coop", "kind": "request", "label": "đòi 8.550 triệu" }],
+      "flows": [{ "from": "households", "to": "coop", "kind": "request", "label": "đòi 8,55 tỷ" }],
       "learned": [1]
     },
     {
@@ -148,7 +148,7 @@
         "title": "Kế hoạch và thực tế của HTX",
         "rows": [
           ["Giá hộ nhận", "92.000 → 95.000 đ/kg"],
-          ["Tiền thiếu lúc thu hoạch", "8.250 triệu"],
+          ["Tiền thiếu lúc thu hoạch", "8,25 tỷ"],
           ["Hàng gom được", "54/90 tấn"],
           ["Ký gửi", "cho mượn hàng, chỉ có giấy viết tay"]
         ],

@@ -83,7 +83,7 @@ title: Trước khi nộp bài viết
 
 ### Phần 3. Nói với mentor
 
-Mỗi câu khoảng 4 phút, trả lời bằng con số và tên người chịu. Nền: lô tiêu 1.550, đơn sắn ở bài nội địa hỏng, hoặc số mentor đưa.
+Mỗi câu khoảng 4 phút, trả lời bằng con số và tên người chịu. Nền: lô tiêu 1,55 tỷ, đơn sắn ở bài nội địa hỏng, hoặc số mentor đưa.
 
 | Câu hỏi | Hỏi gì |
 |---|---|
@@ -118,8 +118,8 @@ Tiêu chí từ 3 trở xuống thì ghi bài cần ôn; chưa đạt hẹn làm
 
 | Câu nói | Trả lời mẫu |
 |---|---|
-| 1. Lô tiêu 1.550 (mua 1.500, chi phí 12, phí 18,125, phần chia 19,875) | Phần chia giảm đúng bằng phí tăng; TechCoop vẫn trả lãi bên cho vay |
-| 2. Sầu riêng hỏng (phần chia −1.140, bảo lãnh trả 240) | Hụt 900: phí 168 và 732 tiền hàng |
+| 1. Lô tiêu 1,55 tỷ (mua 1,5 tỷ, chi phí 12 triệu, phí 18,125 triệu, phần chia 19,875 triệu) | Phần chia giảm đúng bằng phí tăng; TechCoop vẫn trả lãi bên cho vay |
+| 2. Sầu riêng hỏng (phần chia −1,14 tỷ, bảo lãnh trả 240 triệu) | Hụt 900 triệu: phí 168 triệu và 732 triệu tiền hàng |
 | 3. Đơn sắn quá hạn 91 ngày | Khả dụng 0, thu nợ leo cấp, nhóm 3, TechCoop chịu |
 ```
 
@@ -146,15 +146,15 @@ Trộn B1 tới B4.
 + Lời nằm trong phải thu
 ! Tiền chỉ tăng khi người mua trả; ôn [Sổ sách 101](#l-books-101-story).
 
-? Mua 500, bán 512,5, trả sau 30 ngày. Phí nằm đâu?
+? Mua 500 triệu, bán 512,5 triệu, trả sau 30 ngày. Phí nằm đâu?
 - Hoá đơn phí riêng sau
-+ Sẵn trong giá bán, 12,5
++ Sẵn trong giá bán, 12,5 triệu
 - Lãi cộng dồn theo ngày
 ! Phí nội địa không cộng theo ngày; ôn [Một đơn cà phê nội địa](#l-domestic-financing-story).
 
-? Hạn mức 2.000, nợ 512,5, quá hạn 3 ngày. Khả dụng?
-- 1.487,5, tổng trừ nợ
-- 2.000, chưa tới 30 ngày
+? Hạn mức 2 tỷ, nợ 512,5 triệu, quá hạn 3 ngày. Khả dụng?
+- 1 tỷ 487,5 triệu, tổng trừ nợ
+- 2 tỷ, chưa tới 30 ngày
 + 0, tới khi trả hết quá hạn
 ! Quá hạn khoá khả dụng từ ngày đầu; ôn [Từ khách lạ tới đơn đầu tiên](#l-credit-layers-story).
 
@@ -164,9 +164,9 @@ Trộn B1 tới B4.
 - Bên bảo lãnh, trong hạn mức
 ! Nội địa không có bảo lãnh, NCC đã được trả; ôn [Khi đơn nội địa hỏng](#l-domestic-default-story).
 
-? Phần chia −1.140, bảo lãnh chỉ trả 240. Điều gì đúng?
+? Phần chia −1,14 tỷ, bảo lãnh chỉ trả 240 triệu. Điều gì đúng?
 - Phần thiếu chuyển sang khách
-+ TechCoop hụt 900
++ TechCoop hụt 900 triệu
 - Người mua chịu phần thiếu
 ! Bảo lãnh chỉ bù trong khả năng; ôn [Khi thương vụ hỏng](#l-deal-goes-wrong-story).
 
@@ -176,7 +176,7 @@ Trộn B1 tới B4.
 + Phí tăng, phần chia giảm
 ! Phí tính theo ngày, đứng trước phần chia; ôn [Một thương vụ lãi bao nhiêu](#l-techcoop-earns-story).
 
-? Treasury đã bấm chuyển 800. Phiếu chi "Đã trả" chưa?
+? Treasury đã bấm chuyển 800 triệu. Phiếu chi "Đã trả" chưa?
 + Chưa, phải khớp bằng chứng ngân hàng
 - Rồi, lệnh đã rời tay
 - Rồi, nếu người duyệt đã ký
@@ -188,16 +188,16 @@ Trộn B1 tới B4.
 - Xác nhận qua chat
 ! Nhập tay còn sửa được trước khi chốt; ôn [Ổ khoá tiền](#l-money-controls-story).
 
-? Kế toán nói dư nợ 1.100, AM 700, báo cáo quá hạn 500?
+? Kế toán nói dư nợ 1,1 tỷ, AM 700 triệu, báo cáo quá hạn 500 triệu?
 - Chỉ một người đúng
 + Ba định nghĩa, phải hỏi rõ
 - Lấy số lớn nhất cho chắc
 ! Mỗi số cộng một tập khoản khác nhau; ôn [Một con số, năm nghĩa](#l-numbers-story).
 
-? Danh mục 700: B 300 trễ 10 ngày, C 150 trễ 51, D 50 trễ 121. PAR30?
-- 500 / 700 ≈ 71%
-- 50 / 700 ≈ 7%
-+ 200 / 700 ≈ 29%
+? Danh mục 700 triệu: B 300 triệu trễ 10 ngày, C 150 triệu trễ 51, D 50 triệu trễ 121. PAR30?
+- 500 triệu / 700 triệu ≈ 71%
+- 50 triệu / 700 triệu ≈ 7%
++ 200 triệu / 700 triệu ≈ 29%
 ! Chỉ C và D trên 30 ngày; 71% là bất kỳ quá hạn; ôn [Một con số, năm nghĩa](#l-numbers-story).
 
 ? Bốn tiêu chí Xanh, một chưa có dữ liệu. Đơn màu gì?

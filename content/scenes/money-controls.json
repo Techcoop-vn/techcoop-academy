@@ -5,7 +5,7 @@
   "metrics": [
     { "id": "people", "label": "Người đã chạm", "unit": "" },
     { "id": "state", "label": "Trạng thái phiếu", "unit": "" },
-    { "id": "out", "label": "Tiền đã rời tài khoản", "unit": "triệu VND" },
+    { "id": "out", "label": "Tiền đã rời tài khoản", "unit": "VND" },
     { "id": "match", "label": "Khớp sao kê", "unit": "" }
   ],
   "actors": [
@@ -75,7 +75,7 @@
       "tag": "how",
       "short": "Duyệt",
       "title": "Đã xác minh, phiếu lên người duyệt",
-      "body": "BO gửi lại phiếu, FinOps kiểm xong và gửi duyệt. Chính sách công ty: **người duyệt khác người đề nghị**.\n\nNếu khoản chi làm vượt phần hạn mức còn lại của bên bảo lãnh (bên cam kết gánh lỗ cho thương vụ, gặp ở bài lãi lỗ xuất khẩu), phiếu cần thêm một cấp duyệt: **BOD** (Board of Directors). Đây là tên dùng trong tài liệu duyệt nội bộ; trong từng ngữ cảnh là Ban giám đốc hay Hội đồng quản trị thì đang được xác nhận. Phiếu 800 này nằm trong hạn mức, không cần BOD.",
+      "body": "BO gửi lại phiếu, FinOps kiểm xong và gửi duyệt. Chính sách công ty: **người duyệt khác người đề nghị**.\n\nNếu khoản chi làm vượt phần hạn mức còn lại của bên bảo lãnh (bên cam kết gánh lỗ cho thương vụ, gặp ở bài lãi lỗ xuất khẩu), phiếu cần thêm một cấp duyệt: **BOD** (Board of Directors). Đây là tên dùng trong tài liệu duyệt nội bộ; trong từng ngữ cảnh là Ban giám đốc hay Hội đồng quản trị thì đang được xác nhận. Phiếu 800 triệu này nằm trong hạn mức, không cần BOD.",
       "key": "Duyệt là một quyền tách riêng: người duyệt chịu trách nhiệm cho việc tiền được phép đi.",
       "changes": ["Người duyệt xuất hiện", "Phiếu Đã duyệt"],
       "show": ["approver"],
@@ -101,10 +101,10 @@
       "title": "Treasury bấm lệnh chuyển 800 triệu",
       "body": "Treasury lập lệnh chuyển 800 triệu trên ngân hàng điện tử. Ngân hàng trừ tài khoản của TechCoop. Phiếu chuyển sang **Đã chi**.\n\nBốn người đã chạm vào phiếu, mỗi người giữ một khâu khác nhau.",
       "key": "Đã chi nghĩa là TechCoop đã ra lệnh. Chưa có nghĩa là NCC đã nhận được tiền.",
-      "changes": ["Ngân hàng xuất hiện", "800 rời tài khoản TechCoop"],
+      "changes": ["Ngân hàng xuất hiện", "800 triệu rời tài khoản TechCoop"],
       "show": ["bank"],
-      "flows": [{ "from": "treasury", "to": "bank", "kind": "money", "label": "lệnh chuyển 800" }],
-      "metrics": { "state": "Đã chi", "out": "800" },
+      "flows": [{ "from": "treasury", "to": "bank", "kind": "money", "label": "lệnh chuyển 800 triệu" }],
+      "metrics": { "state": "Đã chi", "out": "800 triệu" },
       "learned": []
     },
     {
@@ -129,13 +129,13 @@
       "tag": "how",
       "short": "Khớp",
       "title": "Giấy báo nợ khớp phiếu, phiếu thành Đã trả",
-      "body": "NCC nhận 800 triệu. Ngân hàng gửi **giấy báo nợ** (thông báo tài khoản vừa bị trừ tiền, đã gặp ở bài sổ sách) và sao kê có dòng −800 với đúng người nhận.\n\nDòng đó được gắn với phiếu chi. Khi bằng chứng ngân hàng phủ đủ số tiền của phiếu, phiếu chuyển sang **Đã trả**. Trạng thái này do hệ thống đặt khi khớp; **không ai bấm \"Đã trả\" bằng tay**.",
+      "body": "NCC nhận 800 triệu. Ngân hàng gửi **giấy báo nợ** (thông báo tài khoản vừa bị trừ tiền, đã gặp ở bài sổ sách) và sao kê có dòng −800 triệu với đúng người nhận.\n\nDòng đó được gắn với phiếu chi. Khi bằng chứng ngân hàng phủ đủ số tiền của phiếu, phiếu chuyển sang **Đã trả**. Trạng thái này do hệ thống đặt khi khớp; **không ai bấm \"Đã trả\" bằng tay**.",
       "key": "Đối soát là khâu thứ tư: so cái TechCoop ghi với cái ngân hàng ghi.",
-      "changes": ["NCC nhận 800", "Dòng sao kê −800 khớp phiếu", "Phiếu Đã trả"],
+      "changes": ["NCC nhận 800 triệu", "Dòng sao kê −800 triệu khớp phiếu", "Phiếu Đã trả"],
       "focus": ["bank"],
       "flows": [
         { "from": "bank", "to": "vendor", "kind": "money", "label": "800 triệu" },
-        { "from": "bank", "to": "treasury", "kind": "data", "label": "giấy báo nợ −800" }
+        { "from": "bank", "to": "treasury", "kind": "data", "label": "giấy báo nợ −800 triệu" }
       ],
       "metrics": { "state": "Đã trả", "match": "Có" },
       "learned": [1]
@@ -144,14 +144,14 @@
       "tag": "case",
       "short": "Bấm hai lần",
       "title": "Tình huống: màn hình treo, Treasury bấm lại",
-      "body": "Quay lại lúc bấm chuyển. Giả sử màn hình ngân hàng điện tử treo, Treasury tưởng lệnh chưa đi và bấm lại. Ngân hàng thực hiện cả hai: sao kê có **hai dòng −800**, tiền rời tài khoản là 1.600.\n\nPhiếu chỉ có 800. Đối soát khớp được một dòng; dòng thứ hai không khớp phiếu nào và lộ ra ngay trong ngày, thay vì nằm im tới cuối tháng.",
+      "body": "Quay lại lúc bấm chuyển. Giả sử màn hình ngân hàng điện tử treo, Treasury tưởng lệnh chưa đi và bấm lại. Ngân hàng thực hiện cả hai: sao kê có **hai dòng −800 triệu**, tiền rời tài khoản là 1,6 tỷ.\n\nPhiếu chỉ có 800 triệu. Đối soát khớp được một dòng; dòng thứ hai không khớp phiếu nào và lộ ra ngay trong ngày, thay vì nằm im tới cuối tháng.",
       "key": "Đối soát với sao kê bắt được sai sót mà không ai cố ý gây ra.",
-      "changes": ["Lệnh trùng 800", "Sao kê có một dòng thừa"],
+      "changes": ["Lệnh trùng 800 triệu", "Sao kê có một dòng thừa"],
       "alert": ["treasury"],
-      "flows": [{ "from": "treasury", "to": "bank", "kind": "risk", "label": "lệnh trùng 800" }],
-      "metrics": { "out": "1.600", "match": "1 khớp, 1 thừa" },
+      "flows": [{ "from": "treasury", "to": "bank", "kind": "risk", "label": "lệnh trùng 800 triệu" }],
+      "metrics": { "out": "1,6 tỷ", "match": "1 khớp, 1 thừa" },
       "predict": {
-        "question": "Màn hình treo, Treasury bấm lại lệnh 800. Sao kê có mấy dòng −800?",
+        "question": "Màn hình treo, Treasury bấm lại lệnh 800 triệu. Sao kê có mấy dòng −800 triệu?",
         "options": ["1 dòng, ngân hàng tự gộp", "2 dòng", "0 dòng, cả hai lệnh bị huỷ"],
         "answer": 1,
         "explain": "Ngân hàng thực hiện mọi lệnh hợp lệ. Hai lần bấm là hai dòng; chỉ đối soát mới chỉ ra dòng thừa."
@@ -161,19 +161,19 @@
     {
       "tag": "how",
       "short": "Thu hồi",
-      "title": "NCC hoàn 800, nhật ký cho biết chuyện gì đã xảy ra",
-      "body": "TechCoop liên hệ NCC, NCC hoàn lại 800 triệu. Sao kê có dòng +800, tiền đã rời tài khoản về lại 800, sổ và sao kê khớp.\n\nNhật ký thao tác cho biết ai đã bấm, lúc nào, bấm mấy lần. Không có nhật ký thì không biết lỗi do máy hay do người.",
+      "title": "NCC hoàn 800 triệu, nhật ký cho biết chuyện gì đã xảy ra",
+      "body": "TechCoop liên hệ NCC, NCC hoàn lại 800 triệu. Sao kê có dòng +800 triệu, tiền đã rời tài khoản về lại 800 triệu, sổ và sao kê khớp.\n\nNhật ký thao tác cho biết ai đã bấm, lúc nào, bấm mấy lần. Không có nhật ký thì không biết lỗi do máy hay do người.",
       "key": "Mỗi thao tác trên tiền phải để lại dấu vết: ai, lúc nào, đổi gì.",
-      "changes": ["800 từ NCC về TechCoop", "Đối soát khớp trở lại"],
+      "changes": ["800 triệu từ NCC về TechCoop", "Đối soát khớp trở lại"],
       "flows": [{ "from": "vendor", "to": "bank", "kind": "money", "label": "hoàn 800 triệu" }],
-      "metrics": { "out": "800", "match": "Có" },
+      "metrics": { "out": "800 triệu", "match": "Có" },
       "learned": []
     },
     {
       "tag": "recap",
       "short": "Tổng kết",
       "title": "Bốn người, bốn khâu, một nguồn bằng chứng bên ngoài",
-      "body": "Phiếu 800 đi qua bốn người: BO đề nghị, FinOps và Kế toán kiểm và ghi sổ, người duyệt cho phép, Treasury bấm chuyển. Phiếu chỉ thành Đã trả khi khớp bằng chứng từ ngân hàng.\n\nTách quyền là **chính sách của công ty**. Phần mềm ép luật này tới đâu (có chỗ bật tắt bằng cấu hình, có ngoại lệ) học ở các bài hệ thống sau.",
+      "body": "Phiếu 800 triệu đi qua bốn người: BO đề nghị, FinOps và Kế toán kiểm và ghi sổ, người duyệt cho phép, Treasury bấm chuyển. Phiếu chỉ thành Đã trả khi khớp bằng chứng từ ngân hàng.\n\nTách quyền là **chính sách của công ty**. Phần mềm ép luật này tới đâu (có chỗ bật tắt bằng cấu hình, có ngoại lệ) học ở các bài hệ thống sau.",
       "key": "Dev và QA đang xây chính cái ổ khoá này: một nút tiện tay có thể mở toang nó.",
       "changes": ["Toàn bộ chuỗi trên sân khấu"],
       "card": {

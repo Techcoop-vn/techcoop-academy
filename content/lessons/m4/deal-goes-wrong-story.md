@@ -7,7 +7,7 @@ minutes: 8
 roles: [all]
 prereq: [export-deal-story, buyer-rules-story]
 scene: deal-goes-wrong
-summary: Lô sầu riêng 36 tấn, 3.600 triệu có một container bị kiểm dịch trả về. Lỗ đi xuống bậc thang lợi nhuận tới bên bảo lãnh, rồi tới TechCoop khi bảo lãnh không đủ; mỗi rủi ro có một công cụ chống.
+summary: Lô sầu riêng 36 tấn, 3,6 tỷ có một container bị kiểm dịch trả về. Lỗ đi xuống bậc thang lợi nhuận tới bên bảo lãnh, rồi tới TechCoop khi bảo lãnh không đủ; mỗi rủi ro có một công cụ chống.
 verified: 2026-11-26
 goals:
   - Tính lại doanh thu, lãi ròng, phí và phần chia của một thương vụ khi một phần hàng bị trả về
@@ -29,52 +29,52 @@ Bốn (mã vùng trồng, mã đóng gói, kiểm nghiệm, kiểm dịch); mã 
 
 ```reveal
 title: 2. Lô tiêu: phần chia cho bảo lãnh tính sao?
-Lãi ròng − phí TechCoop giữ: 38 − 18,125 = 19,875.
+Lãi ròng − phí TechCoop giữ: 38 triệu − 18,125 triệu = 19,875 triệu.
 ```
 
 ## Làm
 
-Mọi số là triệu VND; kiểm bằng thanh số liệu trên sân khấu.
+Kiểm bằng thanh số liệu trên sân khấu.
 
 ```reveal
-title: 1. Container 2 bán 1.080 thay vì 720. Lãi ròng và phần chia?
-Lãi ròng 2.880 − 3.360 − 132 = **−612**, phí vẫn 168, phần chia **−780**.
+title: 1. Container 2 bán 1,08 tỷ thay vì 720 triệu. Lãi ròng và phần chia?
+Lãi ròng 2,88 tỷ − 3,36 tỷ − 132 triệu = **−612 triệu**, phí vẫn 168 triệu, phần chia **−780 triệu**.
 ```
 
 ```reveal
-title: 2. Container 2 bị trả vì kim loại nặng, huỷ mất 20. Phần chia?
-Lãi ròng **−1.712**, phần chia **−1.880**: kiểm nghiệm phải xong trước khi xe đi.
+title: 2. Container 2 bị trả vì kim loại nặng, huỷ mất 20 triệu. Phần chia?
+Lãi ròng **−1,712 tỷ**, phần chia **−1,88 tỷ**: kiểm nghiệm phải xong trước khi xe đi.
 ```
 
 ```reveal
-title: 3. Bảo lãnh trả 600 trên 1.140. TechCoop hụt bao nhiêu?
-**540**: −972 + 600 = −372, cộng phí 168 không thu được.
+title: 3. Bảo lãnh trả 600 triệu trên 1,14 tỷ. TechCoop hụt bao nhiêu?
+**540 triệu**: −972 triệu + 600 triệu = −372 triệu, cộng phí 168 triệu không thu được.
 ```
 
 ```reveal
 title: 4. NCC kiêm bảo lãnh nhận cọc 30% rồi không giao?
-Mất cọc **1.008** và cả cam kết bù lỗ; nên cọc trên 20% là Cam, trên 30% là Đỏ.
+Mất cọc **1,008 tỷ** và cả cam kết bù lỗ; nên cọc trên 20% là Cam, trên 30% là Đỏ.
 ```
 
 ```reveal
-title: 5. TechCoop còn giữ 700 tiền hàng của bên bảo lãnh. Xử lý 1.140 sao?
-Trừ 700 vào tiền còn nợ họ, họ chuyển thêm **440**.
+title: 5. TechCoop còn giữ 700 triệu tiền hàng của bên bảo lãnh. Xử lý 1,14 tỷ sao?
+Trừ 700 triệu vào tiền còn nợ họ, họ chuyển thêm **440 triệu**.
 ```
 
 ## Kiểm tra
 
 ```quiz
-? Lãi ròng −972, phí 168. Phần chia?
-- −804, phí bù bớt lỗ
-+ −1.140, phí đứng trước
+? Lãi ròng −972 triệu, phí 168 triệu. Phần chia?
+- −804 triệu, phí bù bớt lỗ
++ −1,14 tỷ, phí đứng trước
 - 0, lỗ thì không chia
-! −972 − 168; phần âm bên bảo lãnh phải trả.
+! −972 triệu − 168 triệu; phần âm bên bảo lãnh phải trả.
 
-? Bảo lãnh chỉ trả 240 trên 1.140. TechCoop hụt?
-- 240
-- 732
-+ 900
-! −972 + 240 = −732, cộng phí 168 lẽ ra được giữ.
+? Bảo lãnh chỉ trả 240 triệu trên 1,14 tỷ. TechCoop hụt?
+- 240 triệu
+- 732 triệu
++ 900 triệu
+! −972 triệu + 240 triệu = −732 triệu, cộng phí 168 triệu lẽ ra được giữ.
 
 ? Vì sao cọc cao cho NCC làm màu đơn xấu đi?
 - Lãi gộp thấp xuống
