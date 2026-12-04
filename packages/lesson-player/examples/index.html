@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared lesson player — neutral sample</title>
+<style>body { margin: 0; } #player { height: 100dvh; min-height: 720px; }</style>
+<div id="player"></div>
+<script src="../dist/lesson-player.browser.js"></script>
+<script>
+fetch('./sample.json').then(r => r.json()).then(lesson => {
+  const player = LessonPlayer.mount(document.getElementById('player'), {
+    lesson, initialStep: 0, theme: 'light',
+    onStep: step => console.log('Step:', step),
+  });
+  window.addEventListener('pagehide', () => player.destroy(), { once: true });
+});
+</script>
+</html>
