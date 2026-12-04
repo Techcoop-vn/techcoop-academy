@@ -4,8 +4,8 @@
   "subtitle": "Nhà rang muốn trả sau 30 ngày, HTX muốn tiền ngay, hai bên chưa tin nhau. TechCoop tự đứng giữa thế nào? Số liệu là ví dụ minh hoạ, tiền tính bằng triệu đồng.",
   "metrics": [
     { "id": "day", "label": "Ngày", "unit": "" },
-    { "id": "paid", "label": "TechCoop đã trả HTX", "unit": "triệu VND" },
-    { "id": "owed", "label": "Nhà rang đang nợ", "unit": "triệu VND" },
+    { "id": "paid", "label": "TechCoop đã trả HTX", "unit": "VND" },
+    { "id": "owed", "label": "Nhà rang đang nợ", "unit": "VND" },
     { "id": "gp", "label": "TechCoop thu thêm", "unit": "triệu VND" }
   ],
   "actors": [
@@ -51,14 +51,14 @@
       "tag": "concept",
       "short": "Mua và bán",
       "title": "TechCoop ký hai hợp đồng đứng tên mình",
-      "body": "TechCoop kiểm hồ sơ AM gửi về, rồi ký hai hợp đồng:\n\n- **mua** 10 tấn của HTX, giá 1.000 triệu;\n- **bán** đúng 10 tấn đó cho nhà rang, giá 1.025 triệu, nhà rang trả sau 30 ngày kể từ ngày giao.\n\nHTX không ký gì với nhà rang. Nếu nhà rang bỏ đơn, TechCoop vẫn phải mua của HTX như đã hứa; nếu HTX không giao, TechCoop vẫn phải lo hàng cho nhà rang. TechCoop không phải một sàn chỉ giới thiệu hai bên rồi đứng ngoài.",
+      "body": "TechCoop kiểm hồ sơ AM gửi về, rồi ký hai hợp đồng:\n\n- **mua** 10 tấn của HTX, giá 1 tỷ;\n- **bán** đúng 10 tấn đó cho nhà rang, giá 1,025 tỷ, nhà rang trả sau 30 ngày kể từ ngày giao.\n\nHTX không ký gì với nhà rang. Nếu nhà rang bỏ đơn, TechCoop vẫn phải mua của HTX như đã hứa; nếu HTX không giao, TechCoop vẫn phải lo hàng cho nhà rang. TechCoop không phải một sàn chỉ giới thiệu hai bên rồi đứng ngoài.",
       "key": "TechCoop là một bên của cả hai giao dịch: người mua với HTX, người bán với nhà rang. Vì đứng tên, TechCoop chịu nếu một bên bỏ.",
       "changes": ["TechCoop xuất hiện", "Hợp đồng mua với HTX, hợp đồng bán với nhà rang"],
       "show": ["tc"],
       "focus": ["tc"],
       "flows": [
-        { "from": "tc", "to": "coop", "kind": "doc", "label": "mua 10 tấn, 1.000 tr" },
-        { "from": "tc", "to": "roaster", "kind": "doc", "label": "bán 10 tấn, 1.025 tr" }
+        { "from": "tc", "to": "coop", "kind": "doc", "label": "mua 10 tấn, 1 tỷ" },
+        { "from": "tc", "to": "roaster", "kind": "doc", "label": "bán 10 tấn, 1,025 tỷ" }
       ],
       "learned": [0]
     },
@@ -86,29 +86,29 @@
       "tag": "how",
       "short": "Giao thẳng",
       "title": "Ngày 1: hàng đi thẳng từ HTX tới nhà rang",
-      "body": "Hàng không đi qua kho của TechCoop. Trước khi xe chạy, **QC** (người kiểm chất lượng của TechCoop) kiểm lô hàng tại kho HTX: độ ẩm, tỷ lệ hạt lỗi, cân.\n\nXe chở 10 tấn tới Biên Hoà. Nhà rang nhận hàng và ký **biên bản giao nhận**, tờ giấy xác nhận đã nhận đủ hàng. Từ lúc này nhà rang nợ TechCoop 1.025 triệu theo hoá đơn bán: với TechCoop đó là một khoản phải thu, chưa phải tiền.",
+      "body": "Hàng không đi qua kho của TechCoop. Trước khi xe chạy, **QC** (người kiểm chất lượng của TechCoop) kiểm lô hàng tại kho HTX: độ ẩm, tỷ lệ hạt lỗi, cân.\n\nXe chở 10 tấn tới Biên Hoà. Nhà rang nhận hàng và ký **biên bản giao nhận**, tờ giấy xác nhận đã nhận đủ hàng. Từ lúc này nhà rang nợ TechCoop 1,025 tỷ theo hoá đơn bán: với TechCoop đó là một khoản phải thu, chưa phải tiền.",
       "key": "TechCoop đứng tên giao dịch mà không cần cầm hàng. Vì vậy biên bản giao nhận quan trọng ngang tiền.",
-      "changes": ["QC xuất hiện", "10 tấn đi thẳng từ HTX tới nhà rang", "Nhà rang nợ 1.025"],
+      "changes": ["QC xuất hiện", "10 tấn đi thẳng từ HTX tới nhà rang", "Nhà rang nợ 1,025 tỷ"],
       "show": ["qc"],
       "focus": ["qc"],
       "flows": [{ "from": "coop", "to": "roaster", "kind": "goods", "label": "10 tấn, giao thẳng" }],
-      "metrics": { "day": "Ngày 1", "owed": "1.025" }
+      "metrics": { "day": "Ngày 1", "owed": "1,025 tỷ" }
     },
     {
       "tag": "how",
       "short": "Trả HTX",
       "title": "Cùng ngày, có đủ giấy, TechCoop trả HTX",
-      "body": "TechCoop trả HTX khi có đủ hai thứ: **hoá đơn của HTX** xuất cho TechCoop, và **biên bản giao nhận có chữ ký nhà rang**. Ngày 1 có đủ cả hai, nên HTX nhận 1.000 triệu ngay trong ngày.\n\nTechCoop không trả khi hàng chưa đi. Nếu trả trước mà hàng không tới, TechCoop mất tiền mà không có gì để bán cho nhà rang.",
+      "body": "TechCoop trả HTX khi có đủ hai thứ: **hoá đơn của HTX** xuất cho TechCoop, và **biên bản giao nhận có chữ ký nhà rang**. Ngày 1 có đủ cả hai, nên HTX nhận 1 tỷ ngay trong ngày.\n\nTechCoop không trả khi hàng chưa đi. Nếu trả trước mà hàng không tới, TechCoop mất tiền mà không có gì để bán cho nhà rang.",
       "key": "Tiền chỉ rời TechCoop khi hàng đã giao và có giấy chứng minh. HTX vẫn được tiền ngay, nhà rang vẫn được trả sau.",
-      "changes": ["1.000 triệu đi từ TechCoop tới HTX"],
+      "changes": ["1 tỷ đi từ TechCoop tới HTX"],
       "focus": ["tc"],
-      "flows": [{ "from": "tc", "to": "coop", "kind": "money", "label": "1.000 triệu" }],
-      "metrics": { "paid": "1.000" }
+      "flows": [{ "from": "tc", "to": "coop", "kind": "money", "label": "1 tỷ" }],
+      "metrics": { "paid": "1 tỷ" }
     },
     {
       "tag": "concept",
       "short": "Vốn ở đâu",
-      "title": "1.000 triệu đó là tiền của ai?",
+      "title": "1 tỷ đó là tiền của ai?",
       "body": "Tiền trả HTX là tiền của TechCoop. Một phần là **tiền của chủ**: tiền các cổ đông góp vào công ty. Một phần là **tiền đi vay** từ các bên cho vay.\n\nBên cho vay tính lãi cho mỗi ngày tiền của họ đang nằm ngoài. Họ còn đòi TechCoop báo cáo đúng từng khoản khách đang nợ: ai nợ, nợ bao nhiêu, đã trễ hạn chưa. Báo cáo sai thì mất lòng tin, và mất nguồn tiền cho các đơn sau.",
       "key": "Mỗi ngày nhà rang chưa trả là một ngày TechCoop trả lãi trên tiền vay. Sổ nợ của khách phải đúng, vì có người ngoài đọc nó.",
       "changes": ["Chủ và bên cho vay xuất hiện", "Tiền chảy vào TechCoop trước khi chảy ra HTX"],
@@ -119,30 +119,30 @@
     {
       "tag": "how",
       "short": "Thu sau",
-      "title": "Ngày 31: nhà rang trả 1.025 triệu",
-      "body": "30 ngày sau ngày giao, nhà rang trả TechCoop 1.025 triệu. Nhà rang hết nợ.\n\nPhần chênh 25 triệu đã nằm sẵn trong hoá đơn bán từ ngày ký; nó **không tăng thêm theo ngày**. Trong 25 đó có phí cho 30 ngày TechCoop bỏ tiền ra trước. Đây là ví dụ tối giản: một đơn thật cần phần chênh lớn hơn mới qua được bước chấm rủi ro, như bài tín dụng sẽ cho thấy.",
+      "title": "Ngày 31: nhà rang trả 1,025 tỷ",
+      "body": "30 ngày sau ngày giao, nhà rang trả TechCoop 1,025 tỷ. Nhà rang hết nợ.\n\nPhần chênh 25 triệu đã nằm sẵn trong hoá đơn bán từ ngày ký; nó **không tăng thêm theo ngày**. Trong 25 đó có phí cho 30 ngày TechCoop bỏ tiền ra trước. Đây là ví dụ tối giản: một đơn thật cần phần chênh lớn hơn mới qua được bước chấm rủi ro, như bài tín dụng sẽ cho thấy.",
       "key": "TechCoop trả trước ngày 1, thu sau ngày 31. Phần chênh hoá đơn trả cho 30 ngày đó.",
-      "changes": ["1.025 triệu từ nhà rang về TechCoop", "Nhà rang hết nợ, TechCoop thu thêm 25"],
+      "changes": ["1,025 tỷ từ nhà rang về TechCoop", "Nhà rang hết nợ, TechCoop thu thêm 25"],
       "focus": ["roaster"],
-      "flows": [{ "from": "roaster", "to": "tc", "kind": "money", "label": "1.025 triệu" }],
+      "flows": [{ "from": "roaster", "to": "tc", "kind": "money", "label": "1,025 tỷ" }],
       "metrics": { "day": "Ngày 31", "owed": "0", "gp": "25" }
     },
     {
       "tag": "risk",
       "short": "Nếu không trả",
       "title": "Tình huống: nhà rang trả chậm",
-      "body": "Quay lại ngày 31, giả sử nhà rang chưa bán được hàng và không trả. Tới ngày 40 vẫn chưa có tiền: khoản nợ đã **quá hạn** 9 ngày, tức qua ngày phải trả 9 ngày mà chưa trả.\n\nHTX không bị ảnh hưởng: HTX đã nhận đủ tiền từ ngày 1. Người chịu là TechCoop: 1.000 triệu đã ra khỏi tài khoản, 25 triệu chưa về, và TechCoop vẫn trả lãi cho bên cho vay cho từng ngày chờ.",
+      "body": "Quay lại ngày 31, giả sử nhà rang chưa bán được hàng và không trả. Tới ngày 40 vẫn chưa có tiền: khoản nợ đã **quá hạn** 9 ngày, tức qua ngày phải trả 9 ngày mà chưa trả.\n\nHTX không bị ảnh hưởng: HTX đã nhận đủ tiền từ ngày 1. Người chịu là TechCoop: 1 tỷ đã ra khỏi tài khoản, 25 triệu chưa về, và TechCoop vẫn trả lãi cho bên cho vay cho từng ngày chờ.",
       "key": "Rủi ro khách không trả nằm ở TechCoop, không nằm ở HTX. Vì vậy TechCoop phải kiểm khách trước khi bán chịu.",
       "changes": ["Thời gian tới ngày 40", "Nhà rang quá hạn 9 ngày", "Phần thu thêm chưa về"],
       "alert": ["roaster"],
       "flows": [{ "from": "tc", "to": "roaster", "kind": "risk", "label": "quá hạn 9 ngày" }],
-      "metrics": { "day": "Ngày 40", "owed": "1.025", "gp": "0" }
+      "metrics": { "day": "Ngày 40", "owed": "1,025 tỷ", "gp": "0" }
     },
     {
       "tag": "concept",
       "short": "Hai từ",
       "title": "Hai từ bạn sẽ nghe mỗi ngày: giải ngân và dư nợ",
-      "body": "Lần TechCoop trả 1.000 triệu cho HTX gọi là **giải ngân**. Trong nhà hay nói \"trả thay khách\". Về pháp lý, TechCoop trả hoá đơn mua của chính mình, còn khách nợ hoá đơn bán; vì vậy phí nằm trong giá bán. Số nhà rang còn nợ, 1.025 triệu, gọi là **dư nợ**.\n\nCông ty tự mô tả mình là nhà điều phối cung ứng nông sản có công nghệ hỗ trợ, không phải công ty tài chính: trả chậm là một điều khoản trong thương vụ, không phải khoản vay riêng. Nhưng tiền chạy giống một khoản vay (ra trước, về sau, có thể trễ), nên người trong nhà và hệ thống dùng từ của bên cho vay: giải ngân, dư nợ, quá hạn.",
+      "body": "Lần TechCoop trả 1 tỷ cho HTX gọi là **giải ngân**. Trong nhà hay nói \"trả thay khách\". Về pháp lý, TechCoop trả hoá đơn mua của chính mình, còn khách nợ hoá đơn bán; vì vậy phí nằm trong giá bán. Số nhà rang còn nợ, 1,025 tỷ, gọi là **dư nợ**.\n\nCông ty tự mô tả mình là nhà điều phối cung ứng nông sản có công nghệ hỗ trợ, không phải công ty tài chính: trả chậm là một điều khoản trong thương vụ, không phải khoản vay riêng. Nhưng tiền chạy giống một khoản vay (ra trước, về sau, có thể trễ), nên người trong nhà và hệ thống dùng từ của bên cho vay: giải ngân, dư nợ, quá hạn.",
       "key": "Giải ngân là tiền ra khỏi TechCoop cho một đơn. Dư nợ là số khách còn nợ. Bên ngoài, TechCoop mua và bán; bên trong, TechCoop theo dõi như bên cho vay.",
       "changes": ["Không có gì mới trên sân khấu: bước này đặt tên cho hai mũi tên tiền đã thấy"],
       "focus": ["tc"],
@@ -158,14 +158,14 @@
       "card": {
         "title": "Một đơn, ba bên",
         "rows": [
-          ["Mua của HTX", "1.000 tr, trả ngày 1 khi đã giao"],
-          ["Bán cho nhà rang", "1.025 tr, thu ngày 31"],
+          ["Mua của HTX", "1 tỷ, trả ngày 1 khi đã giao"],
+          ["Bán cho nhà rang", "1,025 tỷ, thu ngày 31"],
           ["TechCoop thu thêm", "25 tr cho 30 ngày bỏ tiền trước"],
           ["Khách hàng", "bên mua, nợ TechCoop"],
           ["Nhà cung cấp", "bên được trả ngay"],
           ["Nhà rang trả chậm", "TechCoop chịu, vẫn trả lãi vay"]
         ],
-        "foot": "Giải ngân là lần trả 1.000 cho HTX; dư nợ là 1.025 nhà rang còn nợ."
+        "foot": "Giải ngân là lần trả 1 tỷ cho HTX; dư nợ là 1,025 tỷ nhà rang còn nợ."
       }
     }
   ]

@@ -50,7 +50,7 @@ Từ cơ sở đóng gói: phân loại, hợp đồng, tờ khai, kiểm dịch
 ```
 
 ```reveal
-title: 4. Nhà rang ở Ý trả ngày 85 thay vì 65. Nhà xuất khẩu ôm 13.800 triệu bao lâu?
+title: 4. Nhà rang ở Ý trả ngày 85 thay vì 65. Nhà xuất khẩu ôm 13,8 tỷ bao lâu?
 Từ ngày 27 tới 85: **58 ngày** thay vì 38, thêm 20 ngày lãi trên biên chưa tới 2%.
 ```
 
@@ -67,7 +67,7 @@ Từ ngày 27 tới 85: **58 ngày** thay vì 38, thêm 20 ngày lãi trên biê
 + Trả ngày 27, ngày 65 mới được trả
 - Giữ hàng trong kho lâu nhất
 - Trả thuê tàu trước khi rời Cát Lái
-! 38 ngày với 13.800 triệu; thương lái 2 ngày, đại lý 24.
+! 38 ngày với 13,8 tỷ; thương lái 2 ngày, đại lý 24.
 
 ? Kho "đã nhận 120", bán hàng "đã giao 6". Hỏi gì trước?
 - Ai nhập sai số

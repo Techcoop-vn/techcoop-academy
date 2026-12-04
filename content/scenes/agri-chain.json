@@ -57,7 +57,7 @@
       "tag": "how",
       "short": "Gom hàng",
       "title": "Đại lý gom hàng của nhiều hộ thành một lô lớn",
-      "body": "**Đại lý thu mua** là điểm mua cố định trong huyện, có kho, cân và sân phơi. Đại lý gom hàng của thương lái và nhiều hộ khác, tổng cộng **120 tấn**, tức khoảng 40 hộ như anh Ba. Hàng được phơi lại và sàng sơ.\n\nĐại lý trả ngay 113.500 đ/kg: 120 tấn × 113.500 = **13.620 triệu**.",
+      "body": "**Đại lý thu mua** là điểm mua cố định trong huyện, có kho, cân và sân phơi. Đại lý gom hàng của thương lái và nhiều hộ khác, tổng cộng **120 tấn**, tức khoảng 40 hộ như anh Ba. Hàng được phơi lại và sàng sơ.\n\nĐại lý trả ngay 113.500 đ/kg: 120 tấn × 113.500 = **13,62 tỷ**.",
       "key": "Tổng lớn, từng hộ nhỏ: một lô 120 tấn là hàng của hàng chục gia đình, mỗi nhà vài tấn.",
       "changes": ["Đại lý thu mua xuất hiện", "3 tấn của anh Ba nằm trong lô 120 tấn"],
       "show": ["depot"],
@@ -72,8 +72,8 @@
       "tag": "how",
       "short": "Phân loại",
       "title": "Nhà xuất khẩu mua lô hàng nhưng hẹn trả sau",
-      "body": "Doanh nghiệp xuất khẩu (gọi tắt là nhà xuất khẩu) mua cả 120 tấn giá 115.000 đ/kg, tức **13.800 triệu**, và hẹn trả đại lý vào ngày 27.\n\nHọ sàng theo tiêu chuẩn người mua: 114 tấn đạt, 6 tấn loại ra để bán trong nước. Lần này có giấy: một hợp đồng mua bán và một phiếu kiểm chất lượng.",
-      "key": "Hàng đã sang tay nhà xuất khẩu, nhưng tiền thì chưa. Đại lý đang cho nhà xuất khẩu nợ 13.800 triệu.",
+      "body": "Doanh nghiệp xuất khẩu (gọi tắt là nhà xuất khẩu) mua cả 120 tấn giá 115.000 đ/kg, tức **13,8 tỷ**, và hẹn trả đại lý vào ngày 27.\n\nHọ sàng theo tiêu chuẩn người mua: 114 tấn đạt, 6 tấn loại ra để bán trong nước. Lần này có giấy: một hợp đồng mua bán và một phiếu kiểm chất lượng.",
+      "key": "Hàng đã sang tay nhà xuất khẩu, nhưng tiền thì chưa. Đại lý đang cho nhà xuất khẩu nợ 13,8 tỷ.",
       "changes": ["Nhà xuất khẩu xuất hiện", "Hàng đi sang nhà xuất khẩu, chưa có mũi tên tiền", "Giấy tờ: phiếu cân, hợp đồng, phiếu kiểm chất lượng"],
       "show": ["exporter"],
       "flows": [{ "from": "depot", "to": "exporter", "kind": "goods", "label": "120 tấn, trả sau" }],
@@ -84,7 +84,7 @@
       "tag": "concept",
       "short": "Ba dòng",
       "title": "Dừng lại nhìn ba dòng: hàng, tiền, giấy",
-      "body": "Ngày 5, mỗi dòng đang ở một chỗ khác nhau. Hàng đã tới nhà xuất khẩu. Tiền mới chạy tới anh Ba và thương lái; đại lý đã trả hết cho người bán mình mà vẫn đang chờ 13.800 triệu. Giấy tờ mới có 3 loại, và đoạn đầu chuỗi gần như không có giấy.",
+      "body": "Ngày 5, mỗi dòng đang ở một chỗ khác nhau. Hàng đã tới nhà xuất khẩu. Tiền mới chạy tới anh Ba và thương lái; đại lý đã trả hết cho người bán mình mà vẫn đang chờ 13,8 tỷ. Giấy tờ mới có 3 loại, và đoạn đầu chuỗi gần như không có giấy.",
       "key": "Mọi giao dịch nông sản có ba dòng chạy song song. Một lô chỉ xong khi cả ba dòng khớp nhau.",
       "changes": ["Không có gì mới trên sân khấu: thẻ tóm tắt ba dòng ở ngày 5"],
       "focus": ["exporter", "depot"],
@@ -93,7 +93,7 @@
         "rows": [
           ["Hàng", "120 tấn ở nhà xuất khẩu"],
           ["Tiền", "anh Ba, thương lái đã nhận"],
-          ["Tiền đang chờ", "đại lý chờ 13.800 triệu"],
+          ["Tiền đang chờ", "đại lý chờ 13,8 tỷ"],
           ["Giấy", "3 loại"]
         ],
         "foot": "Tiền đi ngược chiều hàng và chậm hơn hàng."
@@ -116,10 +116,10 @@
       "tag": "how",
       "short": "Đại lý nhận",
       "title": "Nhà xuất khẩu trả đại lý, trước khi chính họ được trả",
-      "body": "Đúng hẹn ngày 27, nhà xuất khẩu trả đại lý **13.800 triệu**. Đại lý đã bỏ tiền ra từ ngày 3, tức ôm khoản đó 24 ngày.\n\nTừ giờ người ôm tiền là nhà xuất khẩu: hàng đang trên biển, người mua chưa trả đồng nào.",
+      "body": "Đúng hẹn ngày 27, nhà xuất khẩu trả đại lý **13,8 tỷ**. Đại lý đã bỏ tiền ra từ ngày 3, tức ôm khoản đó 24 ngày.\n\nTừ giờ người ôm tiền là nhà xuất khẩu: hàng đang trên biển, người mua chưa trả đồng nào.",
       "key": "Khoản chờ không mất đi, nó chuyển sang người kế tiếp trong chuỗi.",
       "changes": ["Tiền chạy từ nhà xuất khẩu về đại lý"],
-      "flows": [{ "from": "exporter", "to": "depot", "kind": "money", "label": "13.800 triệu" }],
+      "flows": [{ "from": "exporter", "to": "depot", "kind": "money", "label": "13,8 tỷ" }],
       "metrics": { "ngay": "Ngày 27" },
       "learned": [1, 3]
     },
@@ -127,7 +127,7 @@
       "tag": "how",
       "short": "Tới châu Âu",
       "title": "Hàng tới Ý, nhà rang trả tiền 10 ngày sau",
-      "body": "Tàu đi khoảng 30 ngày, tới cảng Trieste ngày 55. Nhà rang mua theo **ghi sổ**: nhận hàng trước, trả tiền sau, không có ngân hàng đứng giữa giữ giấy tờ. Họ trả 10 ngày sau khi hàng tới, tức **ngày 65**.\n\n114 tấn × 4.600 USD/tấn = 524.400 USD ≈ 13.634 triệu (tỷ giá 26.000 đ/USD), khoảng **119.600 đ/kg**. 6 tấn loại bán trong nước được khoảng 600 triệu. Nhà xuất khẩu thu 14.234 triệu; đã chi 13.800 triệu mua hàng và khoảng 180 triệu sàng, phân loại (1.500 đ/kg). Còn khoảng 254 triệu, chưa tới 2%, trước chi phí vận chuyển và lãi vay.",
+      "body": "Tàu đi khoảng 30 ngày, tới cảng Trieste ngày 55. Nhà rang mua theo **ghi sổ**: nhận hàng trước, trả tiền sau, không có ngân hàng đứng giữa giữ giấy tờ. Họ trả 10 ngày sau khi hàng tới, tức **ngày 65**.\n\n114 tấn × 4.600 USD/tấn = 524.400 USD ≈ 13,634 tỷ (tỷ giá 26.000 đ/USD), khoảng **119.600 đ/kg**. 6 tấn loại bán trong nước được khoảng 600 triệu. Nhà xuất khẩu thu 14,234 tỷ; đã chi 13,8 tỷ mua hàng và khoảng 180 triệu sàng, phân loại (1.500 đ/kg). Còn khoảng 254 triệu, chưa tới 2%, trước chi phí vận chuyển và lãi vay.",
       "key": "Giá cà phê trong nước chạy theo giá thế giới, nên mỗi trung gian chỉ giữ một hai phần trăm. Biên mỏng, tiền ôm lớn.",
       "changes": ["Nhà rang xuất hiện", "Hàng tới kho nhà rang", "524.400 USD về nhà xuất khẩu ở ngày 65"],
       "show": ["roaster"],
@@ -142,7 +142,7 @@
       "tag": "risk",
       "short": "Ai ôm tiền",
       "title": "Ai ôm tiền, bao nhiêu và bao lâu",
-      "body": "Mỗi người trong chuỗi đã bỏ tiền ra trước khi được trả. Thương lái ôm 336 triệu trong 2 ngày (ngày 1 tới ngày 3). Đại lý ôm 13.620 triệu trong 24 ngày (ngày 3 tới ngày 27). Nhà xuất khẩu ôm 13.800 triệu trong 38 ngày (ngày 27 tới ngày 65).\n\nNgười càng gần cuối chuỗi càng ôm nhiều tiền và lâu hơn. Nếu nhà rang trả chậm thêm 20 ngày, nhà xuất khẩu không có tiền mua vụ sau, đại lý không bán được hàng, và thương lái không có tiền mặt để tới vườn.",
+      "body": "Mỗi người trong chuỗi đã bỏ tiền ra trước khi được trả. Thương lái ôm 336 triệu trong 2 ngày (ngày 1 tới ngày 3). Đại lý ôm 13,62 tỷ trong 24 ngày (ngày 3 tới ngày 27). Nhà xuất khẩu ôm 13,8 tỷ trong 38 ngày (ngày 27 tới ngày 65).\n\nNgười càng gần cuối chuỗi càng ôm nhiều tiền và lâu hơn. Nếu nhà rang trả chậm thêm 20 ngày, nhà xuất khẩu không có tiền mua vụ sau, đại lý không bán được hàng, và thương lái không có tiền mặt để tới vườn.",
       "key": "Ai đứng giữa cũng phải lấp khoảng chờ giữa lúc trả tiền và lúc được trả. Khoảng chờ dài nhất nằm ở cuối chuỗi.",
       "changes": ["Thẻ so sánh ba trung gian", "Nhà xuất khẩu được đánh dấu: rủi ro lớn nhất nếu người mua trả chậm"],
       "alert": ["exporter"],
@@ -150,14 +150,14 @@
         "question": "Trong ba trung gian, ai ôm tiền lâu nhất?",
         "options": ["Thương lái", "Đại lý thu mua", "Nhà xuất khẩu"],
         "answer": 2,
-        "explain": "Nhà xuất khẩu trả đại lý ngày 27 và chỉ nhận tiền nhà rang ngày 65: 38 ngày, với 13.800 triệu."
+        "explain": "Nhà xuất khẩu trả đại lý ngày 27 và chỉ nhận tiền nhà rang ngày 65: 38 ngày, với 13,8 tỷ."
       },
       "card": {
         "title": "Ai ôm tiền, bao lâu",
         "rows": [
           ["Thương lái", "336 triệu, 2 ngày"],
-          ["Đại lý thu mua", "13.620 triệu, 24 ngày"],
-          ["Nhà xuất khẩu", "13.800 triệu, 38 ngày"]
+          ["Đại lý thu mua", "13,62 tỷ, 24 ngày"],
+          ["Nhà xuất khẩu", "13,8 tỷ, 38 ngày"]
         ],
         "foot": "Biên của mỗi người chỉ vài phần trăm, nhưng tiền ôm thì lớn."
       },

@@ -29,7 +29,7 @@
       "tag": "problem",
       "short": "43 hay 42",
       "title": "FarmNet báo 43 đơn, dashboard vẫn báo 42",
-      "body": "8:40 sáng, AM tạo báo giá cho đơn cà phê ở bài đơn nội địa (TechCoop mua 1.000, bán 1.025 triệu). 9:10, khách đồng ý và AM bấm xác nhận: báo giá thành đơn bán. Màn FarmNet đếm ngay **43 đơn đã xác nhận** trong tháng.\n\nCùng lúc, quản lý mở dashboard vận hành FarmNet trên Superset: ô \"# SALE ORDERS\" vẫn là **42**. Số liệu là ví dụ minh hoạ, giờ là giờ Việt Nam.",
+      "body": "8:40 sáng, AM tạo báo giá cho đơn cà phê ở bài đơn nội địa (TechCoop mua 1 tỷ, bán 1,025 tỷ). 9:10, khách đồng ý và AM bấm xác nhận: báo giá thành đơn bán. Màn FarmNet đếm ngay **43 đơn đã xác nhận** trong tháng.\n\nCùng lúc, quản lý mở dashboard vận hành FarmNet trên Superset: ô \"# SALE ORDERS\" vẫn là **42**. Số liệu là ví dụ minh hoạ, giờ là giờ Việt Nam.",
       "key": "FarmNet là hệ thống sở hữu đơn. Dashboard không đọc FarmNet lúc bạn mở nó; nó đọc một bản chép được làm theo lịch.",
       "changes": ["AM, FarmNet DB và Superset xuất hiện", "AM xác nhận đơn lúc 9:10"],
       "show": ["am", "odoo", "superset"],

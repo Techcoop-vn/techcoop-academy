@@ -1,14 +1,14 @@
 {
   "id": "cast",
   "title": "Ai là ai quanh một đơn",
-  "subtitle": "HTX cần tiền hôm nay cho 10 tấn cà phê. Trước khi 1.000 triệu rời tài khoản TechCoop, những ai phải chạm vào đơn này? Số liệu là ví dụ minh hoạ, tiền tính bằng triệu đồng.",
+  "subtitle": "HTX cần tiền hôm nay cho 10 tấn cà phê. Trước khi 1 tỷ rời tài khoản TechCoop, những ai phải chạm vào đơn này? Số liệu là ví dụ minh hoạ, tiền tính bằng triệu đồng.",
   "metrics": [
-    { "id": "paid", "label": "Tiền đã chi", "unit": "triệu VND" },
+    { "id": "paid", "label": "Tiền đã chi", "unit": "VND" },
     { "id": "wait", "label": "Đang chờ ai", "unit": "" }
   ],
   "actors": [
     { "id": "sup", "label": "HTX Cư M'gar", "sub": "nhà cung cấp", "icon": "coop", "x": 0, "y": 2 },
-    { "id": "order", "label": "Đơn 10 tấn", "sub": "mua 1.000, bán 1.025", "icon": "contract", "x": 4, "y": 2 },
+    { "id": "order", "label": "Đơn 10 tấn", "sub": "mua 1 tỷ, bán 1,025 tỷ", "icon": "contract", "x": 4, "y": 2 },
     { "id": "cust", "label": "Nhà rang Biên Hoà", "sub": "khách hàng", "icon": "factory", "x": 8, "y": 2 },
     { "id": "am", "label": "AM", "sub": "Account Manager", "icon": "person", "x": 8, "y": 5 },
     { "id": "bo", "label": "BO", "sub": "Biz Ops", "icon": "person", "x": 6, "y": 5 },
@@ -28,14 +28,14 @@
     {
       "tag": "problem",
       "short": "Hai bên",
-      "title": "HTX cần 1.000 triệu hôm nay",
-      "body": "Đây là đơn của bài trước: TechCoop mua 10 tấn cà phê của HTX Cư M'gar giá 1.000 triệu và bán cho nhà rang Biên Hoà giá 1.025 triệu, trả sau 30 ngày.\n\nNhắc lại hai bên: **nhà cung cấp** (NCC) bán cho TechCoop và được trả khi đã giao hàng; **khách hàng** mua của TechCoop, trả sau trong hạn mức, và nợ TechCoop.\n\nHTX muốn có tiền ngay hôm nay. Câu hỏi của bài: những ai phải làm phần việc của mình trước khi tiền đi? Số liệu là ví dụ minh hoạ.",
+      "title": "HTX cần 1 tỷ hôm nay",
+      "body": "Đây là đơn của bài trước: TechCoop mua 10 tấn cà phê của HTX Cư M'gar giá 1 tỷ và bán cho nhà rang Biên Hoà giá 1,025 tỷ, trả sau 30 ngày.\n\nNhắc lại hai bên: **nhà cung cấp** (NCC) bán cho TechCoop và được trả khi đã giao hàng; **khách hàng** mua của TechCoop, trả sau trong hạn mức, và nợ TechCoop.\n\nHTX muốn có tiền ngay hôm nay. Câu hỏi của bài: những ai phải làm phần việc của mình trước khi tiền đi? Số liệu là ví dụ minh hoạ.",
       "key": "Một đơn có hai bên ngoài công ty và nhiều người bên trong. Thanh \"Đang chờ ai\" cho biết đơn đang nằm trên bàn ai.",
       "changes": ["HTX, đơn hàng và nhà rang xuất hiện"],
       "show": ["sup", "order", "cust"],
       "focus": ["sup"],
       "flows": [
-        { "from": "sup", "to": "order", "kind": "doc", "label": "bán 10 tấn, 1.000 tr" },
+        { "from": "sup", "to": "order", "kind": "doc", "label": "bán 10 tấn, 1 tỷ" },
         { "from": "order", "to": "cust", "kind": "doc", "label": "bán trả sau 30 ngày" }
       ],
       "metrics": { "paid": "0", "wait": "AM" },
@@ -69,7 +69,7 @@
       "tag": "how",
       "short": "CO",
       "title": "CO kiểm tín dụng của nhà rang",
-      "body": "**CO** là Credit Ops (Credit Operations, vận hành tín dụng); có chỗ gọi là BO2. CO kiểm nhà rang còn đủ hạn mức cho 1.025 triệu không, có khoản nào đang quá hạn không, rồi duyệt phần tín dụng của đơn.\n\nHỏi CO khi bạn cần biết: khách còn được nợ bao nhiêu, có đang trễ hạn không.",
+      "body": "**CO** là Credit Ops (Credit Operations, vận hành tín dụng); có chỗ gọi là BO2. CO kiểm nhà rang còn đủ hạn mức cho 1,025 tỷ không, có khoản nào đang quá hạn không, rồi duyệt phần tín dụng của đơn.\n\nHỏi CO khi bạn cần biết: khách còn được nợ bao nhiêu, có đang trễ hạn không.",
       "key": "CO trả lời câu hỏi \"có nên bán chịu cho khách này không\", độc lập với người mang đơn về.",
       "changes": ["CO xuất hiện", "Hồ sơ đơn tới CO"],
       "show": ["co"],
@@ -105,7 +105,7 @@
       "tag": "how",
       "short": "FinOps",
       "title": "FinOps và Kế toán kiểm chứng từ",
-      "body": "Xe đã giao 10 tấn tới Biên Hoà, nhà rang ký biên bản giao nhận. BO lập đề nghị chi 1.000 triệu cho HTX.\n\n**FinOps** (Finance Operations, vận hành tài chính) cùng **Kế toán** kiểm: hoá đơn HTX đúng số tiền, biên bản giao nhận có chữ ký nhà rang, tài khoản ngân hàng đúng tên HTX. Đủ thì duyệt chi và ghi sổ.\n\nHỏi FinOps khi bạn cần biết: chứng từ đã đủ chưa, sổ ghi thế nào.",
+      "body": "Xe đã giao 10 tấn tới Biên Hoà, nhà rang ký biên bản giao nhận. BO lập đề nghị chi 1 tỷ cho HTX.\n\n**FinOps** (Finance Operations, vận hành tài chính) cùng **Kế toán** kiểm: hoá đơn HTX đúng số tiền, biên bản giao nhận có chữ ký nhà rang, tài khoản ngân hàng đúng tên HTX. Đủ thì duyệt chi và ghi sổ.\n\nHỏi FinOps khi bạn cần biết: chứng từ đã đủ chưa, sổ ghi thế nào.",
       "key": "Tiền chỉ được duyệt chi khi có hoá đơn, bằng chứng giao hàng và đúng tài khoản người nhận.",
       "changes": ["FinOps và Kế toán xuất hiện", "Hoá đơn và biên bản giao tới FinOps"],
       "show": ["finops"],
@@ -117,33 +117,33 @@
       "tag": "how",
       "short": "Treasury",
       "title": "Treasury bấm lệnh chuyển tiền",
-      "body": "**Treasury** (ngân quỹ) là người bấm lệnh chuyển tiền từ tài khoản ngân hàng của TechCoop, theo đề nghị chi đã duyệt. Sau đó Treasury khớp lệnh chuyển với dòng trên sao kê, để chắc tiền đã thật sự đi.\n\nHTX nhận 1.000 triệu ngay trong ngày. Bảy vai đã chạm vào đơn trước khi tiền đi.\n\nHỏi Treasury khi bạn cần biết: tiền đã đi chưa, đi lúc nào.",
+      "body": "**Treasury** (ngân quỹ) là người bấm lệnh chuyển tiền từ tài khoản ngân hàng của TechCoop, theo đề nghị chi đã duyệt. Sau đó Treasury khớp lệnh chuyển với dòng trên sao kê, để chắc tiền đã thật sự đi.\n\nHTX nhận 1 tỷ ngay trong ngày. Bảy vai đã chạm vào đơn trước khi tiền đi.\n\nHỏi Treasury khi bạn cần biết: tiền đã đi chưa, đi lúc nào.",
       "key": "Người bấm chuyển tiền không phải người lập hay người duyệt đề nghị chi.",
-      "changes": ["Treasury xuất hiện", "1.000 triệu tới HTX"],
+      "changes": ["Treasury xuất hiện", "1 tỷ tới HTX"],
       "show": ["treas"],
       "focus": ["treas"],
-      "flows": [{ "from": "treas", "to": "sup", "kind": "money", "label": "1.000 triệu" }],
-      "metrics": { "paid": "1.000", "wait": "không ai" },
+      "flows": [{ "from": "treas", "to": "sup", "kind": "money", "label": "1 tỷ" }],
+      "metrics": { "paid": "1 tỷ", "wait": "không ai" },
       "learned": [1]
     },
     {
       "tag": "case",
       "short": "Hai mũ",
       "title": "Tình huống: BO tự duyệt đề nghị chi của mình",
-      "body": "Quay lại trước bước FinOps. Giả sử BO vừa lập đề nghị chi, vừa tự duyệt nó, và sửa số tài khoản người nhận. Treasury thấy đề nghị đã duyệt nên bấm chuyển. 1.000 triệu đi tới một \"nhà cung cấp\" do chính BO dựng lên.\n\nTiền đã mất, còn HTX thật vẫn chưa được trả. Không ai kiểm tài khoản có đúng tên HTX không, vì người kiểm cũng là người lập.\n\nChính sách công ty (handbook): người đề nghị không được coi đề nghị của mình là đã duyệt; mang đơn về, kiểm rủi ro, xác nhận vận hành và chi tiền là những việc tách cho người khác nhau. Hệ thống ép luật này tới đâu, bạn sẽ học ở phần đọc code.",
+      "body": "Quay lại trước bước FinOps. Giả sử BO vừa lập đề nghị chi, vừa tự duyệt nó, và sửa số tài khoản người nhận. Treasury thấy đề nghị đã duyệt nên bấm chuyển. 1 tỷ đi tới một \"nhà cung cấp\" do chính BO dựng lên.\n\nTiền đã mất, còn HTX thật vẫn chưa được trả. Không ai kiểm tài khoản có đúng tên HTX không, vì người kiểm cũng là người lập.\n\nChính sách công ty (handbook): người đề nghị không được coi đề nghị của mình là đã duyệt; mang đơn về, kiểm rủi ro, xác nhận vận hành và chi tiền là những việc tách cho người khác nhau. Hệ thống ép luật này tới đâu, bạn sẽ học ở phần đọc code.",
       "key": "Một người không đội hai mũ: lập và duyệt, duyệt và chi, là hai người khác nhau.",
-      "changes": ["NCC giả xuất hiện", "1.000 triệu đi sai chỗ", "HTX vẫn chờ tiền"],
+      "changes": ["NCC giả xuất hiện", "1 tỷ đi sai chỗ", "HTX vẫn chờ tiền"],
       "show": ["fake"],
       "alert": ["order", "fake"],
-      "flows": [{ "from": "treas", "to": "fake", "kind": "risk", "label": "1.000 tr tới NCC giả" }],
-      "metrics": { "paid": "1.000 (mất)", "wait": "HTX vẫn chờ" },
+      "flows": [{ "from": "treas", "to": "fake", "kind": "risk", "label": "1 tỷ tới NCC giả" }],
+      "metrics": { "paid": "1 tỷ (mất)", "wait": "HTX vẫn chờ" },
       "learned": [2]
     },
     {
       "tag": "recap",
       "short": "Tổng kết",
       "title": "Bảy vai, mỗi vai một câu hỏi",
-      "body": "Một đơn 1.000 triệu đi qua bảy vai trước khi tiền rời tài khoản. Mỗi vai giữ một phần, và không vai nào vừa lập vừa duyệt.",
+      "body": "Một đơn 1 tỷ đi qua bảy vai trước khi tiền rời tài khoản. Mỗi vai giữ một phần, và không vai nào vừa lập vừa duyệt.",
       "key": "Khi cần biết điều gì về một đơn, hỏi đúng vai: mỗi vai giữ một câu trả lời.",
       "changes": ["Toàn bộ các vai trên sân khấu"],
       "hide": ["fake"],
@@ -158,7 +158,7 @@
           ["FinOps, Kế toán", "chứng từ đủ chưa, sổ ghi sao"],
           ["Treasury", "tiền đã đi chưa"]
         ],
-        "foot": "Bảy vai chạm vào đơn trước khi 1.000 triệu rời tài khoản."
+        "foot": "Bảy vai chạm vào đơn trước khi 1 tỷ rời tài khoản."
       }
     }
   ]

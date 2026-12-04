@@ -33,7 +33,7 @@ SHOTS:
   S5  23.3-36.9 hero: the app's isometric stage, lesson "TechCoop đứng giữa", 5 of its 11 steps
                 (1, 3, 5, 6, 8 at 1.0 / 3.5 / 6.0 / 8.7 / 11.2 s). Slabs pop in, each flow draws with its
                 arrow, packets travel the path, labels pop, the step title wipes in top left, the metric
-                bar counts (Ngày 0 -> 31, nhà rang nợ 1.025 -> 0, TechCoop thu thêm 25), timeline advances.
+                bar counts (Ngày 0 -> 31, nhà rang nợ 1,025 tỷ -> 0, TechCoop thu thêm 25), timeline advances.
   S5b 36.9-46.7 same stage for systems, lesson "Một khoản giải ngân": steps Confirm, Outbox, Service Bus,
                 FarmLink nhận, Active, Chi tiền, Post (1.2-1.3 s each); side panel shows the step name and
                 the five metrics (DR state, FarmLink status, dư nợ, đã chi, sự kiện vừa đi).

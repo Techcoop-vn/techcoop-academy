@@ -7,7 +7,7 @@ minutes: 14
 roles: [all]
 prereq: [flow-domestic-order-story]
 scene: disbursement-system
-summary: Đi theo khoản chi 1.000 triệu từ đề nghị giải ngân trên FarmNet, qua outbox và Service Bus tới FarmLink, ghi ngược bằng XML-RPC, tới dòng ngân hàng được post và DR sang Disbursed; kèm hai bẫy là confirm không tách quyền và cờ áp sự kiện tắt trên file mẫu prod.
+summary: Đi theo khoản chi 1 tỷ từ đề nghị giải ngân trên FarmNet, qua outbox và Service Bus tới FarmLink, ghi ngược bằng XML-RPC, tới dòng ngân hàng được post và DR sang Disbursed; kèm hai bẫy là confirm không tách quyền và cờ áp sự kiện tắt trên file mẫu prod.
 verified: 2026-11-26
 goals:
   - Kể được các trạng thái DR trên FarmNet và FarmLink tới Disbursed, và hệ thống nào sở hữu từng đoạn
@@ -51,7 +51,7 @@ Outbox chỉ gửi sau commit, đổi lại bên nghe có thể nhận hai lần
 ```
 
 ```reveal
-title: 3. Chi 1.000 thành hai lần 500, mới post lần đầu. DR ở đâu?
+title: 3. Chi 1 tỷ thành hai lần 500, mới post lần đầu. DR ở đâu?
 Vẫn `approve`: chỉ sang `disbursed` khi `disbursed_diff < 1` (`services/farmlink/src/azure_integration/models/disbursement.py:44-60`).
 ```
 
@@ -70,7 +70,7 @@ Vẫn `approve`: chỉ sang `disbursed` khi `disbursed_diff < 1` (`services/farm
 - Trả lỗi để giao lại
 ! `_is_stale()` so `occurred_at` (`services/farmnet/src/farmnet_event_bus/models/disbursement_event_handler.py:136-156`).
 
-? Gì chứng minh khoản 1.000 đã rời tài khoản?
+? Gì chứng minh khoản 1 tỷ đã rời tài khoản?
 - Treasury bấm LẬP LỆNH
 - FarmLink chuyển sang active
 + Giao dịch bank-service được post

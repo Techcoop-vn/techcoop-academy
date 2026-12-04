@@ -75,12 +75,12 @@
    {
     "id": "paid",
     "label": "TechCoop đã trả HTX",
-    "unit": "triệu VND"
+    "unit": "VND"
    },
    {
     "id": "owed",
     "label": "Nhà rang đang nợ",
-    "unit": "triệu VND"
+    "unit": "VND"
    },
    {
     "id": "gp",
@@ -244,7 +244,7 @@
     "title": "TechCoop ký hai hợp đồng đứng tên mình",
     "tag": "Khái niệm",
     "tagClass": "ptag t-concept",
-    "body": "<p>TechCoop kiểm hồ sơ AM gửi về, rồi ký hai hợp đồng:</p>\n<ul><li><strong>mua</strong> 10 tấn của HTX, giá 1.000 triệu;</li><li><strong>bán</strong> đúng 10 tấn đó cho nhà rang, giá 1.025 triệu, nhà rang trả sau 30 ngày kể từ ngày giao.</li></ul>\n<p>HTX không ký gì với nhà rang. Nếu nhà rang bỏ đơn, TechCoop vẫn phải mua của HTX như đã hứa; nếu HTX không giao, TechCoop vẫn phải lo hàng cho nhà rang. TechCoop không phải một sàn chỉ giới thiệu hai bên rồi đứng ngoài.</p>",
+    "body": "<p>TechCoop kiểm hồ sơ AM gửi về, rồi ký hai hợp đồng:</p>\n<ul><li><strong>mua</strong> 10 tấn của HTX, giá 1 tỷ;</li><li><strong>bán</strong> đúng 10 tấn đó cho nhà rang, giá 1,025 tỷ, nhà rang trả sau 30 ngày kể từ ngày giao.</li></ul>\n<p>HTX không ký gì với nhà rang. Nếu nhà rang bỏ đơn, TechCoop vẫn phải mua của HTX như đã hứa; nếu HTX không giao, TechCoop vẫn phải lo hàng cho nhà rang. TechCoop không phải một sàn chỉ giới thiệu hai bên rồi đứng ngoài.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>TechCoop là một bên của cả hai giao dịch: người mua với HTX, người bán với nhà rang. Vì đứng tên, TechCoop chịu nếu một bên bỏ.</div>",
     "actors": [
      {
@@ -310,11 +310,11 @@
     ],
     "labels": [
      {
-      "x": -24.552405210270692,
+      "x": -11.152405210270686,
       "y": 99.69875690233994,
-      "w": 158,
+      "w": 131.2,
       "h": 24,
-      "text": "mua 10 tấn, 1.000 tr",
+      "text": "mua 10 tấn, 1 tỷ",
       "kind": "doc"
      },
      {
@@ -322,7 +322,7 @@
       "y": 298.34000000000003,
       "w": 158,
       "h": 24,
-      "text": "bán 10 tấn, 1.025 tr",
+      "text": "bán 10 tấn, 1,025 tỷ",
       "kind": "doc"
      }
     ],
@@ -412,7 +412,7 @@
     "title": "Ngày 1: hàng đi thẳng từ HTX tới nhà rang",
     "tag": "Cách làm",
     "tagClass": "ptag t-how",
-    "body": "<p>Hàng không đi qua kho của TechCoop. Trước khi xe chạy, <strong>QC</strong> (người kiểm chất lượng của TechCoop) kiểm lô hàng tại kho HTX: độ ẩm, tỷ lệ hạt lỗi, cân.</p>\n<p>Xe chở 10 tấn tới Biên Hoà. Nhà rang nhận hàng và ký <strong>biên bản giao nhận</strong>, tờ giấy xác nhận đã nhận đủ hàng. Từ lúc này nhà rang nợ TechCoop 1.025 triệu theo hoá đơn bán: với TechCoop đó là một khoản phải thu, chưa phải tiền.</p>",
+    "body": "<p>Hàng không đi qua kho của TechCoop. Trước khi xe chạy, <strong>QC</strong> (người kiểm chất lượng của TechCoop) kiểm lô hàng tại kho HTX: độ ẩm, tỷ lệ hạt lỗi, cân.</p>\n<p>Xe chở 10 tấn tới Biên Hoà. Nhà rang nhận hàng và ký <strong>biên bản giao nhận</strong>, tờ giấy xác nhận đã nhận đủ hàng. Từ lúc này nhà rang nợ TechCoop 1,025 tỷ theo hoá đơn bán: với TechCoop đó là một khoản phải thu, chưa phải tiền.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>TechCoop đứng tên giao dịch mà không cần cầm hàng. Vì vậy biên bản giao nhận quan trọng ngang tiền.</div>",
     "actors": [
      {
@@ -494,7 +494,7 @@
     "metrics": {
      "day": "Ngày 1",
      "paid": "0",
-     "owed": "1.025",
+     "owed": "1,025 tỷ",
      "gp": "0"
     }
    },
@@ -503,7 +503,7 @@
     "title": "Cùng ngày, có đủ giấy, TechCoop trả HTX",
     "tag": "Cách làm",
     "tagClass": "ptag t-how",
-    "body": "<p>TechCoop trả HTX khi có đủ hai thứ: <strong>hoá đơn của HTX</strong> xuất cho TechCoop, và <strong>biên bản giao nhận có chữ ký nhà rang</strong>. Ngày 1 có đủ cả hai, nên HTX nhận 1.000 triệu ngay trong ngày.</p>\n<p>TechCoop không trả khi hàng chưa đi. Nếu trả trước mà hàng không tới, TechCoop mất tiền mà không có gì để bán cho nhà rang.</p>",
+    "body": "<p>TechCoop trả HTX khi có đủ hai thứ: <strong>hoá đơn của HTX</strong> xuất cho TechCoop, và <strong>biên bản giao nhận có chữ ký nhà rang</strong>. Ngày 1 có đủ cả hai, nên HTX nhận 1 tỷ ngay trong ngày.</p>\n<p>TechCoop không trả khi hàng chưa đi. Nếu trả trước mà hàng không tới, TechCoop mất tiền mà không có gì để bán cho nhà rang.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>Tiền chỉ rời TechCoop khi hàng đã giao và có giấy chứng minh. HTX vẫn được tiền ngay, nhà rang vẫn được trả sau.</div>",
     "actors": [
      {
@@ -578,24 +578,24 @@
     ],
     "labels": [
      {
-      "x": 5.597594789729307,
+      "x": 26.447594789729308,
       "y": 99.69875690233994,
-      "w": 97.7,
+      "w": 56,
       "h": 24,
-      "text": "1.000 triệu",
+      "text": "1 tỷ",
       "kind": "money"
      }
     ],
     "metrics": {
      "day": "Ngày 1",
-     "paid": "1.000",
-     "owed": "1.025",
+     "paid": "1 tỷ",
+     "owed": "1,025 tỷ",
      "gp": "0"
     }
    },
    {
     "short": "Vốn ở đâu",
-    "title": "1.000 triệu đó là tiền của ai?",
+    "title": "1 tỷ đó là tiền của ai?",
     "tag": "Khái niệm",
     "tagClass": "ptag t-concept",
     "body": "<p>Tiền trả HTX là tiền của TechCoop. Một phần là <strong>tiền của chủ</strong>: tiền các cổ đông góp vào công ty. Một phần là <strong>tiền đi vay</strong> từ các bên cho vay.</p>\n<p>Bên cho vay tính lãi cho mỗi ngày tiền của họ đang nằm ngoài. Họ còn đòi TechCoop báo cáo đúng từng khoản khách đang nợ: ai nợ, nợ bao nhiêu, đã trễ hạn chưa. Báo cáo sai thì mất lòng tin, và mất nguồn tiền cho các đơn sau.</p>",
@@ -689,17 +689,17 @@
     ],
     "metrics": {
      "day": "Ngày 1",
-     "paid": "1.000",
-     "owed": "1.025",
+     "paid": "1 tỷ",
+     "owed": "1,025 tỷ",
      "gp": "0"
     }
    },
    {
     "short": "Thu sau",
-    "title": "Ngày 31: nhà rang trả 1.025 triệu",
+    "title": "Ngày 31: nhà rang trả 1,025 tỷ",
     "tag": "Cách làm",
     "tagClass": "ptag t-how",
-    "body": "<p>30 ngày sau ngày giao, nhà rang trả TechCoop 1.025 triệu. Nhà rang hết nợ.</p>\n<p>Phần chênh 25 triệu đã nằm sẵn trong hoá đơn bán từ ngày ký; nó <strong>không tăng thêm theo ngày</strong>. Trong 25 đó có phí cho 30 ngày TechCoop bỏ tiền ra trước. Đây là ví dụ tối giản: một đơn thật cần phần chênh lớn hơn mới qua được bước chấm rủi ro, như bài tín dụng sẽ cho thấy.</p>",
+    "body": "<p>30 ngày sau ngày giao, nhà rang trả TechCoop 1,025 tỷ. Nhà rang hết nợ.</p>\n<p>Phần chênh 25 triệu đã nằm sẵn trong hoá đơn bán từ ngày ký; nó <strong>không tăng thêm theo ngày</strong>. Trong 25 đó có phí cho 30 ngày TechCoop bỏ tiền ra trước. Đây là ví dụ tối giản: một đơn thật cần phần chênh lớn hơn mới qua được bước chấm rủi ro, như bài tín dụng sẽ cho thấy.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>TechCoop trả trước ngày 1, thu sau ngày 31. Phần chênh hoá đơn trả cho 30 ngày đó.</div>",
     "actors": [
      {
@@ -784,17 +784,17 @@
     ],
     "labels": [
      {
-      "x": 331.74999999999994,
+      "x": 341.79999999999995,
       "y": 298.34000000000003,
-      "w": 97.7,
+      "w": 77.6,
       "h": 24,
-      "text": "1.025 triệu",
+      "text": "1,025 tỷ",
       "kind": "money"
      }
     ],
     "metrics": {
      "day": "Ngày 31",
-     "paid": "1.000",
+     "paid": "1 tỷ",
      "owed": "0",
      "gp": "25"
     }
@@ -804,7 +804,7 @@
     "title": "Tình huống: nhà rang trả chậm",
     "tag": "Rủi ro",
     "tagClass": "ptag t-risk",
-    "body": "<p>Quay lại ngày 31, giả sử nhà rang chưa bán được hàng và không trả. Tới ngày 40 vẫn chưa có tiền: khoản nợ đã <strong>quá hạn</strong> 9 ngày, tức qua ngày phải trả 9 ngày mà chưa trả.</p>\n<p>HTX không bị ảnh hưởng: HTX đã nhận đủ tiền từ ngày 1. Người chịu là TechCoop: 1.000 triệu đã ra khỏi tài khoản, 25 triệu chưa về, và TechCoop vẫn trả lãi cho bên cho vay cho từng ngày chờ.</p>",
+    "body": "<p>Quay lại ngày 31, giả sử nhà rang chưa bán được hàng và không trả. Tới ngày 40 vẫn chưa có tiền: khoản nợ đã <strong>quá hạn</strong> 9 ngày, tức qua ngày phải trả 9 ngày mà chưa trả.</p>\n<p>HTX không bị ảnh hưởng: HTX đã nhận đủ tiền từ ngày 1. Người chịu là TechCoop: 1 tỷ đã ra khỏi tài khoản, 25 triệu chưa về, và TechCoop vẫn trả lãi cho bên cho vay cho từng ngày chờ.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>Rủi ro khách không trả nằm ở TechCoop, không nằm ở HTX. Vì vậy TechCoop phải kiểm khách trước khi bán chịu.</div>",
     "actors": [
      {
@@ -903,8 +903,8 @@
     ],
     "metrics": {
      "day": "Ngày 40",
-     "paid": "1.000",
-     "owed": "1.025",
+     "paid": "1 tỷ",
+     "owed": "1,025 tỷ",
      "gp": "0"
     }
    },
@@ -913,7 +913,7 @@
     "title": "Hai từ bạn sẽ nghe mỗi ngày: giải ngân và dư nợ",
     "tag": "Khái niệm",
     "tagClass": "ptag t-concept",
-    "body": "<p>Lần TechCoop trả 1.000 triệu cho HTX gọi là <strong>giải ngân</strong>. Trong nhà hay nói \"trả thay khách\". Về pháp lý, TechCoop trả hoá đơn mua của chính mình, còn khách nợ hoá đơn bán; vì vậy phí nằm trong giá bán. Số nhà rang còn nợ, 1.025 triệu, gọi là <strong>dư nợ</strong>.</p>\n<p>Công ty tự mô tả mình là nhà điều phối cung ứng nông sản có công nghệ hỗ trợ, không phải công ty tài chính: trả chậm là một điều khoản trong thương vụ, không phải khoản vay riêng. Nhưng tiền chạy giống một khoản vay (ra trước, về sau, có thể trễ), nên người trong nhà và hệ thống dùng từ của bên cho vay: giải ngân, dư nợ, quá hạn.</p>",
+    "body": "<p>Lần TechCoop trả 1 tỷ cho HTX gọi là <strong>giải ngân</strong>. Trong nhà hay nói \"trả thay khách\". Về pháp lý, TechCoop trả hoá đơn mua của chính mình, còn khách nợ hoá đơn bán; vì vậy phí nằm trong giá bán. Số nhà rang còn nợ, 1,025 tỷ, gọi là <strong>dư nợ</strong>.</p>\n<p>Công ty tự mô tả mình là nhà điều phối cung ứng nông sản có công nghệ hỗ trợ, không phải công ty tài chính: trả chậm là một điều khoản trong thương vụ, không phải khoản vay riêng. Nhưng tiền chạy giống một khoản vay (ra trước, về sau, có thể trễ), nên người trong nhà và hệ thống dùng từ của bên cho vay: giải ngân, dư nợ, quá hạn.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>Giải ngân là tiền ra khỏi TechCoop cho một đơn. Dư nợ là số khách còn nợ. Bên ngoài, TechCoop mua và bán; bên trong, TechCoop theo dõi như bên cho vay.</div>",
     "actors": [
      {
@@ -1000,8 +1000,8 @@
     "labels": [],
     "metrics": {
      "day": "Ngày 40",
-     "paid": "1.000",
-     "owed": "1.025",
+     "paid": "1 tỷ",
+     "owed": "1,025 tỷ",
      "gp": "0"
     }
    },
@@ -1096,8 +1096,8 @@
     "labels": [],
     "metrics": {
      "day": "Ngày 40",
-     "paid": "1.000",
-     "owed": "1.025",
+     "paid": "1 tỷ",
+     "owed": "1,025 tỷ",
      "gp": "0"
     }
    }
@@ -1194,12 +1194,12 @@
    {
     "id": "os",
     "label": "Dư nợ FarmNet ghi",
-    "unit": "triệu VND"
+    "unit": "VND"
    },
    {
     "id": "disb",
     "label": "FarmLink đã chi",
-    "unit": "triệu VND"
+    "unit": "VND"
    },
    {
     "id": "ev",
@@ -1209,11 +1209,11 @@
   ],
   "steps": [
    {
-    "short": "Cần 1.000",
-    "title": "Đơn đã có hiệu lực, nhà cung cấp cần 1.000 hôm nay",
+    "short": "Cần 1 tỷ",
+    "title": "Đơn đã có hiệu lực, nhà cung cấp cần 1 tỷ hôm nay",
     "tag": "Vấn đề",
     "tagClass": "ptag t-problem",
-    "body": "<p>Đơn cà phê ở bài trước đã Active: TechCoop mua của HTX 1.000 triệu, bán cho khách 1.025 triệu, khách trả sau 30 ngày. HTX đã giao hàng và cần được trả. Số liệu minh hoạ.</p>\n<p>BO tạo một <strong>đề nghị giải ngân</strong> (DR, disbursement request) trên FarmNet. Tiền thật thì nằm ở ngân hàng; tới cuối bài, chỉ dòng tiền ở ngân hàng mới chứng minh tiền đã đi.</p>",
+    "body": "<p>Đơn cà phê ở bài trước đã Active: TechCoop mua của HTX 1 tỷ, bán cho khách 1,025 tỷ, khách trả sau 30 ngày. HTX đã giao hàng và cần được trả. Số liệu minh hoạ.</p>\n<p>BO tạo một <strong>đề nghị giải ngân</strong> (DR, disbursement request) trên FarmNet. Tiền thật thì nằm ở ngân hàng; tới cuối bài, chỉ dòng tiền ở ngân hàng mới chứng minh tiền đã đi.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>Ghi một khoản giải ngân, chi nó và chứng minh nó là ba việc ở ba nơi khác nhau.</div>",
     "actors": [
      {
@@ -1265,7 +1265,7 @@
     "title": "BO điền đủ rồi gửi kiểm",
     "tag": "Cách làm",
     "tagClass": "ptag t-how",
-    "body": "<p>BO điền khách, SO, nguồn vốn, ngày giải ngân, kỳ hạn, số tiền chi 1.000 và số khách phải trả 1.025, rồi bấm TO CHECK. DR sang <code>to_check (To check)</code>.</p>\n<p>FarmNet chặn nếu thiếu ngày giải ngân, nếu DR không ở nháp, hoặc nếu số còn lại để chi hay để thu bị âm.</p>",
+    "body": "<p>BO điền khách, SO, nguồn vốn, ngày giải ngân, kỳ hạn, số tiền chi 1 tỷ và số khách phải trả 1,025 tỷ, rồi bấm TO CHECK. DR sang <code>to_check (To check)</code>.</p>\n<p>FarmNet chặn nếu thiếu ngày giải ngân, nếu DR không ở nháp, hoặc nếu số còn lại để chi hay để thu bị âm.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>Người đề nghị là BO; từ đây DR chờ một người có quyền xác nhận.</div>",
     "actors": [
      {
@@ -1315,10 +1315,10 @@
    },
    {
     "short": "Confirm",
-    "title": "Người có quyền xác nhận, FarmNet ghi khách nợ 1.025",
+    "title": "Người có quyền xác nhận, FarmNet ghi khách nợ 1,025 tỷ",
     "tag": "Cách làm",
     "tagClass": "ptag t-how",
-    "body": "<p>Người thuộc nhóm duyệt giải ngân bấm CONFIRM. DR sang <code>confirmed (Confirmed)</code> và FarmNet ghi số khách sẽ nợ: 1.025, bằng số phải trả, không phải 1.000.</p>\n<p>Server chỉ kiểm nguồn vốn, ngày và loại Fast. Nó <strong>không</strong> kiểm người confirm khác người đã bấm To Check, và <strong>không</strong> kiểm DR đang ở To check: chỉ giao diện ẩn nút ở trạng thái khác.</p>",
+    "body": "<p>Người thuộc nhóm duyệt giải ngân bấm CONFIRM. DR sang <code>confirmed (Confirmed)</code> và FarmNet ghi số khách sẽ nợ: 1,025 tỷ, bằng số phải trả, không phải 1 tỷ.</p>\n<p>Server chỉ kiểm nguồn vốn, ngày và loại Fast. Nó <strong>không</strong> kiểm người confirm khác người đã bấm To Check, và <strong>không</strong> kiểm DR đang ở To check: chỉ giao diện ẩn nút ở trạng thái khác.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>Tách quyền người đề nghị và người duyệt là chính sách, không phải luật trong code: một người có cả hai quyền tự làm được cả hai bước.</div>",
     "actors": [
      {
@@ -1361,7 +1361,7 @@
     "metrics": {
      "fnstate": "confirmed",
      "flstatus": "—",
-     "os": "1.025",
+     "os": "1,025 tỷ",
      "disb": "0",
      "ev": "—"
     }
@@ -1431,7 +1431,7 @@
     "metrics": {
      "fnstate": "confirmed",
      "flstatus": "—",
-     "os": "1.025",
+     "os": "1,025 tỷ",
      "disb": "0",
      "ev": "—"
     }
@@ -1508,7 +1508,7 @@
     "metrics": {
      "fnstate": "confirmed",
      "flstatus": "—",
-     "os": "1.025",
+     "os": "1,025 tỷ",
      "disb": "0",
      "ev": "disbursement.updated"
     }
@@ -1591,7 +1591,7 @@
     "metrics": {
      "fnstate": "confirmed",
      "flstatus": "new",
-     "os": "1.025",
+     "os": "1,025 tỷ",
      "disb": "0",
      "ev": "disbursement.updated"
     }
@@ -1678,7 +1678,7 @@
     "metrics": {
      "fnstate": "confirmed",
      "flstatus": "new",
-     "os": "1.025",
+     "os": "1,025 tỷ",
      "disb": "0",
      "ev": "disbursement.updated"
     }
@@ -1770,17 +1770,17 @@
     "metrics": {
      "fnstate": "approve",
      "flstatus": "active",
-     "os": "1.025",
+     "os": "1,025 tỷ",
      "disb": "0",
      "ev": "disbursement.settled"
     }
    },
    {
     "short": "Chi tiền",
-    "title": "Treasury chi 1.000 từ tài khoản ngân hàng",
+    "title": "Treasury chi 1 tỷ từ tài khoản ngân hàng",
     "tag": "Cách làm",
     "tagClass": "ptag t-how",
-    "body": "<p>Treasury đánh dấu lệnh chi trên FarmNet rồi chuyển 1.000 triệu từ tài khoản TechCoop cho HTX qua ngân hàng. Đánh dấu trên FarmNet chưa phải bằng chứng; tiền đi hay chưa là chuyện của ngân hàng.</p>",
+    "body": "<p>Treasury đánh dấu lệnh chi trên FarmNet rồi chuyển 1 tỷ từ tài khoản TechCoop cho HTX qua ngân hàng. Đánh dấu trên FarmNet chưa phải bằng chứng; tiền đi hay chưa là chuyện của ngân hàng.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>Không màn hình nào của TechCoop chuyển tiền: tiền chỉ đi khi ngân hàng thực hiện lệnh.</div>",
     "actors": [
      {
@@ -1856,18 +1856,18 @@
     ],
     "labels": [
      {
-      "x": -145.02105112678694,
+      "x": -131.62105112678694,
       "y": 450.46859686325877,
-      "w": 158,
+      "w": 131.2,
       "h": 24,
-      "text": "chi 1.000 tr cho HTX",
+      "text": "chi 1 tỷ cho HTX",
       "kind": "money"
      }
     ],
     "metrics": {
      "fnstate": "approve",
      "flstatus": "active",
-     "os": "1.025",
+     "os": "1,025 tỷ",
      "disb": "0",
      "ev": "disbursement.settled"
     }
@@ -1877,7 +1877,7 @@
     "title": "bank-service ghi biến động và báo FarmLink",
     "tag": "Cách làm",
     "tagClass": "ptag t-how",
-    "body": "<p>bank-service là service nhận báo cáo từ ngân hàng. Thấy tài khoản TechCoop vừa bị trừ 1.000, nó ghi một <strong>biến động</strong> và phát sự kiện. FarmLink nhận và tạo một giao dịch ngân hàng loại chi; phí, chuyển nội bộ và chuyển giữa tài khoản của chính TechCoop bị bỏ qua.</p>",
+    "body": "<p>bank-service là service nhận báo cáo từ ngân hàng. Thấy tài khoản TechCoop vừa bị trừ 1 tỷ, nó ghi một <strong>biến động</strong> và phát sự kiện. FarmLink nhận và tạo một giao dịch ngân hàng loại chi; phí, chuyển nội bộ và chuyển giữa tài khoản của chính TechCoop bị bỏ qua.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>Bằng chứng tiền đã đi đến từ ngân hàng, qua bank-service, không từ người bấm nút.</div>",
     "actors": [
      {
@@ -1983,7 +1983,7 @@
     "metrics": {
      "fnstate": "approve",
      "flstatus": "active",
-     "os": "1.025",
+     "os": "1,025 tỷ",
      "disb": "0",
      "ev": "movement.recorded"
     }
@@ -1993,7 +1993,7 @@
     "title": "Gắn giao dịch vào khoản giải ngân và post",
     "tag": "Cách làm",
     "tagClass": "ptag t-how",
-    "body": "<p>Người dùng FarmLink gắn giao dịch chi 1.000 vào bản giải ngân rồi post. Số đã chi của FarmLink bằng tổng giao dịch chi đã post: 1.000, đủ số phải chi. Dư nợ vẫn 1.025 vì khách chưa trả đồng nào.</p>\n<p>FarmLink báo FarmNet DR đã sang <code>disbursed (Disbursed)</code>. Câu chuyện khách trả nợ tiếp ở bài sau.</p>",
+    "body": "<p>Người dùng FarmLink gắn giao dịch chi 1 tỷ vào bản giải ngân rồi post. Số đã chi của FarmLink bằng tổng giao dịch chi đã post: 1 tỷ, đủ số phải chi. Dư nợ vẫn 1,025 tỷ vì khách chưa trả đồng nào.</p>\n<p>FarmLink báo FarmNet DR đã sang <code>disbursed (Disbursed)</code>. Câu chuyện khách trả nợ tiếp ở bài sau.</p>",
     "key": "<div class=\"kh\">Ý chính</div><div>Disbursed nghĩa là đã có dòng tiền chi được post khớp đủ số, không phải ai đó bấm \"đã chi\".</div>",
     "actors": [
      {
@@ -2095,8 +2095,8 @@
     "metrics": {
      "fnstate": "disbursed",
      "flstatus": "active",
-     "os": "1.025",
-     "disb": "1.000",
+     "os": "1,025 tỷ",
+     "disb": "1 tỷ",
      "ev": "disbursement.settled"
     }
    },
@@ -2207,8 +2207,8 @@
     "metrics": {
      "fnstate": "disbursed",
      "flstatus": "active",
-     "os": "1.025",
-     "disb": "1.000",
+     "os": "1,025 tỷ",
+     "disb": "1 tỷ",
      "ev": "disbursement.settled"
     }
    },
@@ -2323,8 +2323,8 @@
     "metrics": {
      "fnstate": "disbursed",
      "flstatus": "active",
-     "os": "1.025",
-     "disb": "1.000",
+     "os": "1,025 tỷ",
+     "disb": "1 tỷ",
      "ev": "disbursement.settled"
     }
    },
@@ -2422,8 +2422,8 @@
     "metrics": {
      "fnstate": "disbursed",
      "flstatus": "active",
-     "os": "1.025",
-     "disb": "1.000",
+     "os": "1,025 tỷ",
+     "disb": "1 tỷ",
      "ev": "disbursement.settled"
     }
    }

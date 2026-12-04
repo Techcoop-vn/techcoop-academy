@@ -7,7 +7,7 @@ minutes: 7
 roles: [all]
 prereq: [techcoop-middle-story]
 scene: cast
-summary: Đi lại đơn 10 tấn cà phê 1.000 triệu để gặp bảy vai chạm vào nó trước khi tiền đi, và xem chuyện gì xảy ra khi một người vừa lập vừa duyệt.
+summary: Đi lại đơn 10 tấn cà phê 1 tỷ để gặp bảy vai chạm vào nó trước khi tiền đi, và xem chuyện gì xảy ra khi một người vừa lập vừa duyệt.
 verified: 2026-11-26
 goals:
   - Viết đầy đủ tên của AM, BO, CO, OM, QC, FinOps, Treasury và nói mỗi vai làm gì cho một đơn
@@ -23,7 +23,7 @@ sources:
 
 ```reveal
 title: 1. Đơn 10 tấn cà phê: ai là khách, ai là nhà cung cấp?
-Nhà rang Biên Hoà là **khách hàng** (nợ 1.025 triệu); HTX Cư M'gar là **nhà cung cấp** (nhận 1.000 triệu khi đã giao).
+Nhà rang Biên Hoà là **khách hàng** (nợ 1,025 tỷ); HTX Cư M'gar là **nhà cung cấp** (nhận 1 tỷ khi đã giao).
 ```
 
 ```reveal
@@ -44,7 +44,7 @@ AM → BO → CO → OM → FinOps → Treasury; QC chen giữa duyệt đơn v�
 ```
 
 ```reveal
-title: 3. "Hai mũ": bước nào lẽ ra chặn 1.000 triệu đi sai?
+title: 3. "Hai mũ": bước nào lẽ ra chặn 1 tỷ đi sai?
 FinOps: kiểm tài khoản đúng tên HTX, khớp chứng từ.
 ```
 

@@ -22,7 +22,7 @@ sources:
 ## Khởi động
 
 ```reveal
-title: 1. Hoá đơn 1.025 triệu chưa trả: là tiền chưa?
+title: 1. Hoá đơn 1,025 tỷ chưa trả: là tiền chưa?
 Chưa, đó là **phải thu**; chỉ tiền hiện trên sao kê mới là tiền.
 ```
 
@@ -37,7 +37,7 @@ Kiểm bằng thanh số liệu trên sân khấu.
 
 ```reveal
 title: 1. Nhà rang trả chậm 9 ngày. Ai trả lãi bên cho vay?
-TechCoop: HTX đã nhận đủ 1.000 triệu từ ngày 1, lãi chạy trên sổ TechCoop.
+TechCoop: HTX đã nhận đủ 1 tỷ từ ngày 1, lãi chạy trên sổ TechCoop.
 ```
 
 ```reveal
@@ -71,10 +71,10 @@ Vẫn 25 triệu, phần chênh sẵn trong hoá đơn, không cộng theo ngày
 ! Bên được trả ngay là nhà cung cấp.
 
 ? "Dư nợ" của nhà rang ở ngày 15?
-- 1.000 triệu, đã trả HTX
+- 1 tỷ, đã trả HTX
 - 25 triệu, phần chênh
-+ 1.025 triệu, hoá đơn chưa trả
-! 1.000 là khoản giải ngân TechCoop đã trả HTX.
++ 1,025 tỷ, hoá đơn chưa trả
+! 1 tỷ là khoản giải ngân TechCoop đã trả HTX.
 
 ? Vì sao trong nhà nói "giải ngân", "dư nợ"?
 - Pháp lý là cho nhà rang vay

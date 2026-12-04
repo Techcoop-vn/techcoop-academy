@@ -148,7 +148,7 @@ title: Báo lỗi mẫu
 | Mong đợi | Server từ chối cả hai |
 | Thực tế (code) | Ghi `state = confirmed` (`services/farmnet/src/farmnet_sale_order/models/disbursement.py:1033-1078`); chỉ giao diện chặn nút (`services/farmnet/src/farmnet_sale_order/views/disbursement_views.xml:128`); `to_check_uid` không được so (`services/farmnet/src/farmnet_sale_order/models/disbursement.py:1145-1151`) |
 | Oracle | state, `to_check_uid`, `confirm_uid` |
-| Tác động | DR 1.000 triệu (minh hoạ) sang FarmLink chi |
+| Tác động | DR 1 tỷ (minh hoạ) sang FarmLink chi |
 | Kiểm soát gãy | Tách người kiểm và người duyệt |
 | Mức độ, bằng chứng | Cao; mức đọc code, cần chạy lại trên FarmNet worktree |
 ```

@@ -249,8 +249,14 @@ function isoBuild(tl, P, D, T, END, opt) {
       cur[id] = v;
     });
   });
-  var num = function (v) { var m = /^(\D*?)(\d[\d.]*)$/.exec(v || ""); return m ? { p: m[1], n: +m[2].replace(/\./g, "") } : null; };
-  var fmt = function (p, n) { return p + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+  var num = function (v) {
+    var m = /^(\D*?)(\d[\d.]*)(?:,(\d+))?(\D*)$/.exec(v || "");
+    return m ? { p: m[1], n: +(m[2].replace(/\./g, "") + "." + (m[3] || "0")), d: (m[3] || "").length, s: m[4] } : null;
+  };
+  var fmt = function (p, n, d, s) {
+    var f = n.toFixed(d).split("."), i = f[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return p + i + (d ? "," + f[1] : "") + s;
+  };
   var mids = Object.keys(D.pre);
   var draw = function (t) {
     mids.forEach(function (id) {
@@ -258,7 +264,7 @@ function isoBuild(tl, P, D, T, END, opt) {
       changes.forEach(function (c) {
         if (c.id !== id || t < c.t) return;
         var a = num(c.from), b = num(c.to), u = Math.min(1, (t - c.t) / 0.6);
-        txt = a && b && a.p === b.p && u < 1 ? fmt(b.p, a.n + (b.n - a.n) * (1 - Math.pow(1 - u, 3))) : c.to;
+        txt = a && b && a.p === b.p && (a.s === b.s || !a.n || !b.n) && u < 1 ? fmt(b.p, a.n + (b.n - a.n) * (1 - Math.pow(1 - u, 3)), Math.max(a.d, b.d), b.s || a.s) : c.to;
       });
       var el = $("mv-" + id);
       if (el && el.textContent !== txt) el.textContent = txt;
