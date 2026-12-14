@@ -7,7 +7,7 @@ minutes: 14
 roles: [backend, odoo, frontend, mobile, data, qa, devops, pm]
 prereq: [architecture-principles]
 summary: Khung kiểm chứng của repo kiến trúc áp vào một thay đổi thật - phân loại trivial hay cần alignment, Job rồi Approach rồi Details, duyệt kế hoạch trước code, tìm consumer ngoài repo, chọn kiểm tra theo rủi ro, mức bằng chứng và PR stack. Bài tập phân loại năm thay đổi.
-verified: 2026-11-26
+verified: 2026-12-14
 goals:
   - Phân loại một thay đổi là trivial hay cần alignment bằng ngưỡng 500 dòng và danh sách vùng rủi ro
   - Viết được ba câu Job, Approach, Details cho một thay đổi và nói vì sao phải chốt theo thứ tự đó
@@ -119,8 +119,8 @@ Phân loại từng thay đổi: trivial hay alignment, vùng rủi ro, đườn
 title: Đáp án
 | # | Phân loại | Đường review | Bằng chứng bắt buộc |
 |---|---|---|---|
-| 1 | Trivial | Chỉ review code | Ảnh màn hình; pre-commit kiểm i18n (`.husky/pre-commit:60-61`, `services/bizapp_next/package.json:34`) |
-| 2 | Alignment: contract | Review code nếu đã chốt | CI chạy lane FarmHub, Anchor, Cerify khi `services/tc-services/proto/` đổi (`scripts/ci/detect-changes.sh:339-345`); số field liên tiếp (`tc-api:CLAUDE.md:133`) |
+| 1 | Trivial | Chỉ review code | Ảnh màn hình; i18n kiểm ở CI, không ở pre-commit (`services/bizapp_next/package.json:28`, `scripts/ci/run-pre-commit.py:363-366`) |
+| 2 | Alignment: contract | Review code nếu đã chốt | CI chạy lane FarmHub, Anchor, Cerify khi `services/tc-services/proto/` đổi (`scripts/ci/change-routing/contract-inputs.tsv:21-25`); số field liên tiếp (`tc-api:CLAUDE.md:133`) |
 | 3 | Alignment: migration, tiền | Người review quyết định | Tổng trước sau, idempotent (`arch:verification.md:104`); SQL có guard (`services/farmgate/CLAUDE.md:98-99`); rollback (`plugins:plugins/techcoop-workflow/skills/pr-readiness/references/pr-body.md:87-89`) |
 | 4 | Alignment: auth, fail-open | Người review quyết định | Nêu thành quyết định (`arch:verification.md:58-62`); test từ chối (`arch:verification.md:107`) |
 | 5 | Alignment: trên 500 dòng | Review code sau khi đồng ý | Không chia nhỏ né ngưỡng (`arch:verification.md:11-13`) |

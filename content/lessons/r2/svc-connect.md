@@ -7,7 +7,7 @@ minutes: 12
 roles: [mobile, backend, frontend, qa]
 prereq: [integration-patterns]
 summary: TechCoop Connect là app cho khách hàng của TechCoop. Bài đi qua các mảnh của nó (app Expo, anchor-server với hai process, zalo-admin, hai proxy Zalo), ba mặt API của anchor-server và cách mỗi mặt xác thực, dữ liệu anchor-server giữ và không giữ, đường đi của Zalo, và ràng buộc bản app cũ còn nằm trên máy khách. Lab chạy test của lớp chặn ghi và lớp kiến trúc.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Vẽ các mảnh của Connect và nói mảnh nào gọi mảnh nào, bằng giao thức gì
   - Với mỗi mặt API của anchor-server, nói ai gọi và request được xác thực bằng gì
@@ -37,7 +37,7 @@ title: Các mảnh của TechCoop Connect
 3. zalo-admin > anchor-server : Nhân viên qua admin API @ arch:services/zalo-admin.md:3-11 :: zalo-admin không có dữ liệu.
 4. farmhub > anchor-server : Đưa khách mới lên Connect @ services/anchor-server/cmd/server/main.go:269-283 :: Khoá dùng chung, không JWT.
 5. anchor-server > tc-services : Hỏi khách, đơn, giải ngân, giấy tờ @ services/anchor-server/internal/adapters/clients/grpc/tcgrpc/client.go:99-104
-6. service-bus > anchor-server : Nhận sự kiện @ services/anchor-server/cmd/server/main.go:930-933 :: Bốn subscriber trong process server.
+6. service-bus > anchor-server : Nhận sự kiện @ services/anchor-server/cmd/server/server.go:44-47 :: Bốn subscriber trong process server.
 7. anchor-server > vng-proxy : API Zalo cần IP Việt Nam @ services/vng-proxy/main.go:1-3
 8. anchor-server > zalo : Nhắn nhóm Zalo của khách @ services/anchor-server/internal/adapters/clients/zalo_client.go:35-40
 9. anchor-server > firebase : Push qua FCM @ services/anchor-server/docs/ARCHITECTURE.md:295-299 :: Tắt mặc định cho thông báo giải ngân.
@@ -80,7 +80,7 @@ title: Các mảnh của TechCoop Connect
 |---|---|
 | Không giữ bản danh sách khách riêng | `arch:services/anchor-server.md:12-14` |
 | `core` không phụ thuộc ra ngoài | `services/anchor-server/CLAUDE.md:6-10` |
-| Tài liệu nói phát sự kiện; code chỉ nhận | `services/anchor-server/cmd/server/main.go:930-933` |
+| Tài liệu nói phát sự kiện; code chỉ nhận | `services/anchor-server/cmd/server/server.go:44-47` |
 
 ### 3. Zalo và bản app cũ
 
@@ -173,4 +173,4 @@ Số phiên bản trong khoá cache (`v5` hôm nay) (`services/anchor-server/int
 ## Đọc thêm
 
 - `services/anchor-server/docs/ARCHITECTURE.md`: phân lớp, quyền xem đơn, thông báo.
-- `services/anchor-server/cmd/server/main.go`: route và middleware từng nhóm.
+- `services/anchor-server/cmd/server/routes.go`: route và middleware từng nhóm.

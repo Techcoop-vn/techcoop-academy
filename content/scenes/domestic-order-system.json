@@ -71,7 +71,7 @@
       "metrics": { "stage": "draft (To Check)", "so": "sale", "ev": "order.changed" },
       "cite": [
         "services/farmnet/src/agreement/models/agreement.py:883-916",
-        "services/farmnet/src/farmnet_event_bus/models/sale_order.py:39-43"
+        "services/farmnet/src/farmnet_event_bus/models/sale_order.py:38-42"
       ]
     },
     {
@@ -104,7 +104,7 @@
       "cite": [
         "services/farmnet/src/agreement/models/agreement.py:935-957",
         "services/farmnet/src/agreement/models/agreement.py:1026-1036",
-        "services/farmnet/src/farmnet_event_bus/models/agreement.py:117-127"
+        "services/farmnet/src/farmnet_event_bus/models/agreement.py:115-125"
       ]
     },
     {
@@ -258,7 +258,7 @@
       "cite": [
         "services/farmnet/src/agreement/wizard/agreement_feedback_wizard.py:41-58",
         "services/farmnet/src/agreement/models/agreement.py:1084-1115",
-        "services/farmnet/src/agreement/models/sale_order.py:201-205"
+        "services/farmnet/src/agreement/models/sale_order.py:199-203"
       ]
     },
     {

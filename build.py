@@ -160,7 +160,7 @@ def cite_html(code, ctx):
         return None
     repo, path, line = m.group("repo"), m.group("path"), m.group("line")
     if not repo:
-        if not re.match(r"^(services|integration|scripts|deploy|docs|tools)/", path):
+        if not re.match(r"^(services|integration|scripts|deploy|docs|tools|\.github|\.husky)/", path):
             return None
         repo = "tc-api"
     if any(c in path for c in "<>*{}…") or path.endswith("."):
@@ -759,6 +759,7 @@ def load_lessons():
             "text": text,
             "_links": ctx.links,
             "_file": where,
+            "_valid_until": str(meta.get("valid_until") or ""),
         }
     return lessons
 
@@ -1093,6 +1094,55 @@ def validate(data):
         for end in (e.get("from"), e.get("to")):
             if end not in nodes:
                 err("system.json", "edge uses unknown node '%s'" % end)
+    check_core_prereqs(cur, lessons)
+    check_fact_dates(data["lessons"], datetime.date.today())
+
+
+SHARED_PARTS = {"p0", "m1", "m2", "m3", "m4", "k1", "k2"}
+
+
+def check_core_prereqs(cur, lessons):
+    """A role's core lesson may only require lessons in that role's core, or shared lessons (roles [all] in p0, m1-m4, k1-k2)."""
+    part_of = {lid: p["id"] for p in cur.get("parts", []) for lid in p.get("lessons", [])}
+    shared = {lid for lid, l in lessons.items() if "all" in l["roles"] and part_of.get(lid) in SHARED_PARTS}
+    for role in cur.get("roles", []):
+        core = (role.get("branch") or {}).get("core") or []
+        for lid in core:
+            if lid not in lessons:
+                continue
+            for p in lessons[lid]["prereq"]:
+                if p in lessons and p not in core and p not in shared:
+                    err(lessons[lid]["_file"], "prerequisite '%s' is neither in role '%s' core nor a shared lesson" % (p, role.get("id")))
+
+
+def check_fact_dates(lesson_list, today):
+    """facts.valid_until (plan.json lessons[].facts, or valid_until in lesson front matter) must be ISO and not passed.
+
+    A passed date is a warning, not an error: confirming the fact is the owner's call, and one fact was already
+    past its date when this check was added. Make it err() once content/plan.json has no expired facts.
+    """
+    found = []
+    for item in load_json("plan.json", {}).get("lessons", []):
+        facts = item.get("facts")
+        for fact in facts if isinstance(facts, list) else [facts]:
+            if isinstance(fact, dict) and fact.get("valid_until"):
+                found.append(("plan.json", item["id"], fact))
+    for l in lesson_list:
+        if l.get("_valid_until"):
+            found.append((l["_file"], l["id"], {"valid_until": l["_valid_until"]}))
+    for where, lid, fact in found:
+        raw = str(fact["valid_until"])
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+            err(where, "lesson '%s': facts.valid_until must be YYYY-MM-DD, got %r" % (lid, raw))
+            continue
+        try:
+            until = datetime.date.fromisoformat(raw)
+        except ValueError:
+            err(where, "lesson '%s': facts.valid_until is not a real date: %s" % (lid, raw))
+            continue
+        if until < today:
+            warn(where, "lesson '%s': facts.valid_until %s has passed; %s must confirm the fact" % (
+                lid, raw, fact.get("owner") or "its owner"))
 
 
 def check_citations(repo_root):
@@ -1132,7 +1182,8 @@ def check_make_targets(data, repo_root):
         for mk in list(base.glob("Makefile")) + list(base.glob("*.mk")) + list(base.glob("*/Makefile")) + \
                 list(base.glob("services/*/Makefile")) + list(base.glob("services/*/*.mk")) + \
                 list(base.glob("services/*/*/Makefile")) + list(base.glob("services/*/make/*.mk")) + \
-                list(base.glob("make/*.mk")) + list(base.glob("services/*/frontend/Makefile")):
+                list(base.glob("make/*.mk")) + list(base.glob("services/*/frontend/Makefile")) + \
+                list(base.glob("integration/e2e/*/*.mk")) + list(base.glob("integration/e2e/*/Makefile")):
             try:
                 for l in mk.open(encoding="utf-8", errors="replace"):
                     m = re.match(r"^([A-Za-z0-9][\w.-]*(?:\s+[A-Za-z0-9][\w.-]*)*)\s*:(?!=)", l)
@@ -1212,6 +1263,7 @@ def build(args):
     for l in data["lessons"]:
         l.pop("_links", None)
         l.pop("_file", None)
+        l.pop("_valid_until", None)
 
     if args.dry:
         print("dry run: nothing written")

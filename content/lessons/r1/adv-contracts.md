@@ -7,7 +7,7 @@ minutes: 13
 roles: [backend, odoo, frontend, mobile, data]
 prereq: [adv-cross-service-change]
 summary: Proto, OpenAPI, GraphQL và schema sự kiện là code. Nguyên tắc 9–10 - breaking change được khi producer và mọi consumer deploy cùng nhau, giữ tương thích ngược khi có app mobile đã phát hành, bên ngoài hoặc tin đã nằm trong hàng đợi. Bản đồ consumer của một proto tc-services, kể cả bản chép Python ở FarmNet, FarmLink, FarmGate đã lệch; CI chỉ fan-out tới FarmHub, Anchor, Cerify và không chạy buf breaking, nên buf breaking là việc của bạn ở local.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Nói một thay đổi contract là breaking hay không, và nếu breaking thì đi đường deploy cùng nhau hay thêm, chuyển, bỏ
   - Liệt kê mọi nơi một proto của tc-services được dùng, kể cả bản chép Python và cách mỗi nơi sinh lại code
@@ -109,8 +109,8 @@ caption: Đổi services/tc-services/proto chỉ kéo theo lane FarmHub, Anchor,
 
 | Khi đổi | CI chạy | Nguồn |
 |---|---|---|
-| Proto, `pkg/`, `go.mod` tc-services | FarmHub, Anchor, Cerify | `scripts/ci/detect-changes.sh:306-318` |
-| FarmNet, FarmLink, FarmGate | Chỉ khi thư mục mình đổi | `scripts/ci/detect-changes.sh:282-284` |
+| Proto, `pkg/`, `go.mod` tc-services | FarmHub, Anchor, Cerify | `scripts/ci/change-routing/contract-inputs.tsv:21-25`, `scripts/ci/change-routing/planner.sh:275-277` |
+| FarmNet, FarmLink, FarmGate | Chỉ khi thư mục mình đổi | `scripts/ci/change-routing/contract-inputs.tsv:9-18` |
 | Lane tc-services | `buf lint`, format; không `buf breaking` | `services/tc-services/Makefile:56-60` |
 | Lane ai-service | `buf breaking` cho `proto/ai` | `services/ai-service/scripts/ci.sh:13-23` |
 
@@ -170,7 +170,7 @@ title: Đáp án
 | 2 | Báo RPC bị xoá | Thêm, chuyển, rồi bỏ | FarmGate (`services/farmgate/salefarmgate/farmdigital_crm/models/order_risk_client.py:1-8`), FarmNet; ngoài CI |
 | 3 | Vẫn báo | Được nếu không ai đọc `kind` | Tìm `kind` ở mọi consumer |
 | 4 | Báo đổi kiểu | Deploy cùng hoặc field mới | Mọi consumer; xem [Đúng từng đồng](#l-adv-money-correctness) |
-| 5 | Không thấy | Không bỏ thẳng | Giữ field (`services/anchor-server/cmd/server/main.go:621-623`) |
+| 5 | Không thấy | Không bỏ thẳng | Giữ field (`services/anchor-server/cmd/server/routes.go:493-495`) |
 
 Câu 2 dễ sai nhất: CI xanh, production FarmGate, FarmNet gọi RPC không còn; xem [Đổi một proto an toàn](#l-lab-proto-change).
 ```
@@ -182,7 +182,7 @@ Câu 2 dễ sai nhất: CI xanh, production FarmGate, FarmNet gọi RPC không c
 - Có, CI test mọi service khi proto đổi
 - Có, lane FarmHub xanh là đủ
 + Không, CI không chạy lane FarmGate
-! Proto chỉ kéo FarmHub, Anchor, Cerify (`scripts/ci/detect-changes.sh:306-318`).
+! Proto chỉ kéo FarmHub, Anchor, Cerify (`scripts/ci/change-routing/contract-inputs.tsv:25`).
 
 ? FarmNet đã deploy mới nhất mà không thấy field mới. Vì sao?
 - Adapter FarmNet lọc field lạ

@@ -52,8 +52,8 @@
       "metrics": { "calls": "3" },
       "cite": [
         "services/anchor-server/internal/core/services/auth_service.go:360-393",
-        "services/anchor-server/cmd/server/main.go:347-352",
-        "services/anchor-server/cmd/server/main.go:76",
+        "services/anchor-server/cmd/server/routes.go:206-211",
+        "services/anchor-server/cmd/server/main.go:68",
         "services/anchor-server/internal/infrastructure/security/jwt_manager.go:87"
       ],
       "learned": [0]
@@ -70,7 +70,7 @@
       "flows": [{ "from": "phone", "to": "as", "kind": "request", "label": "đơn của tôi" }],
       "metrics": { "calls": "4" },
       "cite": [
-        "services/anchor-server/cmd/server/main.go:840",
+        "services/anchor-server/cmd/server/routes.go:720",
         "services/anchor-server/pkg/middleware/write_guard.go:14-63",
         "services/anchor-server/internal/adapters/http/sale_order_handler.go:158-188",
         "services/anchor-server/pkg/middleware/jwt_auth.go:222-229"
@@ -130,7 +130,8 @@
       "metrics": { "seen": "Đơn 627: đã giải ngân" },
       "cite": [
         "services/anchor-server/internal/core/domain/sale_order.go:18-62",
-        "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/order.go:588-605"
+        "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/order_aggregate.go:175-188",
+        "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/order_aggregate.go:61-68"
       ],
       "learned": [3]
     },
@@ -146,7 +147,7 @@
       "flows": [{ "from": "as", "to": "tcs", "kind": "request", "label": "chia nhóm theo DPD" }],
       "metrics": { "calls": "5", "seen": "+ 627 đến hạn trong 10 ngày" },
       "cite": [
-        "services/anchor-server/cmd/server/main.go:807",
+        "services/anchor-server/cmd/server/routes.go:686",
         "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/client.go:346-363",
         "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/mapper.go:444-458"
       ],
@@ -182,8 +183,8 @@
       "cite": [
         "arch:services/techcoop-connect-app.md:4-6",
         "arch:principles.md:32-36",
-        "services/anchor-server/cmd/server/main.go:61-62",
-        "services/anchor-server/cmd/server/main.go:297-306"
+        "services/anchor-server/cmd/server/main.go:52-53",
+        "services/anchor-server/cmd/server/routes.go:154-163"
       ],
       "learned": []
     },
@@ -201,7 +202,7 @@
       "cite": [
         "services/anchor-server/internal/adapters/asb/setup.go:39-47",
         "services/anchor-server/internal/adapters/asb/setup.go:128-156",
-        "services/anchor-server/cmd/server/main.go:930-933"
+        "services/anchor-server/cmd/server/server.go:44-47"
       ],
       "learned": [4]
     },
@@ -218,10 +219,11 @@
       "flows": [{ "from": "as", "to": "zalo", "kind": "data", "label": "nhắn nhóm Zalo" }],
       "metrics": { "seen": "+ tin Zalo ngày giải ngân" },
       "cite": [
-        "services/anchor-server/internal/core/services/disbursement_notification_service.go:61-186",
+        "services/anchor-server/internal/core/services/disbursement_notification_service.go:59-84",
+        "services/anchor-server/internal/core/services/disbursement_notification_flow.go:151-185",
         "services/anchor-server/docs/ARCHITECTURE.md:156-160",
         "services/anchor-server/docs/ARCHITECTURE.md:295-310",
-        "services/anchor-server/cmd/server/main.go:113"
+        "services/anchor-server/cmd/server/main.go:105"
       ],
       "learned": [4]
     },

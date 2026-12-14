@@ -7,14 +7,14 @@ minutes: 75
 roles: [devops]
 prereq: [adv-incident, adv-reliability, adv-security, cp-day60]
 summary: Capstone là một ticket thật mentor chọn quanh ngày 60 và bạn ship trước ngày 90 với design doc, PR, bằng chứng smoke và ghi chú rollback. Đề dự phòng yêu cầu mô tả đầy đủ đường đi của một service Go và của FarmGate từ merge tới production, nơi xem log, cách lùi, và một thay đổi Terraform qua PR; kèm rubric và lời giải mẫu cho mentor.
-verified: 2026-12-03
+verified: 2026-12-14
 goals:
   - Vẽ đường đi từ merge tới production của FarmHub và của FarmGate, chỉ đúng cổng duyệt của từng đường
   - Nói nơi xem log của một service Go và vì sao dòng log.Printf không thấy ở đâu
   - Viết kế hoạch lùi cho một bản phát hành có migration, nói phần nào lùi theo image và phần nào không
   - Mô tả một thay đổi Terraform từ PR tới apply và ghi nhận, không tự apply
 sources:
-  - tc-api:.github/workflows/release-production.yml
+  - tc-api:deploy/farmhub/Jenkinsfile.release-tag
   - services/farmgate/README.md
   - services/farmgate/docs/release-rollback.md
   - infra:AGENTS.md
@@ -26,7 +26,7 @@ sources:
 
 ```reveal
 title: 1. Vừa merge PR FarmHub vào main. Production đã đổi chưa?
-Chưa: workflow production chỉ chạy với tag `farmhub/v*` hoặc chạy tay, merge không tạo tag (`tc-api:.github/workflows/release-production.yml:25-33`, [Từ thay đổi tới production](#l-flow-change-to-prod-story)).
+Chưa: job phát hành chỉ chạy với tag `farmhub/v*`, merge không tạo tag (`tc-api:deploy/farmhub/Jenkinsfile.release-tag:11-14`, [Từ thay đổi tới production](#l-flow-change-to-prod-story)).
 ```
 
 ```reveal
@@ -57,7 +57,7 @@ Tới production | ba đường, ba cổng duyệt
     Merge vào main | production chưa đổi
     Tag farmhub/v* | bốn build image, có receipt
     Preprod | tự lên, không duyệt
-    production-gate | người duyệt, deploy Dokploy, gọi /api/health
+    duyệt Buzz | người duyệt, deploy Dokploy, gọi /api/health
   FarmGate: Odoo và frontend v2 | tc-api
     Lệnh deploy trên Buzz | Buzz tạo tag farmgate/vX.Y.Z
     Jenkins tag job | build, diễn tập bản mới và bản lùi
@@ -71,8 +71,8 @@ Tới production | ba đường, ba cổng duyệt
 
 | Đường | Lùi bằng | Nguồn |
 |---|---|---|
-| FarmHub, tc-services | Chạy tay workflow với `version_tag` cũ | `tc-api:.github/workflows/release-production.yml:25-33`, `tc-api:.github/workflows/release-production.yml:212` |
-| FarmGate | Runbook rollback, bản đã diễn tập | `services/farmgate/README.md:1546-1568`, `services/farmgate/docs/release-rollback.md` |
+| FarmHub, tc-services | Lệnh lùi Buzz về bản trước | `infra:jenkins/release-lib/CONTRACT.md:362-367` |
+| FarmGate | Runbook rollback, bản đã diễn tập | `services/farmgate/README.md:1660-1682`, `services/farmgate/docs/release-rollback.md` |
 | Terraform | Apply hoặc revert qua PR | `infra:AGENTS.md:84-125` |
 
 | Luật | Vì sao | Nguồn |
@@ -122,7 +122,7 @@ title: Bài nộp
 
 | Tiêu chí | Bắt buộc | Chưa đạt | Đạt |
 |---|---|---|---|
-| Đường Go | Có | Merge là lên production | Tag, bốn build, preprod, `production-gate`, health, deploy-watch |
+| Đường Go | Có | Merge là lên production | Tag, bốn image, preprod, duyệt Buzz, health, deploy-watch |
 | Đường FarmGate | Có | Dùng đường FarmHub | Buzz tạo tag, Jenkins diễn tập, duyệt riêng |
 | Log | Có | "Xem log trên server" | SigNoz; lưu log container trước redeploy |
 | Lùi và schema | Có | Lùi image là xong | Migration không lùi, receipt còn hạn |
@@ -137,9 +137,9 @@ title: Bài nộp
 title: Lời giải mẫu (mentor)
 | Phần | Đường đi và kiểm | Lùi | Nguồn |
 |---|---|---|---|
-| (a) tc-services | Tag, bốn build, preprod, chờ `production-gate`, `/api/health`, deploy-watch | `release-production.yml` với tag trước; cột ở lại, không `migrate-down` | `tc-api:.github/workflows/release-production.yml:212` |
-| (b) FarmGate | Buzz tạo tag `farmgate/vX.Y.Z`; Jenkins diễn tập; `approve production` | Bản đã diễn tập lùi; bản trước đọc được schema mới | `services/farmgate/README.md:1546-1568`, `services/farmgate/CLAUDE.md:94-101`, `REVIEW.md:55-61` |
-| Log | SigNoz; FarmGate qua skill `incident-triage` | Lưu bằng `compose-readLogs` hoặc `docker logs` | `CLAUDE.md:92`, `infra:docs/deployment-operations.md:138-143` |
+| (a) tc-services | Tag, job phát hành FarmHub build bốn image, preprod, duyệt Buzz, `/api/health`, deploy-watch | Lệnh lùi Buzz về bản trước; cột ở lại, không `migrate-down` | `tc-api:CLAUDE.md:97`, `infra:jenkins/release-lib/CONTRACT.md:335-367` |
+| (b) FarmGate | Buzz tạo tag `farmgate/vX.Y.Z`; Jenkins diễn tập; `approve production` | Bản đã diễn tập lùi; bản trước đọc được schema mới | `services/farmgate/README.md:1660-1682`, `services/farmgate/CLAUDE.md:98-105`, `REVIEW.md:55-61` |
+| Log | SigNoz; FarmGate qua skill `incident-triage` | Lưu bằng `compose-readLogs` hoặc `docker logs` | `CLAUDE.md:113`, `infra:docs/deployment-operations.md:138-143` |
 | (c) Terraform | Nhánh `infra/<chủ đề>`; `terraform fmt`, `terraform init -backend=false && terraform validate` | Apply plan đã lưu, `Applied at <sha>`, drift check; destroy lạ thì dừng | `infra:AGENTS.md` |
 | Không áp dụng | Uploads, AI | | |
 ```
@@ -160,9 +160,9 @@ title: Mentor kiểm khi chấm
 ```quiz
 ? Bản FarmHub mới lỗi. Lùi bằng cách nào?
 - Revert commit trên main rồi merge lại
-+ Chạy tay workflow production với tag trước
++ Lệnh lùi trên Buzz về bản trước
 - Start lại stack trên Dokploy
-! Lùi bằng `version_tag` cũ (`tc-api:.github/workflows/release-production.yml:25-33`); Dokploy lùi là `compose.deploy` (`infra:docs/deployment-operations.md:103`).
+! Buzz lùi về bản trước lần deploy mới nhất (`infra:jenkins/release-lib/CONTRACT.md:362-367`).
 
 ? Lùi image về bản cũ thì cột mới thêm sao?
 - Bị xoá vì chạy migrate down
@@ -171,7 +171,7 @@ title: Mentor kiểm khi chấm
 ! Entrypoint chỉ chạy `migrate up` (`REVIEW.md:55-61`).
 
 ? Ai duyệt bản FarmGate lên production?
-- Người duyệt production-gate của FarmHub
+- Người duyệt production FarmHub trên Buzz
 - Jenkins tự duyệt sau diễn tập
 + Người duyệt FarmGate trả lời trên Buzz
 ! Trả lời `approve production` trên Buzz (`services/farmgate/README.md:1546-1568`).

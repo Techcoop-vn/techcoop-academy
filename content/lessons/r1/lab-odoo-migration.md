@@ -6,8 +6,8 @@ kind: lab
 minutes: 30
 roles: [odoo]
 prereq: [lab-odoo-change]
-summary: Hai ERP cùng Odoo 16 nhưng có hai luật migration ngược nhau. Bài đặt hai luật cạnh nhau có nguồn, cho bạn chạy lại một migration FarmGate thật hai lần trên DB test để thấy idempotent và thấy migration không chạy khi version không đổi, rồi review hai PR sai luật.
-verified: 2026-12-02
+summary: FarmGate (Odoo 16) và FarmNet (Odoo 19) có hai luật migration ngược nhau. Bài đặt hai luật cạnh nhau có nguồn, cho bạn chạy lại một migration FarmGate thật hai lần trên DB test để thấy idempotent và thấy migration không chạy khi version không đổi, rồi review hai PR sai luật.
+verified: 2026-12-14
 goals:
   - Với một thay đổi cho trước, nói đúng có tăng version manifest hay không ở FarmGate và ở FarmNet, và vì sao
   - Chạy lại một migration FarmGate trên DB test bằng cách lùi latest_version, và chứng minh lần chạy thứ hai không ghi dòng nào
@@ -59,9 +59,9 @@ odoo -> db: ghi latest_version = version manifest
 ```seq
 title: Kẹp write-metadata của FarmNet
 actors: pre=pre-migration | post=post-migration | db=Bảng
-pre -> db: chụp id, write_date, write_uid @ services/farmnet/src/farmnet_sale_purchase/migrations/0.3/pre-migration.py:12-19
-post -> db: add_to_compute, flush @ services/farmnet/src/farmnet_sale_purchase/migrations/0.3/post-migration.py:15-25
-post -> db: khôi phục write_date, xoá bảng chụp
+pre -> db: chụp id, write_date, write_uid @ services/farmnet/src/farmnet_sale_order/migrations/19.0.1.1.2/pre-migration.py:5-18
+post -> db: add_to_compute, flush @ services/farmnet/src/farmnet_sale_order/migrations/19.0.1.1.2/post-migration.py:13-16
+post -> db: khôi phục write_date, xoá bảng chụp @ services/farmnet/src/farmnet_sale_order/migrations/19.0.1.1.2/post-migration.py:19-27
 ```
 
 ### 2. write_date: người đọc có thấy backfill?

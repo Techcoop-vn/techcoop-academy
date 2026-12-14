@@ -8,7 +8,7 @@ roles: [pm, qa, frontend, mobile]
 prereq: [flow-repayment-story]
 scene: connect-customer-system
 summary: Ai dùng Connect và vào bằng cách nào, khách thấy những gì trên điện thoại, nhân viên xem thay khách ra sao, thông báo Zalo và push bật tới đâu, vì sao mọi tính năng phải chạy được với bản app cũ, và các câu hỏi sản phẩm còn mở.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Với một người dùng cho trước (người liên hệ của khách, người liên hệ quản trị, AM, admin), nói đúng họ vào Connect bằng gì và thấy dữ liệu của khách nào
   - Kể các khối thông tin khách thấy trên app và nguồn của từng con số
@@ -70,7 +70,7 @@ N liên kết :: với khách, mỗi liên kết một vai
 |---|---|---|
 | Mọi người | Đã có user, gắn ít nhất một khách (`services/anchor-server/internal/core/services/auth_service.go:365-395`) | Chỉ đọc: backend chặn ghi (`services/anchor-server/internal/core/domain/customer_contact_association.go:86-93`) |
 | Người liên hệ | `CustomerContact`, app OTP | Đơn, công nợ, tài liệu, hộp thư |
-| Người liên hệ quản trị | `CustomerContactAdmin` | Thêm, sửa, khoá người liên hệ (`services/anchor-server/cmd/server/main.go:786-827`) |
+| Người liên hệ quản trị | `CustomerContactAdmin` | Thêm, sửa, khoá người liên hệ (`services/anchor-server/cmd/server/routes.go:665-707`) |
 | AM, Biz Ops | `AccountManager`, `BizOp` | Khách mình phụ trách, tự sinh (`services/anchor-server/internal/adapters/asb/customer_handler.go:16-17`) |
 | Admin | zalo-admin, Google | Xem thay khách; nhóm Zalo, thông báo |
 
@@ -79,11 +79,11 @@ N liên kết :: với khách, mỗi liên kết một vai
 | Khối trên app | Hệ thống tính | Nguồn |
 |---|---|---|
 | Danh sách đơn, nhãn | anchor-server | `services/anchor-server/internal/core/domain/sale_order.go:18-62` |
-| Chi tiết đơn, ngày đến hạn | tc-services | `services/anchor-server/cmd/server/main.go:839-856` |
-| Ô công nợ: quá hạn, 10 ngày, 11–30, trên 30 | tc-services theo DPD | `services/anchor-server/cmd/server/main.go:806-807` |
-| Tài liệu | tc-services | `services/anchor-server/cmd/server/main.go:872-898` |
-| Hộp thư, AM, chính sách | anchor-server | `services/anchor-server/cmd/server/main.go:714-716` |
-| Đổi khách đang xem: token mới | anchor-server | `services/anchor-server/cmd/server/main.go:355-363` |
+| Chi tiết đơn, ngày đến hạn | tc-services | `services/anchor-server/cmd/server/routes.go:719-736` |
+| Ô công nợ: quá hạn, 10 ngày, 11–30, trên 30 | tc-services theo DPD | `services/anchor-server/cmd/server/routes.go:685-686` |
+| Tài liệu | tc-services | `services/anchor-server/cmd/server/routes.go:754-780` |
+| Hộp thư, AM, chính sách | anchor-server | `services/anchor-server/cmd/server/routes.go:591-593` |
+| Đổi khách đang xem: token mới | anchor-server | `services/anchor-server/cmd/server/routes.go:214-222` |
 
 ### Quyền, xem thay, bản app cũ
 
@@ -91,7 +91,7 @@ N liên kết :: với khách, mỗi liên kết một vai
 |---|---|
 | Quyền theo khách (`services/anchor-server/docs/ARCHITECTURE.md:56-58`) | Kiểm ở backend mỗi request; gỡ liên kết mất quyền ngay |
 | Từ chối | Trả "không tìm thấy" (bước 8 sân khấu) |
-| Xem thay (`services/anchor-server/cmd/server/main.go:393-395`) | Admin xem như khách, token riêng; hộp thư bị chặn |
+| Xem thay (`services/anchor-server/cmd/server/routes.go:254-256`) | Admin xem như khách, token riêng; hộp thư bị chặn |
 | Bản app cũ (`arch:services/techcoop-connect-app.md:4-6`) | Thêm trường được; đổi tên, nghĩa, xoá là hỏng |
 | Sàn phiên bản (`services/anchor-server/cmd/server/main.go:297-306`) | App hỏi bản tối thiểu iOS, Android trước đăng nhập |
 
@@ -105,7 +105,7 @@ N liên kết :: với khách, mỗi liên kết một vai
 | Nhóm Zalo khách với AM | Bật cho mọi người |
 | Hộp thư trong app | Tắt, mở theo danh sách |
 | Push (FCM) | Tắt, mở theo danh sách; cần thêm cờ (`services/anchor-server/cmd/server/main.go:111-113`) |
-| Thiếu mã đơn, số tiền, ngày | Hoãn, thử lại lần sau (`services/anchor-server/internal/core/services/disbursement_notification_service.go:150-175`) |
+| Thiếu mã đơn, số tiền, ngày | Hoãn, thử lại lần sau (`services/anchor-server/internal/core/services/disbursement_notification_flow.go:158-173`) |
 
 > [!note] Khách chưa nhận tin không có nghĩa là chưa giải ngân.
 
@@ -113,7 +113,7 @@ N liên kết :: với khách, mỗi liên kết một vai
 
 | Câu hỏi | Vì sao chưa rõ |
 |---|---|
-| Khách xem hợp đồng trên app? | Kiến trúc nói có; route không có (`services/anchor-server/cmd/server/main.go:781-903`) |
+| Khách xem hợp đồng trên app? | Kiến trúc nói có; route không có (`services/anchor-server/cmd/server/routes.go:660-786`) |
 | Bao lâu đăng nhập lại? | Token 1.440 giờ (khoảng 60 ngày), không làm mới (`services/anchor-server/cmd/server/main.go:76`) |
 | Ai xử lý số chưa đăng ký? | Ghi bảng riêng, chưa thấy quy trình (`services/anchor-server/internal/core/services/auth_service.go:365-380`) |
 | Ai chủ sản phẩm Connect? | Chưa có trong CODEOWNERS |

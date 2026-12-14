@@ -7,7 +7,7 @@ minutes: 90
 roles: [backend, odoo, frontend, mobile, data, qa, devops]
 prereq: [lab-first-pr, cp-khung]
 summary: Ngày 21 đến 45. Một item Plane thật trong track của bạn đi hết vòng - design-loop, worktree, test, smoke test có bằng chứng, PR, review, merge, phát hành, kiểm trên production, Done. Ghi giờ làm và giờ chờ riêng. Đây là bằng chứng chính của mốc ngày 60.
-verified: 2026-11-26
+verified: 2026-12-14
 goals:
   - Viết bản thiết kế ngắn (Job, Approach, Details) và phân loại thay đổi là trivial hay cần alignment trước khi code
   - Đưa một PR thật qua smoke test, CI, review và merge, trả lời mọi comment
@@ -50,7 +50,7 @@ rv --> you: Comment
 rv -> gh: Merge (một người, không phải bot)
 gh -> plane: Item vẫn In Progress @ plugins:plugins/techcoop-workflow/skills/ship-loop/SKILL.md:318-321
 == Phát hành ==
-gh ->> rel: Tag sản phẩm trên main @ .github/workflows/release-farmgate.yml:8-10
+gh ->> rel: Tag sản phẩm trên main @ services/farmgate/README.md:1660-1671
 note rel: Preprod, rồi người duyệt production
 you -> rel: deploy-watch: kiểm ba điều @ plugins:plugins/techcoop-workflow/skills/deploy-watch/SKILL.md:16-22
 you -> plane: Done, kèm link bằng chứng
@@ -72,8 +72,8 @@ you -> plane: Done, kèm link bằng chứng
 |---|---|
 | Đồng ý Job, Approach | Người chịu trách nhiệm; AI, CI không thay (`plugins:plugins/techcoop-workflow/skills/design-loop/SKILL.md:54`) |
 | Merge | Một người có quyền, không phải bạn |
-| Cắt bản phát hành | Người phụ trách; FarmHub qua Slack `/deploy` (`infra:docs/cloud-setup.md:364`) |
-| Duyệt production | `production-gate`, `farmgate-production-gate` (`.github/workflows/release-farmgate.yml:288-293`) |
+| Cắt bản phát hành | Người phụ trách xác nhận trên Buzz, Buzz tạo tag (`infra:jenkins/RELEASE-ACCESS.md:45-51`) |
+| Duyệt production | Người duyệt trả lời trên Buzz (`infra:jenkins/release-lib/CONTRACT.md:343-348`) |
 | Kiểm production, chuyển Done | Bạn |
 
 ## Làm

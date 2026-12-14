@@ -7,7 +7,7 @@ minutes: 35
 roles: [backend]
 prereq: [lab-grpcurl, lab-test-tiers]
 summary: Tìm một nhánh logic chưa có test trong application của domain order ở tc-services, viết test ở đúng tầng với mock có đối số cụ thể, làm hỏng code có chủ đích để thấy test đỏ, rồi chạy make fmt, make lint, make test theo TARGET và archlint như trước một PR thật.
-verified: 2026-11-26
+verified: 2026-12-14
 goals:
   - Chỉ ra nhánh nào của ListOrdersByFilter chưa có test, bằng cách đọc code và grep file test
   - Viết một unit test ở tầng application dùng lại mock có sẵn, kiểm đúng đối số repository nhận được
@@ -66,9 +66,9 @@ Repository :: order_repository.go ~ SQL bảng Odoo | pgtest ~ Postgres thật
 
 | Cổng | Ghi chú | Nguồn |
 |---|---|---|
-| `make fmt`, `make lint`, test xanh | Trước khi tạo PR | `tc-api:CLAUDE.md:89` |
+| `make fmt`, `make lint`, test xanh | Trước khi tạo PR | `tc-api:CLAUDE.md:86` |
 | archlint | Không trong `make lint`, chạy riêng | `services/tc-services/Makefile:73-74` |
-| Hook pre-commit | `golangci-lint` khi commit | `tc-api:.husky/pre-commit:83-89` |
+| Hook pre-commit | `golangci-lint fmt` trên file Go đã stage | `tc-api:scripts/ci/run-pre-commit.py:202-222` |
 | Hành vi mới | Cần test ở tầng nó sống | `tc-api:REVIEW.md:19-25` |
 | Test có giá trị | Sai thì đỏ | `plugins:plugins/techcoop-workflow/skills/test-value-audit/SKILL.md:1-4` |
 

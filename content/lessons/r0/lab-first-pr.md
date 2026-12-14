@@ -7,7 +7,7 @@ minutes: 40
 roles: [backend, odoo, frontend, mobile, data, qa, devops]
 prereq: [ways-of-working, lab-setup-tc-api]
 summary: Từ một item Plane tới một PR draft có CI chạy - worktree riêng, một test integration chạy trong stack e2e, cổng kiểm trước PR, mô tả PR theo mẫu của team, đọc lane CI và người review. Dừng ở draft, không merge.
-verified: 2026-11-26
+verified: 2026-12-14
 goals:
   - Tạo worktree bằng make add-worktree và chạy stack e2e trên đúng mã của worktree đó
   - Thêm một case test integration, thấy nó đỏ khi kỳ vọng sai rồi xanh khi đúng
@@ -31,7 +31,7 @@ Vẫn **In Progress**; **Done** khi bản phát hành chứa PR đã chạy (`pl
 
 ```reveal
 title: 2. Vì sao dùng make add-worktree, không git worktree add?
-`make add-worktree` chạy thêm `make setup`: nối env dùng chung, bật hook pre-commit (`tc-api:Makefile:380-398`, `tc-api:CLAUDE.md:87`).
+`make add-worktree` chạy thêm `make setup`: nối env dùng chung, bật hook pre-commit (`tc-api:Makefile:326-345`, `tc-api:CLAUDE.md:84`).
 ```
 
 ## Hiểu
@@ -45,8 +45,8 @@ plane -> wt: Item có mã; make add-worktree @ tc-api:Makefile:380-390 :: Mã it
 wt -> e2e: make e2e-up trong worktree @ integration/e2e/farmhub/docker-compose.ci.yml:132 :: Runner gắn thư mục bạn gõ lệnh vào /workspace.
 e2e --> wt: go test xanh, rồi đỏ khi kỳ vọng sai
 note wt: Cổng trước PR: /simplify, fmt, lint, test
-wt -> gh: gh pr create --draft --base main @ tc-api:CLAUDE.md:99 :: Mô tả truyền bằng --body-file.
-gh -> ci: Detect Changes chọn lane @ scripts/ci/detect-changes.sh:442-444 :: integration/ bật lane farmhub-e2e và ci-scripts.
+wt -> gh: gh pr create --draft --base main @ tc-api:CLAUDE.md:119 :: Mô tả truyền bằng --body-file.
+gh -> ci: Detect Changes chọn lane @ scripts/ci/change-routing/contract-inputs.tsv:67-68 :: integration/ bật lane farmhub-e2e và ci-scripts.
 ci --> gh: ci/<lane> xanh, CI Gate @ Jenkinsfile:2988-2997
 note gh, ci: Dừng ở đây: mentor đọc, rồi đóng PR
 ```
@@ -54,7 +54,7 @@ note gh, ci: Dừng ở đây: mentor đọc, rồi đóng PR
 | Khái niệm | Nghĩa | Bằng chứng |
 |---|---|---|
 | Một việc, một worktree | Chạy stack e2e từ trong worktree | `tc-api:CLAUDE.md:86-87`, `integration/e2e/farmhub/docker-compose.ci.yml:132` |
-| Cổng trước PR | Hook pre-commit không kiểm `integration/`, nên tự chạy | `tc-api:CLAUDE.md:89`, `.husky/pre-commit:37-103` |
+| Cổng trước PR | Hook pre-commit không kiểm `integration/`, nên tự chạy | `tc-api:CLAUDE.md:86`, `scripts/ci/run-pre-commit.py:19-25` |
 
 ### Mô tả PR: mẫu nào
 
@@ -151,8 +151,8 @@ code review only. Bài luyện tập, không merge.
 title: Đối chiếu sau bước 12
 | Thấy trên PR | Vì sao |
 |---|---|
-| `ci/farmhub-e2e` | Runner chạy module `integration/` (`scripts/ci/detect-changes.sh:442-444`) |
-| `ci/ci-scripts` | `integration/` ngoài danh sách bỏ qua (`scripts/ci/detect-changes.sh:278-292`) |
+| `ci/farmhub-e2e` | Runner chạy module `integration/` (`scripts/ci/change-routing/contract-inputs.tsv:67-68`) |
+| `ci/ci-scripts` | `integration/` ngoài danh sách bỏ qua (`scripts/ci/change-routing/planner.sh:366-367`) |
 | Không có comment coverage | Chỉ cho package Go backend (`Jenkinsfile:1042-1132`) |
 | Bot AI có thể chưa review | Gọi `/ci-review codex` khi cần |
 ```

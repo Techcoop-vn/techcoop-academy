@@ -4214,7 +4214,7 @@
       "dossiers": [
         "farmgate"
       ],
-      "brief": "Không code. Bản đồ trang của web app nhân viên (frontend/src/app/router.tsx: opportunities, sales, purchases, receipts, deliveries, contracts, parties, products, kyp-configuration, admin/roles) và việc nhiều màn back-office vẫn ở Odoo /web (farmgate.md:18); web app v2 liên quan Odoo thế nào; vai công việc từ farmdigital_rbac; bản ghi trung tâm (OP, SO, GD); chuỗi duyệt với vai của nó (người duyệt, người kiểm, người phủ quyết); hành vi người dùng cảm thấy từ known deviation (FarmGate còn tự xử lý thanh toán; mô phỏng chấm điểm khi tắt pull; tách quyền phiếu chi là cờ); cờ PostHog page-<page> và app-v2 để pilot; câu hỏi sản phẩm còn mở.",
+      "brief": "Không code. Bản đồ trang của web app nhân viên (frontend/src/routes.ts: opportunities, sales, purchases, receipts, deliveries, payments, bills, bank-transactions, contracts, parties, products, kyp-configuration, admin/roles) và việc nhiều màn back-office vẫn ở Odoo /web (farmgate.md:18); web app v2 liên quan Odoo thế nào; vai công việc từ farmdigital_rbac; bản ghi trung tâm (OP, SO, GD); chuỗi duyệt với vai của nó (người duyệt, người kiểm, người phủ quyết); hành vi người dùng cảm thấy từ known deviation (FarmGate còn tự xử lý thanh toán; mô phỏng chấm điểm khi tắt pull; tách quyền phiếu chi là cờ); cờ PostHog page-<page> và app-v2 để pilot; câu hỏi sản phẩm còn mở.",
       "owner": "CODEOWNERS /services/farmgate/",
       "verified_at": null,
       "verified_sha": null

@@ -7,7 +7,7 @@ minutes: 7
 roles: [pm, qa]
 prereq: [flow-repayment-story]
 summary: Ai làm việc trên FarmNet qua giao diện Odoo, mỗi ứng dụng xoay quanh bản ghi nào, chuỗi duyệt hợp đồng và khoản giải ngân với vai của từng bước, FarmLink lo tiền đi tiền về, những hành vi người dùng cảm thấy lạ và nguyên nhân, cùng các câu hỏi sản phẩm còn mở.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Nói được BO, Credit Ops, OM, AM, Treasury làm việc ở ứng dụng nào của FarmNet và bấm nút nào
   - Đọc giai đoạn của một hợp đồng và nói đang chờ ai
@@ -57,7 +57,7 @@ caption: Vận hành làm trong Odoo của FarmNet; AM duyệt một phần từ
 | Disbursements (`services/farmnet/src/farmnet_sale_order/views/disbursement_menus.xml:4`) | Khoản giải ngân (DR) |
 | Payment Request (`services/farmnet/src/farmnet_payment_request/views/payment_request_menus.xml:5`) | Đề nghị chi khác giải ngân |
 | Treasury (`services/farmnet/src/farmnet_treasury/views/menu.xml:3`) | Lệnh chi, nút LẬP LỆNH |
-| Repayment (`services/farmnet/src/farmnet_bank_transaction/views/bank_transaction.xml:389`) | Giao dịch chép từ FarmLink |
+| Repayment (`services/farmnet/src/farmnet_bank_transaction/views/bank_transaction.xml:349`) | Giao dịch chép từ FarmLink |
 | Fulfillment (`services/farmnet/src/farmnet_fulfillment/views/menu.xml:4-10`) | Giao hàng, cặp hoá đơn |
 | Planning (`services/farmnet/src/farmnet_planning/views/planning_customer.xml:213`) | Kế hoạch khách, màu duyệt |
 | Monitoring (`services/farmnet/src/farmnet_report/report/repayment_monitoring_views.xml:10`) | Theo dõi trả nợ |

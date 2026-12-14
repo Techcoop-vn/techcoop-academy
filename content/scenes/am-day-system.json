@@ -187,11 +187,11 @@
       "body": "Danh sách khoản cần thu AM thấy không được tính lúc AM mở trang. Một job định kỳ của FarmHub chạy mỗi ngày (lịch ghi 0 giờ UTC, tức 7 giờ sáng giờ Việt Nam): lấy khoản sắp đến hạn trong 10 ngày và khoản quá hạn, gắn chúng vào **hồ sơ thu nợ** (collection case) của từng khách, giao cho AM phụ trách. Hồ sơ thu nợ lưu ở tc-services.\n\nLúc 8 giờ, trang chỉ việc đọc kết quả đó.",
       "key": "Dữ liệu \"cần làm hôm nay\" do job chạy trước; job lỗi là danh sách cũ, không phải trang lỗi.",
       "user_sees": "Màn Collections với các khoản near due và overdue.",
-      "code": "`cmd/scheduler/main.go` đăng ký \"Daily Collection Process\" (`0 0 * * *`) gọi `Collection.LinkDueDisbursements`; lỗi chỉ được log, không retry. Ghi qua `CollectionCaseService` của tc-services.",
+      "code": "`cmd/scheduler/registration.go` đăng ký \"Daily Collection Process\" (`0 0 * * *`) gọi `Collection.LinkDueDisbursements`; lỗi chỉ được log, không retry. Ghi qua `CollectionCaseService` của tc-services.",
       "changes": ["Hồ sơ cần thu về màn hình"],
       "flows": [{ "from": "tcs", "to": "bff", "kind": "data", "label": "hồ sơ cần thu" }],
       "metrics": { "data": "khách, tài liệu, cần thu" },
-      "cite": ["services/farmhub/cmd/scheduler/main.go:66-80"],
+      "cite": ["services/farmhub/cmd/scheduler/registration.go:45-60", "services/farmhub/cmd/scheduler/registration.go:100-116"],
       "learned": []
     },
     {

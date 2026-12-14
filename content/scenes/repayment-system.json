@@ -282,7 +282,7 @@
         "case": "active"
       },
       "cite": [
-        "services/farmhub/cmd/scheduler/main.go:66-80",
+        "services/farmhub/cmd/scheduler/registration.go:45-60",
         "services/farmhub/internal/modules/collection/link_disbursements.go:433-480",
         "services/tc-services/internal/collectioncase/domain/collection_case.go:5-16"
       ],
@@ -330,7 +330,7 @@
         }
       ],
       "cite": [
-        "services/anchor-server/cmd/server/main.go:807",
+        "services/anchor-server/cmd/server/routes.go:686",
         "services/anchor-server/internal/adapters/clients/grpc/tcgrpc/client.go:346-359",
         "connect-app:anchor-mobile/src/services/saleOrderApi.ts:350-366"
       ],

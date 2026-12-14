@@ -1,0 +1,102 @@
+name: ci
+
+# validate: every PR and every push to main builds the content without the
+#   sibling repos and enforces the prose budget from AUTHORING.md.
+# check-citations: weekly (and on demand) checks every code citation and
+#   `make` target against main of tc-api, techcoop-architecture and
+#   datawarehouse. It needs a read token for those repos; without one it
+#   explains how to add it and passes.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The default checkout is this repository, Techcoop-vn/techcoop-academy,
+      # at the PR merge commit or the pushed commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Validate content
+        run: python3 build.py --dry
+
+      - name: Prose budget
+        run: |
+          python3 build.py --words | tee words.txt
+          summary=$(tail -n 1 words.txt)
+          if [[ $summary != *" 0 over the 120-word prose budget" ]]; then
+            echo "::error title=Prose budget::$summary. Shorten the lessons marked OVER (AUTHORING.md, Ít chữ, nhiều hình)."
+            exit 1
+          fi
+
+  check-citations:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ACADEMY_CHECK_TOKEN: ${{ secrets.ACADEMY_CHECK_TOKEN }}
+    steps:
+      - name: Explain the missing token
+        if: env.ACADEMY_CHECK_TOKEN == ''
+        run: |
+          echo "::notice title=Citation check skipped::ACADEMY_CHECK_TOKEN is not set, so the sibling repos cannot be read. Add a repository secret ACADEMY_CHECK_TOKEN holding a fine-grained token with Contents: read on Techcoop-vn/tc-api, Techcoop-vn/techcoop-architecture and Techcoop-vn/datawarehouse, then run this workflow from the Actions tab."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.ACADEMY_CHECK_TOKEN != ''
+        with:
+          path: academy
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.ACADEMY_CHECK_TOKEN != ''
+        with:
+          repository: Techcoop-vn/tc-api
+          path: tc-api
+          token: ${{ secrets.ACADEMY_CHECK_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.ACADEMY_CHECK_TOKEN != ''
+        with:
+          repository: Techcoop-vn/techcoop-architecture
+          path: techcoop-architecture
+          token: ${{ secrets.ACADEMY_CHECK_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.ACADEMY_CHECK_TOKEN != ''
+        with:
+          repository: Techcoop-vn/datawarehouse
+          path: datawarehouse
+          token: ${{ secrets.ACADEMY_CHECK_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: env.ACADEMY_CHECK_TOKEN != ''
+        with:
+          python-version: '3.11'
+
+      - name: Check citations and make targets
+        if: env.ACADEMY_CHECK_TOKEN != ''
+        run: python3 academy/build.py --dry --check --repos .

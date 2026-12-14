@@ -9,9 +9,9 @@
   ],
   "actors": [
     { "id": "dev", "label": "Kỹ sư", "sub": "worktree trên laptop", "icon": "laptop", "x": 0, "y": 2 },
-    { "id": "gh", "label": "GitHub", "sub": "PR, tag, Actions", "icon": "cloud", "x": 2, "y": 0 },
-    { "id": "jenkins", "label": "Jenkins", "sub": "CI của PR", "icon": "server", "x": 2, "y": 3 },
-    { "id": "slack", "label": "Slack", "sub": "/deploy qua n8n", "icon": "phone", "x": 0, "y": 0 },
+    { "id": "gh", "label": "GitHub", "sub": "PR, tag", "icon": "cloud", "x": 2, "y": 0 },
+    { "id": "jenkins", "label": "Jenkins", "sub": "CI và phát hành", "icon": "server", "x": 2, "y": 3 },
+    { "id": "buzz", "label": "Buzz", "sub": "tạo tag, duyệt", "icon": "phone", "x": 0, "y": 0 },
     { "id": "acr", "label": "Registry", "sub": "image trên ACR", "icon": "database", "x": 4, "y": 0 },
     { "id": "prod", "label": "Production", "sub": "stack Dokploy", "icon": "server", "x": 5, "y": 2 },
     { "id": "signoz", "label": "SigNoz", "sub": "log, trace, metric", "icon": "chart", "x": 7, "y": 0 }
@@ -38,12 +38,12 @@
       "tag": "how",
       "short": "Worktree",
       "title": "Làm trong worktree riêng, hook chạy khi commit",
-      "body": "Không sửa trên `main`. `make add-worktree BRANCH=<nhánh>` tạo worktree dưới `.worktrees/`, rồi tự chạy `make setup`: nối file env dùng chung và đặt `core.hooksPath` sang `.husky`. Khi commit file trong `services/farmhub/`, hook `.husky/pre-commit` đòi file env đã nối, rồi chạy `golangci-lint fmt` và `golangci-lint run` cho riêng service đó.",
+      "body": "Không sửa trên `main`. `make add-worktree BRANCH=<nhánh>` tạo worktree dưới `.worktrees/`, rồi tự chạy `make setup`: nối file env dùng chung và đặt `core.hooksPath` sang `.husky`. Khi commit file trong `services/farmhub/`, hook `.husky/pre-commit` đòi file env đã nối, rồi kiểm định dạng các file Go đã stage bằng `golangci-lint fmt`, không sửa file. Lint và test đầy đủ để cho `make lint` và CI.",
       "key": "Hook chỉ chạy trên máy bạn và bỏ qua được; CI mới là cổng bắt buộc.",
       "changes": ["Worktree riêng", "Hook trước commit"],
       "focus": ["dev"],
       "learned": [0],
-      "cite": ["tc-api:Makefile:387-404", "tc-api:.husky/pre-commit:22-31", "tc-api:.husky/pre-commit:81-89", "tc-api:CLAUDE.md:87"]
+      "cite": ["tc-api:Makefile:326-345", "tc-api:.husky/pre-commit:1-5", "tc-api:scripts/ci/run-pre-commit.py:120-136", "tc-api:scripts/ci/run-pre-commit.py:202-222", "tc-api:scripts/ci/run-pre-commit.py:367-378", "tc-api:CLAUDE.md:84"]
     },
     {
       "tag": "how",
@@ -55,7 +55,7 @@
       "show": ["gh"],
       "flows": [{ "from": "dev", "to": "gh", "kind": "request", "label": "PR vào main" }],
       "metrics": { "stage": "PR" },
-      "cite": ["tc-api:CLAUDE.md:89", "tc-api:CLAUDE.md:99"]
+      "cite": ["tc-api:CLAUDE.md:86", "tc-api:CLAUDE.md:119"]
     },
     {
       "tag": "how",
@@ -68,7 +68,7 @@
       "flows": [{ "from": "gh", "to": "jenkins", "kind": "event", "label": "PR mới" }],
       "metrics": { "checks": "2 lane: farmhub-be, e2e" },
       "learned": [1],
-      "cite": ["tc-api:Jenkinsfile:2347-2395", "scripts/ci/detect-changes.sh:200-207", "scripts/ci/detect-changes.sh:272-275", "scripts/ci/detect-changes.sh:306-317"]
+      "cite": ["tc-api:Jenkinsfile:2613-2682", "scripts/ci/change-routing/planner.sh:245-247", "scripts/ci/change-routing/planner.sh:262-266", "scripts/ci/change-routing/contract-inputs.tsv:21-25"]
     },
     {
       "tag": "how",
@@ -79,54 +79,54 @@
       "changes": ["Trạng thái ci/farmhub-be trên PR"],
       "flows": [{ "from": "jenkins", "to": "gh", "kind": "data", "label": "ci/farmhub-be xanh" }],
       "metrics": { "checks": "2/2 xanh" },
-      "cite": ["tc-api:Jenkinsfile:277-293", "tc-api:Jenkinsfile:2466-2545", "tc-api:Jenkinsfile:2278-2280", "tc-api:Jenkinsfile:3219-3228"]
+      "cite": ["tc-api:Jenkinsfile:263-290", "tc-api:Jenkinsfile:2729-2863", "tc-api:Jenkinsfile:2544-2546", "tc-api:Jenkinsfile:3447-3456"]
     },
     {
       "tag": "how",
       "short": "Merge",
       "title": "Merge vào main, production chưa đổi gì",
-      "body": "Sau review, PR được merge vào `main`. Workflow deploy production của FarmHub chỉ chạy khi có tag `farmhub/v*` được đẩy lên, hoặc khi ai đó chạy tay với một tag. Merge không tạo tag.",
+      "body": "Sau review, PR được merge vào `main`. Job phát hành FarmHub trên Jenkins chỉ chạy khi có tag `farmhub/v*` mới. Merge không tạo tag.",
       "key": "Merge vào main không deploy production; tag mới deploy.",
       "changes": ["Code nằm trên main"],
       "focus": ["gh"],
       "metrics": { "stage": "main" },
       "learned": [2],
-      "cite": ["tc-api:.github/workflows/release-production.yml:25-33"]
+      "cite": ["tc-api:deploy/farmhub/Jenkinsfile.release-tag:11-26"]
     },
     {
       "tag": "how",
       "short": "Tag",
-      "title": "Lệnh /deploy trên Slack cắt bản phát hành",
-      "body": "Người phát hành gõ `/deploy` trên Slack; n8n cắt bản phát hành, tạo tag `farmhub/v0.50.4` trên `main`. Cách n8n chọn và đẩy tag không nằm trong các repo đã đọc.",
+      "title": "Buzz tạo tag phát hành",
+      "body": "Người phát hành có tên xác nhận trên Buzz; Buzz tạo tag `farmhub/v0.50.4` trên `main`. Từ tag này, mọi bước sau đều ghi lại tag, commit và digest.",
       "key": "Tag là đơn vị phát hành: mọi image và mọi deploy đều gắn với một tag.",
-      "changes": ["Slack và n8n", "Tag mới trên GitHub"],
-      "show": ["slack"],
-      "flows": [{ "from": "slack", "to": "gh", "kind": "request", "label": "/deploy cắt tag" }],
+      "changes": ["Buzz", "Tag mới trên GitHub"],
+      "show": ["buzz"],
+      "flows": [{ "from": "buzz", "to": "gh", "kind": "request", "label": "Buzz tạo tag" }],
       "metrics": { "stage": "tag v0.50.4" },
-      "cite": ["infra:docs/cloud-setup.md:364"]
+      "cite": ["infra:jenkins/RELEASE-ACCESS.md:45-51"]
     },
     {
       "tag": "how",
       "short": "Build",
-      "title": "Tag kích bốn workflow build image",
-      "body": "Tag `farmhub/v*` kích bốn workflow: farmhub BE (image `tc-api`), tc-services, frontend (`bizapp`) và ai-service. Mỗi workflow kiểm tag nằm trên nhánh phát hành, chỉ build `linux/amd64` trên máy x64, đẩy image lên ACR và để lại một **receipt**: file nhỏ ghi image, digest và commit, giữ 90 ngày.",
-      "key": "Receipt là thứ deploy dùng để ghim đúng image; hết hạn receipt là không phát lại được bản đó.",
+      "title": "Tag kích job Jenkins build bốn image",
+      "body": "Job `farmhub-release-tags` kiểm tag, lấy đúng commit, rồi gọi job `releases/farmhub/run`. Job này build song song bốn image: API (`tc-api`), web (`bizapp`), tc-services và ai-service, rồi đẩy lên ACR. Mỗi image có một digest không đổi, ghi vào **receipt** cùng tag và commit.",
+      "key": "Receipt là thứ deploy dùng để ghim đúng image; thiếu hay lệch receipt thì không deploy.",
       "changes": ["Image v0.50.4 trên registry", "Receipt cho từng image"],
       "show": ["acr"],
-      "flows": [{ "from": "gh", "to": "acr", "kind": "data", "label": "image tc-api:v0.50.4" }],
-      "cite": ["tc-api:.github/workflows/build-release-tag-farmhub-be.yml:15-35", "tc-api:.github/workflows/build-release-tag-farmhub-be.yml:49-64", "tc-api:.github/workflows/build-release-tag-farmhub-be.yml:119-150"]
+      "flows": [{ "from": "jenkins", "to": "acr", "kind": "data", "label": "4 image, 4 digest" }],
+      "cite": ["tc-api:deploy/farmhub/Jenkinsfile.release-tag:11-63", "infra:jenkins/Jenkinsfile.farmhub-release:3-20", "infra:jenkins/RELEASE-ACCESS.md:45-51"]
     },
     {
       "tag": "how",
       "short": "Deploy",
       "title": "Preprod tự lên, production chờ người duyệt",
-      "body": "`release-preprod.yml` chờ cả bốn build xong rồi deploy preprod một lần, không cần duyệt. `release-production.yml` chờ build tối đa 45 phút, rồi job `deploy-production` gắn environment `production-gate`: phải có người duyệt mới chạy tiếp. Sau duyệt, workflow ghim bốn image vào env của stack trên Dokploy, gọi `compose.deploy`, chờ trạng thái cuối, kiểm container đã được tạo lại, rồi gọi `/api/health` tới khi trả 200 (tối đa 10 phút).",
+      "body": "Cùng lần chạy đó deploy preprod rồi gọi `/api/health` của preprod qua đường riêng, không cần duyệt. Sau đó job dừng ở `Waiting for Buzz production approval`: người trong danh sách duyệt trả lời trên Buzz, chờ tối đa 24 giờ. Sau duyệt, Jenkins kiểm lại bằng chứng preprod, ghim bốn digest vào stack production trên Dokploy, kiểm từng container chạy đúng digest, rồi gọi `/api/health`.",
       "key": "Health trả 200 chỉ chứng minh service sống, chưa chứng minh thay đổi chạy đúng.",
       "changes": ["Production chạy v0.50.4"],
       "show": ["prod"],
       "flows": [{ "from": "acr", "to": "prod", "kind": "data", "label": "image đã ghim" }],
       "metrics": { "stage": "production", "live": "v0.50.4" },
-      "cite": ["tc-api:.github/workflows/release-preprod.yml:3-19", "tc-api:.github/workflows/release-production.yml:136-143", "tc-api:.github/workflows/release-production.yml:209-212", "tc-api:.github/workflows/release-production.yml:246-251", "tc-api:.github/workflows/release-production.yml:393-410"]
+      "cite": ["infra:jenkins/release-lib/resources/techcoop/release/registry/farmhub.json:12-13", "infra:jenkins/Jenkinsfile.farmhub-release:56-69", "infra:jenkins/release-lib/CONTRACT.md:335-348", "infra:jenkins/release-lib/CONTRACT.md:357-361", "infra:jenkins/release-lib/resources/techcoop/release/registry/farmhub.json:24-27", "infra:jenkins/release-lib/resources/techcoop/release/registry/farmhub.json:42-46"]
     },
     {
       "tag": "case",
@@ -139,7 +139,7 @@
       "alert": ["prod"],
       "flows": [{ "from": "prod", "to": "signoz", "kind": "risk", "label": "log lỗi tăng" }],
       "learned": [3],
-      "cite": ["plugins:plugins/techcoop-workflow/skills/deploy-watch/SKILL.md:16-22", "plugins:plugins/techcoop-workflow/skills/deploy-watch/SKILL.md:58-65", "tc-api:CLAUDE.md:93", "services/farmhub/observability/posthog.dashboards.production.json"]
+      "cite": ["plugins:plugins/techcoop-workflow/skills/deploy-watch/SKILL.md:16-22", "plugins:plugins/techcoop-workflow/skills/deploy-watch/SKILL.md:58-65", "tc-api:CLAUDE.md:113", "services/farmhub/observability/posthog.dashboards.production.json"]
     },
     {
       "tag": "risk",
@@ -164,14 +164,14 @@
     {
       "tag": "how",
       "short": "Rollback",
-      "title": "Chạy lại workflow production với tag trước",
-      "body": "FarmHub lùi bằng cách chạy tay `release-production.yml` với `version_tag` là `farmhub/v0.50.3`. Lần chạy này vẫn qua `production-gate`, và cần receipt của bản cũ còn hạn; hết 90 ngày thì phải chạy lại các workflow build và được duyệt. Sản phẩm khác lùi khác: FarmNet và FarmLink chạy lại workflow release với tag cũ; FarmGate theo runbook rollback của nó; Groot do quản trị viên chạy job với tag cũ. Rule SigNoz không lùi theo git revert. Xong thì kiểm lại bằng `deploy-watch`.",
+      "title": "Lùi qua Buzz về bản trước",
+      "body": "Buzz soạn lệnh lùi từ lần deploy production mới nhất: khôi phục đúng các digest của `farmhub/v0.50.3` ghi trong receipt. Người duyệt ký trên Buzz, Jenkins chạy `ACTION=rollback`; lệnh hết hạn sau 900 giây. Lệnh này chỉ lùi về bản ngay trước. Sản phẩm khác: FarmNet và FarmLink lùi qua job Jenkins của mình; FarmGate theo runbook rollback; Groot do quản trị viên chạy job với tag cũ. Rule SigNoz không lùi theo git revert. Xong thì kiểm lại bằng `deploy-watch`.",
       "key": "Rollback là một lần deploy có duyệt, theo đúng đường của sản phẩm đó.",
       "changes": ["Production quay về v0.50.3"],
-      "flows": [{ "from": "gh", "to": "prod", "kind": "request", "label": "ghim lại v0.50.3" }],
+      "flows": [{ "from": "jenkins", "to": "prod", "kind": "request", "label": "ghim lại v0.50.3" }],
       "metrics": { "stage": "đã lùi", "live": "v0.50.3" },
       "learned": [4],
-      "cite": ["tc-api:.github/workflows/release-production.yml:25-33", "deploy/dev/README.md:119-126", "deploy/dev/README.md:139-141", "tc-api:.github/workflows/release-farmnet.yml:1-23", "services/farmgate/docs/release-rollback.md", "tc-api:README.md:243-245", "docs/observability-alerts.md:35-36"]
+      "cite": ["infra:jenkins/release-lib/CONTRACT.md:362-367", "infra:jenkins/release-lib/resources/techcoop/release/registry/farmnet.json:6-11", "services/farmgate/docs/release-rollback.md", "tc-api:README.md:243-245", "docs/observability-alerts.md:35-36"]
     },
     {
       "tag": "recap",
@@ -186,11 +186,11 @@
           ["Laptop", "worktree, hook pre-commit"],
           ["PR", "Detect Changes, lane, CI Gate"],
           ["main", "merge, chưa deploy"],
-          ["Tag", "4 build, receipt 90 ngày"],
-          ["Preprod", "tự deploy"],
-          ["Production", "production-gate, health 200"],
+          ["Tag", "Buzz tạo tag; Jenkins build 4 image"],
+          ["Preprod", "cùng job, health riêng"],
+          ["Production", "duyệt Buzz, kiểm digest"],
           ["Sau deploy", "deploy-watch, log SigNoz"],
-          ["Rollback", "chạy lại với tag trước"]
+          ["Rollback", "Buzz lùi về bản trước"]
         ],
         "foot": "Đã chạy: v0.50.3 → v0.50.4 → v0.50.3. Schema của v0.50.4 vẫn ở lại."
       }

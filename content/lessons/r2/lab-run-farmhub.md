@@ -7,7 +7,7 @@ minutes: 30
 roles: [backend, frontend, qa]
 prereq: [lab-setup-tc-api, flow-farmhub-request]
 summary: Chạy web app FarmHub trên máy với backend của stack e2e (cổng mở ra máy, người dùng seed đăng nhập qua Firebase emulator, không cần Google hay secret), đăng nhập như một AM, rồi theo một request từ tab Network và log của máy chủ web xuống log của BFF và tc-services. Phụ lục cho dev stack khi mentor đã cấp.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Dựng backend e2e có cổng ra máy, seed dữ liệu, và mở được FarmHub web đã đăng nhập bằng một AM seed
   - Chỉ ra một request gọi từ trình duyệt trong tab Network và một request gọi từ loader trong log máy chủ web
@@ -142,8 +142,8 @@ Dùng khi cần ai-service, Slack hoặc dữ liệu seed không có; hỏi ment
 | Secret | `make secrets TARGET=farmhub` | `tc-api:Makefile:374-375` |
 | Env, package | `make setup TARGET=farmhub` | `tc-api:Makefile:399-405` |
 | Chạy | `DEV_SLOT=1 make start TARGET=farmhub` | `docs/verifying-farmhub-in-browser.md:15-23` |
-| Log | `make logs TARGET=farmhub` | `tc-api:Makefile:502-513` |
-| Dừng | `make stop TARGET=farmhub` | `tc-api:Makefile:465-477` |
+| Log | `make logs TARGET=farmhub` | `tc-api:Makefile:438-449` |
+| Dừng | `make stop TARGET=farmhub` | `tc-api:Makefile:401-413` |
 
 > [!trap] **Không** `make db-refresh` lên laptop: nó khôi phục snapshot production có dữ liệu khách thật (`services/farmhub/Makefile:38`).
 

@@ -7,7 +7,7 @@ minutes: 11
 roles: [backend, odoo, devops]
 prereq: [flow-events]
 summary: Nguyên tắc 29, 32, 33 trên code thật - khoá chống lặp (requestId, envelope id, processed_events), outbox của FarmGate với ngân sách 5 lần thử, timeout không chứng minh ghi thất bại, job định kỳ và cách chúng chạy chồng, cách hoàn tác - và thói quen đọc cờ quyết định cổng (order_approval_display_only, order_risk_pull_enabled) trước khi kết luận là lỗi.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Với một lời gọi ghi dữ liệu, chỉ ra khoá nào làm lần gọi lại an toàn và bên nào kiểm khoá đó
   - Nói được ngân sách thử lại của outbox FarmGate và tc-services, và điều gì xảy ra khi hết ngân sách
@@ -79,10 +79,10 @@ Năm câu cho mỗi job, hook mới (`arch:verification.md:105`):
 
 | Câu hỏi | Ví dụ từ code |
 |---|---|
-| Bao lâu một lần? | Outbox FarmGate mỗi phút (`services/farmgate/salefarmgate/farmdigital_product/data/event_outbox_cron.xml:4-11`); DLQ FarmHub 15 phút (`services/farmhub/cmd/scheduler/main.go:125-138`) |
+| Bao lâu một lần? | Outbox FarmGate mỗi phút (`services/farmgate/salefarmgate/farmdigital_product/data/event_outbox_cron.xml:4-11`); DLQ FarmHub 15 phút (`services/farmhub/cmd/scheduler/registration.go:128-141`) |
 | Tốn gì, tăng thế nào? | Tối đa 100 dòng một lượt (`services/farmgate/salefarmgate/farmdigital_product/models/event_outbox.py:23`) |
 | Bên khác có bị đổi? | Hook `write` chạy mọi lần ghi (`services/farmgate/salefarmgate/farmdigital_extension_stock_sales/models/farmgate_event_outbox.py:66-89`) |
-| Một item lỗi thì sao? | Savepoint, tin sau vẫn chạy (`services/farmgate/salefarmgate/farmdigital_product/models/event_outbox.py:267-296`) |
+| Một item lỗi thì sao? | Savepoint, tin sau vẫn chạy (`services/farmgate/salefarmgate/farmdigital_product/models/event_outbox.py:262-291`) |
 | Chạy chồng thì sao? | Outbox `FOR UPDATE SKIP LOCKED` (`services/farmgate/salefarmgate/farmdigital_product/models/event_outbox.py:228-238`); DLQ bỏ lượt chồng (`services/farmhub/internal/infra/scheduler/scheduler.go:88-90`) |
 
 ### Cờ quyết định cổng: đọc trước khi kết luận

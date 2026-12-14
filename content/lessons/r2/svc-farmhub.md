@@ -7,7 +7,7 @@ minutes: 14
 roles: [backend, frontend, qa, pm]
 prereq: [flow-am-day-story]
 summary: Hai nửa của FarmHub (BFF Go services/farmhub và web app farmhub-remix trong bizapp_next), các lớp và luật archlint, contract OpenAPI sinh code ở cả hai đầu, bốn cửa vào (HTTP có Firebase, webhook Slack và Groot, sự kiện Service Bus, job định kỳ), và vì sao FarmHub là sản phẩm của đơn nội địa.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Vẽ được hai nửa của FarmHub, nói mỗi nửa chạy ở đâu và gọi ai
   - Đặt đúng một đoạn code mới vào lớp handler, service hay repository, và nêu luật archlint nó phải theo
@@ -108,7 +108,7 @@ title: Job của scheduler (`services/farmhub/cmd/scheduler/main.go:59-170`)
 5 phút :: quét quyết định đóng SO
 ```
 
-> [!note] `make start TARGET=farmhub` không chạy scheduler (`scripts/dev-start.sh:127-176`).
+> [!note] `make start TARGET=farmhub` không chạy scheduler (`scripts/dev-start.sh:111-160`).
 
 > [!rule] Không ghi nguồn thì FarmHub chỉ đọc đơn FarmNet; FarmGate phải `?source=farmgate` (`services/farmhub/internal/shared/tcgrpc/domestic_order_client.go:13-34`).
 

@@ -7,7 +7,7 @@ minutes: 10
 roles: [backend, odoo, devops, qa]
 prereq: [lab-observability, environments-runtime]
 summary: Tín hiệu sự cố tới từ đâu và vì sao không có gì gọi điện cho người trực, triage từ ngoài vào trong theo skill incident-triage, giữ bằng chứng trước khi redeploy, lùi theo đúng đường của từng sản phẩm, ai được quyết định việc gì, kiểm lại bằng deploy-watch, và viết lại sự cố theo tinh thần trách quy trình, không trách người.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Triage một sự cố theo thứ tự triệu chứng, tín hiệu SigNoz, lỗi gốc, code hoặc cấu hình, host và database, và giải thích vì sao không bắt đầu từ host
   - Nêu được bằng chứng nào mất khi redeploy và cách giữ nó trước khi lùi
@@ -24,7 +24,7 @@ sources:
 
 ```reveal
 title: Service Go gọi log.Printf khi lỗi. Tìm dòng đó ở đâu?
-Không ở SigNoz (`tc-api:CLAUDE.md:93`); chỉ trong log container trên Dokploy, tới lần redeploy kế tiếp.
+Không ở SigNoz (`tc-api:CLAUDE.md:113`); chỉ trong log container trên Dokploy, tới lần redeploy kế tiếp.
 ```
 
 ```reveal
@@ -68,15 +68,15 @@ Host, database :: Container ~ trạng thái, restart | Database chỉ đọc ~ v
 | Đọc SigNoz, log, SELECT | Không cần hỏi | `infra:AGENTS.md:140` |
 | Ghi database, restart, migration | Đề xuất, chờ một người đồng ý | `plugins:plugins/techcoop-workflow/skills/incident-triage/SKILL.md:58` |
 | `force` migration dirty | Không force mù; soi schema thật trước | `infra:docs/deployment-operations.md:144-151` |
-| Lùi FarmHub production | Người duyệt `production-gate` | `tc-api:.github/workflows/release-production.yml:25-33` |
+| Lùi FarmHub production | Người duyệt ký lệnh lùi trên Buzz | `infra:jenkins/release-lib/CONTRACT.md:362-367` |
 | Đổi rule cảnh báo SigNoz | Xin phép trước, ghi xong đọc lại | `docs/observability-alerts.md:15-29` |
 
 ### Lùi: chọn đúng đường, nhớ ba giới hạn
 
 | Sản phẩm | Đường lùi |
 |---|---|
-| FarmHub | Workflow production, tag trước ([scene](#l-flow-change-to-prod-story)) |
-| FarmNet, FarmLink | Workflow release, tag cũ |
+| FarmHub | Lệnh lùi Buzz về bản trước ([scene](#l-flow-change-to-prod-story)) |
+| FarmNet, FarmLink | Job Jenkins của sản phẩm, lùi qua Buzz |
 | FarmGate | `services/farmgate/docs/release-rollback.md` |
 | Groot | Quản trị viên chạy job, tag cũ |
 | Dev slot | Jenkins `deploy-dev` (`tc-api:Jenkinsfile.dev-deploy:1-15`) |
@@ -86,7 +86,7 @@ Nguồn: `tc-api:README.md:243-245`.
 | Giới hạn | Bằng chứng |
 |---|---|
 | Lùi image không lùi schema: chỉ `migrate up` | `services/tc-services/scripts/docker-entrypoint.sh:54-61` |
-| Không sửa tay tag image trên Dokploy production | `tc-api:.github/workflows/release-production.yml:238-242` |
+| Không sửa tay tag image trên Dokploy production | `infra:jenkins/release-lib/CONTRACT.md:382-384` |
 | Không build image vá trên laptop; chỉ từ CI | `tc-api:README.md:178` |
 | Lùi xong, `deploy-watch` kiểm đang phục vụ | `plugins:plugins/techcoop-workflow/skills/deploy-watch/SKILL.md:16-22` |
 
@@ -164,8 +164,8 @@ Evidence chỉ điều đo được, chỗ chưa kiểm ghi "not checked"; "X đ
 ? Sửa nhanh tag image trong env FarmHub production. Vấn đề chính?
 - Dokploy không cho sửa env khi chạy
 - Chỉ hiệu lực sau restart host
-+ Đi vòng qua cổng production-gate
-! Workflow chỉ ghi pin sau cổng duyệt (`tc-api:.github/workflows/release-production.yml:238-242`).
++ Đi vòng qua bước duyệt Buzz
+! Production chỉ đổi qua job phát hành có duyệt (`infra:jenkins/release-lib/CONTRACT.md:382-384`).
 
 ? Câu nào đúng tinh thần bản ghi sự cố?
 - Kỹ sư A quên kiểm migration

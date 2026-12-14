@@ -8,7 +8,7 @@ roles: [all]
 prereq: [flow-repayment-story]
 scene: am-day-system
 summary: Đi theo AM từ lúc đăng nhập tới lúc mở hồ sơ khách: cookie và loader SSR, BFF kiểm token và quyền theo AM, gRPC có mTLS sang tc-services, kết quả KYC về qua sự kiện, và lần AM mở khách của người khác bị từ chối; kèm "xem như" và dấu vết.
-verified: 2026-11-26
+verified: 2026-12-14
 goals:
   - Kể bốn lớp một request của FarmHub đi qua và lớp nào quyết AM được xem khách nào
   - Giải thích BFF là gì và vì sao tc-services không biết người dùng nào đang gọi
@@ -116,7 +116,7 @@ Bị từ chối: `canWriteCustomer` trả false khi `IsViewingAs` (`services/fa
 - Loader Collections lỗi SSR
 + Job thu nợ buổi sáng lỗi, không chạy
 - tc-services từ chối AM chưa có quyền
-! Job lỗi chỉ log, không retry (`services/farmhub/cmd/scheduler/main.go:66-80`).
+! Job lỗi chỉ log, không retry (`services/farmhub/cmd/scheduler/registration.go:100-116`).
 ```
 
 ## Đọc thêm

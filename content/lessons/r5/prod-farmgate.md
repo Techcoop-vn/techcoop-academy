@@ -7,14 +7,14 @@ minutes: 9
 roles: [pm, qa, frontend]
 prereq: [flow-export-money-story]
 summary: Bản đồ trang của web app v2 và việc gì còn làm trên Odoo, vai công việc mỗi người giữ đúng một, ba bản ghi trung tâm OP, SO và GD, chuỗi duyệt đơn với người kiểm, người duyệt và người phủ quyết, chuỗi phiếu chi theo vai, cờ PostHog cho pilot, những hành vi người dùng cảm thấy lạ và các câu hỏi sản phẩm còn mở.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Nói được một nhân viên FarmGate làm việc gì trên web app v2 và việc gì vẫn phải mở Odoo
   - Với một đơn theo màu rủi ro, kể ra người kiểm, người duyệt và ai có quyền trả đơn về
   - Gắn từng bước của phiếu chi với vai công việc giữ quyền bước đó
   - Viết tiêu chí phát hành cho một trang mới có cờ page-<page>, có điều kiện môi trường, và nói người dùng thấy gì khi cờ tắt
 sources:
-  - services/farmgate/frontend/src/app/router.tsx
+  - services/farmgate/frontend/src/routes.ts
   - services/farmgate/frontend/src/lib/feature-flags/flags.ts
   - services/farmgate/frontend/README.md
   - services/farmgate/salefarmgate/farmdigital_farmgate_api/data/rbac_role_catalogue.xml
@@ -61,6 +61,9 @@ FarmGate v2 | mỗi trang một quyền
   Purchases | đơn mua (PO), cờ page-purchase-orders
   Receipts | phiếu thu
   Deliveries | phiếu giao hàng (GD)
+  Payments | phiếu chi: xem, gửi, trả lại; cờ page-payments
+  Bills | hoá đơn mua, cờ page-bills
+  Bank transactions | giao dịch ngân hàng, cờ page-payments
   Contracts | hợp đồng, ủy quyền ký
   Parties | công ty, liên hệ
   KYP configuration | xếp hạng đối tác
@@ -72,8 +75,8 @@ FarmGate v2 | mỗi trang một quyền
 
 | Luật trang | Nguồn |
 |---|---|
-| Thiếu quyền: trang bị chặn; thiếu cờ: không có trên thanh bên | `services/farmgate/frontend/src/app/router.tsx:11-14`, `services/farmgate/frontend/src/lib/feature-flags/flags.ts:7-11` |
-| Phiếu chi, giấy báo, đóng lô vẫn trên `/web` | Router |
+| Thiếu quyền: trang bị chặn; thiếu cờ: không có trên thanh bên | `services/farmgate/frontend/src/routes.ts:6-14`, `services/farmgate/frontend/src/lib/feature-flags/flags.ts:7-14` |
+| Lập phiếu chi, giấy báo, đóng lô vẫn trên `/web` | `services/farmgate/frontend/src/routes.ts:18-73` |
 | Dữ liệu gốc trước, rồi luồng giao dịch | `services/farmgate/PRODUCT.md:11-17` |
 
 ### Vai công việc

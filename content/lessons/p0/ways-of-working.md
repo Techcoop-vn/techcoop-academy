@@ -7,7 +7,7 @@ minutes: 8
 roles: [all]
 prereq: [welcome]
 summary: Văn hoá của team, Plane là nơi giữ việc, một ticket đi tới Done thế nào, luật PR của monorepo, làm việc cùng AI và Slack.
-verified: 2026-11-26
+verified: 2026-12-14
 goals:
   - Kể lại một ticket đi từ Plane qua PR, merge, phát hành tới Done, và nói đúng lúc nào item được chuyển Done
   - Viết được tiêu đề PR đúng định dạng và biết PR FarmGate phải mở ở dạng draft
@@ -64,7 +64,7 @@ dev -> gh: Đánh dấu ready, trả lời mọi comment :: Lúc này GitHub m�
 note gh, ci: Một người merge, không phải bot
 gh -> plane: Merge: item vẫn In Progress @ plugins:plugins/techcoop-workflow/skills/ship-loop/SKILL.md:318-321 :: Merge chưa đưa thay đổi tới người dùng.
 == Phát hành ==
-gh ->> rel: Tag sản phẩm trên main @ .github/workflows/release-farmgate.yml:8-10 :: Ví dụ tag farmgate/v... chạy luồng phát hành FarmGate.
+gh ->> rel: Tag sản phẩm trên main @ services/farmgate/README.md:1660-1671 :: Ví dụ tag farmgate/v... chạy luồng phát hành FarmGate.
 rel -> plane: Bản phát hành đã chạy: Done
 ```
 

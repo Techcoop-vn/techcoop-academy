@@ -7,7 +7,7 @@ minutes: 25
 roles: [odoo, data, qa]
 prereq: [lab-odoo-farmgate, ref-erp-record-atlas]
 summary: Trên DB FarmGate local đã seed-foundation, đọc bản ghi Odoo bằng SQL mà không rơi vào bẫy - tên bảng, bảng many2many, external ID, field dịch lưu jsonb, dòng lưu trữ, công ty, compute không lưu, write_date - rồi dựng lịch sử stage của một thương vụ từ mail_tracking_value và viết một câu kiểm idempotent.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Từ tên model và tên field, viết đúng tên bảng, tên cột, và tìm được bảng many2many của field đó
   - Tìm một bản ghi theo external ID qua ir_model_data, và đọc field dịch lưu jsonb
@@ -16,7 +16,7 @@ goals:
 sources:
   - services/farmgate/Makefile
   - services/farmgate/salefarmgate/farmdigital_stock/migrations/16.0.0.2/post-migration.py
-  - services/farmnet/src/agreement/migrations/0.3/post-migration.py
+  - services/farmgate/salefarmgate/farmdigital_crm/migrations/0.18/post-migration.py
   - services/farmgate/salefarmgate/farmdigital_crm/data/crm_stage_to_approval.xml
   - services/farmnet/docs/conventions.md
 ---
@@ -67,7 +67,7 @@ crm.lead | tên bảng = _name, chấm thành gạch dưới
 | `sudo()` | Vẫn giữ `env.uid` | `services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:2431-2438` |
 | Tracking | `field` trỏ `ir_model_fields.id`, giờ UTC | `services/farmgate/salefarmgate/farmdigital_stock/migrations/16.0.0.2/post-migration.py:67-70` |
 
-> [!trap] Selection được tracking bằng nhãn theo ngôn ngữ người đổi: "To Check" lẫn "Cần kiểm tra" (`services/farmnet/src/agreement/migrations/0.3/post-migration.py:13-27`).
+> [!trap] Selection được tracking bằng nhãn theo ngôn ngữ người đổi, nên lọc theo nhãn "Closed" sẽ sót dòng (`services/farmgate/salefarmgate/farmdigital_stock/migrations/16.0.0.2/post-migration.py:12-15`).
 
 ## Làm
 
@@ -156,7 +156,7 @@ title: C. Lịch sử stage từ mail_tracking_value
 
 | Chỗ | Vì sao |
 |---|---|
-| Lọc cả `f.model` | Như `services/farmnet/src/agreement/migrations/0.3/post-migration.py:31-36` |
+| Lọc cả `f.model` | Như `services/farmgate/salefarmgate/farmdigital_crm/migrations/0.18/post-migration.py:116-119` |
 | Sắp `m.date`, `m.id` | Cùng giây vẫn đúng thứ tự |
 | Người đổi | User của Odoo shell, không phải bạn |
 ```
@@ -177,7 +177,7 @@ Bằng 0 là chạy lại không ghi gì; dán vào PR (`arch:verification.md:10
 
 ```check
 title: Cùng bốn câu, trên FarmNet
-- [ ] Bài C cho agreement: ánh xạ nhãn Anh lẫn Việt về key :: `services/farmnet/src/agreement/migrations/0.3/post-migration.py:9-37`
+- [ ] Bài C cho agreement: ánh xạ nhãn về key :: Như `services/farmgate/salefarmgate/farmdigital_crm/migrations/0.18/post-migration.py:96-103`
 - [ ] Lọc sale_disbursement theo key state, không theo nhãn :: `services/farmnet/src/farmnet_sale_order/constants.py:9-20`
 ```
 
@@ -202,11 +202,11 @@ title: Xong lab khi
 - SQL đếm cả compute chưa flush
 ! ORM ẩn dòng lưu trữ, SQL thì không (`services/farmgate/salefarmgate/farmdigital_sales/models/sales_line.py:160`).
 
-? Lọc new_value_char = 'To Check' bị sót. Vì sao?
+? Lọc new_value_char = 'Closed' bị sót. Vì sao?
 - Tracking chỉ giữ 30 ngày
-+ Có dòng ghi nhãn Cần kiểm tra
++ Có dòng ghi nhãn tiếng Việt
 - Selection lưu key, không lưu nhãn
-! Nhãn lưu theo ngôn ngữ người sửa (`services/farmnet/src/agreement/migrations/0.3/post-migration.py:13-27`).
+! Nhãn lưu theo ngôn ngữ người sửa (`services/farmgate/salefarmgate/farmdigital_stock/migrations/16.0.0.2/post-migration.py:12-15`).
 
 ? Ai đưa thương vụ sang Cancel?
 - write_uid của crm_lead

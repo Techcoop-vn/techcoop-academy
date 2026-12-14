@@ -7,7 +7,7 @@ minutes: 15
 roles: [pm, frontend, qa]
 prereq: [flow-am-day-story, people-roles-story]
 summary: Một bảng tra cho mỗi vai trong và ngoài TechCoop: việc hằng ngày, hệ thống, trang họ mở, nút họ bấm để quyết, và con số họ nhìn; kèm bảng "xem như" ở từng hệ thống và các bẫy khi viết ticket theo vai.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Với một việc cụ thể (duyệt hợp đồng nội địa, khớp sao kê, ghi bước QC), chỉ ra vai làm việc đó, hệ thống và trang
   - Với một vai, kể con số họ nhìn hằng ngày và hệ thống tính con số đó
@@ -16,7 +16,7 @@ goals:
 sources:
   - services/bizapp_next/apps/farmhub-remix/app/config/role-access.ts
   - services/farmhub/internal/modules/auth/domain/rbac.go
-  - services/farmgate/frontend/src/app/router.tsx
+  - services/farmgate/frontend/src/routes.ts
   - services/farmnet/src/farmnet_user_role/data/farmnet_role.xml
   - services/cerify/internal/core/models.go
 ---
@@ -56,15 +56,15 @@ caption: Bốn nhóm người dùng, tám giao diện; một người thường 
 | Vai | Nguồn |
 |---|---|
 | AM nội địa, Quản lý vùng | vai và trang `services/farmhub/internal/modules/auth/domain/rbac.go:79-108`; thanh bên `services/bizapp_next/apps/farmhub-remix/app/components/layouts/main/main-layout-content.tsx:44-153`; duyệt hợp đồng `services/farmhub/internal/modules/order/agreements.go:371-399`; xem với tư cách `services/farmhub/internal/modules/auth/middleware.go:136-178` |
-| AM xuất khẩu | route và quyền `services/farmgate/frontend/src/app/router.tsx:17-187`; Your work theo vai `services/farmgate/frontend/src/routes/your-work-route.tsx:14-22` |
+| AM xuất khẩu | route và quyền `services/farmgate/frontend/src/routes.ts:18-73`; Your work theo vai `services/farmgate/frontend/src/routes/your-work-route.tsx:14-22` |
 | BO, CO | vai Odoo `services/farmnet/src/farmnet_user_role/data/farmnet_role.xml:253-314`; BO chỉ thấy khách mình `services/farmnet/src/farmnet_sale_order/security/groups_sale_order.xml:116-125`; CO trên FarmHub `services/farmhub/internal/modules/auth/domain/rbac.go:91-94` |
 | Duyệt giải ngân | nút và nhóm `services/farmnet/src/farmnet_sale_order/views/disbursement_views.xml:128-136`; vai duyệt `services/farmnet/src/farmnet_user_role/data/farmnet_role.xml:811-820` |
 | OM | nút và người quyết `services/farmnet/src/farmnet_sale_order/models/sale_order_close_request.py:368-393` |
-| Nhân viên Exim | trang web `services/farmgate/frontend/src/app/router.tsx:80-136`; người dùng web `services/farmgate/PRODUCT.md:11-13`; vượt hạn mức sang BOD `services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:3640-3675` |
+| Nhân viên Exim | trang web `services/farmgate/frontend/src/routes.ts:27-64`; người dùng web `services/farmgate/PRODUCT.md:11-13`; vượt hạn mức sang BOD `services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:3640-3675` |
 | FinOps, Kế toán | chuỗi quyền phiếu `services/farmgate/salefarmgate/farmdigital_buy/models/payment.py:24-32`; nhóm FarmLink `services/farmlink/src/farmlink_base/security/groups.xml:11-69`; settle cần quyền riêng `services/farmlink/src/farmlink_disbursement/models/bank.py:678-688` |
 | Treasury | nút ngân quỹ `services/farmnet/src/farmnet_treasury/views/treasury.xml:8-11`; trang bank-dashboard `services/bizapp_next/apps/bank-dashboard/app/routes.ts:20-36`; thuộc bank-service `arch:services/bank-service.md:9-12` |
 | QC manager, Nhân viên QC | trang QC portal `services/bizapp_next/apps/cerify/app/routes/qc-portal.tsx`; thao tác của phiên QC `services/cerify/graph/directives/qc_operations.go:5-23`; kênh Telegram `services/cerify/internal/core/qc_telegram_models.go:43-56` |
-| Khách hàng, Vận hành Connect | khối trên app `services/anchor-server/cmd/server/main.go:781-903`; trang zalo-admin `services/bizapp_next/apps/zalo-admin/app/routes.ts:23-108` |
+| Khách hàng, Vận hành Connect | khối trên app `services/anchor-server/cmd/server/routes.go:660-786`; trang zalo-admin `services/bizapp_next/apps/zalo-admin/app/routes.ts:23-108` |
 | Workspace Cerify, Người mua | vai nền `services/cerify/internal/core/models.go:11-14`; cổng người mua `services/cerify/internal/infrastructure/auth/customer_operation_policy.go:11-37` |
 
 ### "Xem như" ở từng hệ thống
@@ -74,7 +74,7 @@ caption: Bốn nhóm người dùng, tám giao diện; một người thường 
 | FarmHub | Quyền chuyển người dùng, trong phạm vi | Một số ghi bị chặn; log cả hai email | `services/farmhub/internal/modules/auth/middleware.go:136-178` |
 | FarmGate | admin | View-as, hết khi admin ngừng hoạt động | `services/farmgate/salefarmgate/farmdigital_farmgate_api/shared/http.py:155-166` |
 | bank-dashboard | theo quyền dashboard | trang xem như | `services/bizapp_next/apps/bank-dashboard/app/routes.ts:9` |
-| Connect | admin trên zalo-admin | xem thay khách, user; hộp thư từ chối | `services/anchor-server/cmd/server/main.go:393-395` |
+| Connect | admin trên zalo-admin | xem thay khách, user; hộp thư từ chối | `services/anchor-server/cmd/server/routes.go:254-256` |
 | Cerify | chỉ super admin, khi cờ bật (mặc định tắt) | như một thành viên workspace | `services/cerify/internal/infrastructure/config/config.go:189` |
 
 ### Ba bẫy khi viết ticket theo vai
@@ -82,7 +82,7 @@ caption: Bốn nhóm người dùng, tám giao diện; một người thường 
 | Bẫy | Thực tế | Ticket phải |
 |---|---|---|
 | Ẩn menu là chặn dữ liệu | Route chỉ quyết thanh bên, 403; server mới chặn (`services/farmgate/DESIGN.md:299`) | Thêm ca gọi thẳng API bị từ chối |
-| Một việc, một hệ thống | Duyệt hợp đồng nội địa trên FarmHub, bản ghi ở FarmNet; phiếu xuất khẩu ở Odoo FarmGate (`services/farmgate/frontend/src/app/router.tsx:17-187`) | Nói rõ màn hình hệ thống nào |
+| Một việc, một hệ thống | Duyệt hợp đồng nội địa trên FarmHub, bản ghi ở FarmNet; phiếu xuất khẩu ở Odoo FarmGate (`services/farmgate/frontend/src/routes.ts:18-73`) | Nói rõ màn hình hệ thống nào |
 | Cùng tên vai, cùng nghĩa | "BO" FarmNet bó nhiều nhóm (`services/farmnet/src/farmnet_user_role/data/farmnet_role.xml:253`); FarmHub `biz_ops` hẹp (`services/farmhub/internal/modules/auth/domain/rbac.go:106-108`) | Ghi tên hệ thống cạnh vai |
 
 ## Làm
@@ -108,7 +108,7 @@ title: Xem đáp án
 - Hồ sơ thu nợ trên FarmHub
 + Phiếu thanh toán trong Odoo FarmGate
 - Your work trên FarmGate web
-! Web chưa có trang thanh toán (`services/farmgate/frontend/src/app/router.tsx:17-187`).
+! Web chỉ có danh sách và trang duyệt phiếu, chưa có màn lập phiếu (`services/farmgate/frontend/src/routes.ts:28-30`).
 
 ? Ai bấm CLOSE SO đóng đơn nội địa?
 - AM, trang Đơn hàng FarmHub
@@ -134,5 +134,5 @@ title: Xem đáp án
 | Nguồn | Đọc để |
 |---|---|
 | `services/farmhub/internal/modules/auth/domain/rbac.go` | Vai FarmHub |
-| `services/farmgate/frontend/src/app/router.tsx` | Trang FarmGate web, quyền mở |
+| `services/farmgate/frontend/src/routes.ts` | Trang FarmGate web, quyền mở |
 | `services/farmnet/src/farmnet_user_role/data/farmnet_role.xml` | Vai Odoo FarmNet |

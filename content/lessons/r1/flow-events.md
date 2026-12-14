@@ -7,7 +7,7 @@ minutes: 10
 roles: [backend, odoo, qa, devops]
 prereq: [flow-disbursement-story]
 summary: Từ khoản giải ngân ở S2 ra quy luật chung phía FarmNet và FarmHub - sự kiện sinh ở precommit, dòng event.message pending, gửi sau commit hoặc bằng cron, topic order-events, bên nhận FarmHub bỏ loại không đăng ký, chống xử lý lặp bằng processed_events, giao lại, DLQ và phát lại.
-verified: 2026-11-26
+verified: 2026-12-14
 goals:
   - Đặt đúng chỗ precommit, commit, postcommit và cron trong đường đi của một sự kiện FarmNet
   - Kể được bốn kết cục của một tin ở bên nhận FarmHub (xong, bỏ vì trùng, giao lại, dead-letter) và điều kiện của từng kết cục
@@ -93,7 +93,7 @@ title: Subscription farmhub-sub trên production
 |---|---|---|
 | At-least-once | Mất ack, hết khoá: tin quay lại | `services/shared/queue/dedup.go:8-16`, `infra:terraform/environments/azure-prod/servicebus.tf:195-205` |
 | `farmhub.processed_events` | Khoá `(subscription, envelope_id)` | `services/farmhub/migrations/000003_processed_events.up.sql:1-15` |
-| DLQ FarmHub | Phát lại mỗi 15 phút, khi bật cờ | `services/farmhub/cmd/scheduler/main.go:125-148` |
+| DLQ FarmHub | Phát lại mỗi 15 phút, khi bật cờ | `services/farmhub/cmd/scheduler/registration.go:119-150` |
 | DLQ FarmNet | Gom mỗi 30 phút, nút phát lại | `services/farmnet/src/farmnet_event_bus/models/event_dead_letter.py:352-356` |
 | Bẫy: mốc chống trùng | Ghi sau handler, khác giao dịch | `services/shared/queue/subscriber.go:346-353` |
 | Bẫy: có topic là có tin | Chỉ khi publisher bật gắn topic | `services/farmnet/src/farmnet_event_bus/models/event_message.py:147-153` |

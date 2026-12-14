@@ -7,7 +7,7 @@ minutes: 9
 roles: [pm, qa, frontend]
 prereq: [flow-am-day-story]
 summary: Thanh bên FarmHub nhìn như người dùng thấy, vai nào mở được trang nào, "Xem với tư cách" làm gì và để lại dấu gì, duyệt hợp đồng từ FarmHub nhưng sổ nằm ở FarmNet, và các câu hỏi sản phẩm còn mở.
-verified: 2026-12-02
+verified: 2026-12-14
 goals:
   - Với một người dùng cho trước (AM, QAC, BO, quản lý), nói đúng các mục họ thấy trên thanh bên và trang nào trả 403
   - Giải thích "Xem với tư cách" khác "Đăng nhập dưới tư cách" thế nào, và việc gì bị chặn khi đang xem
@@ -32,7 +32,7 @@ BFF của FarmHub, không phải màn hình hay tc-services (`services/farmhub/i
 
 ```reveal
 title: Danh sách khách cần gọi buổi sáng do ai tính?
-Một job FarmHub chạy lúc 00:00 UTC, tức 7 giờ sáng Việt Nam (`services/farmhub/cmd/scheduler/main.go:66-80`).
+Một job FarmHub chạy lúc 00:00 UTC, tức 7 giờ sáng Việt Nam (`services/farmhub/cmd/scheduler/registration.go:45-60`).
 ```
 
 ## Hiểu
