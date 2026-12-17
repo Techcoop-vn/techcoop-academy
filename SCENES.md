@@ -75,6 +75,9 @@ Mỗi bước:
 | `learned` | Chỉ số trong `learn` được tick ở bước này |
 | `card` | Thẻ hiện trên sân khấu: `{ "title", "rows": [["nhãn", "giá trị"], ...], "foot" }`, thường ở bước tổng kết |
 | `cite` | Đường dẫn code làm chứng cho bước (cùng cú pháp citation như bài học) |
+| `user_sees` | Scene hệ thống: người dùng thấy gì trên màn hình ở bước này (chữ thường, không Markdown) |
+| `code` | Scene hệ thống: lớp "Xem code" của bước (Markdown inline, citation được đếm như ở bài học). Trang hiện trong ngăn đóng mở kèm `cite` của bước; vai Product thấy ngăn đóng sẵn |
+| `predict` | Câu đoán trước: `{ "question", "options": [...], "answer": <chỉ số từ 0>, "explain" }` (build chuẩn hoá thành `kind: "choice"`); câu nhập số thì bỏ `options` và ghi `"answer": "57"` (`kind: "number"`, trang chấp nhận `.`/`,` và dấu `−`). `question` và `explain` bắt buộc. Trang hiện thẻ "Đoán trước" trước lời giải thích của bước; đoán sai thì câu vào Ôn tập |
 
 `kind` của flow quyết định màu và kiểu chấm: `money` (tiền), `goods` (hàng), `doc` (chứng từ, hợp đồng), `data` (dữ liệu giữa hệ thống), `request` (yêu cầu, câu hỏi), `event` (sự kiện bất đồng bộ), `risk` (rủi ro, nợ quá hạn).
 

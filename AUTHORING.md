@@ -3,11 +3,16 @@
 Mỗi bài là một file Markdown trong `content/lessons/<phần>/<id>.md`. `build.py` đọc các file này, kiểm tra, rồi sinh trang web trong `dist/`.
 
 ```bash
-python3 build.py            # build dist/ (index.html + dữ liệu, và standalone.html mở được offline)
-python3 build.py --check    # build, rồi kiểm mọi đường dẫn code và lệnh make với các repo clone ở thư mục cha
+make build          # python3 build.py: dist/ (index.html + data/content.json, và standalone.html mở được offline)
+make check          # python3 build.py --check --dry --repos ..: kiểm mọi đường dẫn code và lệnh make với các repo clone
+make content-test   # python3 ci/content_test.py: Gate 5, 17 luật ghi ở đầu file ci/content_test.py
+make bundle         # python3 build.py --bundle: thêm dist/bundle/ cho Frappe và kiểm schema
+make test           # unit test Python trong tests/
+make drift          # python3 ci/nightly_drift.py --dry-run: bài trôi (citation gãy, review_due, valid_until) theo owner_team
+make e2e            # node tests/e2e.mjs: kiểm giao diện trong Chrome headless (cần make build trước)
 ```
 
-Mở `dist/standalone.html` bằng trình duyệt để xem. Lỗi (ERROR) làm build trả về mã 1; cảnh báo (warn) nên sửa.
+Mở `dist/standalone.html` bằng trình duyệt để xem. Lỗi (ERROR) làm build trả về mã 1; cảnh báo (warn) nên sửa. `python3 build.py --only <id>` chỉ in lỗi của một bài; `python3 build.py --words` liệt kê bài vượt ngân sách chữ.
 
 ## Nguyên tắc nội dung
 
@@ -59,7 +64,9 @@ python3 build.py --words      # liệt kê bài vượt ngân sách chữ
 | `advanced` | Nâng cao | Thay đổi xuyên service, contract, bảo mật, tiền, sự cố |
 | `mastery` | Làm chủ | Kiểm tra mốc và capstone theo vai trò |
 
-`kind`: `concept` (giải thích), `flow` (đi theo một luồng qua nhiều hệ thống), `lab` (làm tay), `reference` (bảng tra), `checkpoint` (bài kiểm tra mốc).
+`kind`: `story` (kể một tình huống nghiệp vụ trên scene), `concept` (giải thích), `flow` (đi theo một luồng qua nhiều hệ thống), `lab` (làm tay), `reference` (bảng tra), `checkpoint` (bài kiểm tra mốc).
+
+Bắt đầu bài mới từ mẫu trong `templates/` (`lesson-<kind>.md`): đủ front matter và đúng khung bài.
 
 ## Front matter
 
@@ -73,6 +80,7 @@ minutes: 25
 roles: [backend, odoo, qa, pm]
 prereq: [domestic-vs-export, system-map]
 summary: Hợp đồng khung, SO/PO, duyệt, giao hàng, hoá đơn: từng bước trong code FarmNet.
+owner_team: farmnet-farmlink
 verified: 2026-11-25
 goals:
   - Kể được 5 chặng của một đơn nội địa và trạng thái của từng chặng
@@ -83,21 +91,43 @@ sources:
 ---
 ```
 
-`roles` là id trong `content/curriculum.json` (`backend`, `odoo`, `frontend`, `mobile`, `data`, `qa`, `devops`, `pm`) hoặc `all`. `prereq` là id bài khác. `goals` viết thành việc làm được, đo được.
+`roles` là id trong `content/plan.json` (`backend`, `odoo`, `frontend`, `mobile`, `data`, `qa`, `devops`, `pm`) hoặc `all`. `prereq` là id bài khác. `goals` viết thành việc làm được, đo được.
+
+Front matter là nguồn duy nhất của metadata bài. `content/plan.json` chỉ giữ phần, thứ tự và ghi chú kế hoạch (`dossiers`, `brief`, `parallel_from`, `lens`, `role_prereq`, `facts`); `build.py` báo lỗi nếu plan.json lặp lại `title`, `minutes`, `roles`…
+
+| Khoá | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `owner_team` | có | id nhóm giữ bài đúng, trong `content/owners.json`. Đổi thì chạy `make codeowners` (`python3 build.py --codeowners`). Trang hiện tên nhóm ở thanh quản lý và trong báo cáo Báo bài sai |
+| `verified` | có | ngày đối chiếu bài với code, `YYYY-MM-DD`, không ở tương lai; hiện là "Đã kiểm" |
+| `scene` | | id scene trong `content/scenes/` (xem `SCENES.md`); bài có scene bỏ phần Hiểu |
+| `recommended` | | id bài nên đọc trước, không khoá |
+| `optional`, `audience`, `access` | | `optional: true`; `audience: mentor`; `access: mentor-granted` |
+| `fact_owner` | | chủ nghiệp vụ của dữ kiện chính sách có hạn (ví dụ Credit Ops), không phải GitHub handle; hiện là "Chủ dữ kiện" trên thanh quản lý |
+| `valid_from`, `valid_until` | | ngày dữ kiện bắt đầu, hết hiệu lực. `valid_until` đã qua thì build và Gate 5 cảnh báo, thanh quản lý gắn nhãn đỏ và trang Mentor liệt kê bài |
+| `review_due` | | hạn rà lại khi có hạn thật, không trước `verified`. Không ghi thì build tự tính `verified` + 90 ngày, hoặc `valid_until` nếu sớm hơn. Đã qua thì nhãn đỏ, còn dưới 30 ngày thì nhãn vàng |
+
+Front matter chỉ đọc giá trị phẳng và danh sách; không viết khoá lồng nhau kiểu `facts: {…}`.
 
 ## Khung bài cố định
 
-Dùng đúng các heading cấp 2 sau, theo thứ tự (bỏ phần không hợp với loại bài):
+Dùng đúng các heading cấp 2 sau, mỗi heading tối đa một lần, theo thứ tự. Phần nào được bỏ (Gate 5, luật 3):
 
 ```markdown
 ## Khởi động      2–3 câu hỏi nhớ lại bài trước (dùng khối reveal để giấu đáp án)
 ## Hiểu          lý thuyết: một sơ đồ trước, rồi bảng, rồi văn bản. Không quá 3 khái niệm mới
 ## Làm           thực hành: lab, trace trong code, bài tập có đáp án ẩn
-## Kiểm tra      khối quiz 4–6 câu
+## Kiểm tra      khối quiz 3–4 câu
 ## Đọc thêm      1–3 nguồn chính (file trong repo), mỗi nguồn một dòng nói đọc để làm gì
 ```
 
-Bên trong có thể dùng `###` tự do. Bài `reference` có thể bỏ Khởi động và Làm.
+| Phần | Khi nào được bỏ |
+|---|---|
+| Khởi động | Luôn được bỏ |
+| Hiểu | Bài có `scene:` (sân khấu thay phần Hiểu) hoặc `kind: checkpoint` |
+| Làm | Bài `kind: reference` |
+| Kiểm tra, Đọc thêm | Không bao giờ. Kiểm tra có ít nhất một khối quiz và ba câu; Đọc thêm có link `#route`, `https://` hoặc citation kiểm được |
+
+Không dùng `#` (H1); chữ trước heading cấp 2 đầu tiên được phép. Bên trong có thể dùng `###` tự do. Mọi quiz nằm trong Kiểm tra, mọi lab nằm trong Làm.
 
 ## Markdown được hỗ trợ
 
@@ -126,7 +156,9 @@ Mỗi khối là một code fence có tên. Cú pháp chính xác:
 ! Theo `arch:system-map.md`, chỉ tc-services đọc database hệ thống khác; warehouse đọc để báo cáo.
 ```
 
-`?` câu hỏi, `+` đáp án đúng (đúng một), `-` đáp án sai (ít nhất 2), `!` giải thích (bắt buộc). Các đáp án dài xấp xỉ nhau, không để đáp án đúng lộ ra vì dài hơn hay chi tiết hơn; đổi vị trí đáp án đúng giữa các câu. Đáp án sai phải là hiểu lầm có thật, không phải câu đùa.
+`?` câu hỏi, `+` đáp án đúng (đúng một), `-` đáp án sai (ít nhất 2), `!` giải thích (bắt buộc, ít nhất 8 ký tự chữ). Các đáp án dài xấp xỉ nhau, không để đáp án đúng lộ ra vì dài hơn hay chi tiết hơn; đổi vị trí đáp án đúng giữa các câu. Đáp án sai phải là hiểu lầm có thật, không phải câu đùa.
+
+Mỗi câu có `question_id` cố định `<bài>:quiz<k>:<i>`. Trang web đảo thứ tự đáp án theo `question_id` (cùng một thứ tự cho mọi người, chữ A, B, C, D theo thứ tự hiển thị) nên vị trí đáp án đúng khi soạn không lộ ra; bundle cho Frappe và tiến độ người học vẫn dùng thứ tự gốc. Sửa chữ của một đáp án không làm mất tiến độ, nhưng đổi thứ tự đáp án trong file thì câu trả lời cũ của người học trỏ sang đáp án khác.
 
 ### seq (sơ đồ tuần tự, người học bấm từng bước)
 
@@ -251,8 +283,37 @@ title: Xem đáp án
 Nội dung Markdown bình thường.
 ```
 
+## Bài có scene: hai lớp và Đoán trước
+
+Bài `scene:` lấy phần chính từ `content/scenes/<id>.json`; cách viết scene ở `SCENES.md`. Scene hệ thống (tầng Systems) viết mỗi bước hai lớp:
+
+| Trường của bước | Trang hiện thế nào |
+|---|---|
+| `user_sees` | Khung "Người dùng thấy gì": chữ thường, một câu về màn hình người dùng |
+| `code` | Ngăn **Xem code** ngay dưới, kèm các `cite` của bước. Vai Product (`lens.pm` trong `plan.json` ghi "ẩn") thấy ngăn đóng sẵn với ghi chú "Ẩn mặc định theo vai Product — bấm để mở"; vai kỹ thuật thấy mở |
+| `predict` | Thẻ **Đoán trước** hiện trước lời giải thích của bước (thân bước, ý chính, Xem code chỉ mở sau khi trả lời hoặc bấm bỏ qua) |
+
+`predict` có hai dạng, `build.py` chuẩn hoá thành `kind`:
+
+```json
+{ "question": "Lớp nào chặn?", "options": ["Giao diện", "tc-services", "BFF"], "answer": 2, "explain": "BFF so AM phụ trách ..." }
+{ "question": "DIO 20 → 12 thì CCC bao nhiêu?", "answer": "57", "explain": "CCC = 12 + 45 − 0 = 57 ngày." }
+```
+
+- `kind: "choice"`: có `options` (ít nhất 2), `answer` là chỉ số từ 0.
+- `kind: "number"`: không có `options`, `answer` là chuỗi số. Người học gõ số và bấm Kiểm tra; trang chấp nhận dấu `.` hoặc `,` làm phân cách nghìn hay thập phân và dấu trừ `−` (ví dụ `−1.140` khớp `"-1140"`). Ghi rõ đơn vị trong câu hỏi.
+
+Đoán sai thì câu vào Ôn tập (hộp 1, hỏi lại ngay), giống câu quiz sai. `question` và `explain` bắt buộc; mỗi scene hệ thống nên có một bước đoán trước ngay trước bước tình huống.
+
+## Sau khi bài lên trang
+
+- **Báo bài sai:** mỗi bài có nút này trên thanh quản lý. Người học chọn chỗ sai và mô tả, trang sinh báo cáo (kèm `lesson_id`, `owner_team`, `fact_owner`, ngày kiểm, bản nội dung) để dán vào kênh Slack của team phụ trách hoặc ticket Plane nội bộ. Repo học viện công khai nên không mở issue GitHub công khai từ trang. Team phụ trách sửa bài, cập nhật `verified`, và nếu có hạn thì `review_due`.
+- **Hạn rà lại:** `make drift` và trang Mentor (`#mentor`) liệt kê bài quá `review_due` hoặc `valid_until` theo từng team.
+- **Tiến độ:** người học tải file `tca-progress/1` ở "Sao lưu / Nạp tiến độ" và gửi mentor; mentor nạp file ở trang Mentor để xem cả nhóm.
+
 ## Kiểm tra trước khi nộp
 
-1. `python3 build.py --check` không có ERROR.
-2. Mở `dist/standalone.html`, đọc lại bài, bấm hết sơ đồ và quiz.
-3. Mỗi bài có ít nhất một sơ đồ hoặc bảng ở phần Hiểu, và một quiz.
+1. `make check` và `make content-test` không có ERROR (`python3 ci/content_test.py --only <id>` để xem riêng một bài).
+2. `make build`, mở `dist/standalone.html`, đọc lại bài, bấm hết sơ đồ, quiz và (với scene) từng bước, cả thẻ Đoán trước.
+3. Mỗi bài có ít nhất một sơ đồ hoặc bảng ở phần Hiểu (hoặc một scene), và một quiz.
+4. Đổi giao diện (`src/`) thì chạy thêm `make test` và `make e2e`.
