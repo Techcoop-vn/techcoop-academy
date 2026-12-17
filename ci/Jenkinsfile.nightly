@@ -1,0 +1,90 @@
+// TechCoop Academy: nightly drift report.
+//
+// Checks out tc-api, techcoop-architecture and datawarehouse next to this repo, runs
+// ci/nightly_drift.py (broken citations, unknown make targets, passed review_due / valid_until) and
+// archives the report grouped by owner_team. Issues are opened only when CREATE_ISSUES is ticked and a
+// GitHub token with Issues: write on the academy repo is configured as credential 'academy-gh-token'.
+// nightly_drift.py refuses to open issues in a public repo (exit 2) unless --allow-public-repo is passed;
+// techcoop-academy is public today, so that stage fails until the repo is private or issues go elsewhere.
+//
+// Needs credential 'academy-repos-read' (Username with password: GitHub user / fine-grained token with
+// Contents: read on the three repos). techcoop_frappe and anchor-app-v2 are checked too when
+// CHECK_EXTRA_REPOS is ticked and the token can read them; otherwise their citations are reported as
+// "repos not found", never as broken.
+
+pipeline {
+  agent any
+
+  triggers {
+    cron('H 2 * * *')
+  }
+
+  parameters {
+    booleanParam(name: 'CREATE_ISSUES', defaultValue: false, description: 'Open one GitHub issue per owner_team with findings')
+    booleanParam(name: 'CHECK_EXTRA_REPOS', defaultValue: false, description: 'Also clone techcoop_frappe and anchor-app-v2')
+  }
+
+  options {
+    timeout(time: 30, unit: 'MINUTES')
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+  }
+
+  stages {
+    stage('Checkout repos') {
+      steps {
+        dir('academy') {
+          checkout scm
+        }
+        dir('tc-api') {
+          git url: 'https://github.com/Techcoop-vn/tc-api.git', branch: 'main', credentialsId: 'academy-repos-read'
+        }
+        dir('techcoop-architecture') {
+          git url: 'https://github.com/Techcoop-vn/techcoop-architecture.git', branch: 'main', credentialsId: 'academy-repos-read'
+        }
+        dir('datawarehouse') {
+          git url: 'https://github.com/Techcoop-vn/datawarehouse.git', branch: 'main', credentialsId: 'academy-repos-read'
+        }
+        script {
+          if (params.CHECK_EXTRA_REPOS) {
+            dir('techcoop_frappe') {
+              git url: 'https://github.com/Techcoop-vn/techcoop_frappe.git', branch: 'main', credentialsId: 'academy-repos-read'
+            }
+            dir('anchor-app-v2') {
+              git url: 'https://github.com/Techcoop-vn/anchor-app-v2.git', branch: 'main', credentialsId: 'academy-repos-read'
+            }
+          }
+        }
+      }
+    }
+
+    stage('Drift report') {
+      steps {
+        dir('academy') {
+          sh '''
+            python3 ci/nightly_drift.py --dry-run --repos .. \
+              --json-out drift/drift.json --md-out drift/drift.md
+          '''
+        }
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'academy/drift/*', allowEmptyArchive: true
+        }
+      }
+    }
+
+    stage('Open issues') {
+      when {
+        expression { return params.CREATE_ISSUES }
+      }
+      steps {
+        withCredentials([string(credentialsId: 'academy-gh-token', variable: 'GH_TOKEN')]) {
+          dir('academy') {
+            sh 'python3 ci/nightly_drift.py --create-issues --repos .. --issue-repo Techcoop-vn/techcoop-academy'
+          }
+        }
+      }
+    }
+  }
+}

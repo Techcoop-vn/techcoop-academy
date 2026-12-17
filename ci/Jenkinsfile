@@ -1,0 +1,85 @@
+// TechCoop Academy: validate, build the Content Bundle and, on main, push it to Frappe.
+//
+// GitHub Actions (.github/workflows/ci.yml) runs the same Validate and Build Bundle stages on every pull
+// request. This pipeline exists for the push to Frappe, for when the Frappe credential has to live in
+// Jenkins (Spike Q3 in docs/frappe-contract.md). It never pushes from a pull request or another branch.
+//
+// Push needs, on the Jenkins controller:
+//   FRAPPE_ACADEMY_URL       job or folder env var, e.g. https://people.techcoop.dev (people-dev)
+//   FRAPPE_ACADEMY_ENDPOINT  optional, default techcoop_frappe.techcoop_academy.api.import_release
+//   credential 'frappe-academy-api' (Username with password: API key / API secret of the CI service account,
+//   whose only permission is import_release)
+// Without FRAPPE_ACADEMY_URL the Push stage is skipped, not failed.
+
+pipeline {
+  agent any
+
+  options {
+    timeout(time: 20, unit: 'MINUTES')
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+  }
+
+  environment {
+    PYTHONDONTWRITEBYTECODE = '1'
+  }
+
+  stages {
+    stage('Validate') {
+      steps {
+        sh 'python3 --version'
+        sh 'python3 build.py --dry'
+        sh '''
+          python3 build.py --words | tee words.txt
+          tail -n 1 words.txt | grep -q " 0 over the 120-word prose budget" || {
+            echo "Prose budget exceeded: $(tail -n 1 words.txt)"; exit 1; }
+        '''
+        sh 'python3 ci/content_test.py'
+        sh 'python3 -m unittest discover -s tests'
+      }
+    }
+
+    stage('Build Bundle') {
+      steps {
+        sh 'python3 build.py --bundle'
+        sh 'python3 schema/validate_bundle.py dist/bundle/bundle.v1.json dist/bundle/spike-sample.v1.json'
+        sh 'python3 ci/content_test.py --bundle dist/bundle/bundle.v1.json'
+        sh 'python3 ci/push_bundle.py --dry-run --bundle dist/bundle/bundle.v1.json'
+      }
+      post {
+        success {
+          archiveArtifacts artifacts: 'dist/bundle/*.json', fingerprint: true
+        }
+      }
+    }
+
+    stage('Push to Frappe') {
+      when {
+        allOf {
+          branch 'main'
+          not { changeRequest() }
+          expression { return env.FRAPPE_ACADEMY_URL?.trim() }
+        }
+      }
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'frappe-academy-api',
+                                          usernameVariable: 'FRAPPE_API_KEY',
+                                          passwordVariable: 'FRAPPE_API_SECRET')]) {
+          sh '''
+            python3 ci/push_bundle.py \
+              --bundle dist/bundle/bundle.v1.json \
+              --site "$FRAPPE_ACADEMY_URL" \
+              --endpoint "${FRAPPE_ACADEMY_ENDPOINT:-techcoop_frappe.techcoop_academy.api.import_release}" \
+              --timeout 120
+          '''
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      sh 'rm -f words.txt'
+    }
+  }
+}

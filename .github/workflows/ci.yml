@@ -1,11 +1,16 @@
 name: ci
 
 # validate: every PR and every push to main builds the content without the
-#   sibling repos and enforces the prose budget from AUTHORING.md.
+#   sibling repos, enforces the prose budget from AUTHORING.md, runs Gate 5
+#   (ci/content_test.py) and the unit tests, then builds the versioned Content
+#   Bundle and validates it against schema/bundle.v1.schema.json.
 # check-citations: weekly (and on demand) checks every code citation and
 #   `make` target against main of tc-api, techcoop-architecture and
-#   datawarehouse. It needs a read token for those repos; without one it
-#   explains how to add it and passes.
+#   datawarehouse, and writes the drift report (ci/nightly_drift.py) grouped by
+#   owner_team. It needs a read token for those repos; without one it explains
+#   how to add it and passes.
+# Pushing the bundle to Frappe is not done here: see ci/Jenkinsfile (Spike Q3
+#   in docs/frappe-contract.md decides where that credential lives).
 
 on:
   pull_request:
@@ -50,6 +55,26 @@ jobs:
             exit 1
           fi
 
+      - name: Gate 5 content test
+        run: python3 ci/content_test.py
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Build and validate the Content Bundle
+        run: |
+          python3 build.py --bundle
+          python3 schema/validate_bundle.py dist/bundle/bundle.v1.json
+          python3 schema/validate_bundle.py dist/bundle/spike-sample.v1.json
+          python3 ci/content_test.py --bundle dist/bundle/bundle.v1.json
+          python3 ci/push_bundle.py --dry-run --bundle dist/bundle/bundle.v1.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: content-bundle
+          path: dist/bundle/
+          retention-days: 14
+
   check-citations:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -60,7 +85,7 @@ jobs:
       - name: Explain the missing token
         if: env.ACADEMY_CHECK_TOKEN == ''
         run: |
-          echo "::notice title=Citation check skipped::ACADEMY_CHECK_TOKEN is not set, so the sibling repos cannot be read. Add a repository secret ACADEMY_CHECK_TOKEN holding a fine-grained token with Contents: read on Techcoop-vn/tc-api, Techcoop-vn/techcoop-architecture and Techcoop-vn/datawarehouse, then run this workflow from the Actions tab."
+          echo "::notice title=Citation check skipped::ACADEMY_CHECK_TOKEN is not set, so the sibling repos cannot be read. Add a repository secret ACADEMY_CHECK_TOKEN holding a fine-grained token with Contents: read on Techcoop-vn/tc-api, Techcoop-vn/techcoop-architecture and Techcoop-vn/datawarehouse (and, to check connect-app: and frappe: citations, Techcoop-vn/anchor-app-v2 and Techcoop-vn/techcoop_frappe), then run this workflow from the Actions tab."
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.ACADEMY_CHECK_TOKEN != ''
@@ -92,6 +117,27 @@ jobs:
           token: ${{ secrets.ACADEMY_CHECK_TOKEN }}
           persist-credentials: false
 
+      # Optional: techcoop_frappe and anchor-app-v2 hold the targets of frappe: and connect-app: citations.
+      # These steps only run when the token can read them; a failed checkout leaves the repo out, and its
+      # citations are then reported as "repos not found", never as broken.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.ACADEMY_CHECK_TOKEN != ''
+        continue-on-error: true
+        with:
+          repository: Techcoop-vn/techcoop_frappe
+          path: techcoop_frappe
+          token: ${{ secrets.ACADEMY_CHECK_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.ACADEMY_CHECK_TOKEN != ''
+        continue-on-error: true
+        with:
+          repository: Techcoop-vn/anchor-app-v2
+          path: anchor-app-v2
+          token: ${{ secrets.ACADEMY_CHECK_TOKEN }}
+          persist-credentials: false
+
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: env.ACADEMY_CHECK_TOKEN != ''
         with:
@@ -100,3 +146,17 @@ jobs:
       - name: Check citations and make targets
         if: env.ACADEMY_CHECK_TOKEN != ''
         run: python3 academy/build.py --dry --check --repos .
+
+      - name: Drift report by owner_team
+        if: always() && env.ACADEMY_CHECK_TOKEN != ''
+        run: |
+          python3 academy/ci/nightly_drift.py --dry-run --repos . \
+            --json-out drift/drift.json --md-out drift/drift.md
+          cat drift/drift.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && env.ACADEMY_CHECK_TOKEN != ''
+        with:
+          name: drift-report
+          path: drift/
+          retention-days: 30
