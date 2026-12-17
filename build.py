@@ -5,16 +5,22 @@
     python3 build.py                 build dist/ (site + standalone.html + buddy pack)
     python3 build.py --check         build, then verify every code citation against the repos
     python3 build.py --repos DIR     where the repo clones live (default: the folder above academy/)
+    python3 build.py --codeowners    write .github/CODEOWNERS from content/owners.json (with --dry: only compare)
+    python3 build.py --bundle        build, then write the versioned Content Bundle to dist/bundle/ (docs/frappe-contract.md)
 
 Standard library only (Python 3.9+). See AUTHORING.md for the content format.
+Lesson metadata lives in the lesson front matter only; content/plan.json holds parts, order and planning notes.
 """
 import argparse
 import datetime
+import hashlib
 import html
 import json
+import os
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 import unicodedata
 
@@ -47,6 +53,14 @@ KINDS = ["story", "concept", "flow", "lab", "reference", "checkpoint"]
 SECTION_KEYS = {
     "khoi dong": "warmup", "hieu": "learn", "lam": "do", "kiem tra": "quiz", "doc them": "more",
 }
+SECTION_ORDER = ["warmup", "learn", "do", "quiz", "more"]
+INTRO_SECTION = "intro"  # content before the first H2 (a callout, a pass-mark table)
+OWNER_STATUSES = ["maintainer", "codeowners-verified", "unassigned"]
+REVIEW_DAYS = 90  # review_due = verified + 90 days, or valid_until if that comes first
+# Lesson metadata that lives in front matter only; content/plan.json lessons[] must not repeat it.
+PLAN_ONLY_KEYS = {"id", "part", "dossiers", "brief", "parallel_from", "lens", "role_prereq", "facts"}
+CODEOWNERS = ROOT / ".github" / "CODEOWNERS"
+CODEOWNERS_FALLBACK = "@anhthiencao"
 
 errors = []
 warnings = []
@@ -146,15 +160,21 @@ class Ctx(object):
         self.toc = []
         self.links = []
         self.slugs = {}
-        self.section = None
+        self.section = INTRO_SECTION
+        self.block_sections = []  # section key of each block, same index as blocks
+        self.cites = []  # (repo, path, line, url) in order of appearance
 
     def add_block(self, block):
         self.blocks.append(block)
+        self.block_sections.append(self.section)
         return len(self.blocks) - 1
 
 
-def cite_html(code, ctx):
-    """Turn `repo:path[:line]` or `services/...` into a link to the source file."""
+def cite_info(code):
+    """{repo, path, line, url} for `repo:path[:line]` or an unprefixed tc-api path; None if it is not a citation.
+
+    Pure: records nothing. cite_html() is the recording version used while rendering a lesson.
+    """
     m = CITE_RE.match(code)
     if not m:
         return None
@@ -165,16 +185,28 @@ def cite_html(code, ctx):
         repo = "tc-api"
     if any(c in path for c in "<>*{}…") or path.endswith("."):
         return None  # a pattern, not a real path
-    citations.append((ctx.id, repo, path, line))
     gh, branch, _ = REPOS[repo]
     is_dir = path.endswith("/") or "." not in path.rsplit("/", 1)[-1]
     url = "https://github.com/%s/%s/%s/%s" % (gh, "tree" if is_dir else "blob", branch, path.rstrip("/"))
     if line and not is_dir:
         a, _, b = line.partition("-")
         url += "#L" + a + ("-L" + b if b else "")
+    return {"repo": repo, "path": path, "line": line, "url": url}
+
+
+def cite_html(code, ctx):
+    """Turn `repo:path[:line]` or `services/...` into a link to the source file."""
+    c = cite_info(code)
+    if c is None:
+        return None
+    repo, path, line = c["repo"], c["path"], c["line"]
+    citations.append((ctx.id, repo, path, line))
+    if hasattr(ctx, "cites"):
+        ctx.cites.append(c)
+    gh = REPOS[repo][0]
     tag = "" if repo == "tc-api" else '<span class="cite-repo">%s</span>' % html.escape(gh.split("/")[1])
     label = html.escape(path + (":" + line if line else ""))
-    return '<a class="cite" href="%s" target="_blank" rel="noopener">%s<code>%s</code></a>' % (url, tag, label)
+    return '<a class="cite" href="%s" target="_blank" rel="noopener">%s<code>%s</code></a>' % (c["url"], tag, label)
 
 
 def fmt_text(s, ctx):
@@ -728,6 +760,8 @@ def load_lessons():
             err(where, "lesson id must be lowercase letters, digits and hyphens")
         ctx = Ctx(lid)
         body_html = md(body, ctx)
+        goals = [inline(str(g), ctx) for g in (meta.get("goals") or [])]
+        body_cites = list(ctx.cites)  # body, blocks and goals; sources are listed separately
         for key in ("title", "level", "kind", "minutes"):
             if key not in meta:
                 err(where, "front matter is missing '%s'" % key)
@@ -740,6 +774,8 @@ def load_lessons():
                 warn(where, "source is not a checkable citation: %s" % src)
         text = strip_tags(re.sub(r"<pre.*?</pre>", " ", body_html, flags=re.S))
         text = re.sub(r"\s+", " ", text).strip()
+        verified = str(meta.get("verified", ""))
+        review_due, review_due_source = review_date(meta, verified, where)
         lessons[lid] = {
             "id": lid,
             "title": meta.get("title", lid),
@@ -748,10 +784,20 @@ def load_lessons():
             "minutes": meta.get("minutes", 10),
             "roles": meta.get("roles") or ["all"],
             "prereq": meta.get("prereq") or [],
-            "goals": [inline(str(g), ctx) for g in (meta.get("goals") or [])],
+            "goals": goals,
             "sources": [cite_html(str(s), ctx) or html.escape(str(s)) for s in (meta.get("sources") or [])],
             "summary": meta.get("summary", ""),
-            "verified": str(meta.get("verified", "")),
+            "verified": verified,
+            "owner_team": str(meta.get("owner_team") or ""),
+            "fact_owner": str(meta["fact_owner"]) if meta.get("fact_owner") else None,
+            "valid_from": str(meta["valid_from"]) if meta.get("valid_from") else None,
+            "valid_until": str(meta["valid_until"]) if meta.get("valid_until") else None,
+            "review_due": review_due,
+            "review_due_source": review_due_source,
+            "recommended": meta.get("recommended") or [],
+            "optional": meta.get("optional") is True,
+            "audience": str(meta["audience"]) if meta.get("audience") else None,
+            "access": str(meta["access"]) if meta.get("access") else None,
             "scene": str(meta.get("scene", "")),
             "html": body_html,
             "blocks": ctx.blocks,
@@ -759,9 +805,179 @@ def load_lessons():
             "text": text,
             "_links": ctx.links,
             "_file": where,
-            "_valid_until": str(meta.get("valid_until") or ""),
+            "_sources_raw": [str(s) for s in (meta.get("sources") or [])],
+            "_cites": body_cites,
+            "_block_sections": ctx.block_sections,
         }
+        assign_ids(lessons[lid])
     return lessons
+
+
+def norm_text(fragment):
+    """Plain, NFC, single-spaced, lowercased text of an html fragment: what two stems are compared by."""
+    text = unicodedata.normalize("NFC", strip_tags(fragment))
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def stem_hash(stem_html):
+    return "sha1:" + hashlib.sha1(norm_text(stem_html).encode("utf-8")).hexdigest()[:10]
+
+
+def assign_ids(lesson):
+    """Stable progress ids, counted per block type so a new diagram above a quiz does not renumber it.
+
+    quiz  <lid>:quiz<k>:<i>   legacy <lid>#<block index>.<i>     (src/app.js qkey)
+    lab   <lid>:lab<k>:<i>    legacy <lid>#lab<block index>.<i>
+    check <lid>:check<k>:<i>  legacy <lid>#ck<block index>.<i>
+    """
+    lid, seen = lesson["id"], {"quiz": 0, "lab": 0, "check": 0}
+    for n, b in enumerate(lesson["blocks"]):
+        t = b["type"]
+        if t not in seen:
+            continue
+        k = seen[t]
+        seen[t] += 1
+        if t == "quiz":
+            for i, q in enumerate(b["qs"]):
+                q["question_id"] = "%s:quiz%d:%d" % (lid, k, i)
+                q["stem_hash"] = stem_hash(q["q"])
+                q["legacy_key"] = "%s#%d.%d" % (lid, n, i)
+        elif t == "lab":
+            for i, st in enumerate(b["steps"]):
+                st["step_id"] = "%s:lab%d:%d" % (lid, k, i)
+                st["legacy_key"] = "%s#lab%d.%d" % (lid, n, i)
+        else:
+            for i, it in enumerate(b["items"]):
+                it["item_id"] = "%s:check%d:%d" % (lid, k, i)
+                it["legacy_key"] = "%s#ck%d.%d" % (lid, n, i)
+
+
+def iso_date(raw):
+    """datetime.date for a YYYY-MM-DD string, else None."""
+    raw = str(raw or "")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        return None
+    try:
+        return datetime.date.fromisoformat(raw)
+    except ValueError:
+        return None
+
+
+def review_date(meta, verified, where):
+    """(review_due, source): explicit front matter wins; else min(verified + REVIEW_DAYS, valid_until)."""
+    day = iso_date(verified)
+    if day is None:
+        err(where, "verified must be a real YYYY-MM-DD date, got %r" % verified)
+    if meta.get("review_due"):
+        raw = str(meta["review_due"])
+        due = iso_date(raw)
+        if due is None:
+            err(where, "review_due must be a real YYYY-MM-DD date, got %r" % raw)
+        elif day is not None and due < day:
+            err(where, "review_due %s is before verified %s" % (raw, verified))
+        return raw, "explicit"
+    if meta.get("valid_from") and iso_date(meta["valid_from"]) is None:
+        err(where, "valid_from must be a real YYYY-MM-DD date, got %r" % meta["valid_from"])
+    if day is None:
+        return None, None
+    due = day + datetime.timedelta(days=REVIEW_DAYS)
+    until = iso_date(meta.get("valid_until"))
+    if until is not None and until < due:
+        due = until
+    return due.isoformat(), "derived"
+
+
+def load_owners():
+    """content/owners.json: the owner_team registry. reviewers only holds handles copied from a real CODEOWNERS file."""
+    owners = load_json("owners.json", [])
+    if not isinstance(owners, list):
+        err("owners.json", "must be a JSON list of teams")
+        return []
+    seen = set()
+    for o in owners:
+        oid = o.get("id")
+        where = "owners.json: %s" % oid
+        if not oid or oid in seen:
+            err("owners.json", "team without id or duplicated: %r" % oid)
+        seen.add(oid)
+        for key in ("name", "status", "code_paths", "codeowners_source", "reviewers", "slack_channel", "tracks"):
+            if key not in o:
+                err(where, "missing '%s'" % key)
+        if o.get("status") not in OWNER_STATUSES:
+            err(where, "status must be one of %s" % OWNER_STATUSES)
+        handles = (o.get("reviewers") or []) + (o.get("academy_reviewers") or [])
+        for h in handles:
+            if not re.fullmatch(r"@[A-Za-z0-9][\w.-]*(/[\w.-]+)?", str(h)):
+                err(where, "reviewer %r is not a GitHub @handle" % h)
+        if o.get("status") == "codeowners-verified" and not (o.get("codeowners_source") and o.get("reviewers")):
+            err(where, "codeowners-verified needs codeowners_source and reviewers copied from it")
+        if o.get("status") != "codeowners-verified" and (o.get("codeowners_source") or o.get("reviewers")):
+            err(where, "only codeowners-verified teams may list codeowners_source or reviewers")
+    return owners
+
+
+def check_owners(owners, lesson_list, part_of):
+    """Every lesson names a known owner_team, and each team's tracks are exactly the parts that hold its lessons."""
+    ids = {o.get("id") for o in owners}
+    held = {}
+    for l in lesson_list:
+        team = l.get("owner_team")
+        if not team:
+            err(l["_file"], "front matter is missing 'owner_team' (an id in content/owners.json)")
+        elif team not in ids:
+            err(l["_file"], "owner_team '%s' is not in content/owners.json" % team)
+        else:
+            held.setdefault(team, set()).add(part_of.get(l["id"]))
+    for o in owners:
+        want = held.get(o.get("id"), set())
+        if set(o.get("tracks") or []) != want:
+            err("owners.json: %s" % o.get("id"), "tracks %s must be the parts that hold its lessons: %s" % (
+                o.get("tracks"), sorted(p for p in want if p)))
+
+
+def codeowners_text(owners, lesson_list):
+    """The .github/CODEOWNERS this repo should have. Deterministic: same input, same bytes."""
+    lines = [
+        "# Generated by `python3 build.py --codeowners` from content/owners.json and lesson front matter.",
+        "# Do not edit by hand: CI compares this file with the generated one.",
+        "#",
+        "# GitHub ignores a CODEOWNERS entry whose handle has no write access to this repository, so list",
+        "# only people with write access. Until an admin turns on \"Require review from Code Owners\" for",
+        "# main, these entries only auto-request reviews; they do not block merges.",
+        "#",
+        "# A team opts in by adding handles to \"academy_reviewers\" in content/owners.json, after each",
+        "# person agrees to review onboarding lessons and has write access here. Being a code owner in",
+        "# tc-api (\"reviewers\") is not consent. Teams that have not opted in fall back to the line below.",
+        "",
+        "*  %s" % CODEOWNERS_FALLBACK,
+    ]
+    opted = {o["id"]: o["academy_reviewers"] for o in owners if o.get("academy_reviewers")}
+    rows = sorted((l["_file"], opted[l["owner_team"]]) for l in lesson_list if l.get("owner_team") in opted)
+    if rows:
+        lines += ["", "# Lessons of teams that opted in (owner_team in front matter)."]
+        lines += ["/%s  %s" % (f, " ".join(h)) for f, h in rows]
+    return "\n".join(lines) + "\n"
+
+
+def codeowners_mode(args):
+    """--codeowners: write .github/CODEOWNERS, or with --dry report whether the committed file is current."""
+    lessons = load_lessons()
+    owners = load_owners()
+    plan = load_json("plan.json", {})
+    check_owners(owners, list(lessons.values()), {i["id"]: i.get("part") for i in plan.get("lessons", [])})
+    for e in errors:
+        print("ERROR " + e)
+    if errors:
+        return 1
+    want = codeowners_text(owners, list(lessons.values()))
+    have = CODEOWNERS.read_text(encoding="utf-8") if CODEOWNERS.exists() else None
+    if args.dry:
+        print("%s is %s" % (CODEOWNERS.relative_to(ROOT), "up to date" if have == want else "out of date: run python3 build.py --codeowners"))
+        return 0 if have == want else 1
+    CODEOWNERS.parent.mkdir(parents=True, exist_ok=True)
+    CODEOWNERS.write_text(want, encoding="utf-8")
+    print("wrote %s (%d lines)" % (CODEOWNERS.relative_to(ROOT), want.count("\n")))
+    return 0
 
 
 def cite_html_nocollect(code):
@@ -987,6 +1203,15 @@ def load_scenes():
             st["title"] = str(st.get("title", ""))
             st["body"] = md(str(st.get("body", "")), ctx)
             st["key"] = inline(str(st["key"]), ctx) if st.get("key") else ""
+            # two layers: what the user sees (plain text) and the code behind it (inline markdown, cites collected)
+            if "user_sees" in st:
+                st["user_sees"] = str(st["user_sees"] or "")
+            if "code" in st:
+                st["code"] = inline(str(st["code"]), ctx) if st["code"] else ""
+            if st.get("predict"):
+                st["predict"] = normalize_predict(st["predict"], sid, n - 1, w)
+            elif "predict" in st:
+                st["predict"] = None
             st["changes"] = [inline(str(c), ctx) for c in (st.get("changes") or [])]
             st["cite"] = [cite_html(str(c).strip("`"), ctx) or "<code>%s</code>" % html.escape(str(c)) for c in (st.get("cite") or [])]
             if st.get("card"):
@@ -999,8 +1224,35 @@ def load_scenes():
             warn(where, "the last step should be a 'recap'")
         audit_scene(sc, where)
         sc["subtitle"] = inline(str(sc.get("subtitle", "")), ctx)
+        sc["id"] = sid
         scenes[sid] = sc
     return scenes
+
+
+def normalize_predict(p, sid, idx, where):
+    """A scene's "guess before you look" question. Ungraded, so the answer stays inline.
+
+    choice: options[] and a 0-based integer answer. number: no options, the expected value as a string.
+    """
+    out = {"predict_id": "scene:%s:s%d" % (sid, idx), "kind": "choice", "question": str(p.get("question") or "").strip(),
+           "options": [str(o) for o in (p.get("options") or [])], "answer": p.get("answer"),
+           "explain": str(p.get("explain") or "").strip()}
+    if not out["question"]:
+        err(where, "predict needs a non-empty 'question'")
+    if not out["explain"]:
+        err(where, "predict needs a non-empty 'explain'")
+    if out["options"]:
+        a = out["answer"]
+        if isinstance(a, bool) or not isinstance(a, int) or not 0 <= a < len(out["options"]):
+            err(where, "predict answer must be a 0-based index into its %d options, got %r" % (len(out["options"]), a))
+        if len(out["options"]) < 2:
+            err(where, "predict with options needs at least two")
+    else:
+        out["kind"] = "number"
+        out["answer"] = str(out["answer"] if out["answer"] is not None else "").strip()
+        if not out["answer"]:
+            err(where, "predict without options needs the expected value in 'answer'")
+    return out
 
 
 def load_curriculum(lessons):
@@ -1008,6 +1260,13 @@ def load_curriculum(lessons):
     plan = load_json("plan.json", {"roles": [], "levels": [], "parts": [], "lessons": []})
     parts = {p["id"]: dict(p, lessons=[]) for p in plan.get("parts", [])}
     for item in plan.get("lessons", []):
+        extra = sorted(set(item) - PLAN_ONLY_KEYS)
+        if extra:
+            err("plan.json", "lesson '%s' repeats %s; lesson metadata lives in front matter only" % (item["id"], ", ".join(extra)))
+        for fact in item["facts"] if isinstance(item.get("facts"), list) else [item.get("facts")]:
+            moved = sorted(set(fact or {}) & {"valid_until", "valid_from", "owner"})
+            if moved:
+                err("plan.json", "lesson '%s' facts.%s belongs in front matter (valid_until, valid_from, fact_owner)" % (item["id"], ", facts.".join(moved)))
         if item["id"] not in lessons:
             warn("plan.json", "planned lesson '%s' has no file yet" % item["id"])
             continue
@@ -1071,6 +1330,9 @@ def validate(data):
                     err(where, "unknown prerequisite '%s'" % p)
             elif order.get(p, 0) > order.get(l["id"], 0):
                 warn(where, "prerequisite '%s' comes later in the curriculum" % p)
+        for r in l["recommended"]:
+            if r not in lessons:
+                err(where, "unknown recommended lesson '%s'" % r)
         for link in l["_links"]:
             if link not in routes:
                 err(where, "link to unknown route #%s" % link)
@@ -1096,6 +1358,10 @@ def validate(data):
                 err("system.json", "edge uses unknown node '%s'" % end)
     check_core_prereqs(cur, lessons)
     check_fact_dates(data["lessons"], datetime.date.today())
+    part_of = {lid: p["id"] for p in cur.get("parts", []) for lid in p.get("lessons", [])}
+    check_owners(data["owners"], data["lessons"], part_of)
+    if not CODEOWNERS.exists() or CODEOWNERS.read_text(encoding="utf-8") != codeowners_text(data["owners"], data["lessons"]):
+        err(str(CODEOWNERS.relative_to(ROOT)), "differs from the generated file; run python3 build.py --codeowners")
 
 
 SHARED_PARTS = {"p0", "m1", "m2", "m3", "m4", "k1", "k2"}
@@ -1116,33 +1382,22 @@ def check_core_prereqs(cur, lessons):
 
 
 def check_fact_dates(lesson_list, today):
-    """facts.valid_until (plan.json lessons[].facts, or valid_until in lesson front matter) must be ISO and not passed.
+    """valid_until in lesson front matter must be a real ISO date and not passed.
 
-    A passed date is a warning, not an error: confirming the fact is the owner's call, and one fact was already
-    past its date when this check was added. Make it err() once content/plan.json has no expired facts.
+    A passed date is a warning, not an error: confirming the fact is the fact_owner's call, and one fact was
+    already past its date when this check was added. A passed review_due is not reported here: it belongs in
+    a drift report, not in every build.
     """
-    found = []
-    for item in load_json("plan.json", {}).get("lessons", []):
-        facts = item.get("facts")
-        for fact in facts if isinstance(facts, list) else [facts]:
-            if isinstance(fact, dict) and fact.get("valid_until"):
-                found.append(("plan.json", item["id"], fact))
     for l in lesson_list:
-        if l.get("_valid_until"):
-            found.append((l["_file"], l["id"], {"valid_until": l["_valid_until"]}))
-    for where, lid, fact in found:
-        raw = str(fact["valid_until"])
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
-            err(where, "lesson '%s': facts.valid_until must be YYYY-MM-DD, got %r" % (lid, raw))
+        raw = l.get("valid_until")
+        if not raw:
             continue
-        try:
-            until = datetime.date.fromisoformat(raw)
-        except ValueError:
-            err(where, "lesson '%s': facts.valid_until is not a real date: %s" % (lid, raw))
-            continue
-        if until < today:
-            warn(where, "lesson '%s': facts.valid_until %s has passed; %s must confirm the fact" % (
-                lid, raw, fact.get("owner") or "its owner"))
+        until = iso_date(raw)
+        if until is None:
+            err(l["_file"], "lesson '%s': valid_until must be a real YYYY-MM-DD date, got %r" % (l["id"], raw))
+        elif until < today:
+            warn(l["_file"], "lesson '%s': valid_until %s has passed; %s must confirm the fact" % (
+                l["id"], raw, l.get("fact_owner") or "its owner"))
 
 
 def check_citations(repo_root):
@@ -1216,6 +1471,255 @@ def json_for_script(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
+# ----------------------------------------------------------------------------- content bundle (docs/frappe-contract.md)
+
+# 1.1 adds the optional top-level milestones and roles[].milestones (content/plan.json); 1.0 bundles stay valid.
+SCHEMA_VERSION = "1.1"
+OPTION_IDS = "abcdefghijklmnop"
+STATIC_ROUTES = ["home", "path", "map", "flows", "services", "glossary", "review", "mentor", "search", "guide"]
+# Not hashed: provenance changes on every commit even when the content does not (bundle_version embeds the short sha).
+HASH_EXCLUDED = ("built_at", "git_commit", "bundle_version", "content_hash")
+SPIKE_LESSONS = ["flow-tc-outbox", "flow-am-day-story"]
+
+
+def canonical_json(obj):
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def sha256_of(obj):
+    return "sha256:" + hashlib.sha256(canonical_json(obj).encode("utf-8")).hexdigest()
+
+
+def bundle_hash(bundle):
+    """content_hash of a bundle: sha256 of its canonical JSON without the provenance keys."""
+    return sha256_of({k: v for k, v in bundle.items() if k not in HASH_EXCLUDED})
+
+
+def lesson_hash(lesson):
+    return sha256_of({k: v for k, v in lesson.items() if k != "content_hash"})
+
+
+def git_commit():
+    """40-hex HEAD of this repo; GIT_COMMIT in CI without .git; zeros when neither is available."""
+    env = os.environ.get("GIT_COMMIT", "")
+    if re.fullmatch(r"[0-9a-f]{40}", env):
+        return env
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10)
+        sha = out.stdout.strip()
+        if out.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", sha):
+            return sha
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return "0" * 40
+
+
+def split_sections(body_html):
+    """[{key, title, html}] split at top-level H2; content before the first H2 is the 'intro' section."""
+    out = []
+    for chunk in re.split(r"(?m)^(?=<h2[ >])", body_html):
+        if not chunk.strip():
+            continue
+        m = re.match(r"<h2([^>]*)>(.*?)</h2>\n?", chunk, flags=re.S)
+        if not m:
+            out.append({"key": INTRO_SECTION, "title": "", "html": chunk.strip()})
+            continue
+        sec = re.search(r'data-sec="([a-z]+)"', m.group(1))
+        out.append({"key": sec.group(1) if sec else None, "title": strip_tags(m.group(2)).strip(), "html": chunk[m.end():].strip()})
+    return out
+
+
+def bundle_block(b, n, section, lid, answer_keys):
+    """One lesson block in bundle form: block_id, type, section, then the payload build.py emits.
+
+    Quiz blocks lose their answer: options get letters in authored order and the key goes to answer_keys.
+    """
+    out = {"block_id": "%s:b%d" % (lid, n), "type": b["type"], "section": section}
+    if b["type"] == "quiz":
+        qs = []
+        for q in b["qs"]:
+            opts = [{"option_id": OPTION_IDS[j], "html": o["t"]} for j, o in enumerate(q["opts"])]
+            right = [OPTION_IDS[j] for j, o in enumerate(q["opts"]) if o["ok"]]
+            qs.append({"question_id": q["question_id"], "stem_hash": q["stem_hash"], "legacy_key": q["legacy_key"],
+                       "stem_html": q["q"], "options": opts})
+            answer_keys[q["question_id"]] = {"correct": right[0] if right else "", "explanation_html": q["why"]}
+        out["questions"] = qs
+    else:
+        out.update({k: v for k, v in b.items() if k != "type"})
+    return out
+
+
+def bundle_source(raw):
+    c = cite_info(raw)
+    if c is not None:
+        return dict(c, raw=raw)
+    return {"raw": raw, "url": raw if raw.startswith("https://") else None}
+
+
+def bundle_lesson(l, plan_item, order, answer_keys):
+    sections = split_sections(l["html"])
+    blocks = [bundle_block(b, n, l["_block_sections"][n], l["id"], answer_keys) for n, b in enumerate(l["blocks"])]
+    cites, seen = [], set()
+    for c in l["_cites"]:
+        key = (c["repo"], c["path"], c["line"])
+        if key not in seen:
+            seen.add(key)
+            cites.append({"repo": c["repo"], "path": c["path"], "line": c["line"], "url": c["url"]})
+    out = {
+        "id": l["id"], "part": plan_item.get("part"), "order": order,
+        "title": str(l["title"]), "summary": str(l["summary"] or ""), "level": l["level"], "kind": l["kind"],
+        "minutes": l["minutes"], "roles": l["roles"], "prereq": l["prereq"], "recommended": l["recommended"],
+        "optional": l["optional"], "audience": l["audience"], "access": l["access"],
+        "parallel_from": plan_item.get("parallel_from"), "lens": plan_item.get("lens"), "role_prereq": plan_item.get("role_prereq"),
+        "goals_html": l["goals"],
+        "owner_team": l["owner_team"], "fact_owner": l["fact_owner"],
+        "verified": l["verified"], "review_due": l["review_due"], "review_due_source": l["review_due_source"],
+        "valid_until": l["valid_until"], "valid_from": l["valid_from"],
+        "sources": [bundle_source(s) for s in l["_sources_raw"]],
+        "citations": cites,
+        "scene_id": l["scene"] or None,
+        "sections": sections,
+        "blocks": blocks,
+        "text": l["text"],
+    }
+    out["content_hash"] = lesson_hash(out)
+    return out
+
+
+def bundle_counts(bundle):
+    lessons = bundle["lessons"]
+    return {
+        "lessons": len(lessons),
+        "scenes": len(bundle["scenes"]),
+        "questions": sum(len(b["questions"]) for l in lessons for b in l["blocks"] if b["type"] == "quiz"),
+        "lab_steps": sum(len(b["steps"]) for l in lessons for b in l["blocks"] if b["type"] == "lab"),
+        "glossary": len(bundle["glossary"]),
+    }
+
+
+def seal(bundle, commit, built_at):
+    """Fill counts, provenance and content_hash, and return the bundle with a stable key order."""
+    bundle["counts"] = bundle_counts(bundle)
+    head = {
+        "schema_version": SCHEMA_VERSION,
+        "bundle_version": "%s-%s" % (built_at[:10].replace("-", "."), commit[:7]),
+        "git_commit": commit,
+        "built_at": built_at,
+        "content_hash": "",
+        "partial": bundle.pop("partial"),
+        "counts": bundle.pop("counts"),
+    }
+    head.update(bundle)
+    head["content_hash"] = bundle_hash(head)
+    return head
+
+
+def bundle_role(role):
+    """A plan.json role with its 30/60/90-day lesson lists lifted from branch.milestones (schema 1.1)."""
+    branch = role.get("branch")
+    milestones = branch.get("milestones") if isinstance(branch, dict) else None
+    out = {k: v for k, v in role.items() if k != "branch"}
+    if milestones:
+        out["milestones"] = {k: list(v) for k, v in milestones.items()}
+    if "branch" in role:
+        out["branch"] = branch
+    return out
+
+
+def make_bundle(data, commit=None, built_at=None):
+    """The full Content Bundle v1 from the data build() assembled (before private keys are dropped)."""
+    plan_items = {i["id"]: i for i in load_json("plan.json", {}).get("lessons", [])}
+    answer_keys = {}
+    lessons = [bundle_lesson(l, plan_items.get(l["id"], {}), n, answer_keys) for n, l in enumerate(data["lessons"], 1)]
+    cur = data["curriculum"]
+    milestones = (cur.get("meta") or {}).get("milestones")
+    bundle = {
+        "partial": False,
+        "routes": {"lesson": "#l-{id}", "glossary": "#g-{id}", "service": "#svc-{id}", "static": ["#" + r for r in STATIC_ROUTES]},
+        "owners": data["owners"],
+        "roles": [bundle_role(r) for r in cur.get("roles", [])],
+        "levels": cur.get("levels", []),
+        "parts": [{k: p.get(k) for k in ("id", "code", "title", "short", "layer", "desc")} for p in cur.get("parts", [])],
+        "milestones": dict(milestones or {}),
+        "glossary": [{"id": t["id"], "term": t["term"], "aka": t["aka"], "area": t["area"], "see": t["see"], "def_html": t["def"]}
+                     for t in data["glossary"]],
+        "system": data["system"],
+        "scenes": [data["scenes"][k] for k in sorted(data["scenes"])],
+        "lessons": lessons,
+        "answer_keys": answer_keys,
+    }
+    for p, src in zip(bundle["parts"], cur.get("parts", [])):
+        p["lessons"] = list(src.get("lessons", []))
+    if not milestones:
+        del bundle["milestones"]  # optional since 1.1
+    commit = commit or git_commit()
+    built_at = built_at or datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()
+    return seal(bundle, commit, built_at)
+
+
+def spike_sample(full, lesson_ids=SPIKE_LESSONS):
+    """A partial bundle with real lessons and only what they reference (docs/frappe-contract.md §8)."""
+    lessons = [l for l in full["lessons"] if l["id"] in lesson_ids]
+    missing = sorted(set(lesson_ids) - {l["id"] for l in lessons})
+    if missing:
+        err("spike-sample", "lessons not found: %s" % ", ".join(missing))
+    scene_ids = {l["scene_id"] for l in lessons if l["scene_id"]}
+    scenes = [s for s in full["scenes"] if s["id"] in scene_ids]
+    blob = canonical_json([lessons, scenes])
+    terms = set(re.findall(r'href="#g-([\w-]+)"', blob))
+    nodes = set(re.findall(r'href="#svc-([\w-]+)"', blob))
+    for l in lessons:
+        for b in l["blocks"]:
+            if b["type"] == "map":
+                nodes |= set(b["focus"])
+            if b["type"] == "tour":
+                nodes |= {e for st in b["steps"] for e in (st["from"], st["to"])}
+    roles = {r for l in lessons for r in l["roles"]}
+    system = dict(full["system"])
+    system["nodes"] = [n for n in full["system"].get("nodes", []) if n["id"] in nodes]
+    system["edges"] = [e for e in full["system"].get("edges", []) if e.get("from") in nodes and e.get("to") in nodes]
+    qids = {q["question_id"] for l in lessons for b in l["blocks"] if b["type"] == "quiz" for q in b["questions"]}
+    parts = []
+    for p in full["parts"]:
+        if any(l["part"] == p["id"] for l in lessons):
+            parts.append(dict(p, lessons=[x for x in p["lessons"] if x in lesson_ids]))
+    sample = {
+        "partial": True,
+        "routes": full["routes"],
+        "owners": [o for o in full["owners"] if o["id"] in {l["owner_team"] for l in lessons}],
+        "roles": [r for r in full["roles"] if "all" in roles or r["id"] in roles],
+        "levels": [v for v in full["levels"] if v["id"] in {l["level"] for l in lessons}],
+        "parts": parts,
+        "milestones": full.get("milestones"),  # partial: refs to lessons outside the sample are expected
+        "glossary": [t for t in full["glossary"] if t["id"] in terms],
+        "system": system,
+        "scenes": scenes,
+        "lessons": lessons,
+        "answer_keys": {k: v for k, v in full["answer_keys"].items() if k in qids},
+    }
+    if sample["milestones"] is None:
+        del sample["milestones"]
+    return seal(sample, full["git_commit"], full["built_at"])
+
+
+def manifest(bundle):
+    head = {k: bundle[k] for k in ("schema_version", "bundle_version", "git_commit", "built_at", "content_hash", "partial", "counts")}
+    head["lessons"] = [{k: l[k] for k in ("id", "part", "owner_team", "verified", "review_due", "content_hash")} for l in bundle["lessons"]]
+    return head
+
+
+def write_bundle(full, folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    sample = spike_sample(full)
+    (folder / "bundle.v1.json").write_text(json.dumps(full, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (folder / "manifest.v1.json").write_text(json.dumps(manifest(full), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (folder / "spike-sample.v1.json").write_text(json.dumps(sample, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    size = (folder / "bundle.v1.json").stat().st_size / 1024.0
+    print("bundle %s %s: %d lessons, %d questions, %d lab steps; bundle.v1.json %.0f KB, spike-sample %d lessons" % (
+        full["bundle_version"], full["content_hash"][:19], full["counts"]["lessons"], full["counts"]["questions"],
+        full["counts"]["lab_steps"], size, sample["counts"]["lessons"]))
+
+
 def build(args):
     lessons = load_lessons()
     data = {
@@ -1224,6 +1728,7 @@ def build(args):
             "repos": {k: v[0] for k, v in REPOS.items()},
         },
         "curriculum": load_curriculum(lessons),
+        "owners": load_owners(),
         "system": load_json("system.json", {"nodes": [], "edges": [], "groups": []}),
         "glossary": load_glossary(),
         "scenes": load_scenes(),
@@ -1260,10 +1765,16 @@ def build(args):
         if args.dry:
             return 1 if own_errors else 0
 
+    full = make_bundle(data)
+    data["meta"]["contentHash"] = full["content_hash"]
+    data["meta"]["bundleVersion"] = full["bundle_version"]
+    # the static app reads the plan's per-role lens too (Product starts with the scene's "Xem code" layer closed)
+    lens_of = {bl["id"]: bl.get("lens") for bl in full["lessons"]}
     for l in data["lessons"]:
-        l.pop("_links", None)
-        l.pop("_file", None)
-        l.pop("_valid_until", None)
+        l["lens"] = lens_of.get(l["id"])
+    for l in data["lessons"]:
+        for k in [k for k in l if k.startswith("_")]:
+            del l[k]
 
     if args.dry:
         print("dry run: nothing written")
@@ -1286,6 +1797,8 @@ def build(args):
     single = shell.replace("{{STYLE}}", "<style>\n%s\n</style>" % css)
     single = single.replace("{{DATA}}", '<script type="application/json" id="academy-data">%s</script>' % json_for_script(data))
     single = single.replace("{{SCRIPTS}}", "\n".join("<script>\n%s\n</script>" % s.replace("</script", "<\\/script") for s in scripts))
+    if args.bundle:
+        write_bundle(full, DIST / "bundle")
     (DIST / "standalone.html").write_text("<!doctype html>\n<html lang=\"vi\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n</head>\n<body>\n" + single + "\n</body>\n</html>\n", encoding="utf-8")
 
     minutes = sum(int(l["minutes"]) for l in data["lessons"])
@@ -1328,7 +1841,13 @@ if __name__ == "__main__":
     ap.add_argument("--only", default="", help="comma-separated lesson ids: print warnings and errors for these lessons only")
     ap.add_argument("--repos", default=str(ROOT.parent), help="folder that holds tc-api/, techcoop-architecture/ ...")
     ap.add_argument("--words", action="store_true", help="report prose length per lesson against the budget in AUTHORING.md")
+    ap.add_argument("--codeowners", action="store_true", help="write .github/CODEOWNERS from content/owners.json; with --dry, only compare")
+    ap.add_argument("--bundle", action="store_true", help="also write dist/bundle/: bundle.v1.json, manifest.v1.json, spike-sample.v1.json")
+    ap.add_argument("--dist", default=str(DIST), help="output folder (default: dist/)")
     a = ap.parse_args()
+    DIST = pathlib.Path(a.dist).resolve()
     if a.words:
         sys.exit(words_report(set(x for x in a.only.split(",") if x)))
+    if a.codeowners:
+        sys.exit(codeowners_mode(a))
     sys.exit(build(a))

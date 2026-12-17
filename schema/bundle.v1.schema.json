@@ -1,0 +1,1326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Techcoop-vn/techcoop-academy/schema/bundle.v1.schema.json",
+  "title": "TechCoop Academy Content Bundle v1",
+  "description": "Contract between techcoop-academy and the Frappe side; see docs/frappe-contract.md. Uses only the keywords schema/validate_bundle.py implements: type, required, properties, additionalProperties, items, enum, const, pattern, minItems, minLength, $ref, $defs. Enums must equal the constants in build.py (checked by validate_bundle.py and ci/content_test.py). Schema 1.1 adds the optional top-level milestones and roles[].milestones; a 1.0 bundle (without them) stays valid.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "bundle_version",
+    "git_commit",
+    "built_at",
+    "content_hash",
+    "partial",
+    "counts",
+    "routes",
+    "owners",
+    "roles",
+    "levels",
+    "parts",
+    "glossary",
+    "system",
+    "scenes",
+    "lessons",
+    "answer_keys"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "bundle_version": {
+      "type": "string",
+      "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9a-f]{7}$"
+    },
+    "git_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "built_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "content_hash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "partial": {
+      "type": "boolean"
+    },
+    "counts": {
+      "$ref": "#/$defs/counts"
+    },
+    "routes": {
+      "$ref": "#/$defs/routes"
+    },
+    "owners": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/owner"
+      },
+      "minItems": 1
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/role"
+      }
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/levelDef"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/part"
+      },
+      "minItems": 1
+    },
+    "milestones": {
+      "$ref": "#/$defs/milestones"
+    },
+    "glossary": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    },
+    "system": {
+      "$ref": "#/$defs/system"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lesson"
+      },
+      "minItems": 1
+    },
+    "answer_keys": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/answerKey"
+      }
+    }
+  },
+  "$defs": {
+    "kind": {
+      "enum": [
+        "story",
+        "concept",
+        "flow",
+        "lab",
+        "reference",
+        "checkpoint"
+      ]
+    },
+    "level": {
+      "enum": [
+        "start",
+        "foundation",
+        "theory",
+        "practice",
+        "advanced",
+        "mastery"
+      ]
+    },
+    "sceneTag": {
+      "enum": [
+        "case",
+        "concept",
+        "how",
+        "problem",
+        "recap",
+        "risk"
+      ]
+    },
+    "flowKind": {
+      "enum": [
+        "data",
+        "doc",
+        "event",
+        "goods",
+        "money",
+        "request",
+        "risk"
+      ]
+    },
+    "icon": {
+      "enum": [
+        "bank",
+        "buyer",
+        "chart",
+        "cloud",
+        "company",
+        "contract",
+        "coop",
+        "customs",
+        "database",
+        "factory",
+        "farmer",
+        "globe",
+        "laptop",
+        "money",
+        "person",
+        "phone",
+        "qr",
+        "queue",
+        "scale",
+        "server",
+        "shield",
+        "ship",
+        "shop",
+        "team",
+        "truck",
+        "warehouse"
+      ]
+    },
+    "blockType": {
+      "enum": [
+        "quiz",
+        "seq",
+        "states",
+        "tree",
+        "layers",
+        "lab",
+        "check",
+        "tour",
+        "map",
+        "reveal",
+        "calendar",
+        "facts"
+      ]
+    },
+    "sectionKey": {
+      "enum": [
+        "intro",
+        "warmup",
+        "learn",
+        "do",
+        "quiz",
+        "more",
+        null
+      ]
+    },
+    "ownerStatus": {
+      "enum": [
+        "maintainer",
+        "codeowners-verified",
+        "unassigned"
+      ]
+    },
+    "lessonId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "isoDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "isoDateOrNull": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "handle": {
+      "type": "string",
+      "pattern": "^@[A-Za-z0-9][\\w.-]*(/[\\w.-]+)?$"
+    },
+    "strings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "glossary",
+        "lab_steps",
+        "lessons",
+        "questions",
+        "scenes"
+      ],
+      "properties": {
+        "lessons": {
+          "type": "integer"
+        },
+        "scenes": {
+          "type": "integer"
+        },
+        "questions": {
+          "type": "integer"
+        },
+        "lab_steps": {
+          "type": "integer"
+        },
+        "glossary": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "routes": {
+      "type": "object",
+      "required": [
+        "glossary",
+        "lesson",
+        "service",
+        "static"
+      ],
+      "properties": {
+        "lesson": {
+          "const": "#l-{id}"
+        },
+        "glossary": {
+          "const": "#g-{id}"
+        },
+        "service": {
+          "const": "#svc-{id}"
+        },
+        "static": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[a-z]+$"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "owner": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "status",
+        "code_paths",
+        "codeowners_source",
+        "reviewers",
+        "slack_channel",
+        "tracks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "#/$defs/ownerStatus"
+        },
+        "code_paths": {
+          "$ref": "#/$defs/strings"
+        },
+        "codeowners_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/handle"
+          }
+        },
+        "academy_reviewers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/handle"
+          }
+        },
+        "slack_channel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tracks": {
+          "$ref": "#/$defs/strings"
+        }
+      },
+      "additionalProperties": false
+    },
+    "milestoneRef": {
+      "description": "A lesson id, or a per-track template whose <role> the renderer resolves from roles[].milestones (day90 is capstone-<role>).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(-<role>)?$"
+    },
+    "milestones": {
+      "description": "Since 1.1. content/plan.json meta.milestones: the checkpoint lesson of each module check (m1-m3) and of the 7/21/30/60/90-day roadmap.",
+      "type": "object",
+      "properties": {
+        "m1": {
+          "$ref": "#/$defs/milestoneRef"
+        },
+        "m2": {
+          "$ref": "#/$defs/milestoneRef"
+        },
+        "m3": {
+          "$ref": "#/$defs/milestoneRef"
+        },
+        "day7": {
+          "$ref": "#/$defs/milestoneRef"
+        },
+        "day21": {
+          "$ref": "#/$defs/milestoneRef"
+        },
+        "day30": {
+          "$ref": "#/$defs/milestoneRef"
+        },
+        "day60": {
+          "$ref": "#/$defs/milestoneRef"
+        },
+        "day90": {
+          "$ref": "#/$defs/milestoneRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "roleMilestones": {
+      "description": "Since 1.1. content/plan.json roles[].branch.milestones: the lessons a track finishes by day 30, 60 and 90.",
+      "type": "object",
+      "properties": {
+        "day30": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lessonId"
+          }
+        },
+        "day60": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lessonId"
+          }
+        },
+        "day90": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lessonId"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "role": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "short": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "milestones": {
+          "$ref": "#/$defs/roleMilestones"
+        },
+        "branch": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "levelDef": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/level"
+        },
+        "name": {
+          "type": "string"
+        },
+        "short": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "code",
+        "desc",
+        "id",
+        "layer",
+        "lessons",
+        "short",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "short": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "layer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "desc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lessons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lessonId"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "term": {
+      "type": "object",
+      "required": [
+        "aka",
+        "area",
+        "def_html",
+        "id",
+        "see",
+        "term"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "term": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aka": {
+          "$ref": "#/$defs/strings"
+        },
+        "area": {
+          "type": "string"
+        },
+        "see": {
+          "$ref": "#/$defs/strings"
+        },
+        "def_html": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "system": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "sceneActor": {
+      "type": "object",
+      "required": [
+        "icon",
+        "id",
+        "label",
+        "sub",
+        "x",
+        "y"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string"
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sceneMetric": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "unit"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "flow": {
+      "type": "object",
+      "required": [
+        "from",
+        "kind",
+        "label",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/flowKind"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "predict": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "answer",
+        "explain",
+        "kind",
+        "options",
+        "predict_id",
+        "question"
+      ],
+      "properties": {
+        "predict_id": {
+          "type": "string",
+          "pattern": "^scene:[a-z0-9-]+:s[0-9]+$"
+        },
+        "kind": {
+          "enum": [
+            "choice",
+            "number"
+          ]
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "$ref": "#/$defs/strings"
+        },
+        "answer": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "explain": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "sceneStep": {
+      "type": "object",
+      "required": [
+        "tag",
+        "title",
+        "body"
+      ],
+      "properties": {
+        "tag": {
+          "$ref": "#/$defs/sceneTag"
+        },
+        "short": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "changes": {
+          "$ref": "#/$defs/strings"
+        },
+        "user_sees": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "show": {
+          "$ref": "#/$defs/strings"
+        },
+        "hide": {
+          "$ref": "#/$defs/strings"
+        },
+        "focus": {
+          "$ref": "#/$defs/strings"
+        },
+        "alert": {
+          "$ref": "#/$defs/strings"
+        },
+        "metrics": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "flows": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/flow"
+          }
+        },
+        "cite": {
+          "$ref": "#/$defs/strings"
+        },
+        "learned": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "card": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "predict": {
+          "$ref": "#/$defs/predict"
+        }
+      },
+      "additionalProperties": false
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "actors",
+        "steps"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/lessonId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sceneMetric"
+          }
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sceneActor"
+          },
+          "minItems": 1
+        },
+        "learn": {
+          "$ref": "#/$defs/strings"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sceneStep"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "raw",
+        "url"
+      ],
+      "properties": {
+        "raw": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repo": {
+          "type": "string",
+          "enum": [
+            "arch",
+            "ci-shared",
+            "connect-app",
+            "dwh",
+            "frappe",
+            "glossary",
+            "infra",
+            "invoice",
+            "n8n",
+            "plugins",
+            "qc-app",
+            "tc-api"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "line": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]+(-[0-9]+)?$"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "citation": {
+      "type": "object",
+      "required": [
+        "line",
+        "path",
+        "repo",
+        "url"
+      ],
+      "properties": {
+        "repo": {
+          "enum": [
+            "arch",
+            "ci-shared",
+            "connect-app",
+            "dwh",
+            "frappe",
+            "glossary",
+            "infra",
+            "invoice",
+            "n8n",
+            "plugins",
+            "qc-app",
+            "tc-api"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]+(-[0-9]+)?$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://github\\.com/"
+        }
+      },
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "html",
+        "key",
+        "title"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/sectionKey"
+        },
+        "title": {
+          "type": "string"
+        },
+        "html": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "option": {
+      "type": "object",
+      "required": [
+        "html",
+        "option_id"
+      ],
+      "properties": {
+        "option_id": {
+          "type": "string",
+          "pattern": "^[a-p]$"
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "legacy_key",
+        "options",
+        "question_id",
+        "stem_hash",
+        "stem_html"
+      ],
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+:quiz[0-9]+:[0-9]+$"
+        },
+        "stem_hash": {
+          "type": "string",
+          "pattern": "^sha1:[0-9a-f]{10}$"
+        },
+        "legacy_key": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+#[0-9]+\\.[0-9]+$"
+        },
+        "stem_html": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "minItems": 3
+        }
+      },
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "block_id",
+        "type",
+        "section"
+      ],
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+:b[0-9]+$"
+        },
+        "type": {
+          "$ref": "#/$defs/blockType"
+        },
+        "section": {
+          "$ref": "#/$defs/sectionKey"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          },
+          "minItems": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "flow": {
+          "$ref": "#/$defs/strings"
+        },
+        "labels": {
+          "type": "object"
+        },
+        "notes": {
+          "type": "object"
+        },
+        "side": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "root": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "env": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "focus": {
+          "$ref": "#/$defs/strings"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "html": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "lesson": {
+      "type": "object",
+      "required": [
+        "access",
+        "audience",
+        "blocks",
+        "citations",
+        "content_hash",
+        "fact_owner",
+        "goals_html",
+        "id",
+        "kind",
+        "lens",
+        "level",
+        "minutes",
+        "optional",
+        "order",
+        "owner_team",
+        "parallel_from",
+        "part",
+        "prereq",
+        "recommended",
+        "review_due",
+        "review_due_source",
+        "role_prereq",
+        "roles",
+        "scene_id",
+        "sections",
+        "sources",
+        "summary",
+        "text",
+        "title",
+        "valid_from",
+        "valid_until",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/lessonId"
+        },
+        "part": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/level"
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "minutes": {
+          "type": "integer"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "prereq": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lessonId"
+          }
+        },
+        "recommended": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lessonId"
+          }
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "audience": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "access": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parallel_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lens": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "role_prereq": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "goals_html": {
+          "$ref": "#/$defs/strings"
+        },
+        "owner_team": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fact_owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verified": {
+          "$ref": "#/$defs/isoDate"
+        },
+        "review_due": {
+          "$ref": "#/$defs/isoDateOrNull"
+        },
+        "review_due_source": {
+          "enum": [
+            "explicit",
+            "derived",
+            null
+          ]
+        },
+        "valid_until": {
+          "$ref": "#/$defs/isoDateOrNull"
+        },
+        "valid_from": {
+          "$ref": "#/$defs/isoDateOrNull"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "scene_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/section"
+          },
+          "minItems": 1
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "text": {
+          "type": "string"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "additionalProperties": false
+    },
+    "answerKey": {
+      "type": "object",
+      "required": [
+        "correct",
+        "explanation_html"
+      ],
+      "properties": {
+        "correct": {
+          "type": "string",
+          "pattern": "^[a-p]$"
+        },
+        "explanation_html": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
