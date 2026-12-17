@@ -1,0 +1,218 @@
+[
+  {
+    "id": "academy",
+    "name": "Academy maintainers",
+    "status": "maintainer",
+    "code_paths": [
+      "techcoop-academy:content/"
+    ],
+    "codeowners_source": null,
+    "reviewers": [],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "p0",
+      "m1",
+      "m2",
+      "m3",
+      "m4"
+    ]
+  },
+  {
+    "id": "farmgate",
+    "name": "FarmGate",
+    "status": "codeowners-verified",
+    "code_paths": [
+      "tc-api:services/farmgate/"
+    ],
+    "codeowners_source": "tc-api:.github/CODEOWNERS",
+    "reviewers": [
+      "@quanganhhoang",
+      "@chile-it",
+      "@dqakiet",
+      "@thaingnguyen"
+    ],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "k1",
+      "k2",
+      "r0",
+      "r1",
+      "r2",
+      "r5",
+      "mai"
+    ]
+  },
+  {
+    "id": "farmnet-farmlink",
+    "name": "FarmNet, FarmLink and bank-service",
+    "status": "codeowners-verified",
+    "code_paths": [
+      "tc-api:services/farmnet/",
+      "tc-api:services/farmlink/",
+      "tc-api:services/bank-service/"
+    ],
+    "codeowners_source": "tc-api:.github/CODEOWNERS",
+    "reviewers": [
+      "@nguyenhuy158",
+      "@quanganhhoang",
+      "@thangmai-techcoop",
+      "@thaingnguyen"
+    ],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "m3",
+      "k1",
+      "k2",
+      "r1",
+      "r5"
+    ]
+  },
+  {
+    "id": "platform",
+    "name": "Platform: tc-api root and infrastructure",
+    "status": "unassigned",
+    "code_paths": [
+      "tc-api:/",
+      "techcoop-infrastructure:/"
+    ],
+    "codeowners_source": null,
+    "reviewers": [],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "p0",
+      "k2",
+      "r0",
+      "r4",
+      "r5",
+      "mai"
+    ]
+  },
+  {
+    "id": "tc-services",
+    "name": "tc-services",
+    "status": "unassigned",
+    "code_paths": [
+      "tc-api:services/tc-services/"
+    ],
+    "codeowners_source": null,
+    "reviewers": [],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "k1",
+      "k2",
+      "r0",
+      "r1",
+      "r2",
+      "mai"
+    ]
+  },
+  {
+    "id": "data",
+    "name": "Data warehouse",
+    "status": "unassigned",
+    "code_paths": [
+      "datawarehouse:/"
+    ],
+    "codeowners_source": null,
+    "reviewers": [],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "m4",
+      "k2",
+      "r3",
+      "mai"
+    ]
+  },
+  {
+    "id": "people-platform",
+    "name": "People platform: techcoop_frappe and glossary",
+    "status": "unassigned",
+    "code_paths": [
+      "techcoop_frappe:/",
+      "glossary:/"
+    ],
+    "codeowners_source": null,
+    "reviewers": [],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "m3",
+      "m4",
+      "k1",
+      "r4",
+      "r5"
+    ]
+  },
+  {
+    "id": "farmhub",
+    "name": "FarmHub",
+    "status": "unassigned",
+    "code_paths": [
+      "tc-api:services/farmhub/"
+    ],
+    "codeowners_source": null,
+    "reviewers": [],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "k2",
+      "r2",
+      "r5"
+    ]
+  },
+  {
+    "id": "connect",
+    "name": "Connect: anchor-server",
+    "status": "unassigned",
+    "code_paths": [
+      "tc-api:services/anchor-server/"
+    ],
+    "codeowners_source": null,
+    "reviewers": [],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "r2",
+      "r5",
+      "mai"
+    ]
+  },
+  {
+    "id": "cerify",
+    "name": "Cerify",
+    "status": "unassigned",
+    "code_paths": [
+      "tc-api:services/cerify/"
+    ],
+    "codeowners_source": null,
+    "reviewers": [],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "r2",
+      "r5"
+    ]
+  },
+  {
+    "id": "ai-groot",
+    "name": "AI service and Groot",
+    "status": "unassigned",
+    "code_paths": [
+      "tc-api:services/ai-service/",
+      "tc-api:services/groot/"
+    ],
+    "codeowners_source": null,
+    "reviewers": [],
+    "slack_channel": null,
+    "academy_reviewers": [],
+    "tracks": [
+      "r4"
+    ]
+  }
+]
