@@ -14,7 +14,8 @@
   function load(k, d) { try { var v = localStorage.getItem("tca." + k); return v ? JSON.parse(v) : d; } catch (e) { return k in mem ? mem[k] : d; } }
   function save(k, v) { mem[k] = v; try { localStorage.setItem("tca." + k, JSON.stringify(v)); } catch (e) { /* private mode: keep in memory */ } }
   var P = load("progress", null) || { lessons: {}, steps: {}, srs: {} };
-  P.lessons = P.lessons || {}; P.steps = P.steps || {}; P.srs = P.srs || {};
+  function normP(x) { x.lessons = x.lessons || {}; x.steps = x.steps || {}; x.srs = x.srs || {}; x.predict = x.predict || {}; return x; }
+  normP(P);
   var role = load("role", "");
   function persist() { save("progress", P); syncCloud(); updateChrome(); }
 
@@ -37,6 +38,33 @@
     var n = LEVEL_N[level] || 0, h = '<span class="lv-bars" aria-hidden="true">';
     for (var i = 0; i < 5; i++) h += "<i" + (i < n ? ' class="on"' : "") + "></i>";
     return '<span class="lv">' + h + "</span>" + esc(levelObj(level).short || levelObj(level).name) + "</span>";
+  }
+  /* Deterministic option order per question: the same learner and every other learner see the same order,
+     but the authored position of the right answer no longer leaks. Progress keeps the authored index. */
+  function hash32(str) { var h = 0x811c9dc5; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; }
+  function seededOrder(seed, n) {
+    var a = [], x = hash32(String(seed)) || 1;
+    for (var i = 0; i < n; i++) a.push(i);
+    var rnd = function () { x = (x + 0x6D2B79F5) | 0; var t = Math.imul(x ^ (x >>> 15), 1 | x); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    for (var j = n - 1; j > 0; j--) { var k = Math.floor(rnd() * (j + 1)), tmp = a[j]; a[j] = a[k]; a[k] = tmp; }
+    return a;
+  }
+  function optButtons(q, seed) {
+    return seededOrder(seed, q.opts.length).map(function (j, pos) { return '<button type="button" class="opt" data-o="' + j + '"><b>' + "ABCDEFG".charAt(pos) + "</b><span>" + q.opts[j].t + "</span></button>"; }).join("");
+  }
+  function todayIso() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function addDays(iso, n) { var d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function fmtDate(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : (iso || "–"); }
+  function ownerObj(id) { var r = null; (DATA.owners || []).forEach(function (o) { if (o.id === id) r = o; }); return r; }
+  function ownerName(id) { var o = ownerObj(id); return o ? o.name : (id || "Chưa gán"); }
+  /* Freshness: "over" when review_due or valid_until has passed, "soon" when review_due is within 30 days. */
+  function freshness(l) {
+    var t = todayIso(), why = [];
+    if (l.valid_until && l.valid_until < t) why.push("Dữ kiện hết hiệu lực từ " + fmtDate(l.valid_until));
+    if (l.review_due && l.review_due < t) why.push("Quá hạn rà lại từ " + fmtDate(l.review_due));
+    if (why.length) return { state: "over", why: why };
+    if (l.review_due && l.review_due <= addDays(t, 30)) return { state: "soon", why: ["Sắp tới hạn rà lại " + fmtDate(l.review_due)] };
+    return { state: "ok", why: [] };
   }
   function kindChip(k) { return '<span class="kind k-' + k + '">' + esc(KIND_VI[k] || k) + "</span>"; }
   function statusIcon(id) {
@@ -94,6 +122,8 @@
   document.addEventListener("fullscreenchange", setFsButtons);
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
+    var dl = document.getElementById("dialog");
+    if (dl && !dl.hidden) { closeDialog(); return; }
     var t = $(".fs-on");
     if (t) { t.classList.remove("fs-on"); document.body.classList.remove("fs-lock"); setFsButtons(); }
   });
@@ -406,17 +436,18 @@
   /* ------------------------------------------------------------------ lesson */
   function viewLesson(id) {
     var l = LESSONS[id];
+    sceneNow = null;
     if (!l) return notFound();
     var t = track(role).map(function (x) { return x.id; }), seq = t.indexOf(id) >= 0 ? t : ORDER, i = seq.indexOf(id);
     var prev = i > 0 ? LESSONS[seq[i - 1]] : null, next = i >= 0 && i < seq.length - 1 ? LESSONS[seq[i + 1]] : null;
     var p = partOf(id), miss = l.prereq.filter(function (x) { return !isDone(x); });
     var sc = l.scene && DATA.scenes ? DATA.scenes[l.scene] : null;
     var crumbs = '<div class="crumbs"><a href="#path">Lộ trình</a><span>›</span><span>' + esc(p ? (p.code ? p.code + " · " : "") + p.title : "") + "</span></div>";
-    var h = (sc ? '<div class="lesson-story">' + crumbs + '<header class="lesson-head"><h1>' + esc(l.title) + '</h1><p class="sub">' + (sc.subtitle || esc(l.summary)) + '</p><div class="row">' + lvBars(l.level) + kindChip(l.kind) + '<span class="chip">' + l.minutes + " phút</span><span class=\"chip\">" + sc.steps.length + ' bước</span></div></header><div id="sceneHost"></div></div>' : "") +
+    var h = (sc ? '<div class="lesson-story">' + crumbs + '<header class="lesson-head"><h1>' + esc(l.title) + '</h1><p class="sub">' + (sc.subtitle || esc(l.summary)) + '</p><div class="row">' + lvBars(l.level) + kindChip(l.kind) + '<span class="chip">' + l.minutes + " phút</span><span class=\"chip\">" + sc.steps.length + ' bước</span></div>' + govBar(l) + '</header><div id="sceneHost"></div></div>' : "") +
       '<div class="lesson-layout"><article>' + (sc ? "" : crumbs) +
       '<header class="lesson-head"' + (sc ? ' hidden' : "") + '><h1>' + esc(l.title) + '</h1><div class="row">' + lvBars(l.level) + kindChip(l.kind) + '<span class="chip">' + l.minutes + " phút</span>" +
       l.roles.map(function (r) { var ro = roleObj(r); return r === "all" ? '<span class="chip brand">Mọi vai trò</span>' : ro ? '<span class="chip' + (r === role ? " brand" : "") + '">' + esc(ro.short) + "</span>" : ""; }).join("") +
-      (l.verified ? '<span class="chip ok" title="Ngày đối chiếu nội dung với code">Đối chiếu code ' + esc(l.verified) + "</span>" : "") + "</div>" +
+      "</div>" + (sc ? "" : govBar(l)) +
       (miss.length ? '<p class="prereq">Nên học trước: ' + miss.map(function (x) { return '<a href="#l-' + x + '">' + esc(LESSONS[x] ? LESSONS[x].title : x) + "</a>"; }).join(", ") + "</p>" : "") + "</header>" +
       (l.goals.length ? '<section class="goals"><h2>Sau bài này bạn làm được</h2><ul>' + l.goals.map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ul></section>" : "") +
       '<div class="prose" id="prose">' + l.html + "</div>" +
@@ -428,8 +459,12 @@
     main.innerHTML = h;
     if (sc && window.Scenes) {
       var sk = id + "#scene", saved = P.steps[sk];
-      window.Scenes.mount($("#sceneHost"), sc, {
+      sceneNow = window.Scenes.mount($("#sceneHost"), sc, {
         start: typeof saved === "number" ? saved : -1,
+        role: role,
+        lens: l.lens,
+        predictState: function (pid) { var x = P.predict[pid]; return x ? { value: x.last, ok: x.ok } : null; },
+        onPredict: function (pr, res) { recordPredict(pr, res); },
         onStep: function (n, total, silent) {
           if (silent) return;
           P.steps[sk] = n;
@@ -438,12 +473,26 @@
         }
       });
     }
+    var rb = $("#reportBtn");
+    if (rb) rb.onclick = function () { reportDialog(l, rb); };
     hydrate(l);
     drawComplete(l);
     wireToc();
     wireAsk(l);
     addCopyButtons(main);
     if (!P.lessons[id]) { P.lessons[id] = { opened: Date.now() }; save("progress", P); }
+  }
+
+  function govBar(l) {
+    var f = freshness(l), o = ownerObj(l.owner_team);
+    var badge = f.state === "over" ? '<span class="gov-badge over" title="' + esc(f.why.join("; ")) + '">' + esc(f.why[0]) + "</span>" :
+      f.state === "soon" ? '<span class="gov-badge soon">' + esc(f.why[0]) + "</span>" : "";
+    return '<div class="gov" aria-label="Thông tin quản lý bài">' +
+      '<span class="gov-i"><span class="gov-k">Phụ trách</span><b title="' + esc(l.owner_team || "") + '">' + esc(o ? o.name : ownerName(l.owner_team)) + "</b></span>" +
+      '<span class="gov-i"><span class="gov-k">Đã kiểm</span><b>' + esc(fmtDate(l.verified)) + "</b></span>" +
+      '<span class="gov-i"><span class="gov-k">Hạn rà lại</span><b>' + esc(fmtDate(l.review_due)) + "</b>" + badge + "</span>" +
+      (l.fact_owner ? '<span class="gov-i"><span class="gov-k">Chủ dữ kiện</span><b>' + esc(l.fact_owner) + "</b>" + (l.valid_until ? '<span class="gov-note">hiệu lực tới ' + esc(fmtDate(l.valid_until)) + "</span>" : "") + "</span>" : "") +
+      '<button type="button" class="btn small gov-report" id="reportBtn" aria-haspopup="dialog">Báo bài sai</button></div>';
   }
 
   function drawComplete(l) {
@@ -530,15 +579,15 @@
     });
   }
   function quiz(el, b, l, n) {
-    var letters = "ABCDEFG";
     el.innerHTML = '<div class="blk-frame quiz"><div class="blk-head"><div><span class="tag">Tự kiểm tra</span><span class="ttl">' + b.qs.length + ' câu, chọn một đáp án</span></div><span class="score"></span></div><div class="blk-body">' +
       b.qs.map(function (q, i) {
         return '<div class="q" data-q="' + i + '"><div class="qt"><span>' + (i + 1) + ".</span><div>" + q.q + '</div></div><div class="opts">' +
-          q.opts.map(function (o, j) { return '<button type="button" class="opt" data-o="' + j + '"><b>' + letters[j] + "</b><span>" + o.t + "</span></button>"; }).join("") + '</div><div class="why" hidden></div></div>';
+          optButtons(q, q.question_id || qkey(l, n, i)) + '</div><div class="why" hidden></div></div>';
       }).join("") + "</div></div>";
     function paint(i, chosen) {
       var q = b.qs[i], box = $('.q[data-q="' + i + '"]', el), right = q.opts[chosen] && q.opts[chosen].ok;
-      $$(".opt", box).forEach(function (btn, j) {
+      $$(".opt", box).forEach(function (btn) {
+        var j = +btn.getAttribute("data-o");
         btn.disabled = true;
         if (q.opts[j].ok) btn.classList.add("right");
         else if (j === chosen) btn.classList.add("wrong");
@@ -625,12 +674,30 @@
 
   /* ------------------------------------------------------------------ review (spaced repetition) */
   function allQuestions() {
-    var out = {};
+    var out = {}, sceneSeen = {};
     ORDER.forEach(function (id) {
       var l = LESSONS[id];
-      l.blocks.forEach(function (b, n) { if (b.type === "quiz") b.qs.forEach(function (q, i) { out[qkey(l, n, i)] = { q: q, l: l }; }); });
+      l.blocks.forEach(function (b, n) { if (b.type === "quiz") b.qs.forEach(function (q, i) { out[qkey(l, n, i)] = { q: q, l: l, seed: q.question_id || qkey(l, n, i) }; }); });
+      var sc = l.scene && DATA.scenes ? DATA.scenes[l.scene] : null;
+      if (!sc || sceneSeen[l.scene]) return;
+      sceneSeen[l.scene] = 1;
+      sc.steps.forEach(function (st) {
+        var pr = st.predict;
+        if (!pr) return;
+        out[pr.predict_id] = { l: l, seed: pr.predict_id, predict: pr, q: { q: esc(pr.question), why: esc(pr.explain), opts: (pr.options || []).map(function (o, i) { return { t: esc(o), ok: i === pr.answer }; }) } };
+      });
     });
     return out;
+  }
+  /* A wrong "guess before you look" goes into spaced repetition straight away, like a wrong quiz answer. */
+  function recordPredict(pr, res) {
+    var id = pr.predict_id, x = P.predict[id] || {};
+    if (x.first == null) x.first = res.ok;
+    x.last = res.value; x.ok = res.ok; x.at = Date.now();
+    P.predict[id] = x;
+    if (!res.ok) P.srs[id] = { box: 1, due: Date.now() };
+    persist();
+    if (!res.ok) toast("Đã thêm câu này vào Ôn tập");
   }
   function dueCards() {
     if (!DATA) return [];
@@ -650,23 +717,307 @@
       rv.innerHTML = '<div class="empty">Hôm nay đã ôn hết. Lượt tiếp theo: ' + (nextDue ? new Date(nextDue).toLocaleDateString("vi-VN") : "chưa có") + ".</div>";
       return;
     }
-    var k = due[0], item = all[k], q = item.q, letters = "ABCDEFG";
-    rv.innerHTML = '<div class="card review-card quiz"><div class="from">Từ bài <a href="#l-' + item.l.id + '">' + esc(item.l.title) + "</a> · còn " + due.length + ' câu hôm nay</div><div class="q" style="border:0;padding:0"><div class="qt"><div>' + q.q + '</div></div><div class="opts">' +
-      q.opts.map(function (o, j) { return '<button type="button" class="opt" data-o="' + j + '"><b>' + letters[j] + "</b><span>" + o.t + "</span></button>"; }).join("") + '</div><div class="why" hidden></div></div></div>';
-    rv.onclick = function (e) {
-      var o = e.target.closest(".opt");
-      if (!o || o.disabled) return;
-      var j = +o.getAttribute("data-o"), right = !!q.opts[j].ok, s = P.srs[k];
-      $$(".opt", rv).forEach(function (b, i) { b.disabled = true; if (q.opts[i].ok) b.classList.add("right"); else if (i === j) b.classList.add("wrong"); });
+    var k = due[0], item = all[k], q = item.q, num = item.predict && item.predict.kind === "number";
+    rv.innerHTML = '<div class="card review-card quiz"><div class="from">' + (item.predict ? "Đoán trước trong " : "Từ bài ") + '<a href="#l-' + item.l.id + '">' + esc(item.l.title) + "</a> · còn " + due.length + ' câu hôm nay</div><div class="q" style="border:0;padding:0"><div class="qt"><div>' + q.q + "</div></div>" +
+      (num ? '<form class="rv-num row"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Con số bạn đoán" placeholder="Nhập một số"><button type="submit" class="btn small primary">Kiểm tra</button></form>' :
+        '<div class="opts">' + optButtons(q, item.seed) + "</div>") + '<div class="why" hidden></div></div></div>';
+    function grade(right, extra) {
+      var s = P.srs[k];
       s.box = right ? Math.min(6, s.box + 1) : 1;
       s.due = Date.now() + (right ? INTERVALS[s.box] : 0) * DAY + (right ? 0 : 60e3);
       persist();
       var w = $(".why", rv);
       w.hidden = false; w.className = "why " + (right ? "ok" : "no");
-      w.innerHTML = "<b>" + (right ? "Đúng." : "Chưa đúng.") + "</b> " + q.why + '<div style="margin-top:10px"><button type="button" class="btn small primary" id="rvNext">Câu tiếp →</button></div>';
+      w.innerHTML = "<b>" + (right ? "Đúng." : "Chưa đúng.") + "</b> " + (extra || "") + q.why + '<div style="margin-top:10px"><button type="button" class="btn small primary" id="rvNext">Câu tiếp →</button></div>';
       $("#rvNext").onclick = viewReview;
       $("#rvNext").focus();
+    }
+    rv.onsubmit = function (e) {
+      e.preventDefault();
+      var inp = $(".rv-num input", rv), v = inp.value.trim();
+      if (!v) { inp.focus(); return; }
+      var right = window.Scenes.checkNumber(v, item.predict.answer);
+      inp.disabled = true; $(".rv-num button", rv).disabled = true;
+      grade(right, right ? "" : "Đáp án: <b>" + esc(item.predict.answer) + "</b>. ");
     };
+    rv.onclick = function (e) {
+      var o = e.target.closest(".opt");
+      if (!o || o.disabled) return;
+      var j = +o.getAttribute("data-o"), right = !!q.opts[j].ok;
+      $$(".opt", rv).forEach(function (b) { var i = +b.getAttribute("data-o"); b.disabled = true; if (q.opts[i].ok) b.classList.add("right"); else if (i === j) b.classList.add("wrong"); });
+      grade(right);
+    };
+  }
+
+  /* ------------------------------------------------------------------ dialogs (one at a time, Esc closes, focus returns) */
+  var dlgOpener = null;
+  function openDialog(html, opener) {
+    var dlg = document.getElementById("dialog");
+    dlgOpener = opener || document.activeElement;
+    dlg.innerHTML = '<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' + html + "</div>";
+    dlg.hidden = false;
+    dlg.onclick = function (e) { if (e.target === dlg || e.target.closest("[data-close]")) closeDialog(); };
+    dlg.onkeydown = function (e) {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeDialog(); return; }
+      if (e.key !== "Tab") return;
+      var f = $$('button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])', dlg).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    };
+    var first = $("[autofocus]", dlg) || $("button, select, textarea, input", dlg);
+    if (first) first.focus();
+    return dlg;
+  }
+  function closeDialog() {
+    var dlg = document.getElementById("dialog");
+    if (dlg.hidden) return;
+    dlg.hidden = true; dlg.innerHTML = "";
+    if (dlgOpener && document.body.contains(dlgOpener) && dlgOpener.focus) dlgOpener.focus();
+    dlgOpener = null;
+  }
+  function copyText(text, area) {
+    var ok = function () { toast("Đã chép báo cáo. Dán vào Slack hoặc Plane."); };
+    var fallback = function () {
+      if (area) { area.focus(); area.select(); }
+      var done = false;
+      try { done = document.execCommand("copy"); } catch (e) { done = false; }
+      if (done) ok(); else toast("Đã chọn sẵn, bấm Cmd+C (hoặc Ctrl+C) để chép");
+    };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback(); } catch (e) { fallback(); }
+  }
+
+  /* ------------------------------------------------------------------ "Báo bài sai": an internal report, never a public issue link */
+  var sceneNow = null;
+  function reportDialog(l, opener) {
+    var o = ownerObj(l.owner_team), sc = l.scene && DATA.scenes ? DATA.scenes[l.scene] : null, f = freshness(l);
+    var cur = sceneNow && sceneNow.cur >= 0 ? sceneNow.cur : (typeof P.steps[l.id + "#scene"] === "number" ? P.steps[l.id + "#scene"] : -1);
+    var opts = '<option value="">Cả bài</option>' +
+      (sc ? sc.steps.map(function (s, i) { return '<option value="scene:' + i + '"' + (i === cur ? " selected" : "") + ">Bước " + (i + 1) + ": " + esc(s.title) + "</option>"; }).join("") : "") +
+      l.toc.map(function (x) { return '<option value="sec:' + esc(x.id) + '">Mục: ' + esc(x.t) + "</option>"; }).join("");
+    var html = '<h2 id="dlgTitle">Báo bài sai</h2><p class="muted" style="margin:0 0 14px">Báo cáo này gửi nội bộ: dán vào kênh Slack của team phụ trách hoặc tạo ticket Plane. Repo học viện đang công khai trên GitHub, nên không mở issue công khai để tránh lộ chi tiết nội bộ.</p>' +
+      '<dl class="rep-ctx"><dt>Bài</dt><dd>' + esc(l.title) + ' <code>' + esc(l.id) + "</code></dd><dt>Team phụ trách</dt><dd>" + esc(o ? o.name : ownerName(l.owner_team)) + " <code>" + esc(l.owner_team || "") + "</code></dd>" +
+      (l.fact_owner ? "<dt>Chủ dữ kiện</dt><dd>" + esc(l.fact_owner) + "</dd>" : "") + "<dt>Đã kiểm · hạn rà lại</dt><dd>" + esc(fmtDate(l.verified)) + " · " + esc(fmtDate(l.review_due)) + (f.state === "over" ? ' <span class="gov-badge over">' + esc(f.why[0]) + "</span>" : "") + "</dd></dl>" +
+      '<label class="fld"><span>Chỗ sai</span><select id="repWhere">' + opts + "</select></label>" +
+      '<label class="fld"><span>Sai thế nào (bài nói gì, code hoặc thực tế ra sao, file nào)</span><textarea id="repDesc" rows="4" placeholder="Ví dụ: bài nói cron chạy 2 phút, file .env.prod.example đặt 5 phút."></textarea></label>' +
+      '<label class="fld"><span>Báo cáo để dán vào Slack / Plane</span><textarea id="repOut" class="rep-out" rows="10" readonly></textarea></label>' +
+      '<div class="row" style="justify-content:space-between;margin-top:6px"><button type="button" class="btn primary" id="repCopy">Chép báo cáo Slack/Plane</button><button type="button" class="btn" data-close="1">Đóng</button></div>';
+    var dlg = openDialog(html, opener);
+    function text() {
+      var w = $("#repWhere", dlg), where = w.options[w.selectedIndex] ? w.options[w.selectedIndex].text : "Cả bài";
+      var reviewers = o && o.reviewers && o.reviewers.length ? o.reviewers.join(", ") : "";
+      var head = ["[Báo bài sai] " + l.title,
+        "- lesson_id: " + l.id,
+        "- Team phụ trách (owner_team): " + (o ? o.name + " (" + l.owner_team + ")" : (l.owner_team || "chưa gán")),
+        reviewers ? "- Người review code của team: " + reviewers : "",
+        l.fact_owner ? "- Chủ dữ kiện (fact_owner): " + l.fact_owner + (l.valid_until ? ", hiệu lực tới " + l.valid_until : "") : "",
+        "- Đã kiểm: " + (l.verified || "–") + " · Hạn rà lại: " + (l.review_due || "–") + (f.state === "over" ? " (" + f.why.join("; ") + ")" : ""),
+        "- Chỗ sai: " + where,
+        "- Bản nội dung: " + String(DATA.meta.contentHash || "").slice(0, 19) + " · build " + (DATA.meta.builtAt || ""),
+        "- Mở bài: #l-" + l.id].filter(Boolean);
+      return head.join("\n") + "\n\nMô tả:\n" + ($("#repDesc", dlg).value.trim() || "(chưa mô tả)");
+    }
+    function draw() { $("#repOut", dlg).value = text(); }
+    draw();
+    $("#repWhere", dlg).onchange = draw;
+    $("#repDesc", dlg).oninput = draw;
+    $("#repCopy", dlg).onclick = function () { draw(); copyText($("#repOut", dlg).value, $("#repOut", dlg)); };
+    $("#repDesc", dlg).focus();
+  }
+
+  /* ------------------------------------------------------------------ progress backup: tca-progress/1 */
+  var FORMAT = "tca-progress/1";
+  var QID = null;
+  function questionIndex() {
+    if (QID) return QID;
+    QID = { byKey: {}, byId: {} };
+    ORDER.forEach(function (id) {
+      var l = LESSONS[id];
+      l.blocks.forEach(function (b, n) {
+        if (b.type !== "quiz") return;
+        b.qs.forEach(function (q, i) { if (!q.question_id) return; var k = qkey(l, n, i); QID.byKey[k] = q.question_id; QID.byId[q.question_id] = k; });
+      });
+    });
+    return QID;
+  }
+  function exportDoc() {
+    var qi = questionIndex(), map = {};
+    Object.keys(P.steps).concat(Object.keys(P.srs)).forEach(function (k) { if (qi.byKey[k]) map[k] = qi.byKey[k]; });
+    var doc = { format: FORMAT, exported_at: new Date().toISOString(), content_hash: DATA.meta.contentHash || "", role: role || "", progress: P, question_map: map };
+    var name = load("learner", "");
+    if (name) doc.learner = name;
+    return doc;
+  }
+  function exportProgress() {
+    var doc = exportDoc(), json = JSON.stringify(doc, null, 1);
+    var fname = "techcoop-academy-progress-" + todayIso() + ".json";
+    var url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    var a = document.createElement("a");
+    a.href = url; a.download = fname; a.style.display = "none";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    toast("Đã tải " + fname);
+    return doc;
+  }
+  /* Validate a file and bring its question keys to this build: a key whose question_id now lives elsewhere moves there. */
+  function parseProgress(text) {
+    var doc;
+    try { doc = JSON.parse(text); } catch (e) { return { error: "File không phải JSON hợp lệ." }; }
+    if (!doc || typeof doc !== "object" || doc.format !== FORMAT) return { error: "File không đúng định dạng " + FORMAT + "." };
+    if (!doc.progress || typeof doc.progress !== "object") return { error: "File thiếu phần progress." };
+    var qi = questionIndex(), qmap = doc.question_map && typeof doc.question_map === "object" ? doc.question_map : {}, moved = 0, lost = 0;
+    var remap = function (k) {
+      var qid = qmap[k];
+      if (!qid) return k;
+      var now = qi.byId[qid];
+      if (!now) { lost++; return k; }
+      if (now !== k) moved++;
+      return now;
+    };
+    var src = normP(JSON.parse(JSON.stringify(doc.progress))), out = { lessons: src.lessons, steps: {}, srs: {}, predict: src.predict };
+    Object.keys(src.steps).forEach(function (k) { out.steps[remap(k)] = src.steps[k]; });
+    Object.keys(src.srs).forEach(function (k) { out.srs[remap(k)] = src.srs[k]; });
+    return { doc: doc, progress: out, moved: moved, lost: lost, sameBuild: !doc.content_hash || doc.content_hash === DATA.meta.contentHash };
+  }
+  function mergeProgress(a, b) {
+    var out = normP(JSON.parse(JSON.stringify(a)));
+    Object.keys(b.lessons).forEach(function (k) {
+      var x = out.lessons[k] || {}, y = b.lessons[k] || {};
+      out.lessons[k] = { opened: Math.max(x.opened || 0, y.opened || 0) || undefined, done: Math.max(x.done || 0, y.done || 0) || undefined };
+    });
+    Object.keys(b.steps).forEach(function (k) { if (!(k in out.steps)) out.steps[k] = b.steps[k]; });
+    Object.keys(b.srs).forEach(function (k) { if (!out.srs[k] || (b.srs[k] && b.srs[k].box > out.srs[k].box)) out.srs[k] = b.srs[k]; });
+    Object.keys(b.predict).forEach(function (k) { if (!out.predict[k]) out.predict[k] = b.predict[k]; });
+    return out;
+  }
+  function backupDialog(opener) {
+    var s = stats(track(role));
+    var html = '<h2 id="dlgTitle">Sao lưu / Nạp tiến độ</h2><p class="muted" style="margin:0 0 14px">Tiến độ chỉ nằm trên trình duyệt này. Tải file sao lưu để chuyển máy, hoặc gửi mentor xem ở trang <a href="#mentor" data-close="1">Mentor</a>.</p>' +
+      '<div class="bk-grid"><section class="card bk"><h3>Sao lưu</h3><p class="muted">' + s.done + "/" + s.total + " bài trong lộ trình hiện tại, " + Object.keys(P.srs).length + ' câu đang ôn.</p><label class="fld"><span>Tên hiện với mentor (không bắt buộc)</span><input id="bkName" type="text" autocomplete="name" value="' + esc(load("learner", "")) + '"></label><button type="button" class="btn primary" id="bkExport">Tải file tiến độ (.json)</button></section>' +
+      '<section class="card bk"><h3>Nạp tiến độ</h3><p class="muted">Chọn một file <code>' + FORMAT + '</code> đã tải trước đó.</p><label class="btn" for="bkFile">Chọn file…</label><input id="bkFile" class="sr" type="file" accept=".json,application/json"><div id="bkStatus" class="bk-status" aria-live="polite"></div></section></div>' +
+      '<div class="row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="btn" data-close="1">Đóng</button></div>';
+    var dlg = openDialog(html, opener);
+    $("#bkName", dlg).onchange = function () { save("learner", this.value.trim()); };
+    $("#bkExport", dlg).onclick = function () { save("learner", $("#bkName", dlg).value.trim()); exportProgress(); };
+    $("#bkFile", dlg).onchange = function () {
+      var file = this.files && this.files[0], st = $("#bkStatus", dlg);
+      if (!file) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var r = parseProgress(String(rd.result || ""));
+        if (r.error) { st.innerHTML = '<div class="msg no">' + esc(r.error) + "</div>"; return; }
+        var done = Object.keys(r.progress.lessons).filter(function (k) { return r.progress.lessons[k] && r.progress.lessons[k].done && LESSONS[k]; }).length, ro = roleObj(r.doc.role);
+        st.innerHTML = '<div class="msg ' + (r.sameBuild ? "ok" : "warn") + '"><b>' + esc(file.name) + "</b><br>Xuất lúc " + esc(new Date(r.doc.exported_at || 0).toLocaleString("vi-VN")) + " · vai " + esc(ro ? ro.short : "chưa chọn") + " · " + done + " bài xong · " + Object.keys(r.progress.srs).length + " câu ôn" +
+          (r.sameBuild ? "" : '<br><b>Khác bản nội dung hiện tại.</b> Câu hỏi được khớp theo question_id' + (r.moved ? " (" + r.moved + " câu đổi vị trí)" : "") + (r.lost ? "; " + r.lost + " câu không còn trong bài" : "") + ".") +
+          '</div><div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="bkMerge">Gộp với tiến độ hiện tại</button><button type="button" class="btn" id="bkReplace">Thay thế toàn bộ</button></div>';
+        var apply = function (mode) {
+          P = mode === "replace" ? normP(r.progress) : mergeProgress(P, r.progress);
+          if (r.doc.role && roleObj(r.doc.role) && (mode === "replace" || !role)) { role = r.doc.role; save("role", role); }
+          if (r.doc.learner && !load("learner", "")) save("learner", r.doc.learner);
+          persist();
+          closeDialog();
+          toast(mode === "replace" ? "Đã thay bằng tiến độ trong file" : "Đã gộp tiến độ từ file");
+          route();
+        };
+        $("#bkMerge", dlg).onclick = function () { apply("merge"); };
+        /* two clicks instead of window.confirm, which sandboxed frames may block */
+        $("#bkReplace", dlg).onclick = function () {
+          if (this.getAttribute("data-armed")) { apply("replace"); return; }
+          this.setAttribute("data-armed", "1");
+          this.textContent = "Bấm lần nữa: xoá tiến độ hiện tại và thay bằng file";
+          this.classList.add("danger");
+        };
+      };
+      rd.readAsText(file);
+    };
+  }
+
+  /* ------------------------------------------------------------------ mentor dashboard (works offline: tracks, owners, freshness, learner files) */
+  var MILESTONES = [["day7", 7], ["day21", 21], ["day30", 30], ["day60", 60], ["day90", 90]];
+  function milestoneLesson(key, r) {
+    var ms = DATA.meta.milestones || {}, id = ms[key] || "";
+    if (id.indexOf("<role>") < 0) return LESSONS[id] ? id : null;
+    var pre = id.split("<role>")[0], hit = null;
+    ORDER.forEach(function (x) { if (!hit && x.indexOf(pre) === 0 && LESSONS[x].roles.indexOf(r) >= 0) hit = x; });
+    return hit;
+  }
+  function roleTrackSummary(r) {
+    var t = track(r.id), el = electives(r.id), opt = t.filter(function (l) { return l.optional || el.indexOf(l.id) >= 0; });
+    var min = t.reduce(function (s, l) { return s + (+l.minutes || 0); }, 0);
+    var ms = MILESTONES.map(function (m) {
+      var id = milestoneLesson(m[0], r.id), i = -1;
+      t.forEach(function (l, k) { if (l.id === id) i = k; });
+      var upto = i >= 0 ? t.slice(0, i + 1) : [];
+      return { day: m[1], id: id, n: upto.length, min: upto.reduce(function (s, l) { return s + (+l.minutes || 0); }, 0) };
+    });
+    return { total: t.length, core: t.length - opt.length, optional: opt.length, min: min, ms: ms };
+  }
+  function learnerRow(name, r) {
+    var doc = r.doc, prog = r.progress, ro = roleObj(doc.role), t = track(doc.role || "");
+    var isD = function (id) { return !!(prog.lessons[id] && prog.lessons[id].done); };
+    var done = t.filter(function (l) { return isD(l.id); }).length, pct = t.length ? Math.round(100 * done / t.length) : 0;
+    var fr = 0, ft = 0, all = allQuestions();
+    Object.keys(prog.steps).forEach(function (k) { var x = prog.steps[k]; if (all[k] && x && typeof x === "object" && x.first != null) { ft++; if (x.first) fr++; } });
+    var nx = null;
+    for (var i = 0; i < t.length; i++) if (!isD(t[i].id)) { nx = t[i]; break; }
+    var ms = MILESTONES.map(function (m) {
+      var id = milestoneLesson(m[0], doc.role), ok = id && isD(id);
+      return '<span class="ms ' + (ok ? "ok" : "") + '" title="Mốc ' + m[1] + " ngày: " + esc(id && LESSONS[id] ? LESSONS[id].title : "chưa chọn vai") + (ok ? " (đã xong)" : "") + '">' + m[1] + "</span>";
+    }).join("");
+    return "<tr><td><b>" + esc(doc.learner || name) + "</b>" + (doc.learner ? '<div class="muted" style="font-size:12px">' + esc(name) + "</div>" : "") + (r.sameBuild ? "" : '<div><span class="chip warn" title="content_hash khác bản đang mở">khác bản nội dung</span></div>') + "</td><td>" + esc(ro ? ro.short : "Chưa chọn") + "</td><td>" + done + "/" + t.length + " (" + pct + '%)<div class="meter"><i style="width:' + pct + '%"></i></div></td><td><div class="ms-row">' + ms + "</div></td><td>" +
+      (ft ? Math.round(100 * fr / ft) + "% (" + ft + " câu)" : "–") + "</td><td>" + (nx ? '<a href="#l-' + nx.id + '">' + esc(nx.title) + "</a>" : "Hoàn thành") + "</td><td>" + esc(doc.exported_at ? new Date(doc.exported_at).toLocaleDateString("vi-VN") : "–") + "</td></tr>";
+  }
+  var inspected = [];
+  function drawInspector() {
+    var box = $("#inspect");
+    if (!box) return;
+    if (!inspected.length) { box.innerHTML = '<div class="empty">Chưa nạp file nào. Người học tải file ở <b>Sao lưu / Nạp tiến độ</b> rồi gửi cho mentor.</div>'; return; }
+    var bad = inspected.filter(function (x) { return x.error; }), good = inspected.filter(function (x) { return !x.error; });
+    box.innerHTML = (bad.length ? '<div class="msg no" style="margin-bottom:10px">' + bad.map(function (x) { return "<b>" + esc(x.name) + "</b>: " + esc(x.error); }).join("<br>") + "</div>" : "") +
+      (good.length ? '<div class="tbl team-table"><table><thead><tr><th>Người học</th><th>Vai trò</th><th>Tiến độ lộ trình</th><th>Mốc 7/21/30/60/90</th><th>Quiz đúng lần đầu</th><th>Bài tiếp theo</th><th>Ngày xuất</th></tr></thead><tbody>' +
+        good.map(function (x) { return learnerRow(x.name, x.r); }).join("") + "</tbody></table></div>" : "");
+  }
+  function inspectFiles(files) {
+    var list = Array.prototype.slice.call(files || []), left = list.length;
+    if (!left) return;
+    list.forEach(function (file) {
+      var rd = new FileReader();
+      rd.onload = function () {
+        var r = parseProgress(String(rd.result || ""));
+        inspected = inspected.filter(function (x) { return x.name !== file.name; });
+        inspected.push(r.error ? { name: file.name, error: r.error } : { name: file.name, r: r });
+        if (--left === 0) drawInspector();
+      };
+      rd.onerror = function () { inspected.push({ name: file.name, error: "Không đọc được file." }); if (--left === 0) drawInspector(); };
+      rd.readAsText(file);
+    });
+  }
+  function mentorDashboard() {
+    var roles = DATA.curriculum.roles || [], t = todayIso();
+    var stale = ORDER.map(function (id) { return LESSONS[id]; }).filter(function (l) { return freshness(l).state === "over"; });
+    var h = '<section class="section"><div class="section-head"><div><div class="eyebrow">Lộ trình</div><h2>Tổng quan ' + roles.length + ' lộ trình và mốc 7/21/30/60/90 ngày</h2></div></div>' +
+      '<p class="muted" style="margin-top:-6px">Mỗi ô mốc là số bài (và giờ nội dung) người học của vai đó cần xong tới cổng ấy. Giờ thực tế gồm cả chạy lab.</p>' +
+      '<div class="tbl"><table class="tracks"><thead><tr><th>Vai trò</th><th>Bài (chính / tự chọn)</th><th>Giờ nội dung</th><th>Giờ thực tế</th>' + MILESTONES.map(function (m) { return "<th>Mốc " + m[1] + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      roles.map(function (r) {
+        var s = roleTrackSummary(r);
+        return "<tr><td><b>" + esc(r.name) + "</b></td><td>" + s.total + " (" + s.core + " / " + s.optional + ")</td><td>" + (Math.round(s.min / 6) / 10) + " giờ</td><td>" + esc(r.branch && r.branch.hours_realistic ? "khoảng " + r.branch.hours_realistic + " giờ" : "–") + "</td>" +
+          s.ms.map(function (m) { return "<td>" + (m.n ? (m.id ? '<a href="#l-' + m.id + '">' + m.n + " bài</a>" : m.n + " bài") + '<div class="muted" style="font-size:12px">' + fmtMin(m.min) + "</div>" : "–") + "</td>"; }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div></section>";
+    var owners = DATA.owners || [];
+    h += '<section class="section"><div class="section-head"><div><div class="eyebrow">Phân công và độ mới</div><h2>' + owners.length + " nhóm phụ trách nội dung</h2></div></div>" +
+      (stale.length ? '<div class="stale-alert" role="alert"><b>' + stale.length + " bài đã quá hạn rà lại hoặc hết hiệu lực dữ kiện:</b><ul>" + stale.map(function (l) {
+        return '<li><a href="#l-' + l.id + '">' + esc(l.title) + "</a> <code>" + esc(l.id) + "</code> · " + esc(freshness(l).why.join("; ")) + (l.fact_owner ? " · " + esc(l.fact_owner) + " cần xác nhận" : "") + " · phụ trách " + esc(ownerName(l.owner_team)) + "</li>";
+      }).join("") + "</ul></div>" : '<div class="msg ok">Mọi bài đều còn trong hạn rà lại hôm ' + esc(fmtDate(t)) + ".</div>") +
+      '<div class="tbl"><table class="owners"><thead><tr><th>Nhóm phụ trách</th><th>Trạng thái</th><th>Số bài</th><th>Quá hạn</th><th>Tới hạn trong 30 ngày</th><th>Bài cần rà</th></tr></thead><tbody>' +
+      owners.map(function (o) {
+        var ls = ORDER.map(function (id) { return LESSONS[id]; }).filter(function (l) { return l.owner_team === o.id; });
+        var over = ls.filter(function (l) { return freshness(l).state === "over"; }), soon = ls.filter(function (l) { return freshness(l).state === "soon"; });
+        return '<tr data-owner="' + esc(o.id) + '"><td><b>' + esc(o.name) + '</b><div class="muted" style="font-size:12px"><code>' + esc(o.id) + "</code></div></td><td>" + esc(o.status || "") + "</td><td>" + ls.length + "</td><td>" + (over.length ? '<span class="chip bad">' + over.length + "</span>" : "0") + "</td><td>" + (soon.length ? '<span class="chip warn">' + soon.length + "</span>" : "0") + "</td><td>" +
+          (over.concat(soon).map(function (l) { return '<a href="#l-' + l.id + '">' + esc(l.id) + "</a>"; }).join(", ") || '<span class="muted">–</span>') + "</td></tr>";
+      }).join("") + "</tbody></table></div></section>";
+    h += '<section class="section"><div class="section-head"><div><div class="eyebrow">Trình kiểm tra tiến độ người học</div><h2>Nạp file tiến độ (.json)</h2></div><button type="button" class="btn small" id="mBackup">Sao lưu / Nạp tiến độ của tôi</button></div>' +
+      '<label class="drop" id="drop" for="mFiles"><input id="mFiles" class="sr" type="file" accept=".json,application/json" multiple><b>Kéo thả</b> một hoặc nhiều file <code>' + FORMAT + '</code> vào đây, hoặc <u>chọn file</u>. File chỉ đọc trong trình duyệt này, không gửi đi đâu.</label><div id="inspect"></div></section>';
+    return h;
   }
 
   /* ------------------------------------------------------------------ team progress (db + user capabilities) */
@@ -699,12 +1050,24 @@
     }, 2500);
   }
   function viewMentor() {
-    main.innerHTML = '<div class="page"><div class="eyebrow">Mentor</div><h1 style="margin:6px 0 8px">Tiến độ nhóm</h1><p class="lead">Mỗi người học tự lưu tiến độ của mình vào học viện; người có quyền chỉnh sửa trang (mentor, lead) thấy tiến độ của cả nhóm để biết ai đang kẹt ở đâu.</p><div id="team" style="margin-top:18px"><div class="empty">Đang kết nối…</div></div></div>';
+    var cloudOn = !!(window.claude && window.claude.use);
+    main.innerHTML = '<div class="page"><div class="eyebrow">Mentor</div><h1 style="margin:6px 0 8px">Mentor và lộ trình nhóm</h1><p class="lead">Toàn cảnh các lộ trình, ai phụ trách bài nào và bài nào cần rà lại, cùng tiến độ người học từ file họ gửi. ' +
+      (cloudOn ? "Trong claude.ai, tiến độ nhóm còn được đồng bộ tự động ở bảng đầu tiên." : "Trang tĩnh không có kho dữ liệu chung: người học gửi file tiến độ, mentor nạp vào bảng bên dưới.") + "</p>" +
+      (cloudOn ? '<section class="section"><div class="section-head"><div><div class="eyebrow">claude.ai</div><h2>Tiến độ nhóm đồng bộ</h2></div></div><div id="team"><div class="empty">Đang kết nối…</div></div></section>' : "") +
+      mentorDashboard() + "</div>";
+    $("#mBackup").onclick = function () { backupDialog(this); };
+    var inp = $("#mFiles"), drop = $("#drop");
+    inp.onchange = function () { inspectFiles(inp.files); inp.value = ""; };
+    ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+    drop.addEventListener("drop", function (e) { if (e.dataTransfer) inspectFiles(e.dataTransfer.files); });
+    drawInspector();
+    if (!cloudOn) return;
     var box = $("#team"), timer = setTimeout(function () { if (box.textContent.indexOf("Đang kết nối") >= 0) box.innerHTML = '<div class="empty">Chưa kết nối được kho dữ liệu chung. Tiến độ của bạn vẫn được lưu trên trình duyệt này.</div>'; }, 10000);
     initCloud().then(function () {
       if (!cloud.db || !cloud.uid) {
         clearTimeout(timer);
-        box.innerHTML = '<div class="empty">Trang này đang mở ngoài claude.ai (hoặc bạn chưa đăng nhập), nên không có tiến độ nhóm. Tiến độ của bạn vẫn được lưu trên trình duyệt này.</div>';
+        box.innerHTML = '<div class="empty">Bạn chưa đăng nhập claude.ai, nên không có tiến độ nhóm đồng bộ. Dùng bảng nạp file bên dưới.</div>';
         return;
       }
       cloud.db.collection("progress").onSnapshot(function (snap) {
@@ -805,6 +1168,7 @@
     DATA.glossary.forEach(function (t) { TERMS[t.id] = t; });
     if (role && !roleObj(role)) role = "";
     $("#roleBtn").onclick = roleDialog;
+    $$("[data-backup]").forEach(function (b) { b.onclick = function () { $("#shell").classList.remove("nav-open"); backupDialog(b); }; });
     $("#navToggle").onclick = function () {
       var open = $("#shell").classList.toggle("nav-open");
       this.setAttribute("aria-expanded", open ? "true" : "false");

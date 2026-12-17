@@ -46,9 +46,43 @@
 
   function textHtml(s) { return s || ""; }
 
+  /* Every number a learner might mean by what they typed: "1.140", "1,14", "−1140", "57 ngày".
+     One separator that occurs once may be a decimal mark or a thousands mark, so both readings are kept. */
+  function numberReadings(raw) {
+    var s = String(raw == null ? "" : raw).trim().replace(/[\u2212\u2013\u2014]/g, "-").replace(/[\s\u00a0_]/g, "");
+    var m = /^[+-]?[\d.,]*\d[\d.,]*/.exec(s);
+    if (!m) return [];
+    s = m[0];
+    var sign = s.charAt(0) === "-" ? -1 : 1, body = s.replace(/^[+-]/, ""), out = [];
+    var push = function (t) { var v = parseFloat(t); if (isFinite(v) && /^\d+(\.\d+)?$/.test(t)) out.push(sign * v); };
+    var dots = (body.match(/\./g) || []).length, commas = (body.match(/,/g) || []).length;
+    if (dots && commas) {
+      var dec = body.lastIndexOf(".") > body.lastIndexOf(",") ? "." : ",", th = dec === "." ? "," : ".";
+      push(body.split(th).join("").replace(dec, "."));
+    } else if (dots + commas === 0) push(body);
+    else {
+      var sep = dots ? "." : ",", n = dots || commas, parts = body.split(sep);
+      if (n > 1) { if (parts.slice(1).every(function (x) { return x.length === 3; })) push(parts.join("")); }
+      else {
+        push(parts[0] + "." + parts[1]);
+        if (parts[1].length === 3) push(parts.join(""));
+      }
+    }
+    return out;
+  }
+  function checkNumber(input, answer) {
+    var a = numberReadings(answer), b = numberReadings(input);
+    return a.some(function (x) { return b.some(function (y) { return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x)); }); });
+  }
+
   function Scene(host, sc, opts) {
     this.host = host; this.sc = sc; this.opts = opts || {};
     this.cur = -1; this.paused = false;
+    this.answers = {}; this.revealed = {};
+    /* two layers: Product (and any role whose lens hides the code column) starts with "Xem code" closed */
+    var lens = this.opts.lens, r = this.opts.role || "";
+    this.codeHidden = r === "pm" || !!(lens && typeof lens === "object" && lens[r] && /ẩn/i.test(String(lens[r])));
+    this.codeOpen = !this.codeHidden;
     this.reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.build();
   }
@@ -104,13 +138,28 @@
       '<div class="stage"><div class="stage-scroll">' + svg + '</div><div class="stage-card" hidden></div><div class="stage-hint">Bấm <b>Bắt đầu</b> hoặc phím → để đi từng bước</div></div>' +
       '<div class="scene-foot"><div class="legend">' + legend + '</div><div class="tl-head"><span>Trong câu chuyện này</span><span class="tl-pos"></span></div><div class="timeline">' + timeline + "</div></div>" +
       "</div>" +
-      '<aside class="scene-side"><div class="panel"><div class="ph"><span class="pstep"></span><span class="ptag"></span></div><h3 class="ptitle"></h3><div class="pbody"></div><div class="pkey" hidden></div><div class="pchg" hidden></div><div class="pcite"></div>' +
+      '<aside class="scene-side"><div class="panel"><div class="ph"><span class="pstep"></span><span class="ptag"></span></div><h3 class="ptitle"></h3><div class="ppredict" hidden></div><div class="puser" hidden></div>' +
+      '<details class="pcode" hidden><summary><span class="pcode-t">Xem code</span>' + (this.codeHidden ? '<span class="pcode-note">Ẩn mặc định theo vai Product — bấm để mở</span>' : "") + '</summary><div class="pcode-body"></div></details>' +
+      '<div class="pbody"></div><div class="pkey" hidden></div><div class="pchg" hidden></div><div class="pcite"></div>' +
       '<div class="pnav"><button type="button" class="btn" data-act="prev">← Trước</button><button type="button" class="btn primary" data-act="next">Bắt đầu</button></div><div class="keys"><kbd>←</kbd><kbd>→</kbd> bước · <kbd>R</kbd> phát lại · <kbd>Space</kbd> dừng</div></div>' +
       (learn ? '<div class="learn"><h4>Bạn sẽ hiểu</h4><ul>' + learn + "</ul></div>" : "") + "</aside></section>";
 
     this.root = this.host.querySelector(".scene");
     this.svg = this.root.querySelector(".stage-svg");
+    this.codeEl = this.root.querySelector(".pcode");
+    this.codeEl.open = this.codeOpen;
+    this.codeEl.addEventListener("toggle", function () { self.codeOpen = self.codeEl.open; });
+    this.root.addEventListener("submit", function (e) {
+      var f = e.target.closest(".pnum");
+      if (!f) return;
+      e.preventDefault();
+      var inp = f.querySelector("input"), v = inp.value.trim();
+      if (!v) { inp.focus(); return; }
+      self.answer(v);
+    });
     this.root.addEventListener("click", function (e) {
+      var po = e.target.closest(".popt");
+      if (po && !po.disabled) { self.answer(+po.getAttribute("data-pi")); return; }
       var go = e.target.closest("[data-go]");
       if (go) { self.go(+go.getAttribute("data-go")); return; }
       var act = e.target.closest("[data-act]");
@@ -120,6 +169,7 @@
       if (k === "prev") self.go(Math.max(0, self.cur - 1));
       if (k === "replay") self.replay();
       if (k === "pause") self.togglePause();
+      if (k === "skip-predict") self.skipPredict();
     });
     this.keyHandler = function (e) {
       if (!document.body.contains(self.root)) { document.removeEventListener("keydown", self.keyHandler); return; }
@@ -305,33 +355,111 @@
       this.placeCard(card);
     } else card.hidden = true;
     this.root.querySelector(".stage-hint").hidden = n >= 0;
-    /* panel */
+    this.renderPanel(n);
+    this.root.querySelectorAll(".learn li").forEach(function (li) { li.classList.toggle("ok", !!st.learned[+li.getAttribute("data-l")]); });
+  };
+
+  Scene.prototype.renderPanel = function (n) {
+    var self = this, sc = this.sc, step = n >= 0 ? sc.steps[n] : null;
     var q = function (s) { return self.root.querySelector(s); };
+    var panel = q(".panel"), pr = step && step.predict, pbox = q(".ppredict"), user = q(".puser"), code = this.codeEl;
     if (!step) {
       q(".pstep").textContent = "Trước khi bắt đầu";
       q(".ptag").className = "ptag"; q(".ptag").textContent = "";
       q(".ptitle").textContent = sc.title;
       q(".pbody").innerHTML = "<p>" + textHtml(sc.subtitle || "") + "</p>";
-      q(".pkey").hidden = true; q(".pchg").hidden = true; q(".pcite").innerHTML = "";
+      q(".pkey").hidden = true; q(".pchg").hidden = true; q(".panel > .pcite").innerHTML = "";
+      pbox.hidden = true; user.hidden = true; code.hidden = true; panel.classList.remove("gated");
       q('[data-act="next"]').textContent = "Bắt đầu →";
       q('[data-act="prev"]').disabled = true;
-    } else {
-      q(".pstep").textContent = "Bước " + (n + 1) + " / " + sc.steps.length;
-      q(".ptag").className = "ptag t-" + step.tag; q(".ptag").textContent = TAGS[step.tag] || step.tag;
-      q(".ptitle").textContent = step.title;
-      q(".pbody").innerHTML = step.body || "";
-      var key = q(".pkey");
-      key.hidden = !step.key;
-      key.innerHTML = step.key ? '<div class="kh">Ý chính</div><div>' + step.key + "</div>" : "";
-      var chg = q(".pchg");
-      chg.hidden = !(step.changes && step.changes.length);
-      chg.innerHTML = step.changes && step.changes.length ? '<div class="kh">Điều vừa thay đổi</div><ul>' + step.changes.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul>" : "";
-      q(".pcite").innerHTML = step.cite && step.cite.length ? '<div class="kh">Trong code</div>' + step.cite.join(" ") : "";
-      var nx = sc.steps[n + 1];
-      q('[data-act="next"]').textContent = nx ? "Tiếp: " + (nx.short || "bước " + (n + 2)) + " →" : "Xem lại từ đầu ↺";
-      q('[data-act="prev"]').disabled = n <= 0;
+      return;
     }
-    this.root.querySelectorAll(".learn li").forEach(function (li) { li.classList.toggle("ok", !!st.learned[+li.getAttribute("data-l")]); });
+    q(".pstep").textContent = "Bước " + (n + 1) + " / " + sc.steps.length;
+    q(".ptag").className = "ptag t-" + step.tag; q(".ptag").textContent = TAGS[step.tag] || step.tag;
+    q(".ptitle").textContent = step.title;
+    q(".pbody").innerHTML = step.body || "";
+    var key = q(".pkey");
+    key.hidden = !step.key;
+    key.innerHTML = step.key ? '<div class="kh">Ý chính</div><div>' + step.key + "</div>" : "";
+    var chg = q(".pchg");
+    chg.hidden = !(step.changes && step.changes.length);
+    chg.innerHTML = step.changes && step.changes.length ? '<div class="kh">Điều vừa thay đổi</div><ul>' + step.changes.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul>" : "";
+    /* layer 1: what the user sees on screen */
+    user.hidden = !step.user_sees;
+    user.innerHTML = step.user_sees ? '<div class="kh">Người dùng thấy gì</div><div>' + esc(step.user_sees) + "</div>" : "";
+    /* layer 2: the code behind it, with the step's citations, in a drawer */
+    var cites = step.cite && step.cite.length ? step.cite.join(" ") : "";
+    if (step.code) {
+      code.hidden = false;
+      code.open = this.codeOpen;
+      code.querySelector(".pcode-body").innerHTML = "<div>" + step.code + "</div>" + (cites ? '<div class="pcite"><div class="kh">Trong code</div>' + cites + "</div>" : "");
+      q(".panel > .pcite").innerHTML = "";
+    } else {
+      code.hidden = true;
+      q(".panel > .pcite").innerHTML = cites ? '<div class="kh">Trong code</div>' + cites : "";
+    }
+    /* guess before you look: the explanation stays folded until the learner answers or skips */
+    if (pr) {
+      var res = this.result(pr), open = !!res || !!this.revealed[pr.predict_id];
+      pbox.hidden = false;
+      pbox.innerHTML = this.predictHtml(pr, res, open);
+      panel.classList.toggle("gated", !open);
+    } else {
+      pbox.hidden = true; pbox.innerHTML = "";
+      panel.classList.remove("gated");
+    }
+    var nx = sc.steps[n + 1];
+    q('[data-act="next"]').textContent = nx ? "Tiếp: " + (nx.short || "bước " + (n + 2)) + " →" : "Xem lại từ đầu ↺";
+    q('[data-act="prev"]').disabled = n <= 0;
+  };
+
+  Scene.prototype.result = function (pr) {
+    var id = pr.predict_id;
+    if (this.answers[id]) return this.answers[id];
+    var st = this.opts.predictState ? this.opts.predictState(id) : null;
+    return st && st.value != null ? { value: st.value, ok: !!st.ok } : null;
+  };
+
+  Scene.prototype.predictHtml = function (pr, res, open) {
+    var h = '<div class="kh">Đoán trước</div><p class="pq">' + esc(pr.question) + "</p>";
+    if (pr.kind === "number") {
+      h += '<form class="pnum" novalidate><input type="text" inputmode="decimal" autocomplete="off" aria-label="Con số bạn đoán" placeholder="Nhập một số"' +
+        (res ? ' value="' + esc(res.value) + '" disabled' : "") + '><button type="submit" class="btn small primary"' + (res ? " disabled" : "") + ">Kiểm tra</button></form>";
+    } else {
+      h += '<div class="popts">' + pr.options.map(function (o, i) {
+        var cls = "popt";
+        if (res) { if (i === pr.answer) cls += " right"; else if (i === res.value) cls += " wrong"; }
+        return '<button type="button" class="' + cls + '" data-pi="' + i + '"' + (res ? " disabled" : "") + "><b>" + "ABCDEFG".charAt(i) + "</b><span>" + esc(o) + "</span></button>";
+      }).join("") + "</div>";
+    }
+    if (res) {
+      h += '<div class="pres ' + (res.ok ? "ok" : "no") + '"><b>' + (res.ok ? "Đúng." : "Chưa đúng.") + "</b> " +
+        (pr.kind === "number" && !res.ok ? "Đáp án: <b>" + esc(pr.answer) + "</b>. " : "") + esc(pr.explain) +
+        (res.ok ? "" : '<div class="pnote">Câu này đã vào phần Ôn tập để hỏi lại.</div>') + "</div>";
+    } else if (open) {
+      h += '<div class="pres"><b>Đáp án:</b> ' + esc(pr.kind === "number" ? pr.answer : pr.options[pr.answer]) + ". " + esc(pr.explain) + "</div>";
+    } else {
+      h += '<div class="pgate"><span>Đoán trước rồi mới xem giải thích. Đoán sai cũng được: câu sai vào Ôn tập.</span><button type="button" class="btn small" data-act="skip-predict">Bỏ qua, xem giải thích</button></div>';
+    }
+    return h;
+  };
+
+  Scene.prototype.answer = function (v) {
+    var step = this.sc.steps[this.cur], pr = step && step.predict;
+    if (!pr || this.result(pr)) return;
+    var ok = pr.kind === "number" ? checkNumber(v, pr.answer) : v === pr.answer;
+    this.answers[pr.predict_id] = { value: v, ok: ok };
+    if (this.opts.onPredict) this.opts.onPredict(pr, { value: v, ok: ok });
+    this.renderPanel(this.cur);
+    var res = this.root.querySelector(".pres");
+    if (res && res.focus) { res.setAttribute("tabindex", "-1"); res.focus({ preventScroll: true }); }
+  };
+
+  Scene.prototype.skipPredict = function () {
+    var step = this.sc.steps[this.cur], pr = step && step.predict;
+    if (!pr) return;
+    this.revealed[pr.predict_id] = true;
+    this.renderPanel(this.cur);
   };
 
   /* Put the card in the stage corner that covers the fewest visible blocks, names and labels. */
@@ -403,5 +531,5 @@
     return issues;
   };
 
-  window.Scenes = { mount: function (host, sc, opts) { return new Scene(host, sc, opts); }, TAGS: TAGS, FLOW: FLOW, ICONS: Object.keys(ICON) };
+  window.Scenes = { mount: function (host, sc, opts) { return new Scene(host, sc, opts); }, TAGS: TAGS, FLOW: FLOW, ICONS: Object.keys(ICON), checkNumber: checkNumber, numberReadings: numberReadings };
 })();
