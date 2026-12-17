@@ -7,6 +7,7 @@ minutes: 15
 roles: [backend, odoo, data, qa]
 prereq: [svc-tc-services, flow-repayment-story, numbers-story]
 summary: Bốn domain tc-services giữ con số tiền và rủi ro - disbursement (DPD và bucket), orderrisk (chấm màu worst-wins, policy có phiên bản, khoá, fail closed), scoring (tier) và collectioncase - cùng bẫy múi giờ và bẫy float64.
+owner_team: tc-services
 verified: 2026-11-26
 goals:
   - Tính DPD và bucket của một khoản cho trước theo đúng luật của dpd.go, kể cả quanh nửa đêm giờ Việt Nam

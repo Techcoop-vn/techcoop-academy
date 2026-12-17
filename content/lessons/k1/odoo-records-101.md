@@ -7,6 +7,7 @@ minutes: 7
 roles: [all]
 prereq: [data-ownership]
 summary: Model là bảng, record là dòng; trạng thái có key và nhãn; nút là một method; group quyết ai thấy nút. Quy ước viết key (Nhãn) cho cả khoá học.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Đọc được key và nhãn của một trạng thái trên một bản ghi Odoo, và viết đúng dạng key (Nhãn)

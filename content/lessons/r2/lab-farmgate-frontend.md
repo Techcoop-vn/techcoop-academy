@@ -7,6 +7,7 @@ minutes: 30
 roles: [frontend]
 prereq: [svc-farmgate]
 summary: Chạy FarmGate v2 (React, dưới /v2) qua Vite trỏ tới Odoo của worktree, đăng nhập bằng persona seed, bật tắt cờ PostHog page-<page> và app-v2 ở máy, viết một test bun:test, chạy typecheck:local và bun run check, rồi review một diff theo DESIGN.md và luật "UI không giữ luật nghiệp vụ".
+owner_team: farmgate
 verified: 2026-12-02
 goals:
   - Chạy frontend FarmGate trỏ tới Odoo local, đăng nhập bằng persona seed và nói được vì sao cookie phiên dùng chung được

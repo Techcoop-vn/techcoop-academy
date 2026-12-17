@@ -7,6 +7,7 @@ minutes: 75
 roles: [qa]
 prereq: [adv-money-correctness, adv-cross-service-change, cp-day60]
 summary: Capstone là một ticket thật mentor chọn quanh ngày 60 và bạn ship trước ngày 90 với design doc, PR, bằng chứng smoke và ghi chú rollback. Bài cho khung kế hoạch kiểm thử theo bảng rủi ro của verification.md, rubric có chiều cấu hình và thứ bậc oracle, và một đề dự phòng về PR chạm tiền và phân quyền phiếu chi FarmGate.
+owner_team: platform
 verified: 2026-12-03
 goals:
   - Viết kế hoạch kiểm thử cho một PR chạm tiền và quyền, mỗi rủi ro có điều phải giữ, setup, đường chạy, kết quả mong đợi, oracle và cách sửa hoặc lùi

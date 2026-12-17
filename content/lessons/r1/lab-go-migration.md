@@ -7,6 +7,7 @@ minutes: 30
 roles: [backend]
 prereq: [lab-go-change, db-layout-ownership]
 summary: Tạo một migration golang-migrate cho schema dataservice bằng make -C services/tc-services migrate-create, áp nó trên pgtest, gây và giải một xung đột HEAD giữa hai nhánh, rồi thấy trên stack e2e vì sao lùi image không lùi schema. Biết baseline không lùi được, Dirty database version N nghĩa là gì, khi nào mới dùng migrate-force, và hàng "Persisted data or migrations" của verification đòi gì.
+owner_team: tc-services
 verified: 2026-11-26
 goals:
   - Tạo một cặp migration up/down bằng migrate-create, viết SQL chạy lại được, và chứng minh nó áp được trên pgtest không bị SKIP

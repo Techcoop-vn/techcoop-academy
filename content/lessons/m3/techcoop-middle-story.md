@@ -8,6 +8,7 @@ roles: [all]
 prereq: [bank-gap-story, books-101-story]
 scene: techcoop-middle
 summary: Một đơn 10 tấn cà phê giữa HTX Cư M'gar và nhà rang Biên Hoà cho thấy TechCoop tự đứng tên mua và bán, trả HTX khi hàng đã giao, thu nhà rang sau 30 ngày, và gánh rủi ro ở giữa.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Kể lại bằng lời của mình vì sao TechCoop ký hai hợp đồng thay vì giới thiệu hai bên cho nhau

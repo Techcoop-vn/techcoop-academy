@@ -7,6 +7,7 @@ minutes: 25
 roles: [odoo, data, qa]
 prereq: [lab-odoo-farmgate, ref-erp-record-atlas]
 summary: Trên DB FarmGate local đã seed-foundation, đọc bản ghi Odoo bằng SQL mà không rơi vào bẫy - tên bảng, bảng many2many, external ID, field dịch lưu jsonb, dòng lưu trữ, công ty, compute không lưu, write_date - rồi dựng lịch sử stage của một thương vụ từ mail_tracking_value và viết một câu kiểm idempotent.
+owner_team: farmnet-farmlink
 verified: 2026-12-14
 goals:
   - Từ tên model và tên field, viết đúng tên bảng, tên cột, và tìm được bảng many2many của field đó

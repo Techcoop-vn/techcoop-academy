@@ -8,6 +8,7 @@ roles: [devops, backend, odoo, frontend, qa]
 prereq: [environments-runtime, lab-setup-tc-api]
 scene: change-to-prod-system
 summary: Đi theo một sửa ở FarmHub BFF qua worktree, hook pre-commit, PR, Jenkins Detect Changes, lane CI, merge, tag do Buzz tạo, job Jenkins build bốn image, preprod, duyệt production trên Buzz, rồi một lần lỗi sau deploy và rollback; kèm hai bẫy khi lùi là log container bị xoá và schema không lùi theo image.
+owner_team: platform
 verified: 2026-12-14
 goals:
   - Đoán đúng những lane CI một PR sẽ chạy từ danh sách file đổi, rồi kiểm lại bằng scripts/ci/detect-changes.sh

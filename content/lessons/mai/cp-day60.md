@@ -7,6 +7,7 @@ minutes: 45
 roles: [all]
 prereq: [cp-day30]
 summary: Mốc ngày 60 chấm bằng chứng thật, không chấm bài viết. Một thay đổi trong track của bạn đã ra production, có test, smoke test và ba bằng chứng deploy-watch. Bài có bộ câu hỏi đan xen các lab đã học, điều kiện qua theo vai, và rubric cho mentor.
+owner_team: platform
 verified: 2026-12-03
 goals:
   - Nộp gói bằng chứng của một thay đổi đã chạy trên production, đủ các mục mentor kiểm

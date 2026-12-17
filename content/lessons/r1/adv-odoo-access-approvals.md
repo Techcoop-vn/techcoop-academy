@@ -7,6 +7,7 @@ minutes: 15
 roles: [odoo, qa]
 prereq: [money-controls-story, odoo-framework-primer, svc-farmgate]
 summary: FarmNet phân quyền bằng chuỗi group và record rule đánh số; FarmGate phân quyền bằng permission (rbac.capability) và một guard chạy trên server cho mỗi chuyển trạng thái phiếu chi. Bài đặt hai mô hình cạnh nhau, chỉ ra các lối đi tắt có thật (group_system, sudo, cờ tách quyền tắt mặc định, nút Revise Admin, DR FarmNet không kiểm người confirm) và cho bạn dựng ma trận vai trò × hành động làm đầu vào cho capstone QA.
+owner_team: farmnet-farmlink
 verified: 2026-12-02
 goals:
   - Với một nút trên phiếu chi FarmGate, nói được permission nào cho phép, từ trạng thái nào, và ba điều kiện guard kiểm

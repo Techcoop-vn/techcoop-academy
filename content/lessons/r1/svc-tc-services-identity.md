@@ -7,6 +7,7 @@ minutes: 10
 roles: [backend, devops, qa]
 prereq: [svc-tc-services]
 summary: Danh tính bên gọi là CN của chứng chỉ mTLS; allowlist RPC theo CN; whitelist field khi ghi khách theo CN; reflection luôn bật. Tình huống - thêm một bên gọi mới mà quên allowlist.
+owner_team: tc-services
 verified: 2026-11-26
 goals:
   - Nói được tc-services lấy danh tính bên gọi từ đâu, và vì sao không tin field updated_by

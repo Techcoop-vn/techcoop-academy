@@ -9,6 +9,7 @@ prereq: [first-week]
 optional: true
 audience: mentor
 summary: Việc của mentor theo từng tuần trong 90 ngày, số giờ ước tính mỗi người mới, tài sản phải sẵn trước đợt học, và luật làm lại Business check.
+owner_team: platform
 verified: 2026-11-26
 goals:
   - Lên lịch việc mentor cho một người mới từ ngày 1 tới ngày 90 và ước được giờ công

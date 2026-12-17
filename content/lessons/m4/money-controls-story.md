@@ -8,7 +8,9 @@ roles: [all]
 prereq: [cast-story, books-101-story]
 scene: money-controls
 summary: Một phiếu chi 800 triệu đi qua bốn người, và chỉ thành "Đã trả" khi khớp bằng chứng từ ngân hàng. Tách quyền là gì và dev, QA phải giữ gì.
+owner_team: academy
 verified: 2026-11-26
+fact_owner: Finance Ops
 goals:
   - Kể tên bốn khâu phải tách nhau (phê duyệt, giữ tiền, ghi sổ, đối soát) và ai giữ từng khâu trong một phiếu chi
   - Giải thích vì sao "đã bấm chuyển" chưa phải "đã trả", và phân biệt hai nguồn bằng chứng (dòng ngân hàng đẩy vào, giấy báo nhập tay)

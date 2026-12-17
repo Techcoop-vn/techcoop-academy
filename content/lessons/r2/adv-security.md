@@ -7,6 +7,7 @@ minutes: 14
 roles: [backend, odoo, frontend, mobile, devops, qa]
 prereq: [adv-cross-service-change]
 summary: Tám nguyên tắc bảo mật 20 đến 27 của repo kiến trúc, mỗi nguyên tắc một ví dụ code thật và chỗ code còn lệch. Danh tính người gọi bằng mTLS hoặc token ký ngắn hạn, phân quyền ở service sở hữu dữ liệu, cô lập workspace Cerify, webhook có chữ ký và chống phát lại, dữ liệu cá nhân không vào log, audit trail. Kết thúc bằng checklist review.
+owner_team: tc-services
 verified: 2026-12-02
 goals:
   - Nói được tc-services biết ai đang gọi bằng cách nào, và vì sao một cert dev vẫn có thể được prod chấp nhận

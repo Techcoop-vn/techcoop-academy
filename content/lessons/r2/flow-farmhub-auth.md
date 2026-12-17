@@ -7,6 +7,7 @@ minutes: 11
 roles: [backend, frontend, qa]
 prereq: [flow-farmhub-request]
 summary: Từ nút Google tới cookie firebase_token, từ BFF xác minh ID token tới tra người dùng ở tc-services và đọc vai trò trong schema farmhub; xem như và đăng nhập như khác nhau ở quyền cần có và ở việc được ghi; sáu lớp kiểm tra và lớp nào thật sự chặn.
+owner_team: farmhub
 verified: 2026-12-02
 goals:
   - Kể theo thứ tự các bước đăng nhập và các bước BFF làm với mọi request sau đó, mỗi bước chỉ được file

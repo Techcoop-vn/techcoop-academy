@@ -7,6 +7,7 @@ minutes: 9
 roles: [odoo, backend, devops, pm]
 prereq: [data-ownership]
 summary: Các hệ thống phục vụ chính TechCoop chứ không phục vụ khách. Frappe People giữ dữ liệu HR và chi phí công ty, đồng bộ khách và nhân viên với tc-services, và là nơi duyệt yêu cầu qua Slack; invoice-service thu hoá đơn đầu vào và kiểm chữ ký; thư viện Go dùng chung và n8n là công cụ của đội kỹ thuật.
+owner_team: people-platform
 verified: 2026-12-02
 goals:
   - Nói được Frappe People sở hữu dữ liệu gì, không được giữ dữ liệu gì, và chiều đồng bộ với tc-services
@@ -55,14 +56,14 @@ caption: Frappe kéo khách, đẩy nhân viên với tc-services. invoice-servi
 | Site People | Bằng chứng |
 |---|---|
 | Frappe v16 trên Frappe Cloud, app `techcoop_frappe` | `arch:services/frappe.md:3-6` |
-| Ba giao diện: `/portal`, CRM3S `/3s`, Desk | `frappe:techcoop_frappe/hooks.py:774-795` |
-| Không xoá cứng: `Cancelled` có lý do, `is_active` | `frappe:docs/agents/backend.md:57-76` |
+| Ba giao diện: `/portal`, CRM3S `/3s`, Desk | `frappe:techcoop_frappe/hooks.py:718-725` |
+| Không xoá cứng: `Cancelled` có lý do, `is_active` | `frappe:docs/agents/backend.md:51-78` |
 
 | Khái niệm Frappe | Giống | Ví dụ |
 |---|---|---|
 | **DocType** | Model Odoo | `Leave Application`, `TC Sync Log` |
-| Hook trong `hooks.py` | Override `write`, cron | `Employee.on_update` (`frappe:techcoop_frappe/hooks.py:597-609`) |
-| `@frappe.whitelist()` | Endpoint HTTP | Slack dùng `allow_guest`, tự kiểm chữ ký (`frappe:techcoop_frappe/techcoop_integrations/api/slack_hub.py:65-73`) |
+| Hook trong `hooks.py` | Override `write`, cron | `Employee.on_update` (`frappe:techcoop_frappe/hooks.py:518-530`) |
+| `@frappe.whitelist()` | Endpoint HTTP | Slack dùng `allow_guest`, tự kiểm chữ ký (`frappe:techcoop_frappe/techcoop_integrations/api/slack_hub.py:63-73`) |
 
 ```seq
 title: Duyệt qua Slack
@@ -77,20 +78,20 @@ note fr: Xử lý với quyền của chính người bấm
 |---|---|
 | Đơn đã sang bước khác | Từ chối (`frappe:techcoop_frappe/techcoop_integrations/approval_hub_requests.py:27-28`) |
 | Chờ quá 300 giây | `Skipped` (`frappe:techcoop_frappe/techcoop_integrations/approval_hub_requests.py:13`) |
-| `Processing` quá 900 giây | `Unknown`, không chạy lại (`frappe:techcoop_frappe/techcoop_integrations/approval_hub_requests.py:159-160`) |
+| `Processing` quá 900 giây | `Unknown`, không chạy lại (`frappe:techcoop_frappe/techcoop_integrations/approval_hub_requests.py:156-157`) |
 
 ### 2. Đồng bộ hai chiều với tc-services
 
 ```seq
 title: Frappe và tc-services qua gRPC mTLS
 actors: fr=Frappe | tcs=tc-services
-fr -> tcs: UserService.UpsertUser sau commit @ frappe:techcoop_frappe/sync/employee_sync.py:236-246 :: Lỗi thì ghi TC Sync Log, báo Slack, không thử lại.
-fr -> tcs: đêm: ListCustomerDetails, 500 khách mỗi trang @ frappe:techcoop_frappe/sync/customer_sync.py:207
+fr -> tcs: UserService.UpsertUser sau commit @ frappe:techcoop_frappe/sync/employee_sync.py:181-190 :: Lỗi thì ghi TC Sync Log, báo Slack, không thử lại (`frappe:techcoop_frappe/sync/employee_sync.py:129-135`).
+fr -> tcs: đêm: ListCustomerDetails, 500 khách mỗi trang @ frappe:techcoop_frappe/sync/customer_sync.py:172
 tcs --> fr: khách, địa chỉ
 note fr, tcs: Thiếu chứng chỉ thì cả hai chiều không làm gì
 ```
 
-> [!trap] `trigger_customer_sync` mặc định `dry_run=True` (`frappe:techcoop_frappe/sync/customer_sync.py:111-113`).
+> [!trap] `trigger_customer_sync` mặc định `dry_run=True` (`frappe:techcoop_frappe/sync/customer_sync.py:85-87`).
 
 ### 3. Công cụ nội bộ
 
@@ -109,7 +110,7 @@ note fr, tcs: Thiếu chứng chỉ thì cả hai chiều không làm gì
 
 ```reveal
 title: 1. HR đổi chức danh, tc-services không trả lời. Chuyện gì xảy ra?
-Lưu vẫn thành công; lỗi ghi `TC Sync Log`, chức danh tới khi `sync_all_users_daily` chạy đêm (`frappe:techcoop_frappe/hooks.py:154-156`).
+Lưu vẫn thành công; lỗi ghi `TC Sync Log`, chức danh tới khi `sync_all_users_daily` chạy đêm (`frappe:techcoop_frappe/hooks.py:113-117`).
 ```
 
 ```reveal
@@ -135,7 +136,7 @@ Không: đó là bản sao từ tc-services, khớp bằng `remote_id`; thêm fi
 - Thử lại ba lần
 - Hoàn tác việc lưu Employee
 + Ghi log, báo Slack, chờ job đêm
-! Không thử lại (`frappe:techcoop_frappe/sync/employee_sync.py:169-176`).
+! Không thử lại (`frappe:techcoop_frappe/sync/employee_sync.py:129-135`, `frappe:techcoop_frappe/sync/customer_sync.py:47-64`).
 
 ? invoice-service kiểm XML-DSig ở đường nào?
 - Mọi hoá đơn trước khi ghi

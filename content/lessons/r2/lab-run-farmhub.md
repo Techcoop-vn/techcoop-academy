@@ -7,6 +7,7 @@ minutes: 30
 roles: [backend, frontend, qa]
 prereq: [lab-setup-tc-api, flow-farmhub-request]
 summary: Chạy web app FarmHub trên máy với backend của stack e2e (cổng mở ra máy, người dùng seed đăng nhập qua Firebase emulator, không cần Google hay secret), đăng nhập như một AM, rồi theo một request từ tab Network và log của máy chủ web xuống log của BFF và tc-services. Phụ lục cho dev stack khi mentor đã cấp.
+owner_team: farmhub
 verified: 2026-12-14
 goals:
   - Dựng backend e2e có cổng ra máy, seed dữ liệu, và mở được FarmHub web đã đăng nhập bằng một AM seed
@@ -93,8 +94,7 @@ $ make gen-api TARGET=farmhub
 8. Ở một terminal riêng, chạy web ở chế độ e2e và để nó chạy
 $ cd services/bizapp_next && bun run --cwd apps/farmhub-remix dev:e2e
 = Vite in địa chỉ Local http://localhost:5173/
-9. Mở http://localhost:5173/login, vào Console của DevTools, đăng nhập am-hub1 với mật khẩu là hằng seedPassword trong integration/seed/demo_org.go
-$ await window.__e2eSignIn("am-hub1@test.local", "<seedPassword>")
+9. Mở http://localhost:5173/login, vào Console của DevTools (không phải terminal) và gõ `await window.__e2eSignIn("am-hub1@test.local", "<seedPassword>")`, thay `<seedPassword>` bằng hằng seedPassword trong integration/seed/demo_org.go
 = Trang rời /login sang trang đầu tiên AM được vào; tab Application có cookie firebase_token
 ? __e2eSignIn is not a function: web chưa chạy chế độ e2e, quay lại bước 8.
 10. Mở tab Network, lọc api/v2, bấm menu Khách hàng

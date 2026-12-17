@@ -8,6 +8,7 @@ roles: [all]
 prereq: [people-roles-story]
 scene: products-needs
 summary: Từ Excel, Zalo và giấy tới sáu hệ thống chính, mỗi hệ thống trả lời một câu hỏi nghiệp vụ; bốn công cụ phụ và bảng tra câu hỏi → hệ thống.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Ghép đúng sáu hệ thống chính (FarmNet, FarmLink, tc-services, FarmHub, FarmGate, Cerify) với nhu cầu nghiệp vụ mỗi hệ thống phục vụ

@@ -8,6 +8,7 @@ roles: [odoo]
 prereq: [lab-odoo-farmgate]
 recommended: [lab-farmnet-worktree]
 summary: Trên stack FarmGate seed-foundation, thêm một field compute stored vào đơn bán, đưa nó lên danh sách và form, kiểm quyền bằng with_user, viết migration theo luật FarmGate, chạy test trên DB test. Rồi đối chiếu từng bước với luật FarmNet để làm lại khi FarmNet có dữ liệu sạch.
+owner_team: farmnet-farmlink
 verified: 2026-12-02
 goals:
   - Thêm được một field compute stored có help= vào một model FarmGate và hiển thị nó trên tree và form

@@ -7,6 +7,7 @@ minutes: 6
 roles: [all]
 prereq: [system-map]
 summary: Local, dev, demo, preprod, production; mỗi môi trường có dữ liệu gì và bạn được làm gì ở đó; hệ thống chạy trên Azure qua Dokploy, Groot trên AWS, Frappe trên Frappe Cloud; cùng một code chạy khác nhau vì cờ.
+owner_team: farmgate
 verified: 2026-11-26
 goals:
   - Xếp được một hostname hoặc một việc cần làm vào đúng môi trường

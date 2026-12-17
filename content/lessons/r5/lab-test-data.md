@@ -7,6 +7,7 @@ minutes: 35
 roles: [qa]
 prereq: [lab-qa-tools, qa-test-model]
 summary: Lập bảng persona và nguồn của từng persona ở bốn hệ thống, rồi viết năm kịch bản rủi ro từ mô hình kiểm thử, mỗi kịch bản có cột môi trường, giá trị cờ, oracle và bằng chứng mong đợi. Chạy hai kịch bản trên fixture có sẵn.
+owner_team: farmnet-farmlink
 verified: 2026-12-02
 goals:
   - Nói được persona của FarmHub, FarmGate, FarmNet, FarmLink đến từ file nào, và vai nào không có persona

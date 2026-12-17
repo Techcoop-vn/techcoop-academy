@@ -7,6 +7,7 @@ minutes: 110
 roles: [mobile]
 prereq: [adv-contracts, adv-security, cp-day60]
 summary: Capstone ngày 90 của mobile là một ticket thật mentor chọn khoảng ngày 60 và bạn ship trước ngày 90. Đề dự phòng - một trường API của anchor-server cần đổi; lập kế hoạch thêm, chuyển consumer, gỡ, kiểm bản app cũ, và chỉ dùng cổng bắt cập nhật khi thật cần.
+owner_team: connect
 verified: 2026-12-03
 goals:
   - Lập kế hoạch đổi một trường API ba bước (thêm, chuyển, gỡ) khi app đã phát hành không deploy cùng backend

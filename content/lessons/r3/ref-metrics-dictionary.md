@@ -7,6 +7,7 @@ minutes: 15
 roles: [all]
 prereq: [numbers-story, flow-number-story]
 summary: Bảng tra các chỉ số TechCoop báo cáo, dựng theo từng mục của docs/metrics.md trong repo warehouse - dư nợ, giải ngân, phí, tỷ lệ thu, ba bộ bucket quá hạn và bucket phải thu xuất khẩu, NPL với hai mẫu số, tập trung, số khách, biên lãi gộp, bốn cơ sở doanh thu, kế hoạch so thực tế - mỗi chỉ số kèm nguồn, độ hạt, đơn vị và bẫy. Bài tập viết bản ghi nhớ quyết định.
+owner_team: data
 verified: 2026-12-02
 goals:
   - Với một con số được hỏi, chọn đúng bảng có thẩm quyền, bộ lọc bắt buộc, độ hạt và đơn vị theo docs/metrics.md

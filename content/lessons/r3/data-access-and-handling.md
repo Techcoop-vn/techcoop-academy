@@ -7,6 +7,7 @@ minutes: 9
 roles: [data]
 prereq: [first-week, cp-khung]
 summary: Ngoại lệ có ghi của luật không đưa dữ liệu production về laptop - luồng dev của Data chạy trên bản chụp warehouse production đêm qua. Quyền cần có, dữ liệu nằm ở đâu trên máy, bốn luật xử lý, và bản ký nhận với mentor trước ngày 30.
+owner_team: data
 verified: 2026-12-02
 goals:
   - Nói được make dev-pull lấy gì, từ đâu, bằng quyền nào, và đặt dữ liệu ở đâu trên máy

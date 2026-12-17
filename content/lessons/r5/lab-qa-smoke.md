@@ -7,6 +7,7 @@ minutes: 50
 roles: [qa]
 prereq: [lab-test-data]
 summary: Lập kịch bản smoke từ diff và tiêu chí chấp nhận, chạy trên fixture mặc định qua giao diện và API, ghi kết quả passed, failed, blocked, not run kèm mức bằng chứng. Hai mươi phút cuối viết một báo lỗi có tác động nghiệp vụ, giá trị cờ và mức độ.
+owner_team: platform
 verified: 2026-12-02
 goals:
   - Lập danh sách kịch bản smoke từ diff và tiêu chí chấp nhận, có đường ghi và vai trò khác

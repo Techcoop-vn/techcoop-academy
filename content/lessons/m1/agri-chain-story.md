@@ -8,6 +8,7 @@ roles: [all]
 prereq: [welcome]
 scene: agri-chain
 summary: Đi theo 3 tấn cà phê nhân của anh Ba qua thương lái, đại lý, nhà xuất khẩu, cảng, tới nhà rang ở Ý, để thấy hàng, tiền và giấy chạy lệch nhau và ai phải ôm khoảng chờ 65 ngày.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Kể tên các trung gian giữa nông hộ và người mua cuối, và việc mỗi người làm

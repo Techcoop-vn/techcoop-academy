@@ -7,6 +7,7 @@ minutes: 30
 roles: [devops]
 prereq: [flow-change-to-prod-story, lab-observability]
 summary: Chọn một bản phát hành FarmHub đã lên production, lần ngược từ tag tới các PR, lane CI và .ci-flags.json, job phát hành Jenkins với bốn image, bước duyệt Buzz, lần deploy trên Dokploy và log SigNoz quanh giờ đó; viết lại dòng thời gian và kế hoạch rollback cho đúng bản đó. Không bấm deploy, không restart.
+owner_team: platform
 verified: 2026-12-14
 goals:
   - Từ một tag farmhub/v*, liệt kê được các PR nằm trong bản phát hành và lane CI mỗi PR đã chạy

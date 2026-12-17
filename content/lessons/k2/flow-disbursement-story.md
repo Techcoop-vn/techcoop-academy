@@ -8,6 +8,7 @@ roles: [all]
 prereq: [flow-domestic-order-story]
 scene: disbursement-system
 summary: Đi theo khoản chi 1 tỷ từ đề nghị giải ngân trên FarmNet, qua outbox và Service Bus tới FarmLink, ghi ngược bằng XML-RPC, tới dòng ngân hàng được post và DR sang Disbursed; kèm hai bẫy là confirm không tách quyền và cờ áp sự kiện tắt trên file mẫu prod.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Kể được các trạng thái DR trên FarmNet và FarmLink tới Disbursed, và hệ thống nào sở hữu từng đoạn

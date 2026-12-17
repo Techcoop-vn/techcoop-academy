@@ -8,13 +8,14 @@ roles: [all]
 prereq: [working-capital-story]
 scene: bank-gap
 summary: Chị Hoa cần 3 tỷ trong 45 ngày. Năm lý do ngân hàng ngại, các nguồn tiền ẩn trong chuỗi và giá thật của chúng, và bên tài trợ đứng trong chuỗi khác ngân hàng ở đâu.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Kể được năm lý do ngân hàng khó cho vay một cơ sở thu mua nông sản
   - Quy chi phí của ứng trước, gối đầu và phí tài trợ ra cùng một thước đo %/năm
   - Giải thích vì sao chuỗi tín dụng ngầm gãy dây chuyền và bên tài trợ trong chuỗi dựa vào dữ liệu gì
 sources:
-  - https://lsvn.vn/ho-nong-dan-duoc-vay-toi-da-300-trieu-dong-khong-tai-san-the-chap-a159331.html
+  - https://vbpl.moj.gov.vn/TW/Lists/vbpq/Attachments/178414/Ngh%E1%BB%8B%20%C4%91%E1%BB%8Bnh%20156-2025-N%C4%90-CP.docx
   - https://tapchinganhang.gov.vn/tin-dung-nong-nghiep-nong-thon-gop-phan-thuc-day-phat-trien-ben-vung-nganh-nong-nghiep-va-xay-dung-nong-thon-moi-17037.html
   - https://doanhnhan.baophapluat.vn/ly-do-nguoi-nong-dan-gap-kho-khi-vay-von-khac-phuc-hau-qua-bao-lu.md
 ---
@@ -73,5 +74,5 @@ title: 4. Ai trả bên tài trợ trong chuỗi, từ tài khoản nào?
 
 ## Đọc thêm
 
-- [Luật sư Việt Nam, NĐ 156/2025](https://lsvn.vn/ho-nong-dan-duoc-vay-toi-da-300-trieu-dong-khong-tai-san-the-chap-a159331.html): trần vay không tài sản bảo đảm.
+- [Nghị định 156/2025/NĐ-CP, văn bản gốc](https://vbpl.moj.gov.vn/TW/Lists/vbpq/Attachments/178414/Ngh%E1%BB%8B%20%C4%91%E1%BB%8Bnh%20156-2025-N%C4%90-CP.docx): trần vay không tài sản bảo đảm.
 - [Báo Pháp luật, nông dân khó vay](https://doanhnhan.baophapluat.vn/ly-do-nguoi-nong-dan-gap-kho-khi-vay-von-khac-phuc-hau-qua-bao-lu.md): "được phép" chưa thành "được vay".

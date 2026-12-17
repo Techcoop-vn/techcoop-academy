@@ -8,6 +8,7 @@ roles: [pm, qa, frontend, mobile]
 prereq: [buyer-rules-story, products-needs-story]
 scene: qc-trace-system
 summary: Workspace thuộc về khách hàng, người mua được mời vào một cổng hẹp, việc QC nhìn từ người QC qua ba kênh (app, Telegram, web), link truy xuất công khai, workspace do FarmGate quản lý, truy xuất cho thị trường EU như điểm bán, và các câu hỏi sản phẩm còn mở.
+owner_team: cerify
 verified: 2026-12-02
 goals:
   - Với một người dùng cho trước (chủ workspace, QC manager, nhân viên QC, người mua được mời, người cầm link), nói đúng họ vào bằng gì và thấy dữ liệu nào

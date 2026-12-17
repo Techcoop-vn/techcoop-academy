@@ -7,6 +7,7 @@ minutes: 8
 roles: [all]
 prereq: [welcome]
 summary: Văn hoá của team, Plane là nơi giữ việc, một ticket đi tới Done thế nào, luật PR của monorepo, làm việc cùng AI và Slack.
+owner_team: platform
 verified: 2026-12-14
 goals:
   - Kể lại một ticket đi từ Plane qua PR, merge, phát hành tới Done, và nói đúng lúc nào item được chuyển Done

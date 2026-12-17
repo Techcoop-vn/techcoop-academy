@@ -7,6 +7,7 @@ minutes: 12
 roles: [all]
 prereq: [numbers-story, deal-goes-wrong-story, domestic-default-story]
 summary: Không khái niệm mới. Tự tính một thương vụ xuất khẩu 8 tấn điều nhân, một đơn nội địa trả chậm và PAR30 của một danh mục ba khoản, rồi mới mở lời giải.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Tự tính lãi gộp, lãi ròng, phí tài trợ và phần chia của một thương vụ xuất khẩu, trước và sau một claim

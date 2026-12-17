@@ -7,6 +7,7 @@ minutes: 6
 roles: [all]
 prereq: []
 summary: Các phần của lộ trình (Orientation, Business, Systems, Tracks, Milestones), cấu trúc một bài, cách học một bài kể chuyện, ôn giãn cách, đọc citation và báo bài sai.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Nói được vai trò của mình đi qua những phần và track nào, và các mốc 7, 21, 30, 60, 90 ngày

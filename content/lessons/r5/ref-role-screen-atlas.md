@@ -7,6 +7,7 @@ minutes: 15
 roles: [pm, frontend, qa]
 prereq: [flow-am-day-story, people-roles-story]
 summary: Một bảng tra cho mỗi vai trong và ngoài TechCoop: việc hằng ngày, hệ thống, trang họ mở, nút họ bấm để quyết, và con số họ nhìn; kèm bảng "xem như" ở từng hệ thống và các bẫy khi viết ticket theo vai.
+owner_team: farmgate
 verified: 2026-12-14
 goals:
   - Với một việc cụ thể (duyệt hợp đồng nội địa, khớp sao kê, ghi bước QC), chỉ ra vai làm việc đó, hệ thống và trang

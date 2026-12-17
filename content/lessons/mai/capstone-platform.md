@@ -7,6 +7,7 @@ minutes: 75
 roles: [devops]
 prereq: [adv-incident, adv-reliability, adv-security, cp-day60]
 summary: Capstone là một ticket thật mentor chọn quanh ngày 60 và bạn ship trước ngày 90 với design doc, PR, bằng chứng smoke và ghi chú rollback. Đề dự phòng yêu cầu mô tả đầy đủ đường đi của một service Go và của FarmGate từ merge tới production, nơi xem log, cách lùi, và một thay đổi Terraform qua PR; kèm rubric và lời giải mẫu cho mentor.
+owner_team: platform
 verified: 2026-12-14
 goals:
   - Vẽ đường đi từ merge tới production của FarmHub và của FarmGate, chỉ đúng cổng duyệt của từng đường

@@ -7,6 +7,7 @@ minutes: 15
 roles: [odoo, data, qa]
 prereq: [odoo-records-101, monorepo-tour]
 summary: Module và model, recordset và môi trường chạy, vòng đời một transaction; mỗi mục một ví dụ thật từ FarmNet hoặc FarmGate.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Đọc một __manifest__.py và một class model, nói được model đó mới hay chỉ mở rộng model có sẵn, field nào lưu trong DB

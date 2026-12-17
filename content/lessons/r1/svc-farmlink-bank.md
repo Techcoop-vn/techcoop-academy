@@ -7,6 +7,7 @@ minutes: 15
 roles: [odoo, backend, devops, qa, data]
 prereq: [svc-tc-services, flow-repayment-story]
 summary: FarmLink là core banking giữ khoản vay, tài khoản ảo và thực thi chi, thu; bank-service là cổng ngân hàng bên dưới nó. Vòng đời khoản giải ngân và giao dịch ngân hàng, cách FarmLink đồng bộ với FarmNet, và một lab chạy bộ test ngân hàng DEMO của bank-service.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Vẽ ba tầng FarmNet, FarmLink, bank-service và nói tầng nào ghi đơn, tầng nào thực thi, tầng nào nói chuyện với ngân hàng

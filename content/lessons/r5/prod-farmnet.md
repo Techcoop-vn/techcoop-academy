@@ -7,6 +7,7 @@ minutes: 7
 roles: [pm, qa]
 prereq: [flow-repayment-story]
 summary: Ai làm việc trên FarmNet qua giao diện Odoo, mỗi ứng dụng xoay quanh bản ghi nào, chuỗi duyệt hợp đồng và khoản giải ngân với vai của từng bước, FarmLink lo tiền đi tiền về, những hành vi người dùng cảm thấy lạ và nguyên nhân, cùng các câu hỏi sản phẩm còn mở.
+owner_team: farmnet-farmlink
 verified: 2026-12-14
 goals:
   - Nói được BO, Credit Ops, OM, AM, Treasury làm việc ở ứng dụng nào của FarmNet và bấm nút nào

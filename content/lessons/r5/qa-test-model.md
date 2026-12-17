@@ -7,6 +7,7 @@ minutes: 10
 roles: [qa, pm]
 prereq: [deal-goes-wrong-story, cp-khung]
 summary: Biến một câu chuyện Business thành mô hình kiểm thử sáu chiều (trạng thái, vai trò, sự kiện, thời gian, dữ liệu, cấu hình), xếp oracle theo thứ bậc, rồi chọn ô để test theo rủi ro tiền và quyền.
+owner_team: farmnet-farmlink
 verified: 2026-12-02
 goals:
   - Dựng được bảng sáu chiều cho một luồng tiền, có cột cấu hình ghi tên cờ và giá trị

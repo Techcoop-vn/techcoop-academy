@@ -8,6 +8,7 @@ roles: [odoo, frontend, data, qa]
 prereq: [data-ownership, odoo-records-101]
 recommended: [flow-export-money-story]
 summary: Ba ERP dùng Odoo theo ba cách; FarmGate là model riêng farmdigital_* quanh một phiếu giao hàng GD, có web app gọi HTTP API hẹp, quyền theo capability kiểm ở server, gọi tc-services và luật migration ngược với FarmNet.
+owner_team: farmgate
 verified: 2026-11-26
 goals:
   - Phân biệt FarmNet, FarmGate, FarmLink theo cách dùng Odoo, và nói vì sao tài liệu sale.order chuẩn không giúp đọc FarmGate

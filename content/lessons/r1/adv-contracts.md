@@ -7,6 +7,7 @@ minutes: 13
 roles: [backend, odoo, frontend, mobile, data]
 prereq: [adv-cross-service-change]
 summary: Proto, OpenAPI, GraphQL và schema sự kiện là code. Nguyên tắc 9–10 - breaking change được khi producer và mọi consumer deploy cùng nhau, giữ tương thích ngược khi có app mobile đã phát hành, bên ngoài hoặc tin đã nằm trong hàng đợi. Bản đồ consumer của một proto tc-services, kể cả bản chép Python ở FarmNet, FarmLink, FarmGate đã lệch; CI chỉ fan-out tới FarmHub, Anchor, Cerify và không chạy buf breaking, nên buf breaking là việc của bạn ở local.
+owner_team: tc-services
 verified: 2026-12-14
 goals:
   - Nói một thay đổi contract là breaking hay không, và nếu breaking thì đi đường deploy cùng nhau hay thêm, chuyển, bỏ

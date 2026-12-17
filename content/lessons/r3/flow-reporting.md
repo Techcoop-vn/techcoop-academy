@@ -7,6 +7,7 @@ minutes: 11
 roles: [data, odoo]
 prereq: [svc-datawarehouse]
 summary: Bản sâu của bài một con số đi từ Odoo lên dashboard. Đọc SQL từng lớp của một dòng sale order FarmNet tới chart "# SALE ORDERS", rồi một con số FarmGate (doanh thu xuất khẩu theo tháng) với company_export, tỷ giá và phần thay bằng hoá đơn điện tử Viettel. Thêm hàng đợi refresh_queued cho sửa đổi không đẩy write_date, và khoá chung để nối khách hàng, AM.
+owner_team: data
 verified: 2026-12-02
 goals:
   - Đi theo một dòng sale_order FarmNet từ landing tới chart "# SALE ORDERS", nói tên model và điều kiện lọc ở từng lớp

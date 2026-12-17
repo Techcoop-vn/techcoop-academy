@@ -101,7 +101,7 @@
       "changes": ["Thẻ ba cách rút ngắn, đang thử cách thứ nhất", "CCC 65 → 57, vốn bị giam 21,7 → 19 tỷ"],
       "focus": ["yard"],
       "metrics": { "ccc": "57", "locked": "19", "share": "26%" },
-      "predict": { "question": "DIO 20 → 12 thì CCC bao nhiêu?", "answer": "57" },
+      "predict": { "question": "DIO 20 → 12 thì CCC bao nhiêu?", "answer": "57", "explain": "CCC = 12 + 45 − 0 = 57 ngày: chỉ DIO giảm, DSO và DPO giữ nguyên." },
       "card": {
         "title": "Ba cách rút ngắn",
         "rows": [

@@ -7,6 +7,7 @@ minutes: 6
 roles: [all]
 prereq: [cp-mong]
 summary: Gắn tên thật vào cây ba hộp của bài xuất khẩu, tách nghĩa những tên dùng cho nhiều thứ, và tra mã chương trình, dòng kinh doanh, hạng khách.
+owner_team: people-platform
 verified: 2026-11-26
 goals:
   - Gắn đúng tên làm việc và mã trong FarmGate ERP (farmgatevn, farmnetvn, farmgatesg) vào ba hộp pháp nhân, kèm đồng tiền ghi sổ

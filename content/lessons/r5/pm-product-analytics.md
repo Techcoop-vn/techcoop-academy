@@ -7,6 +7,7 @@ minutes: 10
 roles: [pm, frontend, qa]
 prereq: [prod-farmgate]
 summary: Dashboard PostHog được giữ như code trong repo, phễu hành trình FarmGate đi theo một chứng từ qua nhiều người, cờ page-<page> và app-v2 quyết ai thấy trang mới, và cách biến một bước chậm thành một ticket có tín hiệu thành công.
+owner_team: farmgate
 verified: 2026-12-02
 goals:
   - Tìm được file dashboard PostHog của một service và nói nó được áp lên PostHog thế nào

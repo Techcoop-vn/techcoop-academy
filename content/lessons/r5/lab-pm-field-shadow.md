@@ -7,6 +7,7 @@ minutes: 120
 roles: [pm]
 prereq: [ref-role-screen-atlas]
 summary: Rải trong tuần 3 đến 6. Ngồi cạnh một AM trên FarmHub, một Credit Ops duyệt trên FarmNet, và một nhân viên Exim trên FarmGate hoặc một QC check-in. Mỗi buổi ghi ba việc, cách làm tạm hôm nay và màn hình dùng, không ghi dữ liệu khách. Ghi chép là đầu vào của bài viết ticket.
+owner_team: people-platform
 verified: 2026-12-02
 goals:
   - Ghi được ba việc (job) của một người dùng bằng câu "khi..., tôi cần..., để..."

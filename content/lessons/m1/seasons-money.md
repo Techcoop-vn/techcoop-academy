@@ -8,6 +8,7 @@ roles: [all]
 prereq: [coops-traders-story]
 optional: true
 summary: Lịch thu hoạch của cà phê, tiêu, sầu riêng, điều, và ba hệ quả: nhu cầu tiền dồn vào mùa, trả chậm tăng khi giá rớt sau mùa, hệ thống chịu tải theo mùa.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Đọc được lịch thu hoạch của bốn mặt hàng và chỉ ra tháng nào người ở giữa chuỗi cần tiền nhất

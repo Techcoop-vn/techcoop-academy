@@ -7,6 +7,7 @@ minutes: 7
 roles: [backend, odoo, data, qa]
 prereq: [svc-tc-services, data-ownership]
 summary: Bảng Odoo của FarmNet, schema dataservice của tc-services và schema farmhub nằm chung một database; search_path nối chúng; FarmGate là database riêng, tc-services đọc qua pool chỉ đọc. Đọc thẳng bảng Odoo nghĩa là tên cột và giá trị trạng thái là contract.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Vẽ lại database chung với ba schema, chủ của từng schema và công cụ migration của nó

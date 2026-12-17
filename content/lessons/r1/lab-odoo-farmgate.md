@@ -7,6 +7,7 @@ minutes: 30
 roles: [odoo, data, qa]
 prereq: [svc-farmgate, lab-setup-tc-api, odoo-framework-primer]
 summary: Dựng stack FarmGate trong một worktree, nạp dữ liệu bằng make seed-foundation, mở một đơn bán trên Odoo rồi đọc chính đơn đó bằng psql và odoo-shell, chạy một test trên DB test riêng.
+owner_team: farmgate
 verified: 2026-12-02
 goals:
   - Dựng được stack FarmGate của riêng một worktree và nói được cổng, tên project, tên DB của nó

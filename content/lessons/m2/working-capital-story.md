@@ -8,6 +8,7 @@ roles: [all]
 prereq: [agri-chain-story, coops-traders-story]
 scene: working-capital
 summary: Một HTX cà phê bán có lãi mà vẫn chỉ mua nổi 23% hàng của xã viên. Đếm số ngày tiền bị kẹt, thử ba cách rút ngắn, rồi xem tài trợ thương mại chuyển khoảng trống sang ai.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Phân biệt vốn lưu động với vốn đầu tư bằng một ví dụ của mình

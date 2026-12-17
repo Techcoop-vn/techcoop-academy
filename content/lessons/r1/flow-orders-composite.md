@@ -7,6 +7,7 @@ minutes: 11
 roles: [backend, odoo, data, qa]
 prereq: [svc-tc-services, db-layout-ownership]
 summary: Đi theo một lời gọi ListOrders từ handler qua composite repository tới hai nguồn - bảng sale_order của FarmNet và database FarmGate đọc chỉ đọc - rồi gộp, phân trang và quy đổi về đồng tiền báo cáo.
+owner_team: tc-services
 verified: 2026-11-26
 goals:
   - Kể được các chặng của ListOrders từ handler tới SQL của từng nguồn và chỗ gộp kết quả

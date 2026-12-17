@@ -7,6 +7,7 @@ minutes: 14
 roles: [backend, frontend, mobile, qa]
 prereq: [integration-patterns, buyer-rules-story]
 summary: Cerify là một sản phẩm nhiều tenant cho khách bên ngoài. Bài đi qua module và luật archlint, GraphQL schema-first với @requireAction, ba lớp giới hạn workspace, file qua FileAsset và SAS, migration, client tc-services hẹp, đồng bộ FarmGate và qc-app.
+owner_team: cerify
 verified: 2026-12-02
 goals:
   - Chỉ ra ba lớp giới hạn workspace của một truy vấn danh sách và file code của từng lớp

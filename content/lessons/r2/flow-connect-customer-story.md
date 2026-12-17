@@ -8,6 +8,7 @@ roles: [mobile, backend, qa, frontend]
 prereq: [svc-connect]
 scene: connect-customer-system
 summary: Đi theo chủ cơ sở sấy sắn mở Connect để xem khoản 627 triệu sắp đến hạn. Đăng nhập OTP chỉ cho số đã liên kết, danh sách đơn kiểm quyền theo khách, Redis giữ 5 phút, tc-services trả đơn, khoản giải ngân và nhóm DPD qua gRPC, trạng thái đơn tính từ số tiền. Tình huống là khách thử mở đơn của người khác và nhận 404 giống không tồn tại; kèm ràng buộc bản app cũ và thông báo Zalo chống gửi lặp.
+owner_team: connect
 verified: 2026-12-02
 goals:
   - Kể các lượt gọi từ lúc khách đăng nhập tới lúc thấy số còn nợ, và hệ thống trả lời mỗi lượt

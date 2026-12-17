@@ -7,6 +7,7 @@ minutes: 7
 roles: [all]
 prereq: [system-map]
 summary: Bảng chủ sở hữu của tám miền dữ liệu dùng chung, bản ghi khác thực thi ở chỗ nào, và vì sao luật phải nằm cùng chỗ với dữ liệu.
+owner_team: farmgate
 verified: 2026-11-26
 goals:
   - Nêu chủ sở hữu của khách hàng, đơn nội địa, đơn xuất khẩu, giải ngân, tín dụng, nhân viên, đăng nhập, sản phẩm

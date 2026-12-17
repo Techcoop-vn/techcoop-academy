@@ -7,6 +7,7 @@ minutes: 10
 roles: [all]
 prereq: [flow-number-story, flow-am-day-story, handbook-vs-code]
 summary: Bảng tổng hợp mọi kiểu tích hợp bạn đã gặp ở bảy luồng S2, mỗi kiểu với luồng đã gặp, contract và cách nó hỏng; khi nào gọi API, khi nào phát sự kiện.
+owner_team: tc-services
 verified: 2026-11-26
 goals:
   - Với mỗi kiểu tích hợp, gọi tên một luồng S2 đã dùng nó và một cách nó hỏng

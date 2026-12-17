@@ -7,6 +7,7 @@ minutes: 30
 roles: [pm]
 prereq: [cp-khung, prod-farmhub]
 summary: Mentor dựng môi trường theo sản phẩm và đưa URL, tài khoản seed, checklist. Bạn đọc tiêu chí chấp nhận của một ticket đã xong, đi đúng luồng nghiệp vụ trên giao diện, ghi passed, failed, blocked hoặc not run kèm bằng chứng, rồi viết một dòng giá trị nghiệp vụ đã có chưa.
+owner_team: farmgate
 verified: 2026-12-02
 goals:
   - Đọc một tiêu chí chấp nhận và biến nó thành kịch bản có vai, hành động, kết quả mong đợi

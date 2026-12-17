@@ -8,7 +8,9 @@ roles: [all]
 prereq: [coops-traders-story, domestic-financing-story]
 scene: buyer-rules
 summary: Theo hai container sầu riêng từ Krông Pắc ra cửa khẩu Hữu Nghị, để thấy bốn điều kiện để vào Trung Quốc, một điều kiện để được giá, và vì sao lỗi phải bắt ở nơi đóng gói.
+owner_team: academy
 verified: 2026-11-26
+review_due: 2027-03-31
 goals:
   - Kể được bốn điều kiện để sầu riêng tươi vào Trung Quốc và điều kiện để được giá
   - Giải thích vì sao một mã vườn sai đe doạ cả container chứ không chỉ phần trái của vườn đó

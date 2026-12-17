@@ -7,6 +7,7 @@ minutes: 9
 roles: [all]
 prereq: [integration-patterns]
 summary: Bảng tra 33 nguyên tắc kiến trúc theo 9 nhóm của file gốc, mỗi nhóm một ví dụ đúng và một chỗ lệch có thật đã gặp ở S2, gắn với rủi ro business đã học ở phần Business.
+owner_team: platform
 verified: 2026-11-26
 goals:
   - Với một điều đã thấy ở S2, gọi đúng nhóm và số nguyên tắc nó áp dụng

@@ -8,6 +8,7 @@ roles: [pm, qa, frontend, mobile]
 prereq: [flow-repayment-story]
 scene: connect-customer-system
 summary: Ai dùng Connect và vào bằng cách nào, khách thấy những gì trên điện thoại, nhân viên xem thay khách ra sao, thông báo Zalo và push bật tới đâu, vì sao mọi tính năng phải chạy được với bản app cũ, và các câu hỏi sản phẩm còn mở.
+owner_team: connect
 verified: 2026-12-14
 goals:
   - Với một người dùng cho trước (người liên hệ của khách, người liên hệ quản trị, AM, admin), nói đúng họ vào Connect bằng gì và thấy dữ liệu của khách nào

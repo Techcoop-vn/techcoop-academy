@@ -7,6 +7,7 @@ minutes: 10
 roles: [pm]
 prereq: [cp-khung, ref-role-screen-atlas]
 summary: Ba chặng căn chỉnh của TechCoop trước khi làm một thay đổi, chốt theo thứ tự, và Product trả lời mỗi chặng tới đâu: ai cần gì, sửa nguyên nhân hay vá triệu chứng, hệ thống, màn hình, báo cáo và người đọc nào đổi.
+owner_team: platform
 verified: 2026-12-02
 goals:
   - Nói được ba chặng Job, Approach, Details và vì sao phải chốt theo thứ tự

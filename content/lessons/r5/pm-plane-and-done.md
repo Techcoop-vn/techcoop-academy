@@ -7,6 +7,7 @@ minutes: 9
 roles: [pm]
 prereq: [ways-of-working, cp-khung]
 summary: Plane của TechCoop sắp xếp việc thế nào, ticket của Product đi qua chuỗi skill AI ra sao (design-loop, smoke-test, ship-loop), vì sao Done là đã phát hành chứ không phải đã merge, và luật dữ liệu cá nhân khi làm cùng AI.
+owner_team: platform
 verified: 2026-12-02
 goals:
   - Nói đúng state của một item ở từng mốc từ Backlog tới Done, và ai chuyển

@@ -7,6 +7,7 @@ minutes: 35
 roles: [all]
 prereq: [mong-practice, m3-check]
 summary: Mốc ngày 7. Quiz 15 câu trộn B1–B4, một bài viết 1 trang mang về, và 15 phút nói với mentor với ba câu "nếu... thì sao". Đạt khi cả năm tiêu chí của rubric từ 4 trở lên.
+owner_team: academy
 verified: 2026-12-03
 goals:
   - Trả lời đúng ít nhất 12 trên 15 câu quiz trộn từ B1 tới B4, và biết câu sai thuộc bài nào để ôn

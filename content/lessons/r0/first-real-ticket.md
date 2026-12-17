@@ -7,6 +7,7 @@ minutes: 90
 roles: [backend, odoo, frontend, mobile, data, qa, devops]
 prereq: [lab-first-pr, cp-khung]
 summary: Ngày 21 đến 45. Một item Plane thật trong track của bạn đi hết vòng - design-loop, worktree, test, smoke test có bằng chứng, PR, review, merge, phát hành, kiểm trên production, Done. Ghi giờ làm và giờ chờ riêng. Đây là bằng chứng chính của mốc ngày 60.
+owner_team: platform
 verified: 2026-12-14
 goals:
   - Viết bản thiết kế ngắn (Job, Approach, Details) và phân loại thay đổi là trivial hay cần alignment trước khi code

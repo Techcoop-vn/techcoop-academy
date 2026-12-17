@@ -8,6 +8,7 @@ roles: [all]
 prereq: [flow-disbursement-story]
 scene: repayment-system
 summary: Đi theo một khoản trả từ tài khoản ảo qua FarmLink tới FarmNet, rồi xem tc-services tính quá hạn, FarmHub mở hồ sơ thu nợ và Connect báo khách; kèm bẫy ba định nghĩa DPD và cron không đặt múi giờ.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Kể được các trạng thái của một giao dịch thu ở FarmLink và bước nào làm dư nợ giảm

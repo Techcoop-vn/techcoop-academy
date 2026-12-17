@@ -7,6 +7,7 @@ minutes: 40
 roles: [backend, odoo, frontend, mobile, data, qa, devops]
 prereq: [ways-of-working, lab-setup-tc-api]
 summary: Từ một item Plane tới một PR draft có CI chạy - worktree riêng, một test integration chạy trong stack e2e, cổng kiểm trước PR, mô tả PR theo mẫu của team, đọc lane CI và người review. Dừng ở draft, không merge.
+owner_team: platform
 verified: 2026-12-14
 goals:
   - Tạo worktree bằng make add-worktree và chạy stack e2e trên đúng mã của worktree đó

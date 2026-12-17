@@ -7,6 +7,7 @@ minutes: 11
 roles: [backend, frontend, qa]
 prereq: [svc-farmhub]
 summary: Đi theo trang chi tiết khách từ route React Router qua loader SSR, client sinh từ OpenAPI, middleware và handler của BFF, gRPC sang tc-services, câu SQL trên dataservice.farmlink_customer, rồi ngược về; cách loader stream phần chậm và cách một lỗi gRPC thành 403, 404 hay trang lỗi.
+owner_team: farmhub
 verified: 2026-12-02
 goals:
   - Kể theo thứ tự các chặng của GET /api/v2/customers/{id}/detail từ route tới SQL, mỗi chặng chỉ được file

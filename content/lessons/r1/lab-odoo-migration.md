@@ -7,6 +7,7 @@ minutes: 30
 roles: [odoo]
 prereq: [lab-odoo-change]
 summary: FarmGate (Odoo 16) và FarmNet (Odoo 19) có hai luật migration ngược nhau. Bài đặt hai luật cạnh nhau có nguồn, cho bạn chạy lại một migration FarmGate thật hai lần trên DB test để thấy idempotent và thấy migration không chạy khi version không đổi, rồi review hai PR sai luật.
+owner_team: farmgate
 verified: 2026-12-14
 goals:
   - Với một thay đổi cho trước, nói đúng có tăng version manifest hay không ở FarmGate và ở FarmNet, và vì sao

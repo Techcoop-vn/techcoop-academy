@@ -7,6 +7,7 @@ minutes: 15
 roles: [backend, devops, qa, odoo]
 prereq: [integration-patterns, lab-setup-tc-api]
 summary: Vì sao log.Printf không tới SigNoz, một request để lại log, trace và metric thế nào, tên service trên SigNoz đổi theo môi trường, tìm một request bằng trace id, cảnh báo và dashboard PostHog được lưu dưới dạng code. Lab chỉ đọc trên SigNoz.
+owner_team: platform
 verified: 2026-11-26
 goals:
   - Giải thích vì sao một dòng log.Printf không xuất hiện trên SigNoz, còn một dòng logger.ErrorContext thì có

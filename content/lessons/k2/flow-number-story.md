@@ -8,6 +8,7 @@ roles: [all]
 prereq: [numbers-story, flow-repayment-story]
 scene: number-system
 summary: Đi theo một đơn FarmNet vừa xác nhận qua landing, stage, vault, mart tới Superset, để biết dashboard trễ bao lâu, vì sao số lệch màn ứng dụng, và khi nào lệch là lỗi.
+owner_team: data
 verified: 2026-11-26
 goals:
   - Tính được lúc sớm nhất một thay đổi trên FarmNet hiện trên dashboard, kể cả ban đêm

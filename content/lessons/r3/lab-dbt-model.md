@@ -7,6 +7,7 @@ minutes: 45
 roles: [data]
 prereq: [flow-reporting, data-access-and-handling]
 summary: Luồng dev thật của warehouse trên máy bạn - make setup, make dev-pull lấy bản chụp đêm qua, thêm một model l4 doanh thu FarmGate theo pháp nhân, make dev-build, make dev-diff so với production, đối chiếu tổng qua các lớp, thêm một cột vào model có sẵn, rồi make dev-clean. Là tiêu chí ngày 30 của Data.
+owner_team: data
 verified: 2026-12-02
 goals:
   - Dựng warehouse local bằng make setup và make dev-pull, và nói được ba database trong đó dùng để làm gì

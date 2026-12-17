@@ -7,6 +7,7 @@ minutes: 10
 roles: [all]
 prereq: [welcome]
 summary: Bảng tra mọi chữ viết tắt và từ nghề của phần Business, mỗi từ một câu nghĩa, một ví dụ có số và bài gặp lần đầu.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Tra được nghĩa của một chữ viết tắt hay từ nghề gặp trong bài Business hoặc trong cuộc họp

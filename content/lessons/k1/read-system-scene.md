@@ -7,6 +7,7 @@ minutes: 4
 roles: [all]
 prereq: [odoo-records-101]
 summary: Mỗi bước ở S2 có lớp nghiệp vụ hiện sẵn và lớp code gập lại; Product đọc lớp nghiệp vụ và thẻ Product, kỹ sư mở lớp code; cách mở đúng dòng từ một citation và làm gì khi dòng đã trôi.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Tách một bước hệ thống thành lớp nghiệp vụ (đổi gì, ai làm, người dùng thấy gì) và lớp code

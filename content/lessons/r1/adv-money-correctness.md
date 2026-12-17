@@ -7,6 +7,7 @@ minutes: 15
 roles: [backend, odoo, data, qa]
 prereq: [numbers-story, flow-orders-composite, svc-tc-services-money]
 summary: Hàng kiểm Money của verification.md áp vào code thật - đường đối xứng, đơn vị và đồng tiền ở mỗi phép tính, kiểm tỷ giá trước khi ghi, helper dùng chung. Ba lớp tiền của một đơn, bốn chỗ giữ tỷ giá (thẻ "Tỷ giá nào?"), bẫy outstanding_so luôn là VND, và phần Go - tiền là double trên wire, float64 trong domain, so có dung sai, không tự đổi kiểu.
+owner_team: farmgate
 verified: 2026-12-02
 goals:
   - Đọc một phép tính tiền và nói đồng tiền, đơn vị của từng vế, theo năm câu của hàng Money trong verification.md

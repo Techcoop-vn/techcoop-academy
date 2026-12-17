@@ -7,6 +7,7 @@ minutes: 14
 roles: [backend, odoo, frontend, mobile, data, qa, devops, pm]
 prereq: [architecture-principles]
 summary: Khung kiểm chứng của repo kiến trúc áp vào một thay đổi thật - phân loại trivial hay cần alignment, Job rồi Approach rồi Details, duyệt kế hoạch trước code, tìm consumer ngoài repo, chọn kiểm tra theo rủi ro, mức bằng chứng và PR stack. Bài tập phân loại năm thay đổi.
+owner_team: platform
 verified: 2026-12-14
 goals:
   - Phân loại một thay đổi là trivial hay cần alignment bằng ngưỡng 500 dòng và danh sách vùng rủi ro

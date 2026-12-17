@@ -7,6 +7,7 @@ minutes: 25
 roles: [backend, odoo, frontend, mobile, qa, devops, data]
 prereq: [lab-setup-tools]
 summary: Dựng stack e2e của FarmHub (Postgres có migration, tc-services, farmhub, hai emulator) không cần secret, kiểm mọi container khoẻ, và điền bảng cổng dev slot so với e2e. Biết stack này không có những hệ thống nào.
+owner_team: platform
 verified: 2026-11-26
 goals:
   - Chạy make e2e-up tới khi mọi container có healthcheck báo healthy

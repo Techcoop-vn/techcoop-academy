@@ -8,6 +8,7 @@ roles: [all]
 prereq: [buyer-rules-story, books-101-story]
 scene: export-basics
 summary: Theo một container điều nhân bán CIF đi Dubai để thấy bốn chỗ xuất khẩu khác đơn nội địa - Incoterms, bộ chứng từ, cách trả tiền, đồng tiền ghi sổ và lãi/lỗ tỷ giá.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Nói được CIF chuyển rủi ro hàng ở đâu, và vì sao Incoterms không trả lời câu "khi nào trả tiền"

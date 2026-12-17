@@ -6,7 +6,9 @@ kind: concept
 minutes: 11
 roles: [backend, odoo, devops]
 prereq: [flow-events]
+recommended: [flow-tc-outbox]
 summary: Nguyên tắc 29, 32, 33 trên code thật - khoá chống lặp (requestId, envelope id, processed_events), outbox của FarmGate với ngân sách 5 lần thử, timeout không chứng minh ghi thất bại, job định kỳ và cách chúng chạy chồng, cách hoàn tác - và thói quen đọc cờ quyết định cổng (order_approval_display_only, order_risk_pull_enabled) trước khi kết luận là lỗi.
+owner_team: farmgate
 verified: 2026-12-14
 goals:
   - Với một lời gọi ghi dữ liệu, chỉ ra khoá nào làm lần gọi lại an toàn và bên nào kiểm khoá đó

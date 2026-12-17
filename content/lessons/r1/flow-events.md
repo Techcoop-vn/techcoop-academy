@@ -7,6 +7,7 @@ minutes: 10
 roles: [backend, odoo, qa, devops]
 prereq: [flow-disbursement-story]
 summary: Từ khoản giải ngân ở S2 ra quy luật chung phía FarmNet và FarmHub - sự kiện sinh ở precommit, dòng event.message pending, gửi sau commit hoặc bằng cron, topic order-events, bên nhận FarmHub bỏ loại không đăng ký, chống xử lý lặp bằng processed_events, giao lại, DLQ và phát lại.
+owner_team: farmnet-farmlink
 verified: 2026-12-14
 goals:
   - Đặt đúng chỗ precommit, commit, postcommit và cron trong đường đi của một sự kiện FarmNet

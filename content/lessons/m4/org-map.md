@@ -7,6 +7,7 @@ minutes: 7
 roles: [all]
 prereq: [people-roles-story]
 summary: Bảng tra về cách TechCoop chia địa bàn (vùng, khu vực, hub), ba cấp AM1, AM2, AM3 và chỗ chúng trùng chữ, những người làm cùng công ty nhưng không trong biên chế, và sáu hội đồng.
+owner_team: people-platform
 verified: 2026-11-26
 goals:
   - Đặt một tỉnh vào đúng vùng và khu vực, và nói vì sao vùng được chia theo giờ lái xe

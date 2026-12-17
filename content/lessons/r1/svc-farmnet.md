@@ -7,6 +7,7 @@ minutes: 12
 roles: [odoo, backend, data, qa]
 prereq: [data-ownership, flow-domestic-order-story, odoo-records-101]
 summary: Các nhóm module và bản ghi chính của FarmNet cùng trạng thái của chúng, điểm DR được bàn giao cho FarmLink, năm cửa FarmNet nói chuyện với bên ngoài, và cách làm một thay đổi trong worktree có test.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Kể tên bản ghi FarmNet cho hợp đồng khung, phụ lục, SO, PO, DR, đề nghị thanh toán, cặp hoá đơn, giao dịch ngân hàng, yêu cầu đóng SO, và key trạng thái chính của mỗi bản ghi

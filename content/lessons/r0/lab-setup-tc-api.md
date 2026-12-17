@@ -7,6 +7,7 @@ minutes: 25
 roles: [backend, odoo, frontend, mobile, qa, devops, data]
 prereq: [lab-setup-e2e]
 summary: Vào e2e-runner bằng make e2e-shell, liệt kê service của tc-services:50051 bằng grpcurl qua reflection, chạy make test TARGET=tc-services trên máy. Biết khi nào mới dùng stack dev và vì sao không tải dump production về laptop.
+owner_team: platform
 verified: 2026-11-26
 goals:
   - Gọi được tc-services bằng grpcurl từ trong e2e-runner và đọc được danh sách service

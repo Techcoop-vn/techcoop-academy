@@ -7,6 +7,7 @@ minutes: 5
 roles: [all]
 prereq: [coops-traders-story]
 summary: Năm phút tự chấm sau B1. Bốn câu trắc nghiệm, một bài vẽ ba dòng với số mới, một câu trả lời ngắn có thang điểm.
+owner_team: academy
 verified: 2026-12-03
 goals:
   - Vẽ được ba dòng hàng, tiền, giấy cho một lô hàng mới và chỉ ra ai ôm tiền lâu nhất

@@ -8,6 +8,7 @@ roles: [backend, mobile, frontend, qa]
 prereq: [flow-am-day-story, credit-layers-story]
 scene: kyc-document-system
 summary: Bước thẩm định giấy tờ (E-KYC) ở phần Business, giờ đi qua code. Backend xin chỗ tải lên, tc-services kiểm luật và ký link SAS chỉ tạo trong 900 giây, app tải thẳng lên Blob, xác nhận làm tc-services kiểm file thật, một worker gửi file cho ai-service đọc, kết quả báo bằng sự kiện document-events. Tình huống là một dòng log làm lộ số căn cước.
+owner_team: tc-services
 verified: 2026-12-02
 goals:
   - Kể năm bước của một giấy tờ từ lúc xin tải lên tới lúc có sự kiện, và hệ thống làm mỗi bước

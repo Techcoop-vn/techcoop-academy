@@ -8,6 +8,7 @@ roles: [all]
 prereq: [agri-chain-story]
 scene: coops-traders
 summary: 30 hộ ở Cư M'gar lập hợp tác xã để mua chung, bán chung, rồi kẹt tiền mặt lúc thu hoạch và mất hàng khi thương lái trả giá cao hơn.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Giải thích HTX khác công ty ở hai điểm, và vì sao bán chung được giá hơn

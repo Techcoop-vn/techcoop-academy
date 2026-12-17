@@ -7,6 +7,7 @@ minutes: 25
 roles: [backend, odoo, frontend, mobile, qa, devops, data]
 prereq: [monorepo-tour]
 summary: Cài công cụ make doctor kiểm, rồi phụ lục macOS mà make doctor chưa kiểm (bash 5, flock, Java, shim setsid, grpcurl, Docker hoặc Colima). Check là make doctor sạch.
+owner_team: platform
 verified: 2026-11-26
 goals:
   - Chạy make doctor ra "Required local tools are installed."

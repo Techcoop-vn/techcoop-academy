@@ -8,6 +8,7 @@ roles: [all]
 prereq: [bank-gap-story]
 scene: books-101
 summary: Theo một lô tiêu chị Hoa tự góp vốn, để thấy vì sao sổ báo lời mà tài khoản trống, và vì sao sổ phải khớp sao kê ngân hàng.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Phân biệt doanh thu, lợi nhuận và tiền trong tài khoản trên một ví dụ có số

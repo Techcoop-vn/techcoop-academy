@@ -8,7 +8,11 @@ roles: [all]
 prereq: [export-deal-story, read-system-scene]
 scene: export-op-system
 summary: Đi theo cơ hội lô tiêu từ Negotiation tới Won trên FarmGate - màu lấy từ tc-services và dừng khi lỗi, hai cờ quyết cổng duyệt, ba người kiểm và chuỗi theo màu, Credit Ops trả về người lập, Won tạo gì - và ba chỗ code khác handbook.
+owner_team: farmgate
 verified: 2026-11-26
+fact_owner: Exim
+valid_from: 2026-10-01
+review_due: 2027-04-01
 goals:
   - Giải thích vì sao một đơn không có request duyệt trên một môi trường, bằng hai cờ cấu hình
   - Kể được ba ghế kiểm, chuỗi duyệt theo màu và kết quả khi Credit Ops bấm Return

@@ -8,6 +8,7 @@ roles: [all]
 prereq: [flow-export-op-story, money-controls-story]
 scene: export-money-system
 summary: Đi theo phiếu chi 1,05 tỷ của lô tiêu qua năm người trên FarmGate, rồi theo GD tới lúc đóng lô và chia lợi nhuận; thấy cổng kiểm quyền luôn chạy, còn tách quyền chỉ chạy khi bật cờ, và giấy báo "đã trả" là bản ghi do người nhập.
+owner_team: farmgate
 verified: 2026-11-26
 goals:
   - Kể được các trạng thái của phiếu chi, ai bấm từng bước, và hai trạng thái chỉ hệ thống đặt được

@@ -7,6 +7,7 @@ minutes: 45
 roles: [all]
 prereq: [architecture-principles]
 summary: Mốc ngày 21. Quiz 15 câu về chủ dữ liệu, contract, trạng thái, known deviation và đường đồng bộ trên prod; vẽ lại một luồng S2 mentor chọn; đọc một ticket thật đã đóng và nói hệ thống nào bị chạm.
+owner_team: platform
 verified: 2026-12-03
 goals:
   - Trả lời đúng ít nhất 12/15 câu về chủ dữ liệu, contract, trạng thái và known deviation

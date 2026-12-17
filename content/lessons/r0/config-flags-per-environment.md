@@ -7,7 +7,9 @@ minutes: 12
 roles: [backend, odoo, frontend, mobile, data, qa, devops]
 prereq: [environments-runtime, cp-khung]
 summary: Bảng tra các cờ làm cùng một commit chạy khác nhau giữa local, preprod và production. Mỗi cờ có nơi đặt (env, ir.config_parameter, PostHog), mặc định, giá trị đã biết, hành vi đổi gì và cách đọc trên một môi trường.
+owner_team: farmgate
 verified: 2026-11-26
+review_due: 2027-01-31
 goals:
   - Với một khác biệt hành vi giữa hai môi trường, kể được các cờ có thể gây ra và nơi đọc từng cờ
   - Giải thích vì sao một database khôi phục từ production làm local chạy như production

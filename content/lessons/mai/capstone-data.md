@@ -7,6 +7,7 @@ minutes: 110
 roles: [data]
 prereq: [adv-data-consumers, adv-money-correctness, cp-day60]
 summary: Capstone ngày 90 của data là một ticket thật mentor chọn khoảng ngày 60 và bạn ship trước ngày 90. Đề dự phòng - chọn một chỉ số trong docs/metrics.md, truy nguồn tới bảng Odoo, viết truy vấn đối chiếu tổng với ứng dụng, giải thích chênh lệch hợp lệ.
+owner_team: data
 verified: 2026-12-03
 goals:
   - Truy một chỉ số từ dashboard qua các tầng dbt về bảng nguồn của ứng dụng

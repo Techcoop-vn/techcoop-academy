@@ -85,7 +85,8 @@
       "predict": {
         "question": "Hôm nay chị Hoa lời bao nhiêu, và tài khoản còn bao nhiêu?",
         "options": ["Lời 60 triệu, tiền 0", "Lời 3,1 tỷ, tiền 3,1 tỷ", "Lời 100 triệu, tiền 60 triệu"],
-        "answer": 0
+        "answer": 0,
+        "explain": "3,1 tỷ − 3 tỷ − 40 triệu = lời 60 triệu, ghi từ lúc bán. Nhà xuất khẩu chưa trả, nên tài khoản vẫn 0."
       },
       "learned": [1]
     },

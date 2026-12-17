@@ -8,6 +8,7 @@ roles: [all]
 prereq: [export-deal-story, buyer-rules-story]
 scene: deal-goes-wrong
 summary: Lô sầu riêng 36 tấn, 3,6 tỷ có một container bị kiểm dịch trả về. Lỗ đi xuống bậc thang lợi nhuận tới bên bảo lãnh, rồi tới TechCoop khi bảo lãnh không đủ; mỗi rủi ro có một công cụ chống.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Tính lại doanh thu, lãi ròng, phí và phần chia của một thương vụ khi một phần hàng bị trả về

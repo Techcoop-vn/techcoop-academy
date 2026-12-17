@@ -7,6 +7,7 @@ minutes: 25
 roles: [backend, qa]
 prereq: [lab-setup-tc-api]
 summary: Chạy một test ở mỗi tầng của tc-services, đều có -race. Unit với mock có đối số cụ thể, repository test trên Postgres thật bằng pgtest, integration test trong e2e-runner. Biết tầng nào bắt lỗi gì, cổng coverage của CI tính trên package nào, và test nào bắt một lỗi DPD lệch múi giờ.
+owner_team: tc-services
 verified: 2026-11-26
 goals:
   - Chạy một unit test, một pgtest và một integration test của tc-services với -race, và đọc được kết quả SKIP của pgtest khi thiếu Docker

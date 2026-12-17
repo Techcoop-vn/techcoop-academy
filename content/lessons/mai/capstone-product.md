@@ -7,6 +7,7 @@ minutes: 75
 roles: [pm]
 prereq: [cp-day60]
 summary: Không chỉ một ticket nữa. Bắt đầu từ một nỗi đau hiện trường có bằng chứng, ghim chỉ số theo từ điển, tách thành bộ ticket có Job và Approach đã chốt qua design-loop, viết tiêu chí chấp nhận theo rủi ro và cờ phát hành, rồi 2 đến 4 tuần sau phát hành báo cáo số đo so với tín hiệu thành công. Rubric và lời giải mẫu trong phần mentor.
+owner_team: farmgate
 verified: 2026-12-03
 goals:
   - Dẫn một nỗi đau từ ghi chép quan sát hoặc phễu PostHog, kèm bằng chứng không có dữ liệu khách

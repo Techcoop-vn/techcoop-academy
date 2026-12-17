@@ -7,6 +7,7 @@ minutes: 45
 roles: [all]
 prereq: [cp-khung]
 summary: Mốc ngày 30. Mỗi vai trò chứng minh một luồng trong track của mình chạy được trên máy hoặc môi trường mentor cấp; mọi người làm 10 câu ôn trộn B1–B4 và S2, nói 20 phút với mentor, và điền khảo sát ngắn.
+owner_team: platform
 verified: 2026-12-03
 goals:
   - Chạy được luồng của vai trò mình trên stack đúng (e2e, FarmGate seed, warehouse dev, dev stack mentor cấp) và cho mentor xem bằng chứng

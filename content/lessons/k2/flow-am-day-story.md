@@ -8,6 +8,7 @@ roles: [all]
 prereq: [flow-repayment-story]
 scene: am-day-system
 summary: Đi theo AM từ lúc đăng nhập tới lúc mở hồ sơ khách: cookie và loader SSR, BFF kiểm token và quyền theo AM, gRPC có mTLS sang tc-services, kết quả KYC về qua sự kiện, và lần AM mở khách của người khác bị từ chối; kèm "xem như" và dấu vết.
+owner_team: farmhub
 verified: 2026-12-14
 goals:
   - Kể bốn lớp một request của FarmHub đi qua và lớp nào quyết AM được xem khách nào

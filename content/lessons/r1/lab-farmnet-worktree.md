@@ -8,6 +8,7 @@ roles: [odoo, qa]
 prereq: [svc-farmnet, lab-setup-tc-api, odoo-framework-primer]
 access: mentor-granted
 summary: Tạo worktree FarmNet bằng make worktree, nhận DB nhân bản từ stack chính do mentor dựng, mở Odoo qua tên <project>.localhost, upgrade một module, chạy test-fresh, lint và một flow e2e. Biết vì sao dữ liệu FarmNet chưa được về laptop người mới.
+owner_team: farmnet-farmlink
 verified: 2026-12-02
 goals:
   - Tạo được worktree FarmNet đúng chỗ bằng make worktree và mở được Odoo của nó qua make wt-proxy

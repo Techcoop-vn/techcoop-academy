@@ -7,6 +7,7 @@ minutes: 5
 roles: [all]
 prereq: [techcoop-earns-story]
 summary: Ba mô hình kinh doanh mà TechCoop ghép lại - mua rồi bán lại, tài trợ trong chuỗi, thẩm định bằng dữ liệu - và ba bài học từ những công ty đi trước đã ngã.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Gọi tên ba mô hình TechCoop ghép lại và chỉ ra mỗi mô hình ở đâu trong một đơn đã học

@@ -7,6 +7,7 @@ minutes: 110
 roles: [backend]
 prereq: [lab-proto-change, adv-contracts, adv-security, adv-reliability, adv-money-correctness, cp-day60]
 summary: Capstone là một ticket thật mentor chọn khoảng ngày 60, ship trước ngày 90 - design doc qua design-loop, PR, bằng chứng smoke, ghi chú rollback. Đề dự phòng bên dưới bắt buộc chạm tiền trên proto, migration expand, một loại sự kiện outbox mới, danh sách consumer và kế hoạch rollback khi image lùi mà migration đã chạy.
+owner_team: tc-services
 verified: 2026-12-03
 goals:
   - Viết design doc Job, Approach, Details cho một thay đổi xuyên service, có rollout và rollback

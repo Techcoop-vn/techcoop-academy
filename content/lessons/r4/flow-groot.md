@@ -7,6 +7,7 @@ minutes: 9
 roles: [backend, devops, pm]
 prereq: [svc-ai-groot]
 summary: Nhân viên nhắn Groot "Tôi còn bao nhiêu ngày phép?". Câu hỏi đi qua Lambda nhận sự kiện, SQS, Lambda worker, AgentCore, tới agent HR ở Frappe, rồi câu trả lời quay về đúng thread. Mỗi chặng giữ một lời hứa riêng; quyền do miền sở hữu dữ liệu quyết. Lab chạy bản Groot tổng hợp trên máy.
+owner_team: ai-groot
 verified: 2026-12-02
 goals:
   - Kể theo thứ tự các chặng từ tin nhắn Slack tới câu trả lời và việc của mỗi chặng

@@ -8,6 +8,7 @@ roles: [all]
 prereq: [products-needs-story, export-deal-story]
 scene: numbers
 summary: CEO hỏi dư nợ và nhận 1,1 tỷ, 700 triệu, 500 triệu; thêm 5,3 tỷ theo bên bảo lãnh. Ba tỷ lệ quá hạn, bốn bộ bucket, ba cơ sở doanh thu, và năm câu hỏi trước khi dùng một con số.
+owner_team: data
 verified: 2026-11-26
 goals:
   - Từ một danh mục khoản giải ngân, tính được dư nợ sổ cho vay, dư nợ chuẩn, phần quá hạn, tỷ lệ bất kỳ quá hạn, PAR30 và PAR90

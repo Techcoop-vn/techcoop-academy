@@ -8,6 +8,7 @@ roles: [mobile]
 prereq: [svc-connect, svc-cerify, lab-setup-tc-api]
 access: mentor-granted
 summary: Dựng stack anchor (Postgres, Redis, tc-services, anchor-server, zalo-admin) với OTP giả và chạy app Expo của TechCoop Connect trỏ vào nó; dựng Cerify local, đăng nhập qc-app bằng mã do manager cấp, ghi một entry khi mất mạng và xem server không ghi trùng; tập quyết định một thay đổi API có giữ được bản app cũ không.
+owner_team: connect
 verified: 2026-12-02
 goals:
   - Chạy được app Connect trên simulator hoặc emulator, đăng nhập bằng OTP giả của stack anchor local
@@ -180,4 +181,4 @@ Không an toàn: cả operation của bản app đang dùng bị từ chối; c�
 
 ## Đọc thêm
 
-- `anchor-mobile/README.md` (anchor-app-v2): khi app không gọi được backend.
+- `connect-app:anchor-mobile/README.md`: khi app không gọi được backend.

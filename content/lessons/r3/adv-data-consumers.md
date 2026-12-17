@@ -7,6 +7,7 @@ minutes: 8
 roles: [backend, odoo, data, qa]
 prereq: [svc-datawarehouse, adv-cross-service-change]
 summary: Đổi tên, di chuyển hay đổi nghĩa một cột Odoo làm vỡ những bên đọc thẳng database mà không qua API nào. Ba bước tìm - repository SQL của tc-services, model warehouse, rồi job đồng bộ và client phía sau - trên một ví dụ thật là cột bill_of_lading của farmdigital_stock_move. Vỡ ồn và vỡ lặng, vì sao pgtest vẫn xanh, và vì sao backfill bằng SQL phải đẩy write_date.
+owner_team: data
 verified: 2026-12-02
 goals:
   - Kể ba nhóm người đọc một bảng Odoo ngoài Odoo, và cách mỗi nhóm vỡ khi một cột đổi tên

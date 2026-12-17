@@ -8,6 +8,7 @@ roles: [all]
 prereq: [cast-story]
 scene: domestic-financing
 summary: Đi theo một đơn 5 tấn cà phê từ lúc khách thiếu tiền tới lúc trả xong, để thấy hạn mức tổng và khả dụng, phí nằm trong giá bán, và vì sao quá hạn khoá hạn mức.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Tính được hạn mức khả dụng của một khách từ trần tổng và số khách đang nợ, gồm cả phí

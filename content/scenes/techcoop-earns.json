@@ -131,7 +131,8 @@
       "predict": {
         "question": "Người mua trả ngày 35 thay vì 25. Phí tài trợ là bao nhiêu?",
         "options": ["18,125 triệu, vì phí đã chốt từ đầu", "26,875 triệu, chỉ khoản 1,05 tỷ nằm thêm", "30,625 triệu, cả hai khoản nằm thêm 10 ngày"],
-        "answer": 2
+        "answer": 2,
+        "explain": "Cả hai khoản nằm ngoài thêm 10 ngày: 450 triệu × 2,5% × 35/30 = 13,125 triệu, cộng 1,05 tỷ × 2,5% × 20/30 = 17,5 triệu, thành 30,625 triệu."
       },
       "metrics": { "fee": "30,625", "share": "7,375" },
       "learned": [1]

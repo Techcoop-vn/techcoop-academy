@@ -7,6 +7,7 @@ minutes: 10
 roles: [all]
 prereq: [ways-of-working]
 summary: Agent đọc hướng dẫn nào trong tc-api, chuỗi skill techcoop-workflow và những cổng chỉ người được qua, AI gateway với key và ngân sách cá nhân, và năm rủi ro - code nghe hợp lý nhưng sai, secret và dữ liệu khách trong prompt, vùng nhạy cảm, diff quá lớn, tác dụng phụ của agent.
+owner_team: platform
 verified: 2026-11-26
 goals:
   - Nói được agent đọc CLAUDE.md nào khi sửa một file trong một service, và vì sao luật service thắng luật chung

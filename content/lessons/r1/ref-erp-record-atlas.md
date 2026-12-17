@@ -8,6 +8,7 @@ roles: [odoo, data, qa, backend]
 prereq: [svc-farmnet, svc-farmlink-bank]
 recommended: [svc-farmgate]
 summary: Bảng tra một dòng cho mỗi model chính của FarmNet, FarmLink, FarmGate - bảng database, field trạng thái, từng key (Nhãn), nút hoặc method, quyền, sự kiện phát ra, ai đọc - kèm các bẫy hay gặp như stage và stage_id hay key tiếng Việt.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Từ tên một bản ghi người dùng nói, tìm ra model, bảng database và key trạng thái cần lọc

@@ -8,6 +8,7 @@ roles: [backend, frontend, mobile, qa]
 prereq: [svc-cerify]
 scene: qc-trace-system
 summary: Đi theo lô 36 tấn sầu riêng qua Cerify, từ template có phiên bản, assignment, check-in, sáu step entry chống ghi trùng khi mất sóng, AI đọc số cân, lô và đồ thị cha con, báo cáo PDF, tới link truy xuất công khai giới hạn theo workspace; kèm rủi ro link sống lâu và yêu cầu truy xuất của EU.
+owner_team: cerify
 verified: 2026-12-02
 goals:
   - Kể được các trạng thái assignment từ DRAFT tới COMPLETED và thao tác nào chuyển từng bước

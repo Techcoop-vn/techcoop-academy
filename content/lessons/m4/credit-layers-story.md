@@ -8,7 +8,10 @@ roles: [all]
 prereq: [domestic-financing-story, cast-story]
 scene: credit-layers
 summary: Một cơ sở sấy sắn chưa có lịch sử đi qua bốn lớp (biết khách, hạng, hạn mức, màu từng đơn) trước khi TechCoop trả đồng đầu tiên.
+owner_team: academy
 verified: 2026-11-26
+fact_owner: Credit Ops
+valid_until: 2026-09-15
 goals:
   - Phân biệt E-KYC, F-KYC và nói được khi nào cần F-KYC 2
   - Tính hạn mức theo hai bước, công thức rồi trần của hạng, và tính khả dụng trên dư nợ gồm phí

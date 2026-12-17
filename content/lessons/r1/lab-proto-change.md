@@ -7,6 +7,7 @@ minutes: 25
 roles: [backend]
 prereq: [adv-contracts, lab-go-change]
 summary: Trên một nhánh nháp, thêm một field vào proto disbursement của tc-services, sinh lại pkg/client, chạy buf breaking bằng tay (CI không chạy, target make hiện hỏng trong monorepo), làm một thay đổi breaking để thấy buf báo gì, rồi tìm consumer gồm cả bản chép Python ở FarmNet, FarmLink, FarmGate. Kết bằng tình huống CI xanh mà lệnh kéo chấm màu của FarmGate vỡ vì bản stub chép chưa sinh lại.
+owner_team: tc-services
 verified: 2026-12-02
 goals:
   - Thêm một field vào proto tc-services đúng luật số field và sinh lại pkg/client

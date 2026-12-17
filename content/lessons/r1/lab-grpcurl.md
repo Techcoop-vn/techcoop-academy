@@ -7,6 +7,7 @@ minutes: 25
 roles: [backend, data, qa, odoo]
 prereq: [svc-tc-services, lab-setup-tc-api]
 summary: Trong e2e-runner, gọi order.v1.OrderService/ListOrders của tc-services bằng grpcurl, xem ba chỗ request bị từ chối, đọc response có quy đổi tiền báo cáo, rồi so với SQL trên Postgres của stack e2e. Biết người gọi trong e2e mang danh tính gì và vì sao.
+owner_team: tc-services
 verified: 2026-11-26
 goals:
   - Gọi một RPC đọc của tc-services bằng grpcurl với body JSON và đọc được orders, meta, reportFx trong response

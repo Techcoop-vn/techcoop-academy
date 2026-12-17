@@ -7,6 +7,7 @@ minutes: 14
 roles: [backend, frontend, qa, pm]
 prereq: [flow-am-day-story]
 summary: Hai nửa của FarmHub (BFF Go services/farmhub và web app farmhub-remix trong bizapp_next), các lớp và luật archlint, contract OpenAPI sinh code ở cả hai đầu, bốn cửa vào (HTTP có Firebase, webhook Slack và Groot, sự kiện Service Bus, job định kỳ), và vì sao FarmHub là sản phẩm của đơn nội địa.
+owner_team: farmhub
 verified: 2026-12-14
 goals:
   - Vẽ được hai nửa của FarmHub, nói mỗi nửa chạy ở đâu và gọi ai

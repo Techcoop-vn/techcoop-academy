@@ -8,6 +8,7 @@ roles: [odoo, backend, data, qa]
 prereq: [svc-farmlink-bank, lab-grpcurl, ref-erp-record-atlas]
 recommended: [lab-odoo-data-checks]
 summary: Trên stack e2e, lấy ba khoản giải ngân của một khách seed (hai dòng có sẵn, một dòng factoring bạn tự thêm), gọi ListCustomerDPDBuckets bằng grpcurl, rồi so với dòng FarmLink và dòng mart đã xuất sẵn. Kết quả là bảng bốn cột, mỗi chênh lệch được giải thích bằng một định nghĩa - factoring, trạng thái, múi giờ, độ trễ - chứ không bằng "hệ thống sai".
+owner_team: farmnet-farmlink
 verified: 2026-12-02
 goals:
   - Đọc dư nợ của cùng một khoản giải ngân ở FarmNet, FarmLink, tc-services và warehouse, và nói mỗi nơi lấy số từ đâu

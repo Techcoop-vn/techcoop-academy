@@ -7,6 +7,7 @@ minutes: 110
 roles: [odoo]
 prereq: [lab-odoo-migration, adv-odoo-access-approvals, adv-money-correctness, cp-day60]
 summary: Capstone là một ticket thật mentor chọn khoảng ngày 60, ship trước ngày 90 - design doc qua design-loop, PR, bằng chứng smoke, ghi chú rollback. Đề dự phòng - với một đơn bán FarmGate trên DB local, trace doanh thu và dư nợ qua form Odoo, cột DB, field compute và ListOrders của tc-services, rồi viết lại thành field map.
+owner_team: farmgate
 verified: 2026-12-03
 goals:
   - Viết field map cho doanh thu và dư nợ của một đơn bán FarmGate, mỗi dòng có nhãn form, cột DB, hàm compute và field gRPC

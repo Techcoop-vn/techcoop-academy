@@ -7,6 +7,7 @@ minutes: 35
 roles: [backend]
 prereq: [lab-grpcurl, lab-test-tiers]
 summary: Tìm một nhánh logic chưa có test trong application của domain order ở tc-services, viết test ở đúng tầng với mock có đối số cụ thể, làm hỏng code có chủ đích để thấy test đỏ, rồi chạy make fmt, make lint, make test theo TARGET và archlint như trước một PR thật.
+owner_team: tc-services
 verified: 2026-12-14
 goals:
   - Chỉ ra nhánh nào của ListOrdersByFilter chưa có test, bằng cách đọc code và grep file test

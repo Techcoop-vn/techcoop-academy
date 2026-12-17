@@ -7,6 +7,7 @@ minutes: 30
 roles: [devops]
 prereq: [lab-deploy-trace]
 summary: Hạ tầng TechCoop nằm trong techcoop-infrastructure và chỉ đổi qua PR Terraform. Lab đọc một PR đã apply, kiểm cấu hình offline trong worktree sạch, đọc biên bản apply và lần drift check, rồi giải thích apply đã đổi gì. Không apply, không plan bằng quyền ghi.
+owner_team: platform
 verified: 2026-12-02
 goals:
   - Kể đúng thứ tự PR, kiểm offline, merge, plan đã lưu, apply bởi người, biên bản, kiểm drift, và nói bước nào do máy, bước nào do người

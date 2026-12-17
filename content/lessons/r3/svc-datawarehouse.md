@@ -7,6 +7,7 @@ minutes: 10
 roles: [data, pm, qa, odoo, backend]
 prereq: [flow-number-story, data-ownership]
 summary: Warehouse-v2 gồm những mảnh nào (dlt, mirror, dbt, Dagster, Superset, Delta export sang Databricks), hợp đồng giữa bốn lớp l1 tới l4, chỗ đặt định nghĩa và khoá chung, cách một thay đổi lên production bằng tag, và hai luật giữ warehouse đúng chỗ.
+owner_team: data
 verified: 2026-12-02
 goals:
   - Kể được mỗi mảnh runtime của warehouse-v2 làm gì và tìm được code của nó trong repo datawarehouse

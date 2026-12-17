@@ -8,6 +8,7 @@ roles: [all]
 prereq: [credit-layers-story]
 scene: domestic-default
 summary: Cơ sở sấy sắn lấy đơn thứ hai rồi không trả. Đi theo từng ngày từ lúc hồ sơ thu nợ tự mở tới ngày quá hạn thứ 91, để thấy việc đòi nợ leo cấp thế nào và vì sao ở nội địa TechCoop là người chịu.
+owner_team: people-platform
 verified: 2026-11-26
 goals:
   - Tính được dư nợ, số ngày quá hạn và khả dụng của khách ở một ngày bất kỳ sau một lần trả một phần

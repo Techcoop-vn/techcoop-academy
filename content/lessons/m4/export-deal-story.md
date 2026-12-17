@@ -8,7 +8,11 @@ roles: [all]
 prereq: [export-basics-story, credit-layers-story, money-controls-story]
 scene: export-deal
 summary: Lô tiêu 1,55 tỷ ở bài lãi lỗ đi thật từ lúc mở cơ hội, chấm màu, duyệt, chi cọc, vượt hạn mức bên bảo lãnh, chứng từ, tiền về tới quyết toán và chia lợi nhuận.
+owner_team: academy
 verified: 2026-11-26
+fact_owner: Exim
+valid_from: 2026-10-01
+review_due: 2027-04-01
 goals:
   - Chấm màu một đơn xuất khẩu theo bốn tiêu chí và nói ai phải kiểm, ai duyệt cuối
   - Theo dõi dư nợ và hạn mức còn lại của bên bảo lãnh qua từng lần chi và thu

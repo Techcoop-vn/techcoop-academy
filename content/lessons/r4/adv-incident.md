@@ -7,6 +7,7 @@ minutes: 10
 roles: [backend, odoo, devops, qa]
 prereq: [lab-observability, environments-runtime]
 summary: Tín hiệu sự cố tới từ đâu và vì sao không có gì gọi điện cho người trực, triage từ ngoài vào trong theo skill incident-triage, giữ bằng chứng trước khi redeploy, lùi theo đúng đường của từng sản phẩm, ai được quyết định việc gì, kiểm lại bằng deploy-watch, và viết lại sự cố theo tinh thần trách quy trình, không trách người.
+owner_team: platform
 verified: 2026-12-14
 goals:
   - Triage một sự cố theo thứ tự triệu chứng, tín hiệu SigNoz, lỗi gốc, code hoặc cấu hình, host và database, và giải thích vì sao không bắt đầu từ host

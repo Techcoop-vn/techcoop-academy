@@ -7,6 +7,7 @@ minutes: 32
 roles: [frontend]
 prereq: [svc-farmhub, lab-setup-tc-api]
 summary: Workspace Bun của bizapp_next, cấu trúc app farmhub-remix, route module với loader và action qua withApiClient, client sinh từ OpenAPI, luật giao diện TechCoop, và cổng kiểm tra cục bộ. Đọc route Nhóm đối tác có thật rồi viết test cho loader và action của nó.
+owner_team: farmhub
 verified: 2026-12-02
 goals:
   - Chỉ ra bốn chỗ phải sửa khi thêm một route FarmHub mới và nói vì sao role-access.ts không phải lớp bảo mật

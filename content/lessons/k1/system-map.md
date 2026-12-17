@@ -7,6 +7,7 @@ minutes: 8
 roles: [all]
 prereq: [names-entities-systems, products-needs-story]
 summary: Đặt từng câu hỏi của bài sản phẩm lên bản đồ thật năm tầng, đọc contract trên mỗi cạnh, và biết chỗ code còn lệch bản đồ.
+owner_team: tc-services
 verified: 2026-11-26
 goals:
   - Chỉ trên bản đồ hệ thống nào trả lời từng câu hỏi trong thẻ "Câu hỏi → hệ thống", và nó nằm ở tầng nào

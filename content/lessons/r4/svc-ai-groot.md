@@ -7,6 +7,7 @@ minutes: 9
 roles: [backend, devops, pm]
 prereq: [integration-patterns]
 summary: Hai cách AI đi vào hệ thống TechCoop. ai-service là năng lực AI không trạng thái mà chỉ tc-services gọi; Groot là trợ lý trên Slack chỉ điều phối, còn câu trả lời và quyền nằm ở hệ thống sở hữu dữ liệu. Nguyên tắc 28, known deviation 7, và một lab chạy test của ai-service.
+owner_team: ai-groot
 verified: 2026-12-02
 goals:
   - Nói được ai-service làm gì, không làm gì, và vì sao chỉ tc-services được gọi nó

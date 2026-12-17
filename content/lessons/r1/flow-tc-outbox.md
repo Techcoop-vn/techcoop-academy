@@ -7,6 +7,7 @@ minutes: 11
 roles: [backend, devops, qa, odoo]
 prereq: [svc-tc-services, flow-events]
 summary: dataservice.outbox_events được chèn bằng InsertTx trong transaction của domain; relay gửi theo thứ tự từng entity với message ID là id của dòng; bảng định tuyến, drift test và kiểm lúc khởi động sinh ra từ sự cố customer.updated bị bỏ im lặng; pruner; và những chỗ phải sửa khi thêm một loại sự kiện.
+owner_team: tc-services
 verified: 2026-11-26
 goals:
   - Đi theo một lần UpdateCustomer từ repository tới topic customer-events và nói mỗi bước nằm ở file nào

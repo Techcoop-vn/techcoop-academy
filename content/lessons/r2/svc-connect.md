@@ -7,6 +7,7 @@ minutes: 12
 roles: [mobile, backend, frontend, qa]
 prereq: [integration-patterns]
 summary: TechCoop Connect là app cho khách hàng của TechCoop. Bài đi qua các mảnh của nó (app Expo, anchor-server với hai process, zalo-admin, hai proxy Zalo), ba mặt API của anchor-server và cách mỗi mặt xác thực, dữ liệu anchor-server giữ và không giữ, đường đi của Zalo, và ràng buộc bản app cũ còn nằm trên máy khách. Lab chạy test của lớp chặn ghi và lớp kiến trúc.
+owner_team: connect
 verified: 2026-12-14
 goals:
   - Vẽ các mảnh của Connect và nói mảnh nào gọi mảnh nào, bằng giao thức gì

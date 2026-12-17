@@ -8,6 +8,7 @@ roles: [all]
 prereq: [read-system-scene, domestic-financing-story]
 scene: domestic-order-system
 summary: Đơn cà phê ở bài Business thành bản ghi trên FarmNet. Đi theo hợp đồng khung qua từng stage, xem AM duyệt từ FarmHub bằng REST, sự kiện báo FarmHub nhắn Slack, rồi đơn sang NetSuite; kèm tình huống từ chối.
+owner_team: farmnet-farmlink
 verified: 2026-11-26
 goals:
   - Kể được vòng đời stage của hợp đồng khung theo dạng key (Nhãn) và ai đẩy từng bước

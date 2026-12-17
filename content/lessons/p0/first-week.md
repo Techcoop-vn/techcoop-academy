@@ -7,6 +7,7 @@ minutes: 10
 roles: [all]
 prereq: [welcome]
 summary: Xin quyền ngay ngày 1 theo vai trò, cài công cụ, biết hỏi ai ở đâu, và lịch tuần đầu với ba lab dựng máy chạy song song phần Business.
+owner_team: platform
 verified: 2026-11-26
 goals:
   - Gửi đủ yêu cầu quyền của vai trò mình ngay ngày 1, đúng thứ tự phụ thuộc

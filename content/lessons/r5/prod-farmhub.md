@@ -7,6 +7,7 @@ minutes: 9
 roles: [pm, qa, frontend]
 prereq: [flow-am-day-story]
 summary: Thanh bên FarmHub nhìn như người dùng thấy, vai nào mở được trang nào, "Xem với tư cách" làm gì và để lại dấu gì, duyệt hợp đồng từ FarmHub nhưng sổ nằm ở FarmNet, và các câu hỏi sản phẩm còn mở.
+owner_team: farmhub
 verified: 2026-12-14
 goals:
   - Với một người dùng cho trước (AM, QAC, BO, quản lý), nói đúng các mục họ thấy trên thanh bên và trang nào trả 403

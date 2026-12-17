@@ -7,6 +7,7 @@ minutes: 110
 roles: [frontend]
 prereq: [adv-contracts, adv-security, cp-day60]
 summary: Capstone ngày 90 của frontend là một ticket thật mentor chọn khoảng ngày 60 và bạn ship trước ngày 90. Bài nêu sản phẩm phải nộp, rubric, việc mentor kiểm, và một đề dự phòng - màn hình bảng FarmGate v2 từ endpoint có sẵn, đủ trạng thái loading, empty, error, forbidden, có test.
+owner_team: farmgate
 verified: 2026-12-03
 goals:
   - Ship một màn hình bảng từ endpoint có sẵn, đủ các trạng thái DESIGN.md yêu cầu, có test và bằng chứng smoke

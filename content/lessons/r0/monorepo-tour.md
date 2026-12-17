@@ -7,6 +7,7 @@ minutes: 9
 roles: [backend, odoo, frontend, mobile, data, qa, devops]
 prereq: [welcome, first-week]
 summary: Cây thư mục tc-api, file nào đọc trước, root Makefile và TARGET, worktree và DEV_SLOT, env dùng chung ở ~/.config/tc-api, và các repo nằm ngoài monorepo.
+owner_team: platform
 verified: 2026-11-26
 goals:
   - Chỉ ra thư mục chứa một service bất kỳ, test tích hợp, script dev và script deploy trong tc-api

@@ -7,10 +7,15 @@ minutes: 5
 roles: [all]
 prereq: [books-101-story]
 summary: Năm phút tự chấm sau B2, có một câu ôn B1. Bốn câu trắc nghiệm, một bài tính số ngày tiền bị kẹt với số mới, một câu trả lời ngắn có thang điểm.
+owner_team: academy
 verified: 2026-12-03
 goals:
   - Tính được số ngày tiền bị kẹt và số vốn bị giam từ ba con số DIO, DSO, DPO
   - Giải thích vì sao một người bán có lời mà vẫn không trả được nợ
+sources:
+  - https://corporatefinanceinstitute.com/resources/accounting/cash-conversion-cycle/
+  - https://vbpl.moj.gov.vn/TW/Lists/vbpq/Attachments/178414/Ngh%E1%BB%8B%20%C4%91%E1%BB%8Bnh%20156-2025-N%C4%90-CP.docx
+  - https://thuvienphapluat.vn/phap-luat-nha-dat/tai-ve-toan-bo-phu-luc-thong-tu-992025ttbtc-thay-the-thong-tu-200-2014-tu-01012026-10694.html
 ---
 
 | Tự chấm, có một câu ôn B1 | Mức đạt |

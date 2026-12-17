@@ -7,6 +7,7 @@ minutes: 12
 roles: [backend, odoo, data, qa, devops]
 prereq: [integration-patterns, monorepo-tour]
 summary: Các domain trong proto, bốn lớp của một domain và archlint chặn ở CI, bọc lỗi svcerr ở biên gRPC, điều phối xuyên domain nằm ở bên gọi và RPC batch. Làm - trace một RPC từ proto tới SQL.
+owner_team: tc-services
 verified: 2026-11-26
 goals:
   - Kể được bốn lớp của một domain, lớp nào được import gì, và vì sao PR không tự miễn được lỗi archlint

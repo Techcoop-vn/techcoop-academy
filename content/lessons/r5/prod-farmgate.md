@@ -7,6 +7,7 @@ minutes: 9
 roles: [pm, qa, frontend]
 prereq: [flow-export-money-story]
 summary: Bản đồ trang của web app v2 và việc gì còn làm trên Odoo, vai công việc mỗi người giữ đúng một, ba bản ghi trung tâm OP, SO và GD, chuỗi duyệt đơn với người kiểm, người duyệt và người phủ quyết, chuỗi phiếu chi theo vai, cờ PostHog cho pilot, những hành vi người dùng cảm thấy lạ và các câu hỏi sản phẩm còn mở.
+owner_team: farmgate
 verified: 2026-12-14
 goals:
   - Nói được một nhân viên FarmGate làm việc gì trên web app v2 và việc gì vẫn phải mở Odoo

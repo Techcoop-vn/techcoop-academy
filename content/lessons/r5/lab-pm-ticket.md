@@ -7,6 +7,7 @@ minutes: 35
 roles: [pm]
 prereq: [lab-pm-acceptance, pm-job-approach-details, ref-metrics-dictionary, pm-product-analytics, pm-plane-and-done, lab-pm-field-shadow]
 summary: Diễn tập một ticket. Từ một nỗi đau trong ghi chép quan sát, viết Job, Approach, Details trên Plane với hệ thống sở hữu dữ liệu, màn hình bị chạm, chỉ số ghim theo từ điển, tiêu chí chấp nhận theo rủi ro, tín hiệu thành công và cờ phát hành. Mentor review theo rubric của capstone Product.
+owner_team: platform
 verified: 2026-12-02
 goals:
   - Viết Job có người dùng, cách làm tạm hôm nay, kết quả quan sát được và phần ngoài phạm vi

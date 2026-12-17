@@ -8,6 +8,7 @@ roles: [all]
 prereq: [export-basics-story]
 scene: techcoop-earns
 summary: Đi theo một lô tiêu xuất khẩu qua bậc thang lợi nhuận, để tách margin, phí tài trợ TechCoop giữ và phần chia của bên bảo lãnh, rồi xem điều gì xảy ra khi người mua trả chậm và đòi bồi thường.
+owner_team: academy
 verified: 2026-11-26
 goals:
   - Đi hết bậc thang doanh thu → lãi gộp → lãi ròng → lợi nhuận để chia trên một thương vụ có số

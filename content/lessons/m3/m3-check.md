@@ -7,10 +7,15 @@ minutes: 10
 roles: [all]
 prereq: [agrifintech-models]
 summary: Bài tổng hợp đầu tiên, không chấm điểm. Năm câu trắc nghiệm cộng dồn B1 tới B3, một bài ghép hình một đơn của TechCoop, và một bản ghi âm 1 phút cho người ngoài ngành mà mentor nghe.
+owner_team: academy
 verified: 2026-12-03
 goals:
   - Ghép được một hình: ai được trả ngay, ai trả sau, TechCoop kiếm từ đâu, ai chịu khi người mua không trả
   - Giải thích TechCoop trong 1 phút cho người ngoài ngành, không dùng từ chuyên môn chưa giải thích
+sources:
+  - frappe:techcoop_frappe/techcoop_integrations/groot/handbook_content/products-and-services.md
+  - https://english.luatvietnam.vn/tai-chinh/circular-31-2024-tt-nhnn-classification-of-assets-in-the-operation-of-commercial-banks-359315-d1.html
+  - https://www.trade.gov/methods-payment
 ---
 
 Không chấm điểm; mentor nghe bản ghi âm trong 5 phút và chỉ ra một chỗ hiểu sai, nếu có.

@@ -8,6 +8,7 @@ roles: [all]
 prereq: [techcoop-middle-story]
 scene: cast
 summary: Đi lại đơn 10 tấn cà phê 1 tỷ để gặp bảy vai chạm vào nó trước khi tiền đi, và xem chuyện gì xảy ra khi một người vừa lập vừa duyệt.
+owner_team: people-platform
 verified: 2026-11-26
 goals:
   - Viết đầy đủ tên của AM, BO, CO, OM, QC, FinOps, Treasury và nói mỗi vai làm gì cho một đơn

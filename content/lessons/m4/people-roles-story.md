@@ -8,6 +8,7 @@ roles: [all]
 prereq: [cast-story, credit-layers-story, money-controls-story]
 scene: people-roles
 summary: Đi theo một đơn 20 tấn sắn lát từ cuộc gọi 8 giờ sáng tới lúc nhà cung cấp được trả chiều hôm sau, để thấy mỗi vai làm gì, vì sao cần nhiều người, và vì sao câu "tới đâu rồi" khó trả lời.
+owner_team: people-platform
 verified: 2026-11-26
 goals:
   - Xếp đúng thứ tự các vai một đơn nội địa đi qua và nói mỗi vai kiểm điều gì

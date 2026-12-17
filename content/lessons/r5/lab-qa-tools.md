@@ -7,6 +7,7 @@ minutes: 35
 roles: [qa]
 prereq: [lab-setup-tc-api, lab-test-tiers]
 summary: Năm công cụ test có sẵn trong tc-api, mỗi cái chạy ở đâu và ai cấp; ba cách xử lý thời gian khi không có đồng hồ giả; chờ sự kiện bằng điều kiện thay vì ngủ.
+owner_team: farmgate
 verified: 2026-12-02
 goals:
   - Nói được mỗi công cụ (e2e FarmHub, Playwright FarmHub, Playwright FarmGate, Playwright Odoo, fakebank) chạy ở đâu, cần gì, và bắt được rủi ro nào

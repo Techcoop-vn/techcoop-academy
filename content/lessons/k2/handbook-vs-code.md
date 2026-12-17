@@ -7,7 +7,11 @@ minutes: 7
 roles: [all]
 prereq: [flow-export-money-story]
 summary: Gom các lần S2 cho thấy chính sách viết một đằng, code làm một nẻo thành một mẫu duy nhất, rồi học ai quyết, viết vào ticket thế nào và test theo đâu trong lúc chờ.
+owner_team: farmgate
 verified: 2026-11-26
+fact_owner: Exim
+valid_from: 2026-10-01
+review_due: 2027-04-01
 goals:
   - Kể được ít nhất bốn chỗ handbook và code khác nhau đã gặp ở S2, mỗi chỗ với citation hai phía
   - Nói được ai quyết từng loại khác biệt (chủ sản phẩm, chủ nghiệp vụ, bản đồ kiến trúc)
