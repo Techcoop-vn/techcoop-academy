@@ -28,7 +28,7 @@ python3 -m http.server 8767 --bind 127.0.0.1 --directory dist
 
 - Business pilot: `http://127.0.0.1:8767/#preview-techcoop-middle-story`
 - Systems pilot: `http://127.0.0.1:8767/#preview-flow-disbursement-story`
-- Offline: open `dist/standalone.html` and use the same hashes, or the “Xem thử shared lesson player” link in either original lesson.
+- Offline: open `dist/standalone.html` and use the same hashes, or the “Xem thử trình phát mới” link in either original lesson.
 
 `#l-…` routes, `#sceneHost`, quizzes and saved progress remain the defaults. Preview playback is session-only: it starts at step 1, never hydrates quizzes or writes scene/progress/completion state, and destroys the mount when leaving or switching pilots. Return to the original lesson to take quizzes or mark completion.
 

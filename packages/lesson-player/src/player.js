@@ -3,7 +3,7 @@ import embeddedCss from './embedded.css';
 import { themedSvg } from './embedded-theme.js';
 import { Stage } from './stage.js';
 import { sequenceSvg } from './sequence.js';
-import { icon, esc, darkCss } from './iso.js';
+import { icon, esc, darkCss, uid } from './iso.js';
 import { CHAPTERS, CALLOUTS, RELAYOUT_MS } from './config.js';
 import { acquireFont } from './font.js';
 import { renderRich } from './rich.js';
@@ -40,7 +40,7 @@ export function mount(host, { lesson, initialStep = 0, theme = 'light', compact 
 const CHAPTER_TONE = { setup: 'sand', problem: 'red', technique: 'blue', solution: 'green', insight: 'violet', tradeoff: 'amber', recap: 'ink' };
 const CALLOUT_ICON = { tip: 'lightbulb', insight: 'sparkles', warn: 'triangle-alert', next: 'arrow-right' };
 const LEVEL = { beginner: 'Cơ bản', intermediate: 'Trung cấp', advanced: 'Nâng cao' };
-root.innerHTML = `<style>${css}</style><style id="dark-style"></style>${embedded ? `<style id="embedded-style">${theme === 'dark' ? embeddedDarkCssText : embeddedCss}</style>` : ''}<div class="window" tabindex="0" role="region" aria-label="Lesson player">
+root.innerHTML = `<style>${css}</style><style id="dark-style"></style>${embedded ? `<style id="embedded-style">${theme === 'dark' ? embeddedDarkCssText : embeddedCss}</style>` : ''}<div class="window" tabindex="0" role="region" aria-label="Trình phát bài học">
 ${embedded ? '' : `<header class="topbar"><span class="brand">${I('layers', 22, 2.2)}<span>Lesson player</span></span><button id="theme" class="tool theme-btn"></button></header>`}
 <div class="body">
 <main class="sheet"><div id="head" class="lesson-head"></div>
@@ -94,7 +94,7 @@ function toggleTheme() {
   const sheet = document.createElement('style');
   sheet.textContent = theme === 'dark' ? darkCssText : css;
   shadow.appendChild(sheet);
-  const clone = win.cloneNode(true), prefix = `snapshot-${crypto.randomUUID()}-`;
+  const clone = win.cloneNode(true), prefix = `snapshot-${uid()}-`;
   clone.innerHTML = clone.innerHTML.replace(/\bid="([^"]+)"/g, (_, id) => `id="${prefix}${id}"`)
     .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${prefix}${id})`);
   clone.classList.add('is-paused');
@@ -122,7 +122,8 @@ stage.onPick = (id) => {
   if (!n) return;
   const name = (k) => esc(L.nodes[k]?.label || k);
   // what each link carries comes from the brief ("Cái gì đi qua", copied into links.<id>.about), not from the canvas label
-  const rel = Object.entries(stage.scene.links).filter(([, k]) => k.from === id || k.to === id)
+  // history links (`history: true`) belong to earlier steps, not "Ở bước này"
+  const rel = Object.entries(stage.scene.links).filter(([, k]) => !k.history && (k.from === id || k.to === id))
     .map(([lid, k]) => `<li>${k.from === id ? `${I('arrow-right', 12, 2.4)}<span>tới <b>${name(k.to)}</b>` : `${I('arrow-left', 12, 2.4)}<span>từ <b>${name(k.from)}</b>`}${L.links[lid]?.about ? `: ${md(L.links[lid].about)}` : ''}</span></li>`);
   pop.innerHTML = `<div class="pop__head"><span class="pop__icon" data-color="${n.color}">${I(n.icon || KIND_ICON[n.kind], 15, 2.2)}</span>
 <div class="pop__name"><b>${esc(n.label)}</b><span>${esc(n.kindLabel || KIND[n.kind])}${n.group ? ` · ${esc(n.group)}` : ''}</span></div><button class="tool tool--icon pop__x" title="Đóng (Esc)">${I('x', 13, 2.4)}</button></div>
@@ -184,7 +185,8 @@ function go(i) {
   const dir = i >= state.step ? 1 : -1;
   state.step = i;
   renderStep(cur(), false, dir);
-  if (stage.pick) stage.onPick(stage.pick);
+  // an open popover follows the step while its node is on stage, and closes when the node is gone
+  if (stage.pick) lesson.steps[i].scene.entities[stage.pick] ? stage.onPick(stage.pick) : stage.select(null);
   onStep?.(i);
 }
 function renderLesson(l) {
@@ -202,7 +204,7 @@ function renderLesson(l) {
 <div class="timeline__track" style="--n:${n}"><div class="timeline__rail"><span id="tl-fill"></span></div><ol class="timeline__steps">${L.steps
     .map((s, i) => `<li><button data-step="${i}"><span class="timeline__dot">${i + 1}</span><span class="timeline__label">${esc(s.short)}</span></button></li>`)
     .join('')}</ol></div>`;
-  $('#goals').innerHTML = L.goals.length ? `<div class="eyebrow">Bạn sẽ học</div><ul>${L.goals.map((g) => `<li><span class="check">${I('check', 11, 3)}</span>${esc(g.text)}</li>`).join('')}</ul>` : '';
+  $('#goals').innerHTML = L.goals.length ? `<div class="eyebrow">${esc(L.labels?.goals || 'Bạn sẽ học')}</div><ul>${L.goals.map((g) => `<li><span class="check">${I('check', 11, 3)}</span>${esc(g.text)}</li>`).join('')}</ul>` : '';
   $('#goals').hidden = !L.goals.length;
 }
 
@@ -261,7 +263,7 @@ function renderStep(l, fresh, dir) {
   $('#guide').innerHTML = `<div class="guide__meta"><span class="eyebrow">Bước ${i + 1} / ${n}</span><span class="chapter chapter--${CHAPTER_TONE[s.chapter]}">${esc(s.chapterLabel || CHAPTERS[s.chapter])}</span></div>
 <div class="guide__content is-in" style="--slide:${dir * 14}px"><h2 class="guide__title">${esc(s.title)}</h2><div class="guide__body">${s.body.map(block).join('')}</div>
 ${s.callout ? `<div class="callout callout--${s.callout.kind}"><div class="callout__icon">${I(CALLOUT_ICON[s.callout.kind], 15, 2.2)}</div><div><div class="callout__title">${CALLOUTS[s.callout.kind]}</div>${s.callout.content ? renderRich(s.callout.content) : `<p>${md(s.callout.text)}</p>`}</div></div>` : ''}
-${s.changes.length ? `<div class="changes"><div class="eyebrow">Thay đổi ở bước này</div><ul>${s.changes.map((c) => `<li><i class="chg chg--${sign[c[0]]}">${c[0] === '-' ? '−' : c[0]}</i><span>${md(c.slice(2))}</span></li>`).join('')}</ul></div>` : ''}</div>
+${s.changes.length ? `<div class="changes"><div class="eyebrow">${esc(L.labels?.changes || 'Thay đổi ở bước này')}</div><ul>${s.changes.map((c) => `<li><i class="chg chg--${sign[c[0]]}">${c[0] === '-' ? '−' : c[0]}</i><span>${md(c.slice(2))}</span></li>`).join('')}</ul></div>` : ''}</div>
 <div class="guide__nav"><button id="back" class="btn-ghost"${i ? '' : ' disabled'}>${I('arrow-left', 14, 2.4)}Lùi</button><button id="next" class="btn-pop btn-next"${i < n - 1 ? '' : ' disabled'}><span>${esc(next)}</span>${I('arrow-right', 14, 2.4)}</button></div>
 <div class="guide__hint"><span><kbd>←</kbd> <kbd>→</kbd> chuyển bước</span><span><kbd>R</kbd> chạy lại</span><span><kbd>Space</kbd> dừng</span><span><kbd>F</kbd> toàn màn hình</span><span><kbd>V</kbd> tuần tự</span><span>nhấp vào hình: giải thích</span><span>lăn chuột: phóng to</span><span>kéo: di chuyển</span><span>nhấp đúp: vừa khung</span></div>`;
   // Plan against the populated HUD/guide, not the empty initial placeholders.
@@ -323,7 +325,9 @@ listen($('#zoom-out'), 'click', () => stage.zoomBy(0.8));
 listen($('#zoom-fit'), 'click', () => stage.resetView());
 listen(win, 'keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, select, [contenteditable]')) return;
-  if (['ArrowRight', 'ArrowLeft', ' '].includes(e.key)) e.preventDefault();
+  // Space and Enter belong to a focused control (button, link, summary), not to the pause shortcut
+  if (e.code === 'Space' && e.target.closest('button, a, summary, [role=button]')) return;
+  if (['ArrowRight', 'ArrowLeft'].includes(e.key)) e.preventDefault();
   if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'ArrowLeft') step(-1);
   else if (e.key === 'r' || e.key === 'R') replay();
@@ -349,6 +353,8 @@ renderStep(cur(), true, 1);
 const api = Object.freeze({
   goTo: go,
   setTheme,
+  /** Move keyboard focus into the player so its shortcuts work without a click first. */
+  focus() { if (!destroyed) win.focus({ preventScroll: true }); },
   get step() { return state.step; },
   destroy() {
     if (destroyed) return;

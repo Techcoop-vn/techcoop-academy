@@ -278,6 +278,8 @@ kbd { border: 1px solid var(--line-strong); background: #fbf7f1; border-radius: 
 .window { position: relative; z-index: 2; }
 .window:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
 .window.is-paused *, .window.is-paused *::before, .window.is-paused *::after { animation-play-state: paused !important; }
+/* entrance animations start at opacity 0: paused, they would leave a new popover or narration invisible */
+.window.is-paused :is(.pop.is-in > *, .guide__content.is-in > *, .chapter) { animation: none !important; }
 @container (max-width: 1400px) {
   .stage { display: flex; flex-direction: column; }
   .stage__tools { position: static; order: -2; margin: 10px 12px 0; flex-wrap: wrap; }

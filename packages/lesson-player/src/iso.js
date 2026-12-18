@@ -61,6 +61,9 @@ export const tint = (svg, dark = false) => (!svg || !dark ? svg : svg.replace(/#
 export const INK = '#211e1b';
 const DROP = '#1c1a17';
 export const r2 = (n) => Math.round(n * 100) / 100;
+/** A unique id prefix. crypto.randomUUID exists only in secure contexts (https, localhost), not on plain-http hosts. */
+let uidCount = 0;
+export const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${(++uidCount).toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
 export const clamp01 = (n) => Math.max(0, Math.min(1, n));
 
 /** Grid (x, y, height in px) -> screen. One grid cell is a 28x14 diamond. */
