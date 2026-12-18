@@ -48,7 +48,7 @@ export function sequenceSvg(lesson, current) {
       + `<path d="M${tip},${y - 4.5} L${b},${y} L${tip},${y + 4.5} Z" fill="${c}" stroke="${INK}" stroke-width="0.8"/>`
       + `<circle cx="${a}" cy="${y}" r="3.2" fill="${c}" stroke="${INK}" stroke-width="1"/>`
       // an arrow without a name says what kind of packet it is, in the lesson's own legend words
-      + ((r.label || legend[r.kind]) ? `<text x="${(a + b) / 2}" y="${y - 7}" text-anchor="middle" paint-order="stroke" class="seq-label" font-size="9.5" font-weight="${r.label ? 700 : 500}"${r.label ? '' : ' class="seq-kind"'}>${esc(r.label || legend[r.kind])}</text>` : '')
+      + ((r.label || legend[r.kind]) ? `<text x="${(a + b) / 2}" y="${y - 7}" text-anchor="middle" paint-order="stroke" class="seq-label${r.label ? '' : ' seq-kind'}" font-size="9.5" font-weight="${r.label ? 700 : 500}">${esc(r.label || legend[r.kind])}</text>` : '')
       + '</g>';
     y += ROW;
   }

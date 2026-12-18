@@ -55,6 +55,7 @@ Initial camera planning runs after the first step populates the HUD and narratio
 - `embedded`: boolean, default `false`. Omit duplicate brand/theme chrome and load the inherited semantic skin described below. Independent of `compact`; use both for a host-owned desktop viewport. Without this option, the original stylesheet, palette and theme control remain unchanged.
 - `onStep(index)`: called once after a changed step is rendered, including `goTo`, timeline and keyboard navigation. Not called on initial mount, replay, same-step navigation or destroy. The last step does not navigate to another lesson.
 - `goTo(index)`: zero-based, range-checked. `step` returns the current index.
+- `focus()`: moves keyboard focus into the player so its shortcuts work without a click; Academy calls it after mount. Space on a focused button, link or `<summary>` activates that control instead of pausing.
 - `setTheme(theme)`: immediate local theme update, also used by embedded hosts. Non-embedded mounts retain IsoLearn's circular theme-button reveal scoped to this player, never a document-wide transition.
 - `destroy()`: idempotent; cancels stage/metric animation frames, timers and theme animation, disconnects the resize observer, aborts listeners, releases owned font registrations when the last instance exits, and removes only the player's own child. The host and its existing children are untouched. `goTo`/`setTheme` after destruction do nothing. A second mount on an occupied host throws; remount after destroy is supported.
 

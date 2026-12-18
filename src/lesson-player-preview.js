@@ -48,10 +48,10 @@
     main.innerHTML = '<section class="lesson-player-preview"><div class="lesson-player-preview__screen">'
       + '<nav class="lesson-player-preview__nav" aria-label="Bản xem thử"><a href="#l-' + esc(lesson.id) + '">← Bài gốc, quiz và tiến độ</a>'
       + pilots.filter(function (id) { return id !== lesson.id; }).map(function (id) {
-        return '<a href="#preview-' + id + '">Xem pilot ' + (id === 'techcoop-middle-story' ? 'nghiệp vụ' : 'hệ thống') + ' →</a>';
+        return '<a href="#preview-' + id + '">Xem bài thử ' + (id === 'techcoop-middle-story' ? 'nghiệp vụ' : 'hệ thống') + ' →</a>';
       }).join('') + '</nav>'
       + '<p class="lesson-player-preview__notice"><strong>Bản xem thử · không ghi tiến độ.</strong> Mở lại từ bước 1; quiz và hoàn thành ở bài gốc.</p>'
-      + '<div class="lesson-player-preview__player" aria-busy="true"><p role="status">Đang tải lesson player…</p></div></div>'
+      + '<div class="lesson-player-preview__player" aria-busy="true"><p role="status">Đang tải trình phát…</p></div></div>'
       + '<details class="lesson-player-preview__context"><summary>Cách đọc bản xem thử</summary>'
       + '<p>Đây là phép chuyển dữ liệu, không phải cảnh viết lại. Vị trí tương đối, trạng thái tích luỹ và hướng luồng giữ theo Academy; luồng cũ là nét mờ, chỉ luồng của bước hiện tại có chuyển động. Màu và chữ theo Academy; hình khối, định tuyến và chuyển động dùng shared player. Ở màn hình nhỏ, dùng phóng to/kéo để đọc sơ đồ; phần lời giảng và thẻ không bị thu nhỏ.</p>'
       + '<p>“Toàn màn hình” là bố cục trình chiếu trong player, không chiếm toàn màn hình trình duyệt. Phím tắt chỉ hoạt động khi focus ở player. Muốn làm quiz hoặc lưu hoàn thành, quay về bài gốc.</p></details></section>';
@@ -59,7 +59,10 @@
     var level = (levels || []).find(function (item) { return item.id === lesson.level; });
     loadPlayer().then(function (api) {
       if (ticket !== revision || !host.isConnected) return;
-      var compiled = api.adaptAcademyScene(lesson, scene, { levelLabel: level && level.short });
+      var compiled = api.adaptAcademyScene(lesson, scene, {
+        levelLabel: level && level.short,
+        tags: window.Scenes && window.Scenes.TAGS, flowLabels: window.Scenes && window.Scenes.FLOW
+      });
       host.replaceChildren();
       var scheme = window.matchMedia('(prefers-color-scheme: dark)');
       function hostTheme() {
@@ -78,6 +81,7 @@
       scheme.addEventListener('change', syncTheme, { signal: events.signal });
       stopTheme = function () { events.abort(); observer.disconnect(); };
       host.setAttribute('aria-busy', 'false');
+      player.focus(); // arrow keys work at once, as on the original lesson
     }).catch(function (error) {
       if (ticket !== revision || !host.isConnected) return;
       host.setAttribute('aria-busy', 'false');

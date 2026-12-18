@@ -1,7 +1,7 @@
 // The stage: one SVG, a camera and a frame loop.
 // goTo(scene) compares the scene with what is on screen and tweens the difference:
 // things that left fall away, things that stayed move, new things drop in, then the links draw.
-import { RENDER, full, defs, P, r2, pill, pillW, roundLine, roundPoly, footprint, depth, clamp01 } from './iso.js';
+import { RENDER, full, defs, P, r2, uid, pill, pillW, roundLine, roundPoly, footprint, depth, clamp01 } from './iso.js';
 import { themedSvg } from './embedded-theme.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -162,7 +162,7 @@ export class Stage {
   constructor(host, { embedded = false } = {}) {
     this.host = host;
     this.embedded = embedded;
-    this.prefix = `lp-${crypto.randomUUID()}-`;
+    this.prefix = `lp-${uid()}-`;
     this.dark = false;
     this.events = new AbortController();
     this.timers = new Set();

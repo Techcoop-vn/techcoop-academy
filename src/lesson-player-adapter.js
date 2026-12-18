@@ -46,7 +46,10 @@ function labelLines(label) {
 }
 
 /** Convert Python-enriched Academy scene data; never read or write learner state. */
-export function adaptAcademyScene(lesson, scene, { levelLabel } = {}) {
+export function adaptAcademyScene(lesson, scene, { levelLabel, tags = {}, flowLabels = {} } = {}) {
+  // Step tags and flow names follow the original player (window.Scenes.TAGS / FLOW) when the host passes them.
+  const tagLabel = (tag, fallback) => tags[tag] || fallback;
+  const flowLabel = (kind) => flowLabels[kind] || FLOWS[kind][1];
   const nodes = {}, entities = {};
   const metrics = scene.metrics || [];
   const layout = academyLayout(scene.actors);
@@ -69,7 +72,7 @@ export function adaptAcademyScene(lesson, scene, { levelLabel } = {}) {
     if (routes.has(key)) continue;
     const id = `flow-${routes.size}`;
     routes.set(key, { id, from: flow.from, to: flow.to });
-    links[id] = { from: flow.from, to: flow.to, about: `${FLOWS[flow.kind][1]}: ${flow.label || ''}`, academyKind: flow.kind };
+    links[id] = { from: flow.from, to: flow.to, about: `${flowLabel(flow.kind)}: ${flow.label || ''}`, academyKind: flow.kind };
   }
 
   const visible = new Set(), history = [], values = {};
@@ -90,7 +93,7 @@ export function adaptAcademyScene(lesson, scene, { levelLabel } = {}) {
       seen.add(key);
       const { id, ...route } = routes.get(key);
       sceneLinks[`history-${id}`] = { ...route, curve: academyCurve(layout, flow, k),
-        kind: FLOWS[flow.kind][0], style: 'off', heads: 'none', label: '', fail: 0 };
+        kind: FLOWS[flow.kind][0], style: 'off', heads: 'none', label: '', fail: 0, history: true };
     });
     const flows = [], active = [];
     (step.flows || []).forEach((flow, k) => {
@@ -106,6 +109,11 @@ export function adaptAcademyScene(lesson, scene, { levelLabel } = {}) {
     separateOpposingCurves(active);
     placeAcademyLabels(layout, visible, active);
     const body = [rich(step.body)];
+    // Actor descriptions (`sub`) are visible text on main; keep them readable without the pointer-only popover.
+    if (index === 0) {
+      const described = scene.actors.filter(actor => actor.sub);
+      if (described.length) body.push({ rich: [element('h3', ['Thành phần']), element('ul', described.map(actor => element('li', [element('strong', [actor.label]), ': ', actor.sub])))] });
+    }
     if (index === 0 && lesson.goals?.length) body.push({ rich: [element('h3', ['Mục tiêu bài gốc']), element('ul', lesson.goals.map(goal => element('li', htmlToRich(goal))))] });
     if (step.card) {
       const card = step.card;
@@ -115,20 +123,14 @@ export function adaptAcademyScene(lesson, scene, { levelLabel } = {}) {
           element('tr', row.map(cell => element('td', htmlToRich(cell)))))),
       ]), ...(card.foot ? [element('p', htmlToRich(card.foot))] : [])] });
     }
-    if (step.user_sees) body.push(`**Người dùng thấy:** ${step.user_sees}`);
-    if (step.code) body.push(`**Trong mã nguồn:** ${step.code}`);
-    if (step.predict) {
-      const p = step.predict;
-      body.push({ rich: [element('h3', ['Tự dự đoán']), element('p', [p.question]),
-        element('ol', p.options.map(option => element('li', [option]))),
-        element('details', [element('summary', ['Xem lời giải (không chấm điểm)']), element('p', [p.options[p.answer]]), element('p', [p.explain])])] });
-    }
-    if (step.cite?.length) body.push({ rich: [element('h3', ['Đối chiếu mã nguồn']), element('ul', step.cite.map(cite => element('li', htmlToRich(cite))))] });
+    // `user_sees`, `code` and `predict` are not rendered or validated on main, so the preview leaves them out too.
+    if (step.cite?.length) body.push({ rich: [element('h3', ['Trong code']), element('ul', step.cite.map(cite => element('li', htmlToRich(cite))))] });
     if (index === scene.steps.length - 1 && lesson.sources?.length) body.push({ rich: [element('h3', ['Nguồn của bài học']), element('ul', lesson.sources.map(source => element('li', htmlToRich(source))))] });
-    const [chapter, chapterLabel] = CHAPTERS[step.tag] || ['setup', step.tag || 'Bước'];
+    const [chapter, defaultLabel] = CHAPTERS[step.tag] || ['setup', step.tag || 'Bước'];
+    const chapterLabel = tagLabel(step.tag, defaultLabel);
     return {
       short: step.short || step.title, title: step.title, chapter, chapterLabel, body,
-      callout: step.key ? { kind: step.tag === 'risk' ? 'warn' : 'insight', content: htmlToRich(step.key) } : null,
+      callout: step.key ? { kind: 'insight', content: htmlToRich(step.key) } : null,
       changes: (step.changes || []).map(change => `~ ${text(change)}`),
       metrics: Object.fromEntries(metrics.map(metric => [metric.id, `${values[metric.id] ?? '—'}${metric.unit ? ` ${metric.unit}` : ''}`])),
       scene: {
@@ -152,7 +154,8 @@ export function adaptAcademyScene(lesson, scene, { levelLabel } = {}) {
     id: lesson.id, title: scene.title || lesson.title, summary: text(scene.subtitle || lesson.summary),
     level: lesson.level, levelLabel, minutes: lesson.minutes, parts: [], nodes, links, steps,
     metrics: metrics.map(metric => ({ id: metric.id, label: metric.label, unit: '' })),
-    legend: [...kinds].map(kind => ({ kind: FLOWS[kind][0], label: FLOWS[kind][1] })),
+    legend: [...kinds].map(kind => ({ kind: FLOWS[kind][0], label: flowLabel(kind) })),
+    labels: { changes: 'Điều vừa thay đổi', goals: 'Bạn sẽ hiểu' },
     goals: (scene.learn || []).map((goal, index) => {
       const learned = scene.steps.findIndex(step => (step.learned || []).includes(index));
       return { text: text(goal), step: learned < 0 ? steps.length + 1 : learned + 1 };

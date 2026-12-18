@@ -124,7 +124,7 @@
     rc.hidden = !due; rc.textContent = due;
   }
   function setNav(route) {
-    var key = route.indexOf("l-") === 0 ? "path" : route.indexOf("svc-") === 0 ? "services" : route.indexOf("g-") === 0 ? "glossary" : route;
+    var key = route.indexOf("l-") === 0 || route.indexOf("preview-") === 0 ? "path" : route.indexOf("svc-") === 0 ? "services" : route.indexOf("g-") === 0 ? "glossary" : route;
     $$(".nav-link").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === key); });
   }
 
@@ -413,7 +413,7 @@
     var sc = l.scene && DATA.scenes ? DATA.scenes[l.scene] : null;
     var crumbs = '<div class="crumbs"><a href="#path">Lộ trình</a><span>›</span><span>' + esc(p ? (p.code ? p.code + " · " : "") + p.title : "") + "</span></div>";
     var previewLink = sc && window.LessonPlayerPreview && window.LessonPlayerPreview.supports(id)
-      ? '<p class="lesson-player-preview-link"><a href="#preview-' + id + '">Xem thử shared lesson player</a> · không ghi tiến độ</p>' : "";
+      ? '<p class="lesson-player-preview-link"><a href="#preview-' + id + '">Xem thử trình phát mới</a> · không ghi tiến độ</p>' : "";
     var h = (sc ? '<div class="lesson-story">' + crumbs + '<header class="lesson-head"><h1>' + esc(l.title) + '</h1><p class="sub">' + (sc.subtitle || esc(l.summary)) + '</p><div class="row">' + lvBars(l.level) + kindChip(l.kind) + '<span class="chip">' + l.minutes + " phút</span><span class=\"chip\">" + sc.steps.length + ' bước</span></div></header>' + previewLink + '<div id="sceneHost"></div></div>' : "") +
       '<div class="lesson-layout"><article>' + (sc ? "" : crumbs) +
       '<header class="lesson-head"' + (sc ? ' hidden' : "") + '><h1>' + esc(l.title) + '</h1><div class="row">' + lvBars(l.level) + kindChip(l.kind) + '<span class="chip">' + l.minutes + " phút</span>" +

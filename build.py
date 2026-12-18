@@ -1225,6 +1225,15 @@ def build(args):
             print("pilot assets missing: %s; run npm --prefix packages/lesson-player ci "
                   "&& npm --prefix packages/lesson-player run build:academy first" % ", ".join(missing), file=sys.stderr)
             return 1
+        # The bundle compiles the adapter, routing, entry and package sources: refuse one older than them.
+        bundle = player_dir / "academy-lesson-player.js"
+        inputs = [SRC / name for name in ("academy-player-entry.js", "lesson-player-adapter.js", "lesson-player-routing.js")]
+        inputs += sorted((ROOT / "packages" / "lesson-player" / "src").rglob("*"))
+        stale = [str(p.relative_to(ROOT)) for p in inputs if p.is_file() and p.stat().st_mtime > bundle.stat().st_mtime]
+        if stale:
+            print("pilot bundle is older than %s; run npm --prefix packages/lesson-player run build:academy first"
+                  % ", ".join(stale[:3]) + (" and %d more" % (len(stale) - 3) if len(stale) > 3 else ""), file=sys.stderr)
+            return 1
         if (player_dir / "academy-lesson-player.js.LEGAL.txt").is_file():
             player_assets.append("academy-lesson-player.js.LEGAL.txt")
     if DIST.exists():
